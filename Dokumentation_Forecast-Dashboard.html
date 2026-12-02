@@ -57,7 +57,7 @@ ul{padding-left:20px;margin:0 0 10px}
     <h1>KI-gestütztes Umsatz-Forecast-Dashboard</h1>
     <p class="muted">Begleitdokument zum klickbaren Prototyp <code>forecast_dashboard.html</code>. Alle Daten sind fiktiv und anonymisiert. Die Publisher heißen Alpha bis Epsilon, die Gesellschaften A bis C.</p>
     <nav class="toc" aria-label="Kapitel">
-      <a href="#analyse">Analyse</a><a href="#optimierung">Optimierung</a><a href="#aufbau">Aufbau</a><a href="#import">Excel-Import &amp; GuV</a><a href="#chat2">Controlling-Chat</a><a href="#vorschlag">KI-Vorschlag &amp; Freigabe</a><a href="#logik">Berechnungslogik</a><a href="#annahmen">Annahmen</a><a href="#chat">KI-Chat</a><a href="#grenzen">Einschränkungen</a><a href="#code">Code-Struktur</a>
+      <a href="#analyse">Analyse</a><a href="#optimierung">Optimierung</a><a href="#aufbau">Aufbau</a><a href="#bedienung">Bedienung &amp; Endgeräte</a><a href="#import">Excel-Import &amp; GuV</a><a href="#chat2">Controlling-Chat</a><a href="#vorschlag">KI-Vorschlag &amp; Freigabe</a><a href="#logik">Berechnungslogik</a><a href="#annahmen">Annahmen</a><a href="#chat">KI-Chat</a><a href="#grenzen">Einschränkungen</a><a href="#code">Code-Struktur</a><a href="#aenderungen">Änderungen</a>
     </nav>
   </header>
 
@@ -105,7 +105,7 @@ ul{padding-left:20px;margin:0 0 10px}
 
   <section id="aufbau">
     <h2>Aufbau des Dashboards</h2>
-    <p>Dreispaltiges Layout: Navigation links, Controlling-Dashboard in der Mitte, KI-Chat rechts. Darüber liegt eine Kopfzeile mit Titel, Forecast-Zeitraum, Version, Filtern und Status. Darunter steht der Pflichthinweis zum KI-Prototyp.</p>
+    <p>Zweispaltiges Layout: Navigation links (Bereiche, Template-Auswahl, Prozess-Schritte), Controlling-Dashboard rechts. Der KI-Chat öffnet sich über einen Button unten rechts. Darüber liegt eine Kopfzeile mit Titel, Forecast-Zeitraum, Version, Filtern und Status. Darunter steht der Pflichthinweis zum KI-Prototyp.</p>
     <div class="tbl"><table>
       <tr><th>Bereich</th><th>Inhalte</th></tr>
       <tr><td><b>Übersicht</b></td><td>Management-Sicht: 6 Kennzahlen (Forecast, Budget, Abweichung € und %, Netto 4, Template-Vollständigkeit), Forecast vs. Budget je Monat, wesentliche Risiken &amp; Auffälligkeiten, Jahresverlauf, größte Abweichungen, Umsatz nach Publisher und Gesellschaft. Ampelübersicht je Publisher aufklappbar</td></tr>
@@ -115,7 +115,33 @@ ul{padding-left:20px;margin:0 0 10px}
       <tr><td><b>Excel-Import &amp; SAP</b></td><td>Drei Reiter: 1) Excel-Import mit Drag &amp; Drop, Blatt- und Spaltenerkennung, Mapping und Validierung, 2) GuV-Überleitung mit Prozessfluss in acht Schritten und GuV-Staffel je Gesellschaft, Monat und Publisher, 3) SAP-Upload mit Validierung, Vorschau, CSV, Freigabe-Workflow und simuliertem Upload</td></tr>
       <tr><td><b>Methodik &amp; Annahmen</b></td><td>Kennzahlenübersicht aus der Analyse, Formeln, Annahmen, enthaltene Datenqualitätsfälle, Grenzen des Prototyps</td></tr>
     </table></div>
-    <p><b>Globale Filter:</b> Version (Budget, FC I–IV), Monat (Mehrfachauswahl, Quartale), Publisher, Gesellschaft (auch „Nicht zugeordnet“) und Wertebene Netto 2 oder Netto 4. Dazu kommt „Filter zurücksetzen“. Alle Kacheln, Diagramme, Tabellen und Chat-Antworten reagieren darauf.</p>
+    <p><b>Globale Filter:</b> Version (Budget, FC I–IV), Monat (Mehrfachauswahl, Quartale), Publisher, Gesellschaft (auch „Nicht zugeordnet“) und Wertebene Netto 2 oder Netto 4, außerdem die Template-Auswahl in der Navigation. Dazu kommt „Filter zurücksetzen“. Alle Kacheln, Diagramme, Tabellen und Chat-Antworten reagieren darauf.</p>
+  </section>
+
+  <section id="bedienung">
+    <h2>Bedienung und Endgeräte</h2>
+    <h3>Template-Auswahl in der Navigation</h3>
+    <p>Der Block „Templates“ listet alle Publisher mit ihren Werbeformen (In-Stream, In-Page, Out-Stream, Partner &amp; Affiliate). Jedes Template ist einzeln anklickbar und wird zur Auswahl hinzugefügt oder daraus entfernt. Ein Klick auf den Publisher wählt alle seine Werbeformen aus oder ab, der Pfeil klappt die Liste auf und zu. Die Auswahl filtert das gesamte Dashboard direkt, es öffnet sich kein separates Fenster.</p>
+    <div class="tbl"><table>
+      <tr><th>Element</th><th>Bedeutung</th></tr>
+      <tr><td>Statuspunkt grün / gelb / rot</td><td>eingegangen und unauffällig / in Prüfung oder Auffälligkeiten / ausstehend oder kritischer Fehler</td></tr>
+      <tr><td>Kästchen ✓ / – / leer</td><td>ausgewählt / Teilauswahl beim Publisher / nicht ausgewählt</td></tr>
+      <tr><td>Zähler „17/20“</td><td>eingegangene von erwarteten Templates der gewählten Version</td></tr>
+      <tr><td>Pill „n Templates ausgewählt ✕“</td><td>zeigt die aktive Auswahl in der Kopfzeile, Klick hebt sie auf</td></tr>
+    </table></div>
+    <p>Die Schritte unter „Prozess“ (Templates, Konsolidierung, Netto 2 → Netto 4, SAP-Upload-Datei, GuV-Umsatzerlöse, Soll-/Forecast-Vergleich) sind anklickbar und führen in den jeweiligen Bereich.</p>
+    <h3>Hinweise und Erklärungen</h3>
+    <p>Erklärungen zu Diagrammwerten, Statuspills, Hinweis-Chips und Templates erscheinen mit der Maus beim Überfahren, auf Handy und Tablet beim Antippen. „Hinweis(e)“ in der Ampelübersicht zeigt beim Überfahren eine Kurzliste und öffnet per Klick alle Hinweise mit Befund, Prüfregel und Empfehlung.</p>
+    <h3>Controlling-Chat</h3>
+    <p>Der Button „AI Assistant“ unten rechts öffnet den Chat als schwebendes Fenster, auf dem Handy als Vollbild. Schließen per ✕, Button oder Esc. Klickt man im Dashboard eine Aktion an, die eine Chat-Analyse startet, öffnet sich der Chat automatisch.</p>
+    <h3>Darstellung je Endgerät</h3>
+    <div class="tbl"><table>
+      <tr><th>Gerät</th><th>Darstellung</th></tr>
+      <tr><td>Handy (bis 760 px)</td><td>Filter untereinander, Navigation als wischbare Leiste. Der Button „Templates“ vorne in der Leiste öffnet die Template-Auswahl als Panel von unten („Fertig“ schließt es). Detailfenster und Chat als Vollbild, breite Tabellen scrollen im eigenen Rahmen</td></tr>
+      <tr><td>Tablet / kleiner Laptop (bis 1180 px)</td><td>schmalere Navigation, Diagramme und Karten untereinander</td></tr>
+      <tr><td>Laptop</td><td>Standardlayout: Navigation links, Dashboard rechts, Chat als schwebendes Fenster</td></tr>
+      <tr><td>Großer Bildschirm (ab 1700 px)</td><td>größere Schrift und Abstände, Nutzung der vollen Breite</td></tr>
+    </table></div>
   </section>
 
   <section id="import">
@@ -267,6 +293,20 @@ Abweichung relativ  = (Forecast − Budget) / Budget × 100</pre>
       <tr><td><code>runScenario()</code>, <code>runQualityChecks()</code>, <code>sapRecords()</code></td><td>Szenarien, Datenqualität, SAP-Datensätze</td></tr>
       <tr><td><code>barChart()</code> … <code>waterfallChart()</code></td><td>Diagramme</td></tr>
       <tr><td><code>answer()</code>, <code>ans…()</code></td><td>KI-Chat: Erkennung der Frage und Antwortbausteine</td></tr>
+      <tr><td><code>renderTplNav()</code>, <code>setTplFilter()</code>, <code>S.tplFilter</code></td><td>Template-Auswahl in der Navigation; die Auswahl wirkt über <code>rowsFor()</code> auf alle Bereiche</td></tr>
+      <tr><td><code>setChatOpen()</code>, <code>setTplSheet()</code></td><td>Chat-Fenster und Template-Panel (Handy) öffnen/schließen</td></tr>
+      <tr><td>Tooltip-Modul</td><td>Erklärungen per Mouseover bzw. Antippen auf Touch-Geräten (<code>data-tip</code>)</td></tr>
+    </table></div>
+  </section>
+
+  <section id="aenderungen">
+    <h2>Änderungsprotokoll</h2>
+    <div class="tbl"><table>
+      <tr><th>Pull Request</th><th>Änderung</th></tr>
+      <tr><td>#1</td><td>RTL-Corporate-Design mit Pink als Akzentfarbe (Dashboard, Dokumentation HTML/PDF)</td></tr>
+      <tr><td>#2</td><td>Responsive Ansicht, Chat als Button unten rechts, Hinweise per Klick/Hover</td></tr>
+      <tr><td>#3</td><td>Templates in der Navigation als Mehrfachauswahl, Prozess-Schritte anklickbar</td></tr>
+      <tr><td>#4</td><td>Template-Auswahl auf dem Handy (Auswahl-Panel)</td></tr>
     </table></div>
   </section>
 </div>

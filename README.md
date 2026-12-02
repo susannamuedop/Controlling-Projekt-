@@ -22,12 +22,58 @@ Dashboard und Dokumentation folgen dem RTL-Corporate-Design: Pink (`#E6007E`) al
 
 - **Übersicht, Forecast-Analyse, Szenarien, Datenqualität, Excel-Import & SAP, Methodik**
 - Filter nach Version (Budget, FC I–IV), Monat, Publisher, Gesellschaft und Wertebene (Netto 2 / Netto 4)
+- **Template-Auswahl in der Navigation**: Publisher × Werbeform als Mehrfachauswahl, filtert das gesamte Dashboard
 - KI-Forecast-Vorschlag für offene Monate, Markierung bei Abweichungen über 5 %
 - Excel-Import mit automatischer Spaltenerkennung und 8-stufiger Prüfung
 - GuV-Überleitung Netto 2 → Netto 4 und SAP-Upload-Datei (simuliert)
 - Freigabe-Workflow Brand → Controlling → Geschäftsführung
-- Simulierter, regelbasierter Controlling-Chat mit drei Rollen – als Button unten rechts, öffnet sich per Klick (auf dem Handy als Vollbild)
-- Hinweise und Erklärungen erscheinen beim Überfahren mit der Maus bzw. beim Antippen (Handy/Tablet); „Hinweis(e)“ in der Ampelübersicht öffnet per Klick die vollständige Liste
-- Ansicht passt sich automatisch an Handy, Tablet, Laptop und große Bildschirme an
+- Simulierter, regelbasierter Controlling-Chat mit drei Rollen
+
+## Bedienung
+
+### Navigation und Template-Auswahl
+
+Die linke Navigation enthält neben den Bereichen den Block **Templates** (Zähler „eingegangen / erwartet“, z. B. 17/20):
+
+| Aktion | Wirkung |
+|---|---|
+| Klick auf eine Werbeform (z. B. „Gamma – In-Page“) | nimmt das Template in die Auswahl auf bzw. entfernt es wieder |
+| Klick auf einen Publisher | wählt alle seine Werbeformen aus bzw. ab („–“ = Teilauswahl) |
+| Pfeil ▶ | klappt die Werbeformen auf/zu, ohne die Auswahl zu ändern |
+| „✕ aufheben“, Pill „n Templates ausgewählt ✕“ oder „Filter zurücksetzen“ | hebt die Auswahl auf |
+
+Die Auswahl wirkt in der zentralen Datenabfrage (`rowsFor()`) und damit auf alle Kennzahlen, Diagramme, Tabellen, Datenqualität, GuV-Überleitung, SAP-Upload, Szenarien, KI-Vorschlag und Chat. Der Publisher-Filter folgt der Auswahl. Statuspunkte je Template: grün = eingegangen und unauffällig, gelb = in Prüfung bzw. Auffälligkeiten, rot = ausstehend bzw. kritischer Fehler.
+
+Die Schritte unter **Prozess** sind anklickbar und springen in den passenden Bereich (Datenqualität, SAP-Upload, GuV-Überleitung, Forecast-Analyse).
+
+### Hinweise und Erklärungen
+
+- Maus: Erklärungen erscheinen beim Überfahren (Diagrammwerte, Statuspills, Hinweis-Chips, Templates).
+- Handy/Tablet: dieselben Erklärungen erscheinen beim Antippen; erneutes Tippen oder Tippen daneben schließt sie.
+- „Hinweis(e)“ in der Ampelübersicht: Kurzliste beim Überfahren, Klick öffnet alle Hinweise mit Befund, Prüfregel und Empfehlung.
+
+### Controlling-Chat
+
+Pinker Button **AI Assistant** unten rechts öffnet den Chat als schwebendes Fenster (Handy: Vollbild). Schließen per ✕, Button oder Esc. Aktionen im Dashboard, die eine Chat-Analyse starten, öffnen ihn automatisch.
+
+### Endgeräte
+
+| Gerät | Darstellung |
+|---|---|
+| Handy (bis 760 px) | Filter untereinander, Navigation als wischbare Leiste, Button „Templates“ öffnet die Template-Auswahl als Panel von unten, Detailfenster und Chat als Vollbild, Tabellen scrollen im eigenen Rahmen |
+| Tablet / kleiner Laptop (bis 1180 px) | schmalere Navigation, Diagramme untereinander |
+| Laptop | Standardlayout: Navigation links, Dashboard rechts |
+| Großer Bildschirm (ab 1700 px) | größere Schrift und Abstände, volle Breite |
+
+## Änderungsprotokoll
+
+| PR | Änderung |
+|---|---|
+| [#1](https://github.com/susannamuedop/Controlling-Projekt-/pull/1) | RTL-Corporate-Design mit Pink als Akzentfarbe (Dashboard, Dokumentation HTML/PDF) |
+| [#2](https://github.com/susannamuedop/Controlling-Projekt-/pull/2) | Responsive Ansicht, Chat als Button unten rechts, Hinweise per Klick/Hover |
+| [#3](https://github.com/susannamuedop/Controlling-Projekt-/pull/3) | Templates in der Navigation als Mehrfachauswahl, Prozess-Schritte anklickbar |
+| [#4](https://github.com/susannamuedop/Controlling-Projekt-/pull/4) | Template-Auswahl auf dem Handy (Auswahl-Panel) |
+
+Online-Ansicht des Prototyps: Claude-Artefakt „Umsatz-Forecast-Cockpit“ (wird mit jedem Merge aktualisiert).
 
 > **Hinweis:** KI-Prototyp. Ergebnisse können Fehler enthalten und müssen vor Freigabe durch Controlling und Geschäftsführung geprüft werden. Keine produktive Systemanbindung.
