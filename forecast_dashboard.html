@@ -326,7 +326,7 @@ body.chat-open .chat{display:flex;animation:chatIn .18s ease-out}
 .drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:2px dashed var(--line-2);border-radius:var(--radius);padding:26px 14px;text-align:center;cursor:pointer;background:var(--surface-2);color:var(--text-2)}
 .drop:hover,.drop.over{border-color:var(--blue);background:var(--blue-soft);color:var(--text)}
 .drop b{font-size:14px;color:var(--text)}
-.flow{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.flow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .flow-step{border:1px solid var(--line);border-radius:var(--radius);padding:8px;background:var(--surface-2);display:flex;flex-direction:column;gap:2px;position:relative;min-width:0}
 .flow-step.done{border-color:#c5e8d6;background:var(--green-soft)}
 .flow-step .no{font-size:10.5px;font-weight:700;color:var(--text-3)}
@@ -356,6 +356,14 @@ details.card>summary{color:var(--text);font-size:13.5px}
 .chat-fab:hover{background:var(--pink-2);transform:translateY(-1px)}
 .chat-fab .fab-ic{font-size:20px;line-height:1}
 body.chat-open .chat-fab{background:var(--navy-3);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.kpi-main{grid-column:span 2;border-top:3px solid var(--text)}
+.kpi-main .kpi-label{font-size:13px;color:var(--text);font-weight:700}
+.kpi-main .kpi-value{font-size:36px}
+.kpi.drv{padding:10px 12px;background:var(--surface-2)}
+.kpi.drv .kpi-value{font-size:19px}
+.drv-head{font-size:11.5px;color:var(--text-2);margin:0 0 8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.drv-tag{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--text-2);border:1px solid var(--line-2);border-radius:3px;padding:0 5px;background:#fff;white-space:nowrap}
+.upl th,.upl td{font-size:11.5px}
 @media (max-width:1400px){.kpis.k6{grid-template-columns:repeat(3,minmax(0,1fr))}.flow{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .chat-close{display:inline-flex}
 /* Hinweise: per Klick/Tippen oder Mouseover sichtbar */
@@ -415,7 +423,7 @@ body.chat-open .chat-fab{background:var(--navy-3);box-shadow:0 8px 24px rgba(0,0
       <div class="ctl"><span class="lbl">Publisher</span><div class="ms" id="fPub"></div></div>
       <div class="ctl"><span class="lbl">Gesellschaft</span><div class="ms" id="fGes"></div></div>
       <div class="ctl"><span class="lbl">Wertebene</span>
-        <div class="seg" id="fLevel"><button data-v="N2" class="on" title="Agenturnetto (Netto 2)">Netto 2</button><button data-v="N4" title="GuV-wirksamer Umsatz (Netto 4)">Netto 4</button></div></div>
+        <div class="seg" id="fLevel"><button data-v="N2" title="Agenturnetto (Netto 2)">Netto 2</button><button data-v="N4" class="on" title="GuV-wirksamer Umsatz (Netto 4)">Netto 4</button></div></div>
       <div class="ctl"><span class="lbl">&nbsp;</span><button class="btn" id="btnReset" title="Alle Filter zurücksetzen">↺ Filter zurücksetzen</button></div>
     </div>
     <div class="status-pills" id="statusPills"></div>
@@ -444,12 +452,13 @@ body.chat-open .chat-fab{background:var(--navy-3);box-shadow:0 8px 24px rgba(0,0
     <div class="process">
       <div class="nav-title" style="padding-left:0">Prozess</div>
       <ol>
+        <li><button type="button" data-step="forecast">Ist-Erlöse aus AdABI / Power BI</button></li>
         <li><button type="button" data-step="quality">Templates (Brandmanager)</button></li>
         <li><button type="button" data-step="sap:upload">Konsolidierung</button></li>
         <li><button type="button" data-step="sap:guv">Netto 2 → Netto 4</button></li>
-        <li><button type="button" data-step="sap:upload">SAP-Upload-Datei</button></li>
+        <li><button type="button" data-step="sap:upload">Upload-Datei</button></li>
+        <li><button type="button" data-step="sap:upload">Controllingsysteme / SAP</button></li>
         <li><button type="button" data-step="sap:guv">GuV-Umsatzerlöse</button></li>
-        <li><button type="button" data-step="forecast">Soll-/Forecast-Vergleich</button></li>
       </ol>
     </div>
     <div class="nav-foot">Klickbarer Prototyp für ein Controlling-Projekt.<br>Keine produktive Systemanbindung.<div class="part-of"><svg class="rtl-mark" role="img" aria-label="RTL" viewBox="0 0 826.691 80.852" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g><rect x="684.952" y="0.005" width="141.739" height="79.706" fill="#00B6ED"/><path d="M729 18.326 738.843 18.326 738.843 52.899 782.644 52.899 782.644 61.389 729 61.389 729 18.326Z" fill="#FFFFFF"/></g><g><rect x="529.056" y="0.006" width="141.739" height="79.706" fill="#5E2676"/><path d="M595.004 26.817 570.089 26.817 570.089 18.327 629.762 18.327 629.762 26.817 604.847 26.817 604.847 61.39 595.004 61.39 595.004 26.817Z" fill="#FFFFFF"/></g><g><rect x="373.159" y="0.005" width="141.739" height="79.706" fill="#D70365"/><path d="M413.423 18.326 451.196 18.326C462.7 18.326 469.098 23.494 469.098 32.168 469.098 39.612 464.299 44.595 456.117 45.764L474.634 61.39 460.423 61.39 443.013 46.318 423.265 46.318 423.265 61.39 413.422 61.39 413.422 18.326ZM449.904 38.258C455.994 38.258 458.947 36.289 458.947 32.291 458.947 28.293 455.994 26.385 449.904 26.385L423.266 26.385 423.266 38.258 449.904 38.258Z" fill="#FFFFFF"/></g><g><path d="M0 79.713 0 0 28.469 0C45.095 0 55.799 9.907 55.799 25.167 55.799 40.654 44.981 50.789 28.468 50.789L10.021 50.789 10.021 79.714 0 79.714ZM10.021 41.679 28.241 41.679C39.401 41.679 45.55 35.758 45.55 25.167 45.55 15.032 39.173 9.11 28.241 9.11L10.021 9.11 10.021 41.679Z" fill="#FFFFFF"/><path d="M63.769 50.561C63.769 32.227 73.334 20.498 88.138 20.498 96.337 20.498 102.942 23.686 107.156 29.608L107.612 29.608 108.864 21.636 117.177 21.636 117.177 79.713 108.864 79.713 107.612 71.628 107.156 71.628C103.284 77.436 96.679 80.852 89.05 80.852 73.563 80.852 63.77 69.123 63.77 50.561ZM107.839 50.561C107.839 37.237 101.235 29.039 90.074 29.039 79.711 29.039 73.448 37.01 73.448 50.561 73.448 64.34 79.711 72.311 90.074 72.311 101.234 72.311 107.839 63.998 107.839 50.561Z" fill="#FFFFFF"/><path d="M133.116 79.713 133.116 21.636 141.429 21.636 142.226 31.316 142.682 31.316C145.073 24.825 150.881 20.498 158.055 20.498L163.293 20.498 163.293 29.608 158.738 29.608C147.692 29.608 142.681 37.807 142.681 51.472L142.681 79.713 133.115 79.713Z" fill="#FFFFFF"/><path d="M195.745 79.713C184.357 79.713 178.777 73.564 178.777 62.631L178.777 29.608 168.414 29.608 168.414 21.636 178.777 21.636 178.777 5.694 188.343 5.694 188.343 21.636 203.033 21.636 203.033 29.608 188.343 29.608 188.343 62.86C188.343 68.554 191.645 71.742 197.339 71.742L203.033 71.742 203.033 79.713 195.745 79.713Z" fill="#FFFFFF"/><path d="M235.484 50.675C235.484 33.024 246.871 20.498 262.928 20.498 278.985 20.498 290.372 33.024 290.372 50.675 290.372 68.326 278.984 80.852 262.928 80.852 246.872 80.852 235.484 68.326 235.484 50.675ZM280.692 50.675C280.692 37.352 273.859 29.039 262.927 29.039 251.995 29.039 245.162 37.352 245.162 50.675 245.162 63.998 251.995 72.312 262.927 72.312 273.859 72.312 280.692 63.999 280.692 50.675Z" fill="#FFFFFF"/><path d="M306.427 79.713 306.427 29.608 296.064 29.608 296.064 21.636 306.427 21.636 306.427 17.081C306.427 7.06 312.918 0 323.395 0L330.683 0 330.683 7.971 324.989 7.971C319.295 7.971 315.993 11.159 315.993 16.853L315.993 21.636 330.683 21.636 330.683 29.608 315.993 29.608 315.993 79.713 306.427 79.713Z" fill="#FFFFFF"/></g></svg></div></div>
@@ -594,6 +603,35 @@ const DATA = {
   templateUpdated: { // fiktive Zeitstempel der letzten Template-Aktualisierung (FC IV)
     ALP: '06.11.2026', BET: '08.11.2026', GAM: '07.11.2026', DEL: '29.10.2026', EPS: '03.11.2026'
   },
+  // Fiktive Kontierung der Upload-Datei (aktuelles SAP) je Publisher × Werbeform – keine echten Kontierungen.
+  // Prüffall: Gamma Out-Stream ohne Partnergesellschaft (Pflichtfeld fehlt).
+  kontierung: {
+    'ALP-IS': { kokrs: 'KR10', auftrag: 'AU-11001', partner: 'PG-910', kostenart: '880110' },
+    'ALP-IP': { kokrs: 'KR10', auftrag: 'AU-11002', partner: 'PG-910', kostenart: '880120' },
+    'ALP-OS': { kokrs: 'KR10', auftrag: 'AU-11003', partner: 'PG-910', kostenart: '880130' },
+    'ALP-PA': { kokrs: 'KR10', auftrag: 'AU-11009', partner: 'PG-910', kostenart: '880190' },
+    'BET-IS': { kokrs: 'KR10', auftrag: 'AU-12001', partner: 'PG-920', kostenart: '880110' },
+    'BET-IP': { kokrs: 'KR10', auftrag: 'AU-12002', partner: 'PG-920', kostenart: '880120' },
+    'BET-OS': { kokrs: 'KR10', auftrag: 'AU-12003', partner: 'PG-920', kostenart: '880130' },
+    'BET-PA': { kokrs: 'KR10', auftrag: 'AU-12009', partner: 'PG-920', kostenart: '880190' },
+    'GAM-IS': { kokrs: 'KR20', auftrag: 'AU-21001', partner: 'PG-930', kostenart: '880110' },
+    'GAM-IP': { kokrs: 'KR20', auftrag: 'AU-21002', partner: 'PG-930', kostenart: '880120' },
+    'GAM-OS': { kokrs: 'KR20', auftrag: 'AU-21003', partner: null, kostenart: '880130' },
+    'GAM-PA': { kokrs: 'KR20', auftrag: 'AU-21009', partner: 'PG-930', kostenart: '880190' },
+    'DEL-IS': { kokrs: 'KR20', auftrag: 'AU-22001', partner: 'PG-940', kostenart: '880110' },
+    'DEL-IP': { kokrs: 'KR20', auftrag: 'AU-22002', partner: 'PG-940', kostenart: '880120' },
+    'DEL-OS': { kokrs: 'KR20', auftrag: 'AU-22003', partner: 'PG-940', kostenart: '880130' },
+    'DEL-PA': { kokrs: 'KR20', auftrag: 'AU-22009', partner: 'PG-940', kostenart: '880190' },
+    'EPS-IS': { kokrs: 'KR30', auftrag: 'AU-31001', partner: 'PG-950', kostenart: '880110' },
+    'EPS-IP': { kokrs: 'KR30', auftrag: 'AU-31002', partner: 'PG-950', kostenart: '880120' },
+    'EPS-OS': { kokrs: 'KR30', auftrag: 'AU-31003', partner: 'PG-950', kostenart: '880130' },
+    'EPS-PA': { kokrs: 'KR30', auftrag: 'AU-31009', partner: 'PG-950', kostenart: '880190' }
+  },
+  // Fiktives Mapping für das neue SAP: Kostenart → GL-Account, Auftrag/Kostenstelle → WBS-Element
+  sapMapping: {
+    kostenart: { '880110': '4800110', '880120': '4800120', '880130': '4800130', '880190': '4800190' },
+    auftrag: { 'AU-11001': 'P-26-11101', 'AU-11002': 'P-26-11201', 'AU-11003': 'P-26-11301', 'AU-11009': 'P-26-11901', 'AU-12001': 'P-26-12102', 'AU-12002': 'P-26-12202', 'AU-12003': 'P-26-12302', 'AU-12009': 'P-26-12902', 'AU-21001': 'P-26-21103', 'AU-21002': 'P-26-21203', 'AU-21003': 'P-26-21303', 'AU-21009': 'P-26-21903', 'AU-22001': 'P-26-22104', 'AU-22002': 'P-26-22204', 'AU-22003': 'P-26-22304', 'AU-22009': 'P-26-22904', 'AU-31001': 'P-26-31105', 'AU-31002': 'P-26-31205', 'AU-31003': 'P-26-31305', 'AU-31009': 'P-26-31905' }
+  },
   thresholds: { yoy: 0.10, tkpVsVj: 0.20, utilLow: 0.30, utilHigh: 0.90, ampelBudgetY: 0.02, ampelBudgetR: 0.05 }
 };
 
@@ -654,12 +692,12 @@ function buildDataset() {
       else i.flat *= 1 + (r2() - 0.5) * 0.04;
       ist[m] = i;
       push('BUD', p.id, f.id, m, bud[m], { src: 'Budgetplanung 2026' });
-      push('VJ', p.id, f.id, m, vjDrivers(p.id, bud[m], m, seeded(9000 + pi * 41 + fi * 13 + m)), { isIst: true, src: 'IST 2025 (Reporting-Export)' });
+      push('VJ', p.id, f.id, m, vjDrivers(p.id, bud[m], m, seeded(9000 + pi * 41 + fi * 13 + m)), { isIst: true, src: 'IST 2025 (Export AdABI / Power BI)' });
     }
     DATA.versions.filter(v => v.kind === 'fc').forEach(v => {
       const cut = v.istMonths, kNow = ramp(Math.max(0, cut - 1)) * DATA.fcAdoption;
       for (let m = 0; m < 12; m++) {
-        if (m < cut) push(v.id, p.id, f.id, m, ist[m], { isIst: true, src: 'IST 2026 (Reporting-Export)' });
+        if (m < cut) push(v.id, p.id, f.id, m, ist[m], { isIst: true, src: 'IST 2026 (Export AdABI / Power BI)' });
         else push(v.id, p.id, f.id, m, applyDev(bud[m], DATA.istDev[p.id], kNow), { src: `Publisher-Template ${p.name} (${f.name}), ${v.label}` });
       }
     });
@@ -733,7 +771,7 @@ const S = {
   pubs: new Set(DATA.publishers.map(p => p.id)),
   tplFilter: new Set(), // Auswahl einzelner Templates (Publisher-Werbeform); leer = alle
   ges: new Set([...DATA.gesellschaften.map(g => g.id), NA_GES]),
-  level: 'N2',
+  level: 'N4', // zentrale Steuerungsgröße: Erlöse Netto 4 (gehen an SAP)
   page: 'overview',
   role: 'brand',
   scenario: { util: 0, utilMode: 'rel', tkp: 0, reach: 0, scope: 'all' },
@@ -762,7 +800,7 @@ const BUDV = (v = S.version) => isImportVersion(v) ? 'IMP_BUD' : 'BUD';
 const VJV = (v = S.version) => isImportVersion(v) ? 'IMP_VJ' : 'VJ';
 
 /* ---------- Aggregation ---------- */
-function emptyAgg() { return { n2: 0, n4: 0, ded: Object.fromEntries(DATA.deductions.map(d => [d.id, 0])), poss: 0, sold: 0, n2ai: 0, vv: 0, pi: 0, possIS: 0, soldIS: 0, n2IS: 0, rows: 0, missing: 0, istRows: 0 }; }
+function emptyAgg() { return { n2: 0, n4: 0, ded: Object.fromEntries(DATA.deductions.map(d => [d.id, 0])), poss: 0, sold: 0, n2ai: 0, n4ai: 0, vv: 0, pi: 0, possIS: 0, soldIS: 0, n2IS: 0, rows: 0, missing: 0, istRows: 0 }; }
 function agg(rows) {
   const a = emptyAgg();
   rows.forEach(r => {
@@ -771,7 +809,7 @@ function agg(rows) {
     a.n2 += c.n2; a.n4 += c.n4;
     for (const k in c.ded) a.ded[k] += c.ded[k];
     if (FMT[r.fmt].type === 'ai') {
-      a.poss += c.poss; a.sold += c.sold; a.n2ai += c.n2;
+      a.poss += c.poss; a.sold += c.sold; a.n2ai += c.n2; a.n4ai += c.n4;
       if (r.fmt === 'IS') { a.possIS += c.poss; a.soldIS += c.sold; a.n2IS += c.n2; if (isNum(r.reach)) a.vv += r.reach; }
       if (r.fmt === 'IP' && isNum(r.reach)) a.pi += r.reach; // PIs nur einmal zählen (Out-Stream nutzt dieselben PIs)
     }
@@ -903,7 +941,7 @@ function kiSuggestionSummary(versionId = S.version, opt = {}) {
 const APPROVAL_STEPS = [
   { id: 'brand', label: 'Brand / Fachabteilung', desc: 'bestätigt die Planannahmen in den Templates' },
   { id: 'controlling', label: 'Controlling', desc: 'prüft Datenqualität und Überleitung Netto 2 → Netto 4' },
-  { id: 'gf', label: 'Geschäftsführung', desc: 'gibt Forecast und SAP-Upload frei' }
+  { id: 'gf', label: 'Geschäftsführung', desc: 'gibt Forecast und Upload-Datei frei' }
 ];
 const APPROVAL = {};
 function approvalState(v = S.version) { return APPROVAL[v] || (APPROVAL[v] = Object.fromEntries(APPROVAL_STEPS.map(s => [s.id, { status: 'offen' }]))); }
@@ -985,21 +1023,49 @@ function runQualityChecks(versionId = S.version) {
 function fieldLabel(k) { return { reach: 'Reichweite', ratio: 'AI-Faktor', util: 'Auslastung', tkp: 'TKP', flat: 'Pauschalerlös' }[k] || k; }
 
 /* ---------- SAP-Upload-Datensätze ---------- */
+/* ---------- Upload-Datei für die Controllingsysteme ----------
+   Aktuelles SAP: Excel (.xlsx) mit Kostenrechnungskreis | Auftrag/Kostenstelle | Partnergesellschaft | Kostenart | Jan … Dez
+   Neues SAP:     CSV mit GL-Account und WBS-Element statt Kostenart und Auftrag/Kostenstelle (Mapping in DATA.sapMapping)
+   Eine Zeile je Kontierungskombination, Monatswerte = Erlöse Netto 4 in EUR. */
+const KONT_FIELDS = [['kokrs', 'Kostenrechnungskreis'], ['auftrag', 'Auftrag/Kostenstelle'], ['partner', 'Partnergesellschaft'], ['kostenart', 'Kostenart']];
+const UPLOAD_COLS = { old: ['Kostenrechnungskreis', 'Auftrag/Kostenstelle', 'Partnergesellschaft', 'Kostenart'], new: ['Kostenrechnungskreis', 'WBS-Element', 'Partnergesellschaft', 'GL-Account'] };
+function baseFmtId(id) { const f = FMT[id]; if (!f || !f.imported) return id; const b = DATA.formats.find(x => !x.imported && normH(x.name) === normH(f.name)); return b ? b.id : id; }
+function kontierungOf(r) {
+  const k = DATA.kontierung[r.pub + '-' + baseFmtId(r.fmt)];
+  if (k) return { ...k };
+  // Import ohne bekannte Kombination: Kontierung nur, wenn sie in der Datei steht – nichts wird erfunden
+  return { kokrs: r.kokrs || r.bukrs || null, auftrag: r.auftrag || r.prctr || null, partner: r.pges || null, kostenart: r.kostenart || r.konto || null };
+}
+function newKontierung(kt) { return { kokrs: kt.kokrs, wbs: DATA.sapMapping.auftrag[kt.auftrag] || null, partner: kt.partner, gl: DATA.sapMapping.kostenart[kt.kostenart] || null }; }
+const ktVals = (kt, target) => target === 'new' ? [kt.kokrs, kt.wbs, kt.partner, kt.gl] : [kt.kokrs, kt.auftrag, kt.partner, kt.kostenart];
+const sapTarget = () => (typeof SAP !== 'undefined' && SAP.target) || 'old';
 function sapRecords(versionId = S.version) {
-  const rows = rowsFor(versionId, { ges: new Set([...S.ges, NA_GES]) });
+  const rows = rowsFor(versionId, { ges: new Set([...S.ges, NA_GES]) }), target = sapTarget();
   return rows.map(r => {
-    const g = r.ges ? GES[r.ges] : null, errors = [], warns = [];
+    const g = r.ges ? GES[r.ges] : null, errors = [], warns = [], kt = kontierungOf(r), kn = newKontierung(kt);
     if (r.c.missing) errors.push(r.imp ? 'Umsatzwert fehlt' : 'Fehlender Erlöstreiber');
     if (FMT[r.fmt].type === 'ai' && isNum(r.util) && r.util > 1) errors.push('Auslastung > 100 %');
     if (!g) errors.push('Gesellschaft fehlt');
+    const miss = KONT_FIELDS.filter(([k]) => !kt[k]).map(([, l]) => l);
+    if (miss.length) errors.push('Kontierung unvollständig: ' + miss.join(', '));
+    if (target === 'new' && ((kt.auftrag && !kn.wbs) || (kt.kostenart && !kn.gl))) errors.push('Mapping neues SAP fehlt (' + [kt.auftrag && !kn.wbs ? 'WBS-Element' : '', kt.kostenart && !kn.gl ? 'GL-Account' : ''].filter(Boolean).join(', ') + ')');
     if (r.c.n4 > r.c.n2 + 0.005 || r.c.n2 < 0) errors.push('Netto 2 / Netto 4 unplausibel');
     if (r.flags.includes('fallback')) warns.push('Fallback-Wert (Template ausstehend)');
     if (r.impWarn && r.impWarn.length) warns.push(...r.impWarn);
-    // Kontierung nur, wenn sie in der Importdatei hinterlegt ist – keine erfundenen SAP-Konten
-    const NH = 'nicht hinterlegt';
-    return { r, ges: g ? g.name : '', bukrs: r.bukrs || NH, prctr: r.prctr || NH, konto: r.konto || NH, periode: String(r.m + 1).padStart(3, '0') + '.' + (r.jahr || DATA.meta.jahr),
+    return { r, ges: g ? g.name : '', kt, kn, periode: String(r.m + 1).padStart(3, '0') + '.' + (r.jahr || DATA.meta.jahr),
       version: versionId, n2: r.c.n2, n4: r.c.n4, status: errors.length ? 'Fehler' : warns.length ? 'Warnung' : 'OK', errors, warns };
   });
+}
+/* Verdichtung zu Upload-Zeilen: je Kontierung eine Zeile, Monate als Spalten (Erlöse N4) */
+function uploadLines(recs, target = sapTarget(), exclude = typeof SAP === 'undefined' || SAP.excludeErrors) {
+  const map = new Map();
+  recs.filter(x => !exclude || x.status !== 'Fehler').forEach(x => {
+    const vals = ktVals(target === 'new' ? x.kn : x.kt, target), key = vals.map(v => v || '').join('|');
+    if (!map.has(key)) map.set(key, { key, vals, months: Array(12).fill(0), n: 0, status: 'OK' });
+    const l = map.get(key); l.months[x.r.m] += x.n4; l.n++;
+    if (x.status === 'Fehler') l.status = 'Fehler'; else if (x.status === 'Warnung' && l.status === 'OK') l.status = 'Warnung';
+  });
+  return [...map.values()].map(l => ({ ...l, sum: l.months.reduce((s, v) => s + v, 0) })).sort((a, b) => a.key.localeCompare(b.key));
 }
 
 /* ---------- Formatierung ---------- */
@@ -1037,7 +1103,7 @@ function versionSourceLabel(v = S.version) {
   if (V.kind === 'import') return `Excel-Import „${V.file}“, Blatt „${V.sheet}“ (${V.records} Datensätze übernommen)`;
   if (V.base) return `${V.label} – abgeleitet aus ${versionSourceLabel(V.base)} mit Szenario-Annahmen`;
   const t = templateList(v), miss = t.filter(x => x.status === 'ausstehend').length;
-  const ist = V.istMonths ? `Ist Jan–${MONTHS[V.istMonths - 1]}` : '';
+  const ist = V.istMonths ? `Ist Jan–${MONTHS[V.istMonths - 1]} aus AdABI / Power BI` : '';
   return `Forecast-Konsolidierung ${V.label} (${ist}${ist ? ', ' : ''}${t.length - miss} Templates${miss ? ` + ${miss} Fallback` : ''})`;
 }
 </script>
@@ -1063,11 +1129,15 @@ const IMPORT_FIELDS = [
   { id: 'skonto', label: 'Skonto', syn: ['skonto'] },
   { id: 'agentur', label: 'Agenturkosten', syn: ['agenturkosten', 'agenturvergutung', 'agentur', 'ae provision'] },
   { id: 'provision', label: 'Provisionen', syn: ['provisionen', 'provision', 'vertriebsprovision'], neg: ['ae provision'] },
-  { id: 'partner', label: 'Partner-Ausschüttung', syn: ['partner ausschuttung', 'ausschuttung', 'partner'] , neg: ['umsatz'] },
+  { id: 'partner', label: 'Partner-Ausschüttung', syn: ['partner ausschuttung', 'ausschuttung', 'partner'] , neg: ['umsatz', 'gesellschaft'] },
   { id: 'sonstige', label: 'Weitere Abzüge', syn: ['sonstige abzuge', 'weitere abzuge', 'sonstige', 'rabatt', 'abzug'] },
   { id: 'n4', label: 'Netto 4', syn: ['netto 4', 'n4'], neg: ['netto 2'] },
   { id: 'konto', label: 'Erlöskonto (SAP)', syn: ['erloskonto', 'sachkonto', 'konto', 'gl account'] },
   { id: 'prctr', label: 'Profitcenter (SAP)', syn: ['profitcenter', 'prctr', 'profit center'] },
+  { id: 'kokrs', label: 'Kostenrechnungskreis', syn: ['kostenrechnungskreis', 'kokrs'] },
+  { id: 'auftrag', label: 'Auftrag/Kostenstelle', syn: ['auftrag kostenstelle', 'auftrag', 'kostenstelle', 'innenauftrag'] },
+  { id: 'pges', label: 'Partnergesellschaft', syn: ['partnergesellschaft', 'partner gesellschaft', 'partnerges'] },
+  { id: 'kostenart', label: 'Kostenart', syn: ['kostenart'] },
   { id: 'kennzahl', label: 'Kennzahl (nur Querformat)', syn: ['kennzahl', 'kpi', 'wertart', 'measure', 'version'], wideOnly: true }
 ];
 const DED_FIELDS = ['skonto', 'agentur', 'provision', 'partner', 'sonstige'];
@@ -1206,7 +1276,7 @@ function buildRecords() {
       const meas = 'kennzahl' in M ? measureOf(get(row, 'kennzahl')) : 'n2';
       IMPORT.wide.monthCols.forEach(ci => {
         const key = [get(row, 'publisher'), get(row, 'ges'), get(row, 'werbeform'), get(row, 'jahr'), IMPORT.wide.monthOf[ci]].join('|');
-        if (!groups.has(key)) groups.set(key, { line: IMPORT.headerRow + 2 + k, raw: { publisher: get(row, 'publisher'), ges: get(row, 'ges'), werbeform: get(row, 'werbeform'), jahr: get(row, 'jahr'), bukrs: get(row, 'bukrs'), konto: get(row, 'konto'), prctr: get(row, 'prctr'), monat: IMPORT.wide.monthOf[ci] + 1 } });
+        if (!groups.has(key)) groups.set(key, { line: IMPORT.headerRow + 2 + k, raw: { publisher: get(row, 'publisher'), ges: get(row, 'ges'), werbeform: get(row, 'werbeform'), jahr: get(row, 'jahr'), bukrs: get(row, 'bukrs'), konto: get(row, 'konto'), prctr: get(row, 'prctr'), kokrs: get(row, 'kokrs'), auftrag: get(row, 'auftrag'), pges: get(row, 'pges'), kostenart: get(row, 'kostenart'), monat: IMPORT.wide.monthOf[ci] + 1 } });
         const g = groups.get(key);
         if (meas === null) { g.raw._unknownMeasure = String(get(row, 'kennzahl')); return; }
         g.raw[meas] = row[ci];
@@ -1253,6 +1323,7 @@ function validateImport() {
       if (Object.keys(r.ded).length && Math.abs(r.n2 - sd - r.n4) > 1) add('r', 'netto', `Netto 2 − Abzüge (${fmtEur(r.n2 - sd)}) ≠ Netto 4 (${fmtEur(r.n4)})`);
     }
     r.fmtName = r.raw.werbeform == null || r.raw.werbeform === '' ? 'Gesamt' : String(r.raw.werbeform).trim();
+    ['kokrs', 'auftrag', 'pges', 'kostenart'].forEach(f => r[f] = r.raw[f] ? String(r.raw[f]) : null);
     r.konto = r.raw.konto ? String(r.raw.konto) : null; r.prctr = r.raw.prctr ? String(r.raw.prctr) : null; r.bukrs = r.raw.bukrs ? String(r.raw.bukrs) : null;
     const key = [normH(r.pubName), normH(r.gesName), normH(r.fmtName), r.y, r.m].join('|');
     if (r.pubName && isNum(r.m)) { if (keys.has(key)) add('r', 'duplicate', `Doppelter Datensatz (wie Zeile ${keys.get(key)})`); else keys.set(key, r.line); }
@@ -1299,7 +1370,7 @@ function applyImport() {
     const kp = pubMap.get(normH(r.pubName)); return kp && !kp.imported ? kp.ges : null;
   };
   const rowBase = (v, r, pubId, fmtId, gesId, flat, extra = {}) => ({ v, pub: pubId, fmt: fmtId, m: r.m, ges: gesId, isIst: false, flags: [], src: `Excel „${IMPORT.file}“, Blatt „${IMPORT.sheet}“, Zeile ${r.line}`,
-    reach: null, ratio: null, util: null, tkp: null, flat, imp: true, jahr: r.y, konto: r.konto, prctr: r.prctr, bukrs: r.bukrs, ...extra });
+    reach: null, ratio: null, util: null, tkp: null, flat, imp: true, jahr: r.y, konto: r.konto, prctr: r.prctr, bukrs: r.bukrs, kokrs: r.kokrs, auftrag: r.auftrag, pges: r.pges, kostenart: r.kostenart, ...extra });
   take.forEach(r => {
     let p = pubMap.get(normH(r.pubName));
     if (!p) { const id = 'XP' + (++pc); p = { id, name: r.pubName, segment: 'aus Import', ges: null, imported: true }; DATA.publishers.push(p); PUB[id] = p; PUB_COLORS[id] = IMPORT_PALETTE[(pc - 1) % 10]; pubMap.set(normH(p.name), p); IMPORT.added.pubs.push(id); }
@@ -1350,7 +1421,7 @@ function buildSampleWorkbook() {
   const ws1 = XLSX.utils.aoa_to_sheet([head, ...rows]);
   const info = XLSX.utils.aoa_to_sheet([['Beispieldatei Forecast-Import (fiktive Daten)'], [''], ['Blatt „Planung FC IV“: ein Datensatz je Publisher × Werbeform × Monat (Langformat).'],
     [`Zeilen 2–${t + 1}: konsistente Demo-Daten. Ab Zeile ${t + 2}: absichtlich eingebaute Prüffälle (Duplikat, unbekannter Publisher, ungültiger Monat, Textwert, fehlender Publisher, N2/N4-Differenz, negativer Umsatz).`],
-    ['Blatt „Monatsübersicht“: Querformat mit Monaten als Spalten.'], ['Keine SAP-Kontierung hinterlegt – das Dashboard kennzeichnet sie als „nicht hinterlegt“.']]);
+    ['Blatt „Monatsübersicht“: Querformat mit Monaten als Spalten.'], ['Keine Kontierung in der Datei – bekannte Publisher × Werbeformen erhalten die fiktive Kontierung aus dem Dashboard, alle anderen werden als „Kontierung unvollständig“ markiert.']]);
   const wide = [['Marke', 'Gesellschaft', 'Kennzahl', ...MONTHS]];
   DATA.publishers.filter(p => !p.imported).forEach(p => [['Forecast Netto 2', 'FC4'], ['Budget', 'BUD'], ['Vorjahr', 'VJ']].forEach(([k, v]) =>
     wide.push([p.name, GES[p.ges].name, k, ...MONTHS.map((_, m) => Math.round(agg(ROWS.filter(r => r.v === v && r.pub === p.id && r.m === m)).n2))])));
@@ -1588,7 +1659,7 @@ function initHeader() {
   $('#btnReset').onclick = resetFilters;
 }
 function resetFilters() {
-  S.months = new Set([...Array(12).keys()]); S.level = 'N2'; S.tplFilter = new Set();
+  S.months = new Set([...Array(12).keys()]); S.level = 'N4'; S.tplFilter = new Set();
   if (!isImportVersion()) S.version = 'FC4';
   rebuildFilters(); MS.month.render(); renderAll(); toast('Alle Filter zurückgesetzt');
 }
@@ -1615,7 +1686,7 @@ function pageHead(title, desc) {
   return `<div class="page-head"><div><h2>${title}</h2><p>${desc}</p></div><div class="ctx">Filter: ${esc(contextLabel())}</div></div>`;
 }
 function kpiTile(o) {
-  return `<div class="card kpi"${o.tip ? tipAttr(o.tip) : ''}><div class="kpi-label"><span>${o.label}</span>${o.badge || ''}</div>
+  return `<div class="card kpi ${o.box || ''}"${o.tip ? tipAttr(o.tip) : ''}><div class="kpi-label"><span>${o.label}</span>${o.badge || ''}</div>
     <div class="kpi-value ${o.cls || ''}">${o.value}<span class="u">${o.unit || ''}</span></div>
     <div class="kpi-cmp">${o.cmp || ''}</div>${o.src ? `<div class="src">${o.src}</div>` : ''}</div>`;
 }
@@ -1625,15 +1696,18 @@ const mio = x => fmtMio(x, 2);
 /* ---------- Übersicht ---------- */
 function renderOverview() {
   const el = $('#page-overview'), k = kpis(), q = runQualityChecks(), L = levelLabel();
-  const fcName = fcLabel();
+  const fcName = fcLabel(), d4b = dev(k.fc.n4, k.bud.n4), d4v = dev(k.fc.n4, k.vj.n4);
   el.innerHTML = pageHead('Übersicht', `Management-Sicht: ${fcName} gegenüber Budget (Soll) und Vorjahr auf Ebene ${L}.`) +
     `<div class="grid kpis k6">
-      ${kpiTile({ label: `Umsatz ${fcName} (${L})`, value: mio(lv(k.fc)), unit: 'Mio. €', cmp: `ggü. Vorjahr ${chipDev(k.dVj.rel)}`, src: 'Quelle: ' + esc(versionSourceLabel()) })}
-      ${kpiTile({ label: `Umsatz Budget (${L})`, value: mio(lv(k.bud)), unit: 'Mio. €', cmp: `Vorjahr: ${fmtEur(lv(k.vj))}`, src: isImportVersion() ? 'Quelle: Budget aus Importdatei' : 'Quelle: Budgetplanung 2026' })}
-      ${kpiTile({ label: 'Abweichung zum Budget', value: (k.dBud.abs > 0 ? '+' : k.dBud.abs < 0 ? '−' : '') + mio(Math.abs(k.dBud.abs)), unit: 'Mio. €', cls: cls(k.dBud.abs), cmp: `${fcName} − Budget`, src: 'Berechnung: Forecast − Budget' })}
+      ${kpiTile({ box: 'kpi-main', label: `<span>Erlöse ${term('Netto 4')} (GuV-wirksam)</span>`, badge: '<span class="chip info">zentrale KPI</span>', value: mio(k.fc.n4), unit: 'Mio. €',
+        cmp: `ggü. Budget ${chipDev(d4b.rel, d4b.abs)} <span class="muted">·</span> ggü. Vorjahr ${chipDev(d4v.rel, d4v.abs)}`,
+        src: `${fcName} Netto 2 ${fmtEur(k.fc.n2)} − Abzüge ${fmtEur(k.fc.n2 - k.fc.n4)} = Netto 4 · dieser Wert geht an die Controllingsysteme / SAP · Quelle: ${esc(versionSourceLabel())}` })}
+      ${kpiTile({ label: `Budget (${L})`, value: mio(lv(k.bud)), unit: 'Mio. €', cmp: `Vorjahr: ${fmtEur(lv(k.vj))}`, src: isImportVersion() ? 'Quelle: Budget aus Importdatei' : 'Quelle: Budgetplanung 2026' })}
+      ${kpiTile({ label: `Abweichung zum Budget (${L})`, value: (k.dBud.abs > 0 ? '+' : k.dBud.abs < 0 ? '−' : '') + mio(Math.abs(k.dBud.abs)), unit: 'Mio. €', cls: cls(k.dBud.abs), cmp: `${fcName} − Budget`, src: 'Berechnung: Forecast − Budget' })}
       ${kpiTile({ label: 'Abweichung zum Budget in %', value: fmtPct(k.dBud.rel, 1, true).replace(' %', ''), unit: '%', cls: cls(k.dBud.rel), badge: `<span class="ampel"><span class="dot ${S.version === 'BUD' ? 'n' : ampelOf(k.dBud.rel)}"></span>${S.version === 'BUD' ? '' : ampelText[ampelOf(k.dBud.rel)]}</span>`, cmp: '(Forecast − Budget) / Budget × 100', src: `Ampel: ≥ −${fmtPct(DATA.thresholds.ampelBudgetY, 0)} grün · bis −${fmtPct(DATA.thresholds.ampelBudgetR, 0)} gelb · darunter rot` })}
-            ${kpiTile({ label: `Umsatz ${term('Netto 4')} (GuV-wirksam)`, value: mio(k.fc.n4), unit: 'Mio. €', cmp: `Abzüge: ${fmtEur(k.fc.n2 - k.fc.n4)} (${fmtPct(k.fc.n2 ? (k.fc.n2 - k.fc.n4) / k.fc.n2 : null, 1)})`, src: isImportVersion() ? 'Netto 2 − Abzüge (laut Datei bzw. berechnet)' : 'Berechnung: N2 − Skonto − Agenturkosten − Provisionen − Partner <span class="assume">Annahme</span>' })}
-            ${kpiTile({ label: isImportVersion() ? 'Datensätze im Import' : 'Template-Vollständigkeit', value: `${q.received}/${q.total}`, unit: '', cls: q.pending ? 'warn' : 'pos', cmp: `<span class="chip ${q.pending ? 'warn' : 'pos'}">${fmtPct(q.completeness, 0)}</span> ${q.pending ? q.pending + ' ausstehend' : 'vollständig'}`, src: `Quelle: Template-Eingang ${esc(VER[S.version].label)}` })}
+      ${kpiTile({ label: isImportVersion() ? 'Datensätze im Import' : 'Template-Vollständigkeit', value: `${q.received}/${q.total}`, unit: '', cls: q.pending ? 'warn' : 'pos', cmp: `<span class="chip ${q.pending ? 'warn' : 'pos'}">${fmtPct(q.completeness, 0)}</span> ${q.pending ? q.pending + ' ausstehend' : 'vollständig'}`, src: `Quelle: Template-Eingang ${esc(VER[S.version].label)}` })}
+    </div>
+    ${driverRow(k)}
     </div>
     <div class="grid g21 mt">
       <div class="card"><div class="card-head"><div><h3>${fcName} vs. Budget je Monat</h3><div class="sub">${L}, gruppierte Balken · Klick auf Monat setzt Monatsfilter</div></div></div><div id="ovMonth"></div></div>
@@ -1682,6 +1756,23 @@ function renderOverview() {
   $('#ovRisk').innerHTML = risks.map((r, i) => `<div class="risk issue" data-r="${i}"><span class="bar" style="background:${r.sev === 'r' ? C.red : r.sev === 'y' ? C.orange : C.green}"></span><span><b>${r.title}</b><small>${r.text}</small></span></div>`).join('') || '<div class="empty">Keine wesentlichen Auffälligkeiten</div>';
   $$('#ovRisk [data-r]').forEach(e => e.onclick = () => risks[+e.dataset.r].go());
 }
+/* Erlöstreiber: nachgeordnete Kachelreihe, erklärt die Erlöse Netto 4 */
+function driverRow(k) {
+  const head = `<div class="drv-head"><span class="drv-tag">Erlöstreiber</span>erklären die Erlöse Netto 4: Reichweite × AI-Faktor = Possible AIs · × Auslastung = Sold AIs · / 1.000 × TKP = Erlös Netto 2 · − Abzüge = Netto 4</div>`;
+  if (!(k.fc.sold > 0)) return `<div class="mt">${head}<div class="card empty">Die aktuelle Datenbasis enthält keine Erlöstreiber (nur Umsatzwerte).</div></div>`;
+  const f = k.fc, b = k.bud, v = k.vj, pct = (x, y) => fmtPct(dev(x, y).rel, 1, true);
+  const pp = (x, y) => isNum(x) && isNum(y) ? `${x - y >= 0 ? '+' : '−'}${fmtNum(Math.abs(x - y) * 100, 1)} Pp` : '—';
+  const cnt = x => fmtCount(x).replace(/ (Mio\.|Mrd\.)$/, ''), u = x => x >= 1e9 ? 'Mrd.' : x >= 1e6 ? 'Mio.' : '';
+  const t = (label, value, unit, cmp, src) => kpiTile({ box: 'drv', label, badge: '<span class="drv-tag">Treiber</span>', value, unit, cmp, src });
+  return `<div class="mt">${head}<div class="grid kpis k6">
+    ${t('Video Views', cnt(f.vv), u(f.vv), `Budget ${pct(f.vv, b.vv)} · VJ ${pct(f.vv, v.vv)}`, 'In-Stream')}
+    ${t('Page Impressions', cnt(f.pi), u(f.pi), `Budget ${pct(f.pi, b.pi)} · VJ ${pct(f.pi, v.pi)}`, 'In-Page / Out-Stream')}
+    ${t(term('Possible AIs'), cnt(f.poss), u(f.poss), `Budget ${pct(f.poss, b.poss)} · VJ ${pct(f.poss, v.poss)}`, 'Reichweite × AI-Faktor')}
+    ${t(term('Sold AIs'), cnt(f.sold), u(f.sold), `Budget ${pct(f.sold, b.sold)} · VJ ${pct(f.sold, v.sold)}`, 'Possible AIs × Auslastung')}
+    ${t(term('Auslastung'), fmtPct(f.util, 1).replace(' %', ''), '%', `Budget ${pp(f.util, b.util)} · VJ ${pp(f.util, v.util)}`, 'Sold / Possible AIs')}
+    ${t(term('eTKP'), fmtNum(f.etkp, 2), '€', `Budget ${pct(f.etkp, b.etkp)} · VJ ${pct(f.etkp, v.etkp)}`, 'Σ AI-Erlöse / Σ Sold AIs × 1.000')}
+  </div></div>`;
+}
 /* Risiken & Auffälligkeiten – nur aus vorhandenen Daten abgeleitet */
 function overviewRisks(k, q, pt) {
   const out = [], goPage = p => () => { S.page = p; renderAll(); $('#main').scrollTop = 0; };
@@ -1715,9 +1806,9 @@ function renderForecast() {
   el.innerHTML = pageHead('Forecast-Analyse', `Detailanalyse ${V.label}: Monatsverlauf, Netto-Überleitung, Reichweiten, TKP und Auslastung.`) +
     `<div class="grid kpis">
       ${kpiTile({ label: `${fcName} (${L})`, value: mio(lv(k.fc)), unit: 'Mio. €', cmp: `ggü. Budget ${chipDev(k.dBud.rel, k.dBud.abs)}`, src: 'Quelle: ' + esc(versionSourceLabel()) })}
-      ${kpiTile({ label: 'Video Views / Page Impressions', value: fmtCount(k.fc.vv).replace(' Mio.', '').replace(' Mrd.', ''), unit: k.fc.vv >= 1e9 ? 'Mrd. VV' : 'Mio. VV', cmp: `PIs ${fmtCount(k.fc.pi)} · VJ VV ${fmtPct(dev(k.fc.vv, k.vj.vv).rel, 1, true)}`, src: 'Quelle: Reichweiten aus Templates/Reporting' })}
-      ${kpiTile({ label: `${term('Sold AIs')} / ${term('Possible AIs')}`, value: fmtCount(k.fc.sold).replace(' Mio.', '').replace(' Mrd.', ''), unit: k.fc.sold >= 1e9 ? 'Mrd.' : 'Mio.', cmp: `von ${fmtCount(k.fc.poss)} possible · Auslastung ${fmtPct(k.fc.util, 1)}`, src: 'Possible AIs = Reichweite × AI-Faktor' })}
-      ${kpiTile({ label: `${term('eTKP')} (alle AI-Formate)`, value: fmtNum(k.fc.etkp, 2), unit: '€', cmp: `In-Stream ${fmtNum(k.fc.etkpIS, 2)} € · VJ ${fmtNum(k.vj.etkp, 2)} €`, src: 'Berechnung: Σ AI-Erlöse / Σ Sold AIs × 1.000' })}
+      ${kpiTile({ label: 'Video Views / Page Impressions', badge: '<span class="drv-tag">Erlöstreiber</span>', value: fmtCount(k.fc.vv).replace(' Mio.', '').replace(' Mrd.', ''), unit: k.fc.vv >= 1e9 ? 'Mrd. VV' : 'Mio. VV', cmp: `PIs ${fmtCount(k.fc.pi)} · VJ VV ${fmtPct(dev(k.fc.vv, k.vj.vv).rel, 1, true)}`, src: 'Quelle: Reichweiten aus Templates / Export AdABI / Power BI' })}
+      ${kpiTile({ label: `${term('Sold AIs')} / ${term('Possible AIs')}`, badge: '<span class="drv-tag">Erlöstreiber</span>', value: fmtCount(k.fc.sold).replace(' Mio.', '').replace(' Mrd.', ''), unit: k.fc.sold >= 1e9 ? 'Mrd.' : 'Mio.', cmp: `von ${fmtCount(k.fc.poss)} possible · Auslastung ${fmtPct(k.fc.util, 1)}`, src: 'Possible AIs = Reichweite × AI-Faktor' })}
+      ${kpiTile({ label: `${term('eTKP')} (alle AI-Formate)`, badge: '<span class="drv-tag">Erlöstreiber</span>', value: fmtNum(k.fc.etkp, 2), unit: '€', cmp: `In-Stream ${fmtNum(k.fc.etkpIS, 2)} € · VJ ${fmtNum(k.vj.etkp, 2)} €`, src: 'Berechnung: Σ AI-Erlöse / Σ Sold AIs × 1.000' })}
     </div>
     <div class="grid g2 mt">
       <div class="card"><div class="card-head"><div><h3>${fcName} vs. Budget vs. Vorjahr</h3><div class="sub">Monatsverlauf ${L}</div></div></div><div id="fcLine"></div></div>
@@ -1733,7 +1824,7 @@ function renderForecast() {
       <div class="card"><div class="card-head"><div><h3>Umsatz nach Publisher und Werbeform</h3><div class="sub">${fcName} ${L} · Klick öffnet Detailansicht</div></div></div><div id="fcPub"></div></div>
       <div class="card"><div class="card-head"><div><h3>Umsatz nach Gesellschaft</h3><div class="sub">${fcName} vs. Budget (${L})</div></div></div><div id="fcGes"></div></div>
     </div>
-    <details class="card mt"><summary>Monatsübersicht (Tabelle)</summary><div class="sub mt">Ist-Monate aus Reporting, offene Monate aus Templates · Klick auf Monat setzt Filter</div><div id="fcMonthTbl" class="mt"></div></details>
+    <details class="card mt"><summary>Monatsübersicht (Tabelle)</summary><div class="sub mt">Ist-Monate aus Export AdABI / Power BI, offene Monate aus Templates · Klick auf Monat setzt Filter</div><div id="fcMonthTbl" class="mt"></div></details>
     <details class="card mt"><summary>Forecast-Detailtabelle (sortier- und filterbar)</summary><div class="sub mt">Sortierbar (Spaltenkopf), filterbar, Klick auf Publisher filtert / Monat filtert</div><div id="fcTable" class="mt"></div></details>`;
   const ms = [...S.months].sort((a, b) => a - b), rows = rowsFor(S.version), fcM = monthly(rows), budM = monthly(rowsFor(BUDV())), vjM = monthly(rowsFor(VJV()));
   const markX = V.istMonths > 0 && V.istMonths < 12 && ms.some(m => m >= V.istMonths) ? ms.findIndex(m => m >= V.istMonths) : null;
@@ -2038,12 +2129,12 @@ function fmtsInVersion(v = S.version) { const s = new Set(ROWS.filter(r => r.v =
 /* =====================================================================
    6) SAP-UPLOAD (Simulation) und METHODIK
    ===================================================================== */
-const SAP = { excludeErrors: true, statusFilter: 'all', running: false, result: null, log: [], progress: 0, version: null };
+const SAP = { target: 'old', excludeErrors: true, statusFilter: 'all', running: false, result: null, log: [], progress: 0, version: null };
 
 /* ---------- Bereich „Excel-Import & SAP-Upload“ mit drei Reitern ---------- */
 function renderSap() {
   const el = $('#page-sap'), tab = S.sapTab || 'import';
-  const tabs = [['import', '1 · Excel-Import'], ['guv', '2 · GuV-Überleitung'], ['upload', '3 · SAP-Upload & Freigabe']];
+  const tabs = [['import', '1 · Excel-Import'], ['guv', '2 · GuV-Überleitung'], ['upload', '3 · Upload-Datei & Freigabe']];
   el.innerHTML = pageHead('Excel-Import & SAP-Upload', 'Planungsdatei einlesen und prüfen, auf Netto 4 und GuV überleiten, SAP-Upload-Datei vorbereiten und freigeben.') +
     `<div class="tabs" role="tablist">${tabs.map(([id, l]) => `<button role="tab" aria-selected="${tab === id}" class="${tab === id ? 'on' : ''}" data-tab="${id}">${l}</button>`).join('')}
       <span class="tabs-note">${IMPORT.applied ? `<span class="chip pos">Import aktiv: ${esc(IMPORT.file)}</span>` : '<span class="chip grey">Datenbasis: Demo-Daten</span>'}</span></div>
@@ -2152,9 +2243,14 @@ function renderGuv() {
   const src = id => imp ? (IMPORT.dedSource[id] || 'nicht in Datei') : `berechnet (Annahme ${fmtPct(DATA.deductions.find(d => d.id === id).rate, 1)}${id === 'partner' ? ' auf Partner-Erlöse' : ''})`;
   const srcChip = t => `<span class="chip ${/Datei/.test(t) && !/nicht/.test(t) ? 'info' : /berechnet/.test(t) ? 'warn' : 'grey'}" style="font-weight:500">${esc(t)}</span>`;
   const R = imp && IMPORT.result;
-  const proc = [['Import der Planungsdatei', imp ? `${IMPORT.file}` : 'Demo-Daten (Templates)', true], ['Prüfung & Validierung', imp ? `${R.ok + R.warn} übernehmbar, ${R.err} ausgeschlossen` : 'Datenqualitätsprüfung', true],
-    ['Konsolidierung', `${visiblePubs().length} Publisher · ${new Set(rows.map(r => r.ges || NA_GES)).size} Gesellschaften`, true], ['Netto 2', fmtEur(a.n2), true],
-    ['Abzüge', fmtEur(-(a.n2 - a.n4)), true], ['Netto 4', fmtEur(a.n4), true], ['GuV-Umsatzerlöse', fmtEur(a.n4), true], ['SAP-Upload-Datei', 'im Reiter 3', false]];
+  const tq = imp ? null : runQualityChecks();
+  const proc = [['Ist-Erlöse aus AdABI / Power BI', imp ? 'Importdatei ' + IMPORT.file : V.istMonths ? `Ist Jan–${MONTHS[V.istMonths - 1]}` : 'keine Ist-Monate (Budget)', true],
+    ['Templates (Brandmanager)', imp ? `${R.ok + R.warn} übernehmbar, ${R.err} ausgeschlossen` : `${tq.received}/${tq.total} eingegangen`, true],
+    ['Konsolidierung', `${visiblePubs().length} Publisher · ${new Set(rows.map(r => r.ges || NA_GES)).size} Gesellschaften`, true],
+    ['Netto 2 → Netto 4', `${fmtEur(a.n2)} − ${fmtEur(a.n2 - a.n4)} = ${fmtEur(a.n4)}`, true],
+    ['Upload-Datei', SAP.target === 'new' ? 'CSV (neues SAP), Reiter 3' : 'Excel .xlsx (aktuelles SAP), Reiter 3', false],
+    ['Controllingsysteme / SAP', 'Übergabe simuliert, Reiter 3', false],
+    ['GuV-Umsatzerlöse', fmtEur(a.n4), true]];
   const gesIds = [...new Set(rows.map(r => r.ges || NA_GES))].sort();
   const byG = id => agg(rows.filter(r => (r.ges || NA_GES) === id)), gName = id => id === NA_GES ? 'Nicht zugeordnet' : GES[id].name;
   const bm = aggBy(rowsFor(BUDV(), opt), r => r.m), vm = aggBy(rowsFor(VJV(), opt), r => r.m), fm = aggBy(rows, r => r.m);
@@ -2204,28 +2300,38 @@ function rebuildFilters() {
 function renderSapUpload() {
   const el = $('#sapBody'), V = VER[S.version], q = runQualityChecks(), recs = sapRecords(), a = agg(rowsFor(S.version, { ges: new Set([...S.ges, NA_GES]) }));
   if (SAP.version !== S.version) { SAP.result = null; SAP.log = []; SAP.progress = 0; SAP.version = S.version; }
-  const ok = recs.filter(r => r.status === 'OK'), wa = recs.filter(r => r.status === 'Warnung'), er = recs.filter(r => r.status === 'Fehler');
-  const upl = SAP.excludeErrors ? ok.length + wa.length : recs.length;
+  const T = SAP.target, ok = recs.filter(r => r.status === 'OK'), wa = recs.filter(r => r.status === 'Warnung'), er = recs.filter(r => r.status === 'Fehler');
+  const lines = uploadLines(recs), fileSum = lines.reduce((s, l) => s + l.sum, 0), exclN4 = SAP.excludeErrors ? er.reduce((s, r) => s + r.n4, 0) : 0;
+  const diff = fileSum + exclN4 - a.n4, sumOk = Math.abs(diff) < 0.01, colSums = Array(12).fill(0);
+  lines.forEach(l => l.months.forEach((v, i) => colSums[i] += v));
+  const fmtName = T === 'new' ? 'CSV (neues SAP)' : 'Excel .xlsx (aktuelles SAP)';
+  const kontErr = er.filter(r => r.errors.some(e => /^Kontierung|^Mapping/.test(e))).length;
   const apprN = approvalCount(), apprRej = APPROVAL_STEPS.some(s => approvalState()[s.id].status === 'zurückgewiesen');
-  const stepCls = [ 'done', 'done', er.length ? 'err' : 'done', 'done', approvalDone() ? 'done' : apprRej ? 'err' : 'active', SAP.result ? (SAP.result.ok ? 'done' : 'err') : SAP.running ? 'active' : '' ];
-  const sumN4 = recs.reduce((s, r) => s + r.n4, 0);
-  el.innerHTML = `<div class="sim-banner">⛔ SIMULATION – Es findet kein tatsächlicher SAP-Upload statt. Keine Verbindung zu einem SAP-System.</div>
-    ${recs.some(r => r.konto === 'nicht hinterlegt') ? `<div class="draft mt">ⓘ SAP-Kontierung (Buchungskreis, Erlöskonto, Profitcenter) ist in der Datenbasis nicht hinterlegt und wird nicht erfunden. Vor einem echten Upload muss sie ergänzt werden.</div>` : ''}
+  const stepCls = [ 'done', 'done', er.length ? 'err' : 'done', sumOk ? 'done' : 'err', approvalDone() ? 'done' : apprRej ? 'err' : 'active', SAP.result ? (SAP.result.ok ? 'done' : 'err') : SAP.running ? 'active' : '' ];
+  const cols = UPLOAD_COLS[T], mapN = Object.keys(DATA.kontierung).length;
+  el.innerHTML = `<div class="sim-banner">⛔ SIMULATION – Es findet keine tatsächliche Übergabe an die Controllingsysteme statt. Keine Verbindung zu einem SAP-System. Alle Kontierungen sind fiktiv.</div>
+    <div class="card mt"><div class="card-head"><div><h3>Zielsystem der Upload-Datei</h3><div class="sub">Mit der SAP-Umstellung ändern sich Dateiformat und Kontierung. Der Agent erzeugt beide Formate aus denselben Forecast-Daten.</div></div>
+      <div class="seg" id="sapTarget"><button data-v="old" class="${T === 'old' ? 'on' : ''}">Aktuelles SAP (Excel)</button><button data-v="new" class="${T === 'new' ? 'on' : ''}">Neues SAP (CSV)</button></div></div>
+      <div class="tbl-wrap" style="max-height:none"><table class="tbl"><thead><tr><th></th><th>Aktuelles SAP${T === 'old' ? ' <span class="chip info">aktiv</span>' : ''}</th><th>Neues SAP${T === 'new' ? ' <span class="chip info">aktiv</span>' : ''}</th></tr></thead><tbody>
+        <tr><td>Dateiformat</td><td>Excel (.xlsx)</td><td>CSV (Trennzeichen „;“, Dezimalkomma)</td></tr>
+        <tr><td>Spalten</td><td style="white-space:normal">Kostenrechnungskreis · Auftrag/Kostenstelle · Partnergesellschaft · Kostenart · Jan … Dez</td><td style="white-space:normal">Kostenrechnungskreis · WBS-Element · Partnergesellschaft · GL-Account · Jan … Dez</td></tr>
+        <tr><td>Werte</td><td colspan="2" style="white-space:normal">Erlöse Netto 4 in EUR, eine Zeile je Kontierungskombination, Monate als Spalten</td></tr></tbody></table></div>
+      <details class="mt"${T === 'new' ? ' open' : ''}><summary>Mapping alte Kontierung → neues SAP (fiktiv, ${mapN} Kombinationen)</summary><div id="sapMap" class="mt"></div></details></div>
     <div class="stepper mt">
       ${[['Konsolidierung', `${q.received}/${q.total} Templates, ${q.pending} Fallback · ${recs.length} Datensätze`],
          ['Überleitung N2 → N4', `${fmtEur(a.n2)} → ${fmtEur(a.n4)}`],
-         ['Prüfung der Daten', `${ok.length} OK · ${wa.length} Warnung · ${er.length} Fehler`],
-         ['Upload-Datei (CSV)', `${upl} Datensätze · Wert N4`],
+         ['Prüfung der Daten', `${ok.length} OK · ${wa.length} Warnung · ${er.length} Fehler${kontErr ? ` · ${kontErr} × Kontierung unvollständig` : ''}`],
+         ['Upload-Datei', `${fmtName} · ${lines.length} Zeilen × 12 Monate · Erlöse N4 ${sumOk ? '✓ abgestimmt' : '– Differenz!'}`],
          ['Prüfen & Freigeben', approvalDone() ? 'von allen 3 Rollen freigegeben' : apprRej ? 'zurückgewiesen – Überarbeitung nötig' : `${apprN}/3 Freigaben`],
-         ['Simulierter Upload', SAP.result ? SAP.result.msg : SAP.running ? 'läuft …' : approvalDone() ? 'bereit' : 'wartet auf Freigabe']]
+         ['Übergabe an Controllingsysteme (simuliert)', SAP.result ? SAP.result.msg : SAP.running ? 'läuft …' : approvalDone() ? 'bereit' : 'wartet auf Freigabe']]
         .map((s, i) => `<div class="step ${stepCls[i]}"><div class="no">${stepCls[i] === 'done' ? '✓' : stepCls[i] === 'err' ? '!' : i + 1}</div><h4>${i + 1}. ${s[0]}</h4><p>${s[1]}</p></div>`).join('')}
     </div>
     <div class="grid g2 mt">
       <div class="card"><div class="card-head"><div><h3>1 · Konsolidierung der Publisher-Templates</h3><div class="sub">Basis für die Upload-Datei (Filter Publisher/Monat aktiv)</div></div></div>
-        <div class="tbl-wrap" style="max-height:none"><table class="tbl"><thead><tr><th>Publisher</th><th>Gesellschaft</th><th>Templates</th><th class="n">Datensätze</th><th class="n">Netto 2</th></tr></thead><tbody>
+        <div class="tbl-wrap" style="max-height:none"><table class="tbl"><thead><tr><th>Publisher</th><th>Gesellschaft</th><th>Templates</th><th class="n">Datensätze</th><th class="n">Netto 4</th></tr></thead><tbody>
         ${visiblePubs().map(p => { const rr = recs.filter(r => r.r.pub === p.id), s = q.pubStatus.find(x => x.p.id === p.id);
-          return `<tr><td>${p.name}</td><td>${p.ges && GES[p.ges] ? GES[p.ges].name : '—'}</td><td><span class="ampel"><span class="dot ${s.tplReceived === s.tplTotal ? 'g' : 'r'}"></span>${s.tplReceived}/${s.tplTotal}</span></td><td class="n">${rr.length}</td><td class="n">${fmtEur(rr.reduce((x, r) => x + r.n2, 0))}</td></tr>`; }).join('')}
-        </tbody><tfoot><tr><td colspan="3">Summe</td><td class="n">${recs.length}</td><td class="n">${fmtEur(a.n2)}</td></tr></tfoot></table></div></div>
+          return `<tr><td>${p.name}</td><td>${p.ges && GES[p.ges] ? GES[p.ges].name : '—'}</td><td><span class="ampel"><span class="dot ${s && s.tplReceived === s.tplTotal ? 'g' : 'r'}"></span>${s ? s.tplReceived + '/' + s.tplTotal : '—'}</span></td><td class="n">${rr.length}</td><td class="n">${fmtEur(rr.reduce((x, r) => x + r.n4, 0))}</td></tr>`; }).join('')}
+        </tbody><tfoot><tr><td colspan="3">Summe</td><td class="n">${recs.length}</td><td class="n">${fmtEur(a.n4)}</td></tr></tfoot></table></div></div>
       <div class="card"><div class="card-head"><div><h3>2 · Überleitung Netto 2 → Netto 4</h3><div class="sub">${isImportVersion() ? 'Abzüge laut Datei bzw. berechnet – Quelle je Abzug im Reiter „GuV-Überleitung“' : 'Abzugssätze <span class="assume">Annahme</span> – siehe Methodik'}</div></div></div><div id="sapWf"></div></div>
     </div>
     <div class="card mt"><div class="card-head"><div><h3>Netto-2-/Netto-4-Überleitungsübersicht je Publisher</h3><div class="sub">Rechenkontrolle: Netto 2 − Σ Abzüge = Netto 4</div></div></div>
@@ -2234,30 +2340,39 @@ function renderSapUpload() {
         return `<tr><td>${p.name}</td><td class="n">${fmtEur(x.n2)}</td>${activeDeductions(a).map(d => `<td class="n neg">${fmtEur(-x.ded[d.id])}</td>`).join('')}<td class="n"><b>${fmtEur(x.n4)}</b></td><td class="n">${fmtPct(x.n2 ? x.n4 / x.n2 : null, 1)}</td><td>${okc ? '<span class="chip pos">✓ rechnerisch korrekt</span>' : '<span class="chip neg">✗ Differenz</span>'}</td></tr>`; }).join('')}
       </tbody><tfoot><tr><td>Summe</td><td class="n">${fmtEur(a.n2)}</td>${activeDeductions(a).map(d => `<td class="n">${fmtEur(-a.ded[d.id])}</td>`).join('')}<td class="n">${fmtEur(a.n4)}</td><td class="n">${fmtPct(a.n2 ? a.n4 / a.n2 : null, 1)}</td><td>${Math.abs(a.n2 - Object.values(a.ded).reduce((s, v) => s + v, 0) - a.n4) < 0.01 ? '<span class="chip pos">✓</span>' : '<span class="chip neg">✗</span>'}</td></tr></tfoot></table></div></div>
     <div class="grid g12 mt">
-      <div class="card"><h3>3 · Validierung</h3><div class="sub">Pflichtfelder, Plausibilität, Kontierung</div><div id="sapDonut" class="mt"></div>
-        <div class="list mt">${er.length ? er.slice(0, 8).map(r => `<div class="list-row"><span class="l"><b>${PUB[r.r.pub].name} · ${FMT[r.r.fmt].name} · ${MONTHS[r.r.m]}</b><small>${r.errors.join(', ')}</small></span><span class="chip neg">Fehler</span></div>`).join('') + (er.length > 8 ? `<div class="muted">… und ${er.length - 8} weitere fehlerhafte Datensätze (Filter „Fehler“ in der Vorschau)</div>` : '') : '<div class="empty">Keine fehlerhaften Datensätze</div>'}</div></div>
-      <div class="card"><div class="card-head"><div><h3>4 · Vorschau der Upload-Daten</h3><div class="sub">Gesellschaft | Periode | Umsatzwert N4 | Kontierung (nur, wenn in der Importdatei hinterlegt)</div></div>
-        <select class="sel" id="sapFilter"><option value="all">Alle Datensätze (${recs.length})</option><option value="OK">OK (${ok.length})</option><option value="Warnung">Warnung (${wa.length})</option><option value="Fehler">Fehler (${er.length})</option></select></div>
-        <div class="tbl-wrap" style="max-height:330px"><table class="tbl"><thead><tr><th>Status</th><th>Gesellschaft</th><th>Periode</th><th>Buchungskreis</th><th>Erlöskonto</th><th>Profitcenter</th><th>Publisher</th><th>Werbeform</th><th class="n">Netto 2</th><th class="n">Betrag N4</th><th>Hinweis</th></tr></thead><tbody>
-        ${recs.filter(r => SAP.statusFilter === 'all' || r.status === SAP.statusFilter).map(r => `<tr><td><span class="chip ${r.status === 'OK' ? 'pos' : r.status === 'Warnung' ? 'warn' : 'neg'}">${r.status}</span></td><td>${r.ges || '<span class="neg">fehlt</span>'}</td><td>${r.periode}</td>${[r.bukrs, r.konto, r.prctr].map(x => x === 'nicht hinterlegt' ? '<td class="muted">nicht hinterlegt</td>' : `<td>${esc(x)}</td>`).join('')}<td>${PUB[r.r.pub].name}</td><td>${FMT[r.r.fmt].name}</td><td class="n">${fmtNum(r.n2, 2)}</td><td class="n">${fmtNum(r.n4, 2)}</td><td>${[...r.errors, ...r.warns].join('; ')}</td></tr>`).join('')}
-        </tbody><tfoot><tr><td colspan="8">Summe (${recs.length} Datensätze)</td><td class="n">${fmtNum(a.n2, 2)}</td><td class="n">${fmtNum(sumN4, 2)}</td><td></td></tr></tfoot></table></div>
+      <div class="card"><h3>3 · Validierung</h3><div class="sub">Pflichtfelder: Kostenrechnungskreis, Auftrag/Kostenstelle, Partnergesellschaft, Kostenart${T === 'new' ? ' sowie Mapping auf WBS-Element und GL-Account' : ''} · Plausibilität</div><div id="sapDonut" class="mt"></div>
+        <div class="list mt">${er.length ? er.slice(0, 8).map(r => `<div class="list-row"><span class="l"><b>${PUB[r.r.pub].name} · ${FMT[r.r.fmt].name} · ${MONTHS[r.r.m]}</b><small>${r.errors.join(', ')}</small></span><span class="chip neg">Fehler</span></div>`).join('') + (er.length > 8 ? `<div class="muted">… und ${er.length - 8} weitere fehlerhafte Datensätze (Filter „Fehler“ in der Datensatzliste)</div>` : '') : '<div class="empty">Keine fehlerhaften Datensätze</div>'}</div></div>
+      <div class="card"><div class="card-head"><div><h3>4 · Vorschau der Upload-Datei</h3><div class="sub">${fmtName} · ${lines.length} Zeilen · Erlöse Netto 4 in EUR je Monat · ${SAP.excludeErrors ? 'ohne fehlerhafte Datensätze' : 'inkl. fehlerhafter Datensätze'}</div></div></div>
+        <div class="tbl-wrap" style="max-height:360px"><table class="tbl upl"><thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}${MONTHS.map(m => `<th class="n">${m}</th>`).join('')}<th class="n">Summe</th><th>Status</th></tr></thead><tbody>
+        ${lines.map(l => `<tr>${l.vals.map(v => v ? `<td>${esc(v)}</td>` : '<td class="neg">fehlt</td>').join('')}${l.months.map(v => `<td class="n">${v ? fmtNum(v, 2) : '<span class="muted">–</span>'}</td>`).join('')}<td class="n"><b>${fmtNum(l.sum, 2)}</b></td><td><span class="chip ${l.status === 'OK' ? 'pos' : l.status === 'Warnung' ? 'warn' : 'neg'}">${l.status}</span></td></tr>`).join('') || '<tr><td colspan="18" class="empty">Keine übergabefähigen Datensätze</td></tr>'}
+        </tbody><tfoot><tr><td colspan="4">Summe (${lines.length} Zeilen)</td>${colSums.map(v => `<td class="n">${fmtNum(v, 2)}</td>`).join('')}<td class="n">${fmtNum(fileSum, 2)}</td><td></td></tr></tfoot></table></div>
+        <div class="list-row mt"><span class="l"><b>Abstimmung</b><small>Σ Monatsspalten der Upload-Datei ${fmtEur(fileSum)}${exclN4 ? ` + ausgeschlossene Fehler-Datensätze ${fmtEur(exclN4)}` : ''} = Erlöse Netto 4 im Dashboard ${fmtEur(a.n4)}</small></span>${sumOk ? '<span class="chip pos">✓ stimmt</span>' : `<span class="chip neg">Differenz ${fmtEur(diff, true)}</span>`}</div>
         <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px">
           <label><input type="checkbox" id="sapExcl" ${SAP.excludeErrors ? 'checked' : ''}> fehlerhafte Datensätze ausschließen</label>
           <span style="margin-left:auto"></span>
-          <button class="btn" id="sapCsv">⬇ CSV herunterladen (simuliert)</button>
-          <button class="btn primary" id="sapRun" ${SAP.running || !approvalDone() ? 'disabled' : ''} title="${approvalDone() ? '' : 'Erst nach Freigabe durch Brand, Controlling und Geschäftsführung'}">▶ Upload simulieren</button></div></div>
+          <button class="btn" id="sapFile">⬇ ${T === 'new' ? 'CSV-Datei (neues SAP)' : 'Excel-Datei (.xlsx)'} erzeugen</button>
+          <button class="btn primary" id="sapRun" ${SAP.running || !approvalDone() ? 'disabled' : ''} title="${approvalDone() ? '' : 'Erst nach Freigabe durch Brand, Controlling und Geschäftsführung'}">▶ Übergabe simulieren</button></div></div>
     </div>
+    <div class="card mt"><div class="card-head"><div><h3>Datensätze je Publisher × Werbeform × Monat</h3><div class="sub">Prüfgrundlage der Upload-Datei · Kontierung ${T === 'new' ? 'neues SAP' : 'aktuelles SAP'}</div></div>
+      <select class="sel" id="sapFilter"><option value="all">Alle Datensätze (${recs.length})</option><option value="OK">OK (${ok.length})</option><option value="Warnung">Warnung (${wa.length})</option><option value="Fehler">Fehler (${er.length})</option></select></div>
+      <div class="tbl-wrap" style="max-height:330px"><table class="tbl"><thead><tr><th>Status</th><th>Publisher</th><th>Werbeform</th><th>Monat</th>${cols.map(c => `<th>${c}</th>`).join('')}<th class="n">Netto 2</th><th class="n">Erlöse N4</th><th>Hinweis</th></tr></thead><tbody>
+      ${recs.filter(r => SAP.statusFilter === 'all' || r.status === SAP.statusFilter).map(r => `<tr><td><span class="chip ${r.status === 'OK' ? 'pos' : r.status === 'Warnung' ? 'warn' : 'neg'}">${r.status}</span></td><td>${PUB[r.r.pub].name}</td><td>${FMT[r.r.fmt].name}</td><td>${MONTHS[r.r.m]}</td>${ktVals(T === 'new' ? r.kn : r.kt, T).map(x => x ? `<td>${esc(x)}</td>` : '<td class="neg">fehlt</td>').join('')}<td class="n">${fmtNum(r.n2, 2)}</td><td class="n">${fmtNum(r.n4, 2)}</td><td>${[...r.errors, ...r.warns].join('; ')}</td></tr>`).join('')}
+      </tbody></table></div></div>
     <div class="card mt" id="sapAppr"></div>
-    <div class="card mt"><div class="card-head"><div><h3>6 · Simulierter Upload</h3><div class="sub">Statusanzeige des Upload-Prozesses – rein visuell, keine Datenübertragung</div></div><span class="chip warn">SIMULATION</span></div>
+    <div class="card mt"><div class="card-head"><div><h3>6 · Übergabe an Controllingsysteme (simuliert)</h3><div class="sub">Statusanzeige der Übergabe – rein visuell, keine Datenübertragung</div></div><span class="chip warn">SIMULATION</span></div>
       <div class="progress"><div id="sapProg" style="width:${SAP.progress}%"></div></div>
-      <div class="log mt" id="sapLog">${SAP.log.join('') || '<span class="muted">Noch kein Upload simuliert. Die Werte werden erst nach Freigabe durch Controlling und Geschäftsführung als Umsatzerlöse in der GuV wirksam.</span>'}</div></div>`;
+      <div class="log mt" id="sapLog">${SAP.log.join('') || '<span class="muted">Noch keine Übergabe simuliert. Die Werte werden erst nach Freigabe durch Controlling und Geschäftsführung als Umsatzerlöse in der GuV wirksam.</span>'}</div></div>`;
+  $('#sapMap').innerHTML = `<div class="tbl-wrap" style="max-height:300px"><table class="tbl"><thead><tr><th>Publisher</th><th>Werbeform</th><th>Auftrag/Kostenstelle</th><th>→ WBS-Element</th><th>Kostenart</th><th>→ GL-Account</th></tr></thead><tbody>
+    ${Object.entries(DATA.kontierung).map(([key, k]) => { const [p, f] = key.split('-'), n = newKontierung(k); return `<tr><td>${PUB[p].name}</td><td>${FMT[f].name}</td><td>${k.auftrag}</td><td><b>${n.wbs || '<span class="neg">fehlt</span>'}</b></td><td>${k.kostenart}</td><td><b>${n.gl || '<span class="neg">fehlt</span>'}</b></td></tr>`; }).join('')}
+    </tbody></table></div><p class="muted" style="font-size:11.5px;margin:6px 0 0">Kostenrechnungskreis und Partnergesellschaft bleiben unverändert. Alle Werte fiktiv.</p>`;
   waterfallChart($('#sapWf'), { steps: waterfallSteps(a), height: 230 });
   donutChart($('#sapDonut'), { size: 120, fmt: v => fmtNum(v, 0), center: { v: String(recs.length), l: 'Datensätze' }, centerSize: 15,
     items: [{ label: 'OK', value: ok.length, color: C.green }, { label: 'Warnung', value: wa.length, color: C.orange }, { label: 'Fehler', value: er.length, color: C.red }] });
+  $$('#sapTarget button').forEach(b => b.onclick = () => { SAP.target = b.dataset.v; SAP.result = null; SAP.log = []; SAP.progress = 0; renderSap(); toast(SAP.target === 'new' ? 'Zielsystem: neues SAP (CSV, GL-Account / WBS-Element)' : 'Zielsystem: aktuelles SAP (Excel)'); });
   $('#sapFilter').value = SAP.statusFilter;
   $('#sapFilter').onchange = e => { SAP.statusFilter = e.target.value; renderSap(); };
   $('#sapExcl').onchange = e => { SAP.excludeErrors = e.target.checked; SAP.result = null; renderSap(); };
-  $('#sapCsv').onclick = () => downloadCsv(recs);
+  $('#sapFile').onclick = () => downloadUpload(recs);
   $('#sapRun').onclick = () => simulateUpload(recs);
   renderApproval(q);
 }
@@ -2290,41 +2405,52 @@ function renderApproval(q) {
   $('#apprReset').onclick = () => { delete APPROVAL[S.version]; SAP.result = null; renderAll(); toast('Freigaben zurückgesetzt'); };
 }
 function csvNum(x) { return isNum(x) ? x.toFixed(2).replace('.', ',') : ''; }
-function buildCsv(recs) {
-  const head = ['Gesellschaft', 'Buchungskreis', 'Profitcenter', 'Erloeskonto', 'Periode', 'Geschaeftsjahr', 'Version', 'Publisher', 'Werbeform', 'Netto2_EUR', 'Netto4_EUR', 'Waehrung', 'Status', 'Hinweis'];
-  const lines = ['# SIMULATION - kein echter SAP-Upload - fiktive Daten', head.join(';')];
-  recs.filter(r => !SAP.excludeErrors || r.status !== 'Fehler').forEach(r => lines.push([r.ges, r.bukrs, r.prctr, r.konto, String(r.r.m + 1).padStart(3, '0'), r.r.jahr || DATA.meta.jahr, VER[r.version].label, PUB[r.r.pub].name, FMT[r.r.fmt].name, csvNum(r.n2), csvNum(r.n4), 'EUR', r.status, [...r.errors, ...r.warns].join(' / ')].join(';')));
-  return '﻿' + lines.join('\r\n');
+const uploadName = target => `${target === 'new' ? 'Upload_SAP-neu' : 'Upload_Controllingsysteme'}_${S.version}_${DATA.meta.jahr}_SIMULATION.${target === 'new' ? 'csv' : 'xlsx'}`;
+function uploadAoa(lines, target) { return [[...UPLOAD_COLS[target], ...MONTHS], ...lines.map(l => [...l.vals.map(v => v || ''), ...l.months])]; }
+const uploadText = (lines, target, sep) => uploadAoa(lines, target).map((row, i) => row.map((c, j) => i && j >= 4 ? csvNum(c) : String(c)).join(sep)).join('\r\n');
+function buildUploadXlsx(lines) {
+  const ws = XLSX.utils.aoa_to_sheet(uploadAoa(lines, 'old'));
+  for (let i = 1; i <= lines.length; i++) for (let j = 4; j < 16; j++) { const c = ws[XLSX.utils.encode_cell({ r: i, c: j })]; if (c) c.z = '#,##0.00'; }
+  ws['!cols'] = [{ wch: 21 }, { wch: 21 }, { wch: 20 }, { wch: 11 }, ...MONTHS.map(() => ({ wch: 13 }))];
+  const info = XLSX.utils.aoa_to_sheet([['SIMULATION – fiktive Daten und Kontierungen, keine echte Übergabe an die Controllingsysteme'], [`Version: ${VER[S.version].label}`], ['Monatswerte: Erlöse Netto 4 in EUR'], [`Erstellt: ${new Date().toLocaleString('de-DE')}`]]);
+  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Upload'); XLSX.utils.book_append_sheet(wb, info, 'Hinweis');
+  return wb;
 }
-function downloadCsv(recs) {
-  const blob = new Blob([buildCsv(recs)], { type: 'text/csv;charset=utf-8' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `SAP_Upload_${S.version}_${DATA.meta.jahr}_SIMULATION.csv`;
-  document.body.appendChild(a); try { a.click(); } catch (e) { /* Download in eingebetteten Ansichten ggf. blockiert */ } setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
-  // Zusätzlich Vorschau mit Kopierfunktion (falls der Browser/Viewer Downloads blockiert)
-  const csv = buildCsv(recs).replace(/^﻿/, '');
-  $('#modal').innerHTML = `<div class="modal-head"><div><h3>SAP-Upload-Datei (Simulation)</h3><div class="sub">${a.download} · ${csv.split('\r\n').length - 2} Datensätze · Trennzeichen „;“. Falls kein Download startet: Inhalt kopieren und als .csv speichern.</div></div><button class="btn" id="mClose">✕</button></div>
-    <textarea id="csvText" readonly style="width:100%;height:320px;font-family:ui-monospace,Menlo,monospace;font-size:11px;border:1px solid var(--line-2);border-radius:var(--radius);padding:8px">${esc(csv)}</textarea>
+function downloadUpload(recs) {
+  const target = SAP.target, lines = uploadLines(recs), name = uploadName(target), libOk = typeof XLSX !== 'undefined';
+  try {
+    if (target === 'new') {
+      const blob = new Blob(['﻿' + uploadText(lines, 'new', ';')], { type: 'text/csv;charset=utf-8' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    } else if (libOk) XLSX.writeFile(buildUploadXlsx(lines), name);
+  } catch (e) { /* Download in eingebetteten Ansichten ggf. blockiert */ }
+  // Vorschau mit Kopierfunktion (falls der Browser/Viewer Downloads blockiert)
+  const text = uploadText(lines, target, target === 'new' ? ';' : '\t');
+  $('#modal').innerHTML = `<div class="modal-head"><div><h3>Upload-Datei ${target === 'new' ? 'neues SAP (CSV)' : 'aktuelles SAP (Excel)'} – Simulation</h3><div class="sub">${name} · ${lines.length} Zeilen · Monate Jan–Dez als Spalten · Erlöse Netto 4 in EUR. ${target === 'new' ? 'Trennzeichen „;“.' : 'Vorschau tabulatorgetrennt – lässt sich direkt in Excel einfügen.'}${target === 'old' && !libOk ? ' Die Excel-Bibliothek ist nicht geladen (keine Internetverbindung).' : ''} Falls kein Download startet: Inhalt kopieren.</div></div><button class="btn" id="mClose">✕</button></div>
+    <textarea id="csvText" readonly style="width:100%;height:320px;font-family:ui-monospace,Menlo,monospace;font-size:11px;border:1px solid var(--line-2);border-radius:var(--radius);padding:8px;white-space:pre;overflow:auto">${esc(text)}</textarea>
     <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><button class="btn primary" id="csvCopy">⧉ Inhalt kopieren</button></div>`;
   $('#modalBg').classList.add('on'); $('#mClose').onclick = closeModal;
-  $('#csvCopy').onclick = () => { const t = $('#csvText'); (navigator.clipboard ? navigator.clipboard.writeText(csv) : Promise.reject()).then(() => toast('CSV-Inhalt kopiert'), () => { t.focus(); t.select(); toast('Text markiert – mit Strg/Cmd+C kopieren'); }); };
-  toast('CSV-Datei erstellt (Simulation)');
+  $('#csvCopy').onclick = () => { const t = $('#csvText'); (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => toast('Inhalt kopiert'), () => { t.focus(); t.select(); toast('Text markiert – mit Strg/Cmd+C kopieren'); }); };
+  toast(target === 'new' ? 'CSV-Datei erstellt (Simulation)' : 'Excel-Datei erstellt (Simulation)');
 }
 function simulateUpload(recs) {
   if (SAP.running) return;
-  const er = recs.filter(r => r.status === 'Fehler'), wa = recs.filter(r => r.status === 'Warnung');
-  const send = SAP.excludeErrors ? recs.filter(r => r.status !== 'Fehler') : recs;
+  const er = recs.filter(r => r.status === 'Fehler'), wa = recs.filter(r => r.status === 'Warnung'), T = SAP.target;
+  const send = SAP.excludeErrors ? recs.filter(r => r.status !== 'Fehler') : recs, lines = uploadLines(recs);
+  const fileSum = lines.reduce((s, l) => s + l.sum, 0), sendN4 = send.reduce((s, r) => s + r.n4, 0);
+  const kontErr = er.filter(r => r.errors.some(e => /^Kontierung|^Mapping/.test(e))).length, stop = !SAP.excludeErrors && er.length;
   const t = () => new Date().toLocaleTimeString('de-DE');
   const L = (c, s) => `<div class="${c}">[${t()}] ${esc(s)}</div>`;
   SAP.running = true; SAP.result = null; SAP.log = []; SAP.progress = 0;
   const steps = [
-    () => L('', `SIMULATION gestartet – ${VER[S.version].label}, ${send.length} Datensätze (kein SAP-System angebunden)`),
-    () => L('', 'Upload-Datei erzeugt (Format: CSV, Trennzeichen „;“, Betrag Netto 4)'),
+    () => L('', `SIMULATION gestartet – Übergabe an Controllingsysteme, ${VER[S.version].label}, ${send.length} Datensätze (kein SAP-System angebunden)`),
+    () => L('', `Upload-Datei erzeugt: ${T === 'new' ? 'CSV für das neue SAP (WBS-Element, GL-Account)' : 'Excel (.xlsx) für das aktuelle SAP (Auftrag/Kostenstelle, Kostenart)'} – ${lines.length} Zeilen, Monate Jan–Dez als Spalten, Erlöse Netto 4`),
     () => L(er.length ? 'wa' : 'ok', `Formatprüfung: ${recs.length - er.length} gültig, ${er.length} fehlerhaft${SAP.excludeErrors && er.length ? ' (ausgeschlossen)' : ''}`),
     () => wa.length ? L('wa', `${wa.length} Datensätze mit Warnung (Fallback-Werte aus Vorversion)`) : L('ok', 'Keine Warnungen'),
-    () => send.some(r => r.konto === 'nicht hinterlegt') ? L('wa', 'Kontierung (Buchungskreis, Erlöskonto, Profitcenter) nicht hinterlegt – im echten Prozess vor dem Upload zu ergänzen') : L('ok', 'Kontierung aus Importdatei vorhanden'),
-    () => (!SAP.excludeErrors && er.length) ? L('er', `Abbruch: ${er.length} Datensätze ohne gültige Kontierung bzw. mit unplausiblen Werten`) : L('ok', 'Kontierung vollständig'),
-    () => (!SAP.excludeErrors && er.length) ? null : L('ok', `Simulierte Übernahme: ${send.length} Datensätze, Summe N4 ${fmtEur(send.reduce((s, r) => s + r.n4, 0))}`),
-    () => (!SAP.excludeErrors && er.length) ? null : L('ok', 'Freigegeben durch Brand, Controlling und Geschäftsführung – Werte würden jetzt als Umsatzerlöse in der GuV wirksam (simuliert)')
+    () => kontErr ? L(SAP.excludeErrors ? 'wa' : 'er', `Pflichtfelder Kontierung: ${kontErr} Datensätze unvollständig${SAP.excludeErrors ? ' (ausgeschlossen)' : ''}`) : L('ok', `Pflichtfelder Kontierung vollständig (${UPLOAD_COLS[T].join(', ')})`),
+    () => stop ? L('er', `Abbruch: ${er.length} fehlerhafte Datensätze – Übergabe nicht möglich`) : L(Math.abs(fileSum - sendN4) < 0.01 ? 'ok' : 'er', `Kontrollsumme: Σ Monatsspalten ${fmtEur(fileSum)} = Σ Erlöse N4 der übergebenen Datensätze ${fmtEur(sendN4)}`),
+    () => stop ? null : L('ok', `Simulierte Übergabe an die Controllingsysteme (${T === 'new' ? 'neues SAP' : 'aktuelles SAP'}): ${lines.length} Zeilen, Summe ${fmtEur(fileSum)}`),
+    () => stop ? null : L('ok', 'Freigegeben durch Brand, Controlling und Geschäftsführung – Werte würden jetzt als Umsatzerlöse in der GuV wirksam (simuliert)')
   ];
   let i = 0;
   const tick = () => {
@@ -2333,14 +2459,14 @@ function simulateUpload(recs) {
     const lg = $('#sapLog'), pg = $('#sapProg');
     if (lg && S.page === 'sap') { lg.innerHTML = SAP.log.join(''); lg.scrollTop = lg.scrollHeight; pg.style.width = SAP.progress + '%'; }
     i++;
-    const aborted = !SAP.excludeErrors && er.length && i >= 6;
+    const aborted = stop && i >= 6;
     if (i < steps.length && !aborted) setTimeout(tick, 420);
     else {
       SAP.running = false;
-      SAP.result = aborted ? { ok: false, msg: `abgebrochen – ${er.length} Fehler` } : { ok: true, msg: `${send.length} Datensätze übernommen (simuliert)` };
+      SAP.result = aborted ? { ok: false, msg: `abgebrochen – ${er.length} Fehler` } : { ok: true, msg: `${lines.length} Zeilen übergeben (simuliert)` };
       if (aborted) SAP.progress = 100;
       if (S.page === 'sap') renderSap();
-      toast(aborted ? 'Simulierter Upload abgebrochen' : 'Simulierter Upload abgeschlossen');
+      toast(aborted ? 'Simulierte Übergabe abgebrochen' : 'Simulierte Übergabe abgeschlossen');
     }
   };
   renderSap(); setTimeout(tick, 250);
@@ -2348,42 +2474,51 @@ function simulateUpload(recs) {
 
 function renderMethod() {
   const el = $('#page-method'), th = DATA.thresholds;
-  el.innerHTML = pageHead('Methodik & Annahmen', 'Analyse der Projektunterlagen, Berechnungslogik, Annahmen und Grenzen des Prototyps.') + `<div class="card method">
+  el.innerHTML = pageHead('Methodik & Annahmen', 'Analyse der Projektunterlagen, Berechnungslogik, Annahmen und Grenzen des Prototyps – inklusive der neuen Informationen aus dem Controlling.') + `<div class="card method">
+    <h4>Neue Informationen aus dem Controlling (Stand dieser Version)</h4>
+    <div class="tbl-wrap" style="max-height:none"><table class="tbl"><thead><tr><th>Thema</th><th>Umsetzung im Prototyp</th></tr></thead><tbody>
+      <tr><td>Zentrale KPI</td><td style="white-space:normal"><b>Erlöse Netto 4</b> sind die Steuerungsgröße, weil genau diese Werte in SAP eingespielt werden. Die Wertebene steht standardmäßig (auch nach „Filter zurücksetzen“) auf Netto 4, Netto 2 bleibt umschaltbar. Die Übersicht beginnt mit der Kachel „Erlöse Netto 4 (GuV-wirksam)“ inkl. Abweichung zu Budget und Vorjahr.</td></tr>
+      <tr><td>Erlöstreiber</td><td style="white-space:normal">Reichweite (Video Views, Page Impressions), Possible/Sold AIs, Auslastung und TKP sind als „Erlöstreiber“ gekennzeichnet und stehen in einer nachgeordneten Kachelreihe. Der Chat antwortet standardmäßig auf Erlöse N4 und nutzt die Treiber als Erklärung.</td></tr>
+      <tr><td>Upload-Datei (aktuelles SAP)</td><td style="white-space:normal">Excel-Datei (.xlsx) für den Bereich „Controllingsysteme“: Kostenrechnungskreis | Auftrag/Kostenstelle | Partnergesellschaft | Kostenart | Jan … Dez. Eine Zeile je Kontierungskombination, Monatswerte = Erlöse N4 in EUR.</td></tr>
+      <tr><td>Neues SAP</td><td style="white-space:normal">Umschalter auf der SAP-Upload-Seite. „Neues SAP“ erzeugt eine CSV-Datei mit GL-Account und WBS-Element statt Kostenart und Auftrag/Kostenstelle (fiktive Mapping-Tabelle). Mit der SAP-Umstellung ändern sich Dateiformat und Kontierung. Der Agent erzeugt beide Formate aus denselben Forecast-Daten.</td></tr>
+      <tr><td>Ist-Erlöse</td><td style="white-space:normal">Ist-Werte stammen aus dem <b>Export AdABI / Power BI</b> (vorher „Reporting-Export“). Quellenangaben, Chat-Antworten und Prozessübersicht sind angepasst.</td></tr>
+    </tbody></table></div>
+    <h4>Prozess</h4>
+    <div class="formula">Ist-Erlöse aus AdABI / Power BI → Templates (Brandmanager) → Konsolidierung → Netto 2 → Netto 4 → Upload-Datei → Controllingsysteme / SAP → GuV-Umsatzerlöse</div>
     <h4>Ausgangslage aus den Projektunterlagen</h4>
-    <p>Grundlage war ein Excel-Planungstemplate (Binärformat) mit den Reitern <i>Anleitung, Übersicht, Output, Marken-Reiter, Planzahlen, IST Vorjahr, IST laufendes Jahr</i>. Jede Marke (hier: Publisher) wird in einem eigenen Reiter geplant. Die Perioden reichen von IST Vorjahr über den Forecast IV bis zu Budget und Trendjahren. Der Themenzettel beschreibt Ausgangslage, Probleme und das geplante Vorgehen (siehe unten). Alle Werte im Dashboard sind fiktiv. Namen, Marken und Gesellschaften aus der Vorlage wurden nicht übernommen.</p>
+    <p>Grundlage war ein Excel-Planungstemplate (Binärformat) mit den Reitern <i>Anleitung, Übersicht, Output, Marken-Reiter, Planzahlen, IST Vorjahr, IST laufendes Jahr</i>. Jede Marke (hier: Publisher) wird in einem eigenen Reiter geplant. Die Perioden reichen von IST Vorjahr über den Forecast IV bis zu Budget und Trendjahren. Der Themenzettel beschreibt Ausgangslage, Probleme und das geplante Vorgehen (siehe unten). Alle Werte im Dashboard sind fiktiv. Namen, Marken, Gesellschaften und Kontierungen aus der Vorlage wurden nicht übernommen.</p>
     <h4>Ausgangslage und Optimierung (laut Themenzettel)</h4>
-    <p>Heute pflegen Brandmanager Reichweiten- und Erlösannahmen in vielen einzelnen Excel-Templates. Ein Makro führt sie zusammen, danach werden sie manuell in eine Grob-Planungsdatei kopiert, in einer weiteren Excel-Datei auf SAP-Ebene umgerechnet und per Upload-Datei in SAP übernommen. Das passiert viermal im Jahr, dazu kommen Budget- und fünfjährige Trendplanung.</p>
+    <p>Heute pflegen Brandmanager Reichweiten- und Erlösannahmen in vielen einzelnen Excel-Templates. Ein Makro führt sie zusammen, danach werden sie manuell in eine Grob-Planungsdatei kopiert, in einer weiteren Excel-Datei auf SAP-Ebene umgerechnet und per Upload-Datei an die Controllingsysteme übergeben. Das passiert viermal im Jahr, dazu kommen Budget- und fünfjährige Trendplanung.</p>
     <div class="tbl-wrap" style="max-height:none"><table class="tbl"><thead><tr><th>Problem heute</th><th>Lösung im Prototyp</th><th>Wo im Dashboard</th></tr></thead><tbody>
       <tr><td>1. Hoher Aufwand</td><td style="white-space:normal">Konsolidierung, Überleitung und Upload-Datei entstehen automatisch aus einer Datenbasis</td><td>SAP-Upload, Schritte 1–4</td></tr>
       <tr><td>2. Viele große, getrennte Excel-Dateien</td><td style="white-space:normal">Eine zentrale Datenbasis, auf der alle Sichten, Tabellen und der Chat aufbauen</td><td>alle Bereiche</td></tr>
-      <tr><td>3. Wiederholtes manuelles Übertragen</td><td style="white-space:normal">Netto 2 → Netto 4 und SAP-Datensätze werden berechnet statt kopiert</td><td>Forecast (Waterfall), SAP-Upload</td></tr>
-      <tr><td>4. Dateiabstürze, hohe Fehleranfälligkeit</td><td style="white-space:normal">Automatische Prüfungen: fehlende Templates und Werte, Plausibilität, Zuordnung, Vorjahresabweichung</td><td>Datenqualität, Validierung</td></tr>
+      <tr><td>3. Wiederholtes manuelles Übertragen</td><td style="white-space:normal">Netto 2 → Netto 4 und die Upload-Datei (Excel bzw. CSV) werden berechnet statt kopiert</td><td>Forecast (Waterfall), SAP-Upload</td></tr>
+      <tr><td>4. Dateiabstürze, hohe Fehleranfälligkeit</td><td style="white-space:normal">Automatische Prüfungen: fehlende Templates und Werte, Plausibilität, Zuordnung, Kontierung, Vorjahresabweichung</td><td>Datenqualität, Validierung</td></tr>
       <tr><td>5. Szenarien sind aufwendig</td><td style="white-space:normal">Regler und Chat rechnen Szenarien in Sekunden auf Netto 2 und Netto 4 durch</td><td>Szenarien, KI-Chat</td></tr>
-      <tr><td>6. GuV-Wirkung wird spät sichtbar</td><td style="white-space:normal">Netto 4 (GuV-wirksam) ist jederzeit umschaltbar, auch im Szenario</td><td>Kopfzeile „Wertebene“, Szenarien</td></tr>
+      <tr><td>6. GuV-Wirkung wird spät sichtbar</td><td style="white-space:normal">Erlöse Netto 4 (GuV-wirksam) sind die Standardsicht, auch im Szenario</td><td>Übersicht, Kopfzeile „Wertebene“</td></tr>
     </tbody></table></div>
     <h4>Vorgehen in sechs Schritten</h4>
     <div class="tbl-wrap" style="max-height:none"><table class="tbl"><thead><tr><th>Schritt</th><th>Umsetzung im Prototyp</th></tr></thead><tbody>
-      <tr><td>1. Daten zusammenführen</td><td style="white-space:normal">Templates aller Publisher und Werbeformen in einer Datenbasis, Template-Matrix und Konsolidierung</td></tr>
-      <tr><td>2. Daten prüfen</td><td style="white-space:normal">Bereich Datenqualität mit Ampellogik und Detailansicht je Auffälligkeit</td></tr>
+      <tr><td>1. Daten zusammenführen</td><td style="white-space:normal">Ist-Erlöse aus AdABI / Power BI und Templates aller Publisher und Werbeformen in einer Datenbasis, Template-Matrix und Konsolidierung</td></tr>
+      <tr><td>2. Daten prüfen</td><td style="white-space:normal">Bereich Datenqualität mit Ampellogik und Detailansicht je Auffälligkeit, Pflichtfeldprüfung der Kontierung</td></tr>
       <tr><td>3. Forecast vorschlagen</td><td style="white-space:normal">KI-Forecast-Vorschlag für offene Monate (Bereich Forecast) aus Vorjahresmonat, Ist-Trend und Reichweitenannahme, im Vergleich zu den Template-Werten</td></tr>
-      <tr><td>4. In die GuV überleiten</td><td style="white-space:normal">Waterfall Netto 2 → Netto 4, Überleitungstabelle mit Rechenkontrolle, SAP-Upload-Datei</td></tr>
-      <tr><td>5. Abweichungen und Szenarien zeigen</td><td style="white-space:normal">Forecast vs. Budget und Vorjahr, Szenario-Regler, Chat mit „Was passiert, wenn …?“ und Management-Kommentar</td></tr>
-      <tr><td>6. Prüfen und freigeben</td><td style="white-space:normal">Freigabe-Workflow Brand → Controlling → Geschäftsführung im Bereich SAP-Upload. Der Upload ist erst nach allen drei Freigaben möglich</td></tr>
+      <tr><td>4. In die GuV überleiten</td><td style="white-space:normal">Waterfall Netto 2 → Netto 4, Überleitungstabelle mit Rechenkontrolle, Upload-Datei für die Controllingsysteme (aktuelles SAP: Excel, neues SAP: CSV)</td></tr>
+      <tr><td>5. Abweichungen und Szenarien zeigen</td><td style="white-space:normal">Erlöse N4 vs. Budget und Vorjahr, erklärt über die Erlöstreiber, Szenario-Regler, Chat mit „Was passiert, wenn …?“ und Management-Kommentar</td></tr>
+      <tr><td>6. Prüfen und freigeben</td><td style="white-space:normal">Freigabe-Workflow Brand → Controlling → Geschäftsführung im Bereich SAP-Upload. Die Übergabe an die Controllingsysteme ist erst nach allen drei Freigaben möglich</td></tr>
     </tbody></table></div>
-    <h4>Interne Kennzahlenübersicht (aus dem Template abgeleitet)</h4>
+    <h4>Kennzahlen: zentrale KPI und Erlöstreiber</h4>
     <div class="kmap">
-      <div><b>Reichweite</b>Video Views (In-Stream), Page Impressions (In-Page, Out-Stream)</div>
-      <div><b>AI-Faktoren</b>Poss. AI/VV bzw. Poss. AI/PI („Steuerungsfaktoren“)</div>
-      <div><b>Possible AIs</b>= Reichweite × AI-Faktor</div>
-      <div><b>Sold AIs</b>= Possible AIs × Auslastung (Adserver)</div>
-      <div><b>Auslastung</b>= Sold AIs / Possible AIs</div>
-      <div><b>TKP / eTKP</b>Preis je 1.000 Sold AIs; eTKP = Erlös / Sold AIs × 1.000</div>
-      <div><b>Erlöse (N2)</b>Erlöse AI (TKP) bzw. pauschal; Salescluster AdA / Partner</div>
-      <div><b>Netto 4</b>= N2 − Skonto − Agenturkosten − Provisionen − Partner-Ausschüttung <span class="assume">Annahme</span></div>
-      <div><b>Dimensionen</b>Gesellschaft → Publisher → Werbeform → Monat</div>
-      <div><b>Perioden</b>IST 2025 (Vorjahr), Budget 2026, FC I–IV 2026</div>
-      <div><b>Abweichungen</b>FC − Budget, FC − VJ (absolut und relativ)</div>
-      <div><b>Datenqualität</b>Template-Status, Pflichtfelder, Plausibilität, Zuordnung</div>
+      <div style="grid-column:span 2;border-color:var(--text)"><b>Erlöse Netto 4 (zentrale KPI)</b>= N2 − Skonto − Agenturkosten − Provisionen − Partner-Ausschüttung <span class="assume">Annahme</span> · GuV-wirksam, geht an SAP</div>
+      <div><b>Erlöse Netto 2</b>Agenturnetto aus den Templates; Erlöse AI (TKP) bzw. pauschal; Salescluster AdA / Partner</div>
+      <div><b>Abweichungen</b>Erlöse − Budget, Erlöse − VJ (absolut und relativ), Standard auf Netto 4</div>
+      <div><b>Erlöstreiber: Reichweite</b>Video Views (In-Stream), Page Impressions (In-Page, Out-Stream)</div>
+      <div><b>Erlöstreiber: AI-Faktoren</b>Poss. AI/VV bzw. Poss. AI/PI („Steuerungsfaktoren“)</div>
+      <div><b>Erlöstreiber: Possible AIs</b>= Reichweite × AI-Faktor</div>
+      <div><b>Erlöstreiber: Sold AIs</b>= Possible AIs × Auslastung (Adserver)</div>
+      <div><b>Erlöstreiber: Auslastung</b>= Sold AIs / Possible AIs</div>
+      <div><b>Erlöstreiber: TKP / eTKP</b>Preis je 1.000 Sold AIs; eTKP = Erlös / Sold AIs × 1.000</div>
+      <div><b>Dimensionen</b>Gesellschaft → Publisher → Werbeform → Monat; Kontierung je Publisher × Werbeform</div>
+      <div><b>Perioden</b>IST 2025 (Vorjahr), Budget 2026, FC I–IV 2026; Ist aus AdABI / Power BI</div>
     </div>
     <h4>Berechnungslogik</h4>
     <div class="formula">Possible AIs         = Reichweite (VV bzw. PI) × Poss. AI-Faktor
@@ -2391,30 +2526,41 @@ Sold AIs             = Possible AIs × Auslastung
 Auslastung           = Sold AIs / Possible AIs × 100          (bei Possible AIs = 0 → „—“)
 Erlös Netto 2        = Sold AIs / 1.000 × TKP                 (In-Stream, In-Page, Out-Stream)
 Erlös Netto 2        = Pauschalerlös                          (Partner & Affiliate)
-Netto 4              = Netto 2 − Skonto − Agenturkosten − Provisionen − Partner-Ausschüttung
-Abweichung absolut   = Forecast − Budget
+Erlöse Netto 4       = Netto 2 − Skonto − Agenturkosten − Provisionen − Partner-Ausschüttung
+Abweichung absolut   = Forecast − Budget                      (Standard: Erlöse Netto 4)
 Abweichung relativ   = (Forecast − Budget) / Budget × 100
-Forecast-Monat       = Ist-Monat (bis Stichtag) | Template-Planwert (offene Monate)</div>
-    <p>Alle abhängigen Werte werden zur Laufzeit aus den Planungstreibern berechnet. Monatswerte summieren sich zum Jahr, Publisher zum Gesamtwert. Gewichtete Kennzahlen wie Auslastung und eTKP werden aus den Summen neu berechnet und nicht gemittelt. Page Impressions werden nur einmal gezählt, obwohl Out-Stream dieselbe Reichweitenbasis nutzt.</p>
+Forecast-Monat       = Ist-Monat aus AdABI / Power BI (bis Stichtag) | Template-Planwert (offene Monate)
+Treiberzerlegung N4  = ln-Methode auf N2 (Reichweite × Auslastung × eTKP), AI-Effekte × Abzugsquote, Pauschal nach Ausschüttung
+Upload-Zeile         = Σ Erlöse N4 je Kontierung und Monat; Σ Monatsspalten = Σ Erlöse N4 der übergebenen Datensätze</div>
+    <p>Alle abhängigen Werte werden zur Laufzeit aus den Planungstreibern berechnet. Monatswerte summieren sich zum Jahr, Publisher zum Gesamtwert. Gewichtete Kennzahlen wie Auslastung und eTKP werden aus den Summen neu berechnet und nicht gemittelt. Page Impressions werden nur einmal gezählt, obwohl Out-Stream dieselbe Reichweitenbasis nutzt. Die SAP-Seite zeigt die Abstimmung: Summe der Monatsspalten der Upload-Datei plus ausgeschlossene Fehler-Datensätze = Erlöse Netto 4 im Dashboard.</p>
+    <h4>Upload-Datei und Kontierung</h4>
+    <div class="tbl-wrap" style="max-height:none"><table class="tbl"><thead><tr><th></th><th>Aktuelles SAP</th><th>Neues SAP</th></tr></thead><tbody>
+      <tr><td>Format</td><td>Excel (.xlsx), im Browser erzeugt (SheetJS)</td><td>CSV, Trennzeichen „;“, Dezimalkomma</td></tr>
+      <tr><td>Spalten</td><td style="white-space:normal">Kostenrechnungskreis | Auftrag/Kostenstelle | Partnergesellschaft | Kostenart | Jan … Dez</td><td style="white-space:normal">Kostenrechnungskreis | WBS-Element | Partnergesellschaft | GL-Account | Jan … Dez</td></tr>
+      <tr><td>Pflichtfelder</td><td style="white-space:normal">alle vier Kontierungsfelder</td><td style="white-space:normal">alle vier Kontierungsfelder + vorhandenes Mapping auf WBS-Element und GL-Account</td></tr>
+      <tr><td>Quelle der Kontierung</td><td colspan="2" style="white-space:normal">Fiktive Kontierungstabelle im Datenobjekt (je Publisher × Werbeform). Fiktive Mapping-Tabelle alte Kontierung → GL-Account / WBS-Element. Bei Excel-Importen gilt die Tabelle für bekannte Publisher × Werbeformen; andere Kontierungen werden nur übernommen, wenn sie in der Datei stehen.</td></tr>
+    </tbody></table></div>
     <h4>Annahmen <span class="assume">fiktiv</span></h4>
     <div class="tbl-wrap" style="max-height:none"><table class="tbl"><thead><tr><th>Annahme</th><th>Wert</th><th>Begründung</th></tr></thead><tbody>
-      ${DATA.deductions.map(d => `<tr><td>Abzug ${d.label}</td><td>${fmtPct(d.rate, 1)} ${d.base === 'all' ? 'auf Netto 2' : 'auf Partner-Erlöse'}</td><td style="white-space:normal">${esc(d.note)}. Das Template enthält nur Agenturnetto (N2), keine Abzugssätze.</td></tr>`).join('')}
+      ${DATA.deductions.map(d => `<tr><td>Abzug ${d.label}</td><td>${fmtPct(d.rate, 1)} ${d.base === 'all' ? 'auf Netto 2' : d.base === 'none' ? '–' : 'auf Partner-Erlöse'}</td><td style="white-space:normal">${esc(d.note)}. Das Template enthält nur Agenturnetto (N2), keine Abzugssätze.</td></tr>`).join('')}
+      <tr><td>Template-Werte aus AdABI / Power BI <span class="assume">Annahme</span></td><td>noch zu bestätigen</td><td style="white-space:normal">Dass Brand die Template-Werte aus AdABI/Power BI übernimmt, ist noch mit Brand zu bestätigen.</td></tr>
+      <tr><td>Kontierung</td><td>fiktive Tabelle</td><td style="white-space:normal">Kostenrechnungskreise KR10–KR30, Aufträge AU-…, Partnergesellschaften PG-…, Kostenarten 8801xx, GL-Accounts 48001xx, WBS-Elemente P-26-… sind frei erfunden. Gamma Out-Stream hat bewusst keine Partnergesellschaft (Prüffall Pflichtfeld).</td></tr>
       <tr><td>Fallback bei fehlendem Template</td><td>Werte der Vorversion</td><td style="white-space:normal">Offene Monate werden aus dem letzten Forecast fortgeschrieben und als Warnung markiert.</td></tr>
       <tr><td>Übernahme Ist-Abweichung in Forecast-Monate</td><td>${fmtPct(DATA.fcAdoption, 0)}</td><td style="white-space:normal">Die Brandmanager übernehmen die bisherige Abweichung nur teilweise in die offenen Monate.</td></tr>
       <tr><td>Ampel Budgetabweichung</td><td>grün ≥ −${fmtPct(th.ampelBudgetY, 0)}, gelb bis −${fmtPct(th.ampelBudgetR, 0)}, rot darunter</td><td style="white-space:normal">Wesentlichkeitsgrenzen für die Management-Sicht</td></tr>
       <tr><td>Prüfgrenzen Datenqualität</td><td>VJ ±${fmtPct(th.yoy, 0)}, TKP ±${fmtPct(th.tkpVsVj, 0)}, Auslastung &lt;${fmtPct(th.utilLow, 0)} / &gt;${fmtPct(th.utilHigh, 0)}</td><td style="white-space:normal">VJ-Grenze laut Aufgabenstellung, übrige Grenzen als Annahme</td></tr>
-      <tr><td>Kontierung SAP</td><td>nicht hinterlegt</td><td style="white-space:normal">Es werden keine SAP-Konten, Buchungskreise oder Profitcenter erfunden. Sie erscheinen nur, wenn sie in einer Importdatei enthalten sind.</td></tr>
       <tr><td>Szenarien</td><td>nur AI-basierte Werbeformen</td><td style="white-space:normal">Pauschalerlöse hängen nicht von Auslastung oder TKP ab. Die Auslastung wird auf 0–100 % begrenzt.</td></tr>
     </tbody></table></div>
     <h4>Enthaltene Datenqualitätsfälle (zu Demonstrationszwecken, FC IV)</h4>
     <ul>${Object.entries(DATA.templates.FC4).map(([k, t]) => `<li>Template ${PUB[k.split('-')[0]].name} – ${FMT[k.split('-')[1]].name}: ${t.status}${t.fallback ? ' (Fallback ' + VER[t.fallback].label + ')' : ''}</li>`).join('')}
-      ${DATA.injections.FC4.map(i => `<li>${PUB[i.key.split('-')[0]].name} – ${FMT[i.key.split('-')[1]].name}: ${esc(i.note)}${Array.isArray(i.months) ? ' (' + i.months.map(m => MONTHS[m]).join(', ') + ')' : ''}</li>`).join('')}</ul>
+      ${DATA.injections.FC4.map(i => `<li>${PUB[i.key.split('-')[0]].name} – ${FMT[i.key.split('-')[1]].name}: ${esc(i.note)}${Array.isArray(i.months) ? ' (' + i.months.map(m => MONTHS[m]).join(', ') + ')' : ''}</li>`).join('')}
+      ${Object.entries(DATA.kontierung).filter(([, k]) => KONT_FIELDS.some(([f]) => !k[f])).map(([key, k]) => `<li>${PUB[key.split('-')[0]].name} – ${FMT[key.split('-')[1]].name}: Kontierung unvollständig (${KONT_FIELDS.filter(([f]) => !k[f]).map(([, l]) => l).join(', ')})</li>`).join('')}</ul>
     <h4>KI-Chat</h4>
-    <p>Der Assistent arbeitet regelbasiert und ohne externe KI-API. Er erkennt Absicht, Publisher, Monate, Prozentwerte und den Unterschied zwischen relativer Änderung und Prozentpunkten. Er rechnet mit denselben Funktionen wie das Dashboard, berücksichtigt die aktiven Filter und passt Antworttiefe und Fachsprache an die gewählte Rolle an. Zu jeder Zahl nennt er die Quelle. Fragen außerhalb der Datenbasis beantwortet er nicht, sondern sagt das offen. Bei Budgetabweichungen zerlegt er die Lücke in Reichweiten-, Auslastungs-, TKP- und Pauschaleffekt, nennt betroffene Publisher, Gesellschaften und Monate, kennzeichnet Ursachen als „nachgewiesen“, „mögliche Erklärung“ oder „allgemein“ und bewertet abgeleitete Maßnahmen mit der Szenariofunktion auf Netto 2, Netto 4 und GuV. Aktions-Buttons führen Simulationen direkt aus, legen Forecast-Varianten an oder fassen Maßnahmen für die Geschäftsführung zusammen. Bei unklaren Anfragen stellt er Rückfragen.</p>
+    <p>Der Assistent arbeitet regelbasiert und ohne externe KI-API. Standardmäßig antwortet er auf Basis der <b>Erlöse Netto 4</b> und erklärt Abweichungen über die Erlöstreiber Reichweite, Auslastung und TKP. Er erkennt Absicht, Publisher, Monate, Prozentwerte und den Unterschied zwischen relativer Änderung und Prozentpunkten. Er rechnet mit denselben Funktionen wie das Dashboard, berücksichtigt die aktiven Filter und passt Antworttiefe und Fachsprache an die gewählte Rolle an. Zu jeder Zahl nennt er die Quelle, Ist-Werte als „Export AdABI / Power BI“. Fragen außerhalb der Datenbasis beantwortet er nicht, sondern sagt das offen. Bei Budgetabweichungen zerlegt er die Lücke in Reichweiten-, Auslastungs-, TKP- und Pauschaleffekt, nennt betroffene Publisher, Gesellschaften und Monate, kennzeichnet Ursachen als „nachgewiesen“, „mögliche Erklärung“ oder „allgemein“ und bewertet abgeleitete Maßnahmen mit der Szenariofunktion auf Netto 2, Netto 4 und GuV.</p>
     <h4>Technische Einschränkungen</h4>
     <ul><li>Klickbarer Prototyp: eine HTML-Datei ohne Backend und ohne Datenbank, keine Persistenz (Neuladen setzt den Zustand zurück)</li>
-      <li>Keine echte SAP-Anbindung. Upload und Validierung sind simuliert, die CSV-Datei enthält fiktive Kontierungen</li>
-      <li>Excel-Import (SheetJS) für .xlsx, .xls und .csv: Langformat (ein Datensatz je Zeile) oder Querformat (Monate als Spalten). Die Bibliothek lädt über das Internet; CSV funktioniert auch offline. Die Datei bleibt im Browser, Importdaten gehen beim Neuladen verloren</li>
+      <li>Keine echte Anbindung an Controllingsysteme oder SAP. Validierung und Übergabe sind simuliert, alle Kontierungen fiktiv</li>
+      <li>Excel-Import und Excel-Export (SheetJS) laden die Bibliothek über das Internet; CSV funktioniert auch offline. In eingebetteten Ansichten kann der Browser Downloads blockieren – dann erscheint die Datei zum Kopieren (Excel-Variante tabulatorgetrennt)</li>
       <li>Der Chat ist eine simulierte KI: regelbasierte Analyse auf den Dashboard-Daten, keine externe KI-API. Er versteht vordefinierte Fragemuster und Schlüsselwörter, keine freie Sprache</li>
       <li>Die Schriftart wird optional über Google Fonts geladen. Offline greift die Systemschrift</li></ul>
   </div>`;
@@ -2473,11 +2619,11 @@ function srcFc(scope) {
   return s;
 }
 const srcBud = scope => isImportVersion() ? `Quelle: Budget aus Importdatei „${esc(IMPORT.file || '')}“` : `Quelle: Budgetplanung 2026, ${scope.single ? 'Publisher ' + scope.single.name : gesLabel()}`;
-const srcVj = () => isImportVersion() ? `Quelle: Vorjahr aus Importdatei „${esc(IMPORT.file || '')}“` : 'Quelle: IST 2025 (Reporting-Export Vorjahr)';
+const srcVj = () => isImportVersion() ? `Quelle: Vorjahr aus Importdatei „${esc(IMPORT.file || '')}“` : 'Quelle: IST 2025 (Export AdABI / Power BI, Vorjahr)';
 const filterNote = scope => `<p class="muted" style="font-size:11px">Betrachtung: ${esc(scope.label)}</p>`;
 
 /* ---------- Abweichungsanalyse (Treiberzerlegung, logarithmische Methode) ---------- */
-function varianceDecomp(opt) {
+function varianceDecomp(opt, level = S.level) {
   const f = agg(rowsFor(S.version, opt)), b = agg(rowsFor(BUDV(), opt));
   const parts = { reach: 0, util: 0, tkp: 0 };
   if (f.n2ai > 0 && b.n2ai > 0 && f.poss > 0 && b.poss > 0 && f.sold > 0 && b.sold > 0) {
@@ -2485,8 +2631,13 @@ function varianceDecomp(opt) {
     const w = Math.abs(lt0) > 1e-12 ? dAI / lt0 : b.n2ai;
     parts.reach = lr * w; parts.util = lu * w; parts.tkp = lt * w;
   }
-  const flat = (f.n2 - f.n2ai) - (b.n2 - b.n2ai);
-  return { f, b, ...parts, flat, total: f.n2 - b.n2 };
+  let flat = (f.n2 - f.n2ai) - (b.n2 - b.n2ai), total = f.n2 - b.n2;
+  if (level === 'N4') { // Netto 4: AI-Effekte anteilig über die Abzugsquote der AI-Erlöse, Summe bleibt exakt
+    const d2 = f.n2ai - b.n2ai, d4 = f.n4ai - b.n4ai, qq = Math.abs(d2) > 1e-9 ? d4 / d2 : (f.n2ai ? f.n4ai / f.n2ai : 1);
+    parts.reach *= qq; parts.util *= qq; parts.tkp *= qq;
+    flat = (f.n4 - f.n4ai) - (b.n4 - b.n4ai); total = f.n4 - b.n4;
+  }
+  return { f, b, ...parts, flat, total, level };
 }
 function driverText(opt) {
   const f = agg(rowsFor(S.version, opt)), b = agg(rowsFor(BUDV(), opt)), out = [];
@@ -2530,7 +2681,7 @@ const GLOSSARY = [
   { re: /forecast/, name: 'Forecast',
     brand: 'Der Forecast ist die aktuelle Hochrechnung für das Jahr: abgeschlossene Monate mit Ist-Werten, offene Monate mit deinen Planwerten aus dem Template.',
     gf: 'Der Forecast ist die aktuelle Jahreserwartung – viermal jährlich aktualisiert (FC I–IV) und gegen das Budget gespiegelt.',
-    controlling: 'Forecast = Ist-Monate (Reporting) + offene Monate aus konsolidierten Templates; vier Versionen p. a. (FC I–IV) mit fortschreitendem Ist-Stichtag.' },
+    controlling: 'Forecast = Ist-Monate (Export AdABI / Power BI) + offene Monate aus konsolidierten Templates; vier Versionen p. a. (FC I–IV) mit fortschreitendem Ist-Stichtag.' },
   { re: /budget|soll/, name: 'Budget',
     brand: 'Das Budget ist der Plan (Soll), der vor Jahresbeginn vereinbart wurde.',
     gf: 'Das Budget ist die verbindliche Zielgröße (Soll) für das Geschäftsjahr.',
@@ -2558,14 +2709,14 @@ function ansStatus(q, decomp) {
   if (S.version === 'BUD') return { html: `<p>Aktuell ist die Version <b>Budget 2026</b> gewählt – ein Vergleich Forecast vs. Budget ist damit nicht sinnvoll. Budget ${L}: <b>${fmtEur(lv(k.bud))}</b>, ggü. Vorjahr ${fmtPct(dev(lv(k.bud), lv(k.vj)).rel, 1, true)}.</p>` + srcHtml([srcBud(sc), srcVj()]) };
   const above = k.dBud.abs >= 0, drv = driverText(sc.opt), who = sc.single ? `${sc.single.name}` : 'Wir';
   const head = byRole(
-    `<p>${sc.single ? `Der Umsatz von <b>${sc.single.name}</b>` : 'Der Umsatz'} liegt im ${fcN} bei <b>${fmtEur(lv(k.fc))}</b> und damit <b class="${cls(k.dBud.abs)}">${fmtEur(Math.abs(k.dBud.abs))} ${above ? 'über' : 'unter'}</b> dem Budget (${fmtPct(k.dBud.rel, 1, true)}). Im Vergleich zum Vorjahr sind das ${fmtPct(k.dVj.rel, 1, true)}.</p>${drv.length ? `<p>Gründe im Vergleich zum Plan: ${drv.join(', ')}.</p>` : ''}`,
-    `<p>${fcN} ${L}: <b>${fmtEur(lv(k.fc))}</b> vs. Budget ${fmtEur(lv(k.bud))} → Abweichung <b class="${cls(k.dBud.abs)}">${fmtEur(k.dBud.abs, true)} (${fmtPct(k.dBud.rel, 2, true)})</b>; ggü. Vorjahr ${fmtEur(k.dVj.abs, true)} (${fmtPct(k.dVj.rel, 2, true)}).</p>`,
+    `<p>${sc.single ? `Die Erlöse ${L} von <b>${sc.single.name}</b>` : `Die Erlöse ${L}`} liegen im ${fcN} bei <b>${fmtEur(lv(k.fc))}</b> und damit <b class="${cls(k.dBud.abs)}">${fmtEur(Math.abs(k.dBud.abs))} ${above ? 'über' : 'unter'}</b> dem Budget (${fmtPct(k.dBud.rel, 1, true)}). Im Vergleich zum Vorjahr sind das ${fmtPct(k.dVj.rel, 1, true)}.</p>`,
+    `<p>Erlöse ${fcN} ${L}: <b>${fmtEur(lv(k.fc))}</b> vs. Budget ${fmtEur(lv(k.bud))} → Abweichung <b class="${cls(k.dBud.abs)}">${fmtEur(k.dBud.abs, true)} (${fmtPct(k.dBud.rel, 2, true)})</b>; ggü. Vorjahr ${fmtEur(k.dVj.abs, true)} (${fmtPct(k.dVj.rel, 2, true)}).</p>`,
     `<p><b>${who} ${sc.single ? 'liegt' : 'liegen'} ${fmtPct(Math.abs(k.dBud.rel), 1)} ${above ? 'über' : 'unter'} Budget</b> (${fmtEur(k.dBud.abs, true)}). Ampel: <span class="ampel"><span class="dot ${ampelOf(k.dBud.rel)}"></span>${ampelText[ampelOf(k.dBud.rel)]}</span>.</p>`);
-  let body = kvHtml([[`${fcN} (${L})`, fmtEur(lv(k.fc))], ['Budget', fmtEur(lv(k.bud))], ['Abweichung €', `<span class="${cls(k.dBud.abs)}">${fmtEur(k.dBud.abs, true)}</span>`], ['Abweichung %', `<span class="${cls(k.dBud.rel)}">${fmtPct(k.dBud.rel, 1, true)}</span>`], ['Vorjahr', fmtEur(lv(k.vj))], ['ggü. Vorjahr', `<span class="${cls(k.dVj.rel)}">${fmtPct(k.dVj.rel, 1, true)}</span>`]]);
+  let body = (drv.length ? `<p><b>Erklärung über die Erlöstreiber</b> (ggü. Budget): ${drv.join(', ')}.</p>` : '') + kvHtml([[`Erlöse ${fcN} (${L})`, fmtEur(lv(k.fc))], ['Budget', fmtEur(lv(k.bud))], ['Abweichung €', `<span class="${cls(k.dBud.abs)}">${fmtEur(k.dBud.abs, true)}</span>`], ['Abweichung %', `<span class="${cls(k.dBud.rel)}">${fmtPct(k.dBud.rel, 1, true)}</span>`], ['Vorjahr', fmtEur(lv(k.vj))], ['ggü. Vorjahr', `<span class="${cls(k.dVj.rel)}">${fmtPct(k.dVj.rel, 1, true)}</span>`]]);
   if (S.role === 'controlling' || decomp) {
     const d = varianceDecomp(sc.opt);
-    body += `<p>Treiberzerlegung der N2-Abweichung (${fmtEur(d.total, true)}):</p>` + kvHtml([['Reichweiten-/Mengeneffekt', fmtEur(d.reach, true)], ['Auslastungseffekt', fmtEur(d.util, true)], ['TKP-/Preiseffekt', fmtEur(d.tkp, true)], ['Pauschalerlöse (Partner)', fmtEur(d.flat, true)]])
-      + calcHtml('Abweichung = Forecast − Budget; relativ = (Forecast − Budget) / Budget × 100\nZerlegung AI-Erlöse: ln-Methode über Possible AIs × Auslastung × eTKP');
+    body += `<p>Treiberzerlegung der Abweichung Erlöse ${L} (${fmtEur(d.total, true)}):</p>` + kvHtml([['Reichweiten-/Mengeneffekt', fmtEur(d.reach, true)], ['Auslastungseffekt', fmtEur(d.util, true)], ['TKP-/Preiseffekt', fmtEur(d.tkp, true)], ['Pauschalerlöse (Partner)', fmtEur(d.flat, true)]])
+      + calcHtml('Abweichung = Forecast − Budget; relativ = (Forecast − Budget) / Budget × 100\nZerlegung AI-Erlöse: ln-Methode über Possible AIs × Auslastung × eTKP' + (L === 'Netto 4' ? '\nNetto 4: AI-Effekte anteilig über die Abzugsquote, Pauschalerlöse nach Partner-Ausschüttung' : ''));
   }
   if (S.role === 'gf') { const top = publisherTable(sc.opt).sort((a, b) => a.dBud.abs - b.dBud.abs); if (top.length > 1) body += `<p>Größter Belastungsfaktor: <b>${top[0].p.name}</b> (${fmtEur(top[0].dBud.abs, true)}), stärkster Beitrag: <b>${top[top.length - 1].p.name}</b> (${fmtEur(top[top.length - 1].dBud.abs, true)}).</p>`; }
   if (S.role === 'brand' && !sc.single && S.pubs.size > 1) body += '<p class="muted">Tipp: Wähle oben einen Publisher oder nenne ihn in der Frage (z. B. „Umsatz Gamma“), um nur deine Werte zu sehen.</p>';
@@ -2735,13 +2886,13 @@ function ansSuggestion(q) {
     `<p>Ich habe für <b>${mon}</b> einen Vorschlag gerechnet: Vorjahresmonat, angepasst an die bisherige Entwicklung in diesem Jahr, mit eurer Reichweitenannahme. Ergebnis: <b>${fmtEur(lv(K.sA))}</b>, eure Templates planen <b>${fmtEur(lv(K.tA))}</b>.</p>${list}${gaps.length ? `<p>Fehlende Werte im Template (${gaps.map(x => x.p.name).join(', ')}) hat der Vorschlag gefüllt – bitte trotzdem im Template nachtragen.</p>` : ''}`,
     `<p>KI-Vorschlag ${esc(sc.label)}, offene Monate ${mon}:</p>${kv}${list}${calcHtml(`Auslastung' = Auslastung VJ-Monat + Δ Auslastung Ist ${V.istMonths ? 'Jan–' + MONTHS[V.istMonths - 1] : ''} (Pp)\nTKP' = TKP VJ-Monat × (1 + Δ eTKP Ist ggü. VJ)\nReichweite = Template-Annahme; Pauschal = VJ-Monat × Ist-Wachstum\nErlös = Reichweite × AI-Faktor × Auslastung' / 1.000 × TKP'`)}`,
     `<p>Der KI-Vorschlag für ${mon} liegt bei <b>${fmtEur(lv(K.sA))}</b>, die Templates bei ${fmtEur(lv(K.tA))} (${fmtPct(K.d.rel, 1, true)}). Mit dem Vorschlag läge das Jahr ${fmtPct(dY.rel, 1, true)} zum Budget, mit den Templates ${fmtPct(dT.rel, 1, true)}.</p>${flagged.length ? `<p>Klärungsbedarf bei ${flagged.map(x => x.p.name).join(', ')}.</p>` : ''}`);
-  return { html: html + draftHtml() + filterNote(sc) + srcHtml([`Quelle: IST 2025 (Vorjahresmonate ${mon})`, `Quelle: IST 2026 Jan–${MONTHS[V.istMonths - 1]} (Trend)`, `Quelle: Publisher-Templates ${V.label} (Reichweitenannahmen, Vergleichswerte)`]) };
+  return { html: html + draftHtml() + filterNote(sc) + srcHtml([`Quelle: IST 2025 (Export AdABI / Power BI, Vorjahresmonate ${mon})`, `Quelle: IST 2026 Jan–${MONTHS[V.istMonths - 1]} (Export AdABI / Power BI, Trend)`, `Quelle: Publisher-Templates ${V.label} (Reichweitenannahmen, Vergleichswerte)`]) };
 }
 function ansApproval() {
   const st = approvalState(), q = runQualityChecks(), crit = q.issues.filter(i => i.sev === 'r').length;
   const next = APPROVAL_STEPS.find(s => st[s.id].status !== 'freigegeben');
   const rows = kvHtml(APPROVAL_STEPS.map(s => [s.label, `<span class="${st[s.id].status === 'freigegeben' ? 'pos' : st[s.id].status === 'zurückgewiesen' ? 'neg' : 'muted'}">${st[s.id].status}${st[s.id].at ? ' · ' + st[s.id].at : ''}</span>`]));
-  const html = `<p>Freigabestand ${VER[S.version].label}: <b>${approvalCount()}/${APPROVAL_STEPS.length}</b>.</p>${rows}<p>${next ? `Nächster Schritt: <b>${next.label}</b> – ${next.desc}.${next.id === 'controlling' && crit ? ` Achtung: ${crit} kritische Prüfpunkte, Freigabe nur mit Vorbehalt möglich.` : ''}` : 'Alle Rollen haben freigegeben. Der simulierte SAP-Upload ist möglich.'}</p><p class="muted" style="font-size:11.5px">Die Entscheidung bleibt beim Menschen (Human in the Loop). Freigaben erfolgen im Bereich SAP-Upload, nicht im Chat.</p>`;
+  const html = `<p>Freigabestand ${VER[S.version].label}: <b>${approvalCount()}/${APPROVAL_STEPS.length}</b>.</p>${rows}<p>${next ? `Nächster Schritt: <b>${next.label}</b> – ${next.desc}.${next.id === 'controlling' && crit ? ` Achtung: ${crit} kritische Prüfpunkte, Freigabe nur mit Vorbehalt möglich.` : ''}` : 'Alle Rollen haben freigegeben. Die simulierte Übergabe an die Controllingsysteme ist möglich.'}</p><p class="muted" style="font-size:11.5px">Die Entscheidung bleibt beim Menschen (Human in the Loop). Freigaben erfolgen im Bereich Excel-Import &amp; SAP (Reiter 3), nicht im Chat.</p>`;
   return { html: html + srcHtml([`Quelle: Freigabe-Workflow ${VER[S.version].label}`, `Quelle: Datenqualitätsprüfung ${VER[S.version].label}`]) };
 }
 function ansExplain(q) {
@@ -2850,7 +3001,7 @@ function ansGapAnalysis(q) {
   const causes = [];
   if (A.hasDrivers) {
     const eff = [['reach', A.d.reach], ['util', A.d.util], ['tkp', A.d.tkp], ['flat', A.d.flat]].filter(e => Math.abs(e[1]) > 1).sort((a, c) => a[1] - c[1]);
-    causes.push(`${tagEv} Zerlegung der Netto-2-Abweichung: ${eff.map(e => `${DRV_LABEL[e[0]]} ${hl(fmtEur(e[1], true), cls(e[1]))}`).join(' · ')}`);
+    causes.push(`${tagEv} Zerlegung der Abweichung Erlöse ${levelLabel()} über die Erlöstreiber: ${eff.map(e => `${DRV_LABEL[e[0]]} ${hl(fmtEur(e[1], true), cls(e[1]))}`).join(' · ')}`);
     A.neg.slice(0, 3).forEach(x => causes.push(`${tagEv} ${x.p.name}: ${driverText({ ...A.sc.opt, pubs: new Set([x.p.id]) }).join(', ') || 'Treiber im Plan'} – größter Effekt ${DRV_LABEL[x.main[0]]} ${fmtEur(x.main[1], true)}`));
   } else causes.push(`${tagEv} Abweichung je Publisher siehe oben. Die Datenbasis enthält keine Reichweiten-, Auslastungs- oder TKP-Werte, daher ist keine Treiberzerlegung möglich.`);
   if (A.missingRows.length) causes.push(`${tagPe} ${A.missingRows.length} Datensatz/Datensätze ohne Umsatzwert (Budgetwert ${fmtEur(A.missBud)}) – ein Teil der Lücke ist ein Datenproblem, kein Geschäftsrückgang.`);
@@ -2943,7 +3094,7 @@ function ansImprove(q) {
   if (!A.hasDrivers) return { html: '<p>Die aktuelle Datenbasis enthält keine Reichweiten-, Auslastungs- oder TKP-Werte. Ich kann deshalb nur pauschale Umsatzänderungen simulieren, z. B. „Szenario: TKP +5 %“.</p>' };
   const eff = [['util', A.d.util], ['tkp', A.d.tkp], ['reach', A.d.reach]].sort((a, b) => a[1] - b[1]), main = eff[0];
   const worst = A.neg[0];
-  const html = `<p>Der größte negative Einfluss auf den aktuellen ${fcLabel()} entsteht durch ${hl(DRV_LABEL[main[0]])} (${hl(fmtEur(main[1], true), cls(main[1]))} Netto 2)${worst ? `, am stärksten bei ${worst.p.name}` : ''}.</p><p><b>Was möchtest du simulieren?</b></p>`;
+  const html = `<p>Der größte negative Einfluss auf den aktuellen ${fcLabel()} entsteht durch ${hl(DRV_LABEL[main[0]])} (${hl(fmtEur(main[1], true), cls(main[1]))} Erlöse ${levelLabel()})${worst ? `, am stärksten bei ${worst.p.name}` : ''}.</p><p><b>Was möchtest du simulieren?</b></p>`;
   const lever = (key) => () => ansImproveStep2(key, worst);
   CHAT.pending = [{ re: /auslast/, run: lever('util') }, { re: /tkp|preis/, run: lever('tkp') }, { re: /reichweit/, run: lever('reach') }];
   return { html: html + filterNote(A.sc), actions: [{ label: 'Auslastungssteigerung', run: lever('util') }, { label: 'TKP-Verbesserung', run: lever('tkp') }, { label: 'Reichweitensteigerung', run: lever('reach') }] };
@@ -3122,7 +3273,7 @@ function openScenarioFromChat() {
 function suggestions() {
   const single = S.pubs.size === 1 ? PUB[[...S.pubs][0]] : null;
   const base = {
-    brand: [single ? `Wie entwickelt sich der Umsatz von ${single.name}?` : 'Wie entwickeln sich die Umsätze?', 'Warum liegen wir unter unserem Budget?', 'Wie können wir unsere Umsätze verbessern?', 'Wie hoch ist die Auslastung?', 'Welcher TKP wurde im Forecast angenommen?', 'Szenario: Auslastung -5 %', 'Welche Monate entwickeln sich besonders positiv?', 'Wie sieht die Reichweitenentwicklung aus?', 'Was bedeutet TKP?', 'Welche Templates fehlen?', 'Erstelle einen Forecast-Vorschlag für die offenen Monate'],
+    brand: [single ? `Wie entwickeln sich die Erlöse von ${single.name}?` : 'Wie entwickeln sich die Erlöse?', 'Warum liegen wir unter unserem Budget?', 'Wie können wir unsere Umsätze verbessern?', 'Wie hoch ist die Auslastung?', 'Welcher TKP wurde im Forecast angenommen?', 'Szenario: Auslastung -5 %', 'Welche Monate entwickeln sich besonders positiv?', 'Wie sieht die Reichweitenentwicklung aus?', 'Was bedeutet TKP?', 'Welche Templates fehlen?', 'Erstelle einen Forecast-Vorschlag für die offenen Monate'],
     controlling: ['Warum liegen wir unter unserem Budget?', 'Wie können wir unsere Umsätze verbessern?', 'Erstelle einen Kommentar', 'Wie groß ist die Abweichung zum Budget?', 'Erkläre Netto 2 und Netto 4', 'Zeige die größten Abweichungen', 'Welche Templates fehlen?', 'Wo gibt es Datenqualitätsprobleme?', 'Welche Werte weichen um mehr als 10 % vom Vorjahr ab?', 'Szenario: TKP -5 %', 'Szenario: Auslastung -5 Prozentpunkte', 'Welche Szenarien gefährden die Budgeterreichung?', 'Erstelle einen Forecast-Vorschlag für die offenen Monate', 'Wie ist der Freigabestand?'],
     gf: ['Wie stehen wir insgesamt zum Budget?', 'Warum liegen wir unter unserem Budget?', 'Erstelle eine Management Summary', 'Wie können wir unsere Umsätze verbessern?', 'Wo liegen die größten Risiken?', 'Welche Publisher entwickeln sich besonders gut?', 'Wo besteht Handlungsbedarf?', 'Wie wirkt sich eine um 5 % geringere Auslastung aus?', 'Erstelle einen Kommentar für die Geschäftsführung', 'Wie ist der Freigabestand?']
   }[S.role];
@@ -3135,7 +3286,7 @@ function renderSuggestions() {
 function updateChatCtx() { $('#chatCtx').textContent = 'Datenbasis: ' + contextLabel(); }
 function welcome() {
   $('#chatLog').innerHTML = ''; CHAT.lastScenario = null;
-  addMsg('bot', `<div class="role-tag">Controlling AI Assistant</div><p>Hallo! Ich beantworte Fragen zum Umsatz-Forecast. Grundlage sind <b>die Daten und Filter des Dashboards</b>. Zu jeder Zahl nenne ich die Quelle.</p><p>Rolle: <b>${ROLE[S.role]}</b>. Antworttiefe und Fachsprache passe ich daran an.</p><p>Ich kann Abweichungen analysieren, Ursachen und Maßnahmen ableiten, Szenarien rechnen und Kommentare schreiben. Längere Antworten gliedere ich in <b>Ergebnis · Ursachen · Handlungsempfehlung · Finanzielle Auswirkungen</b>.</p><p class="muted" style="font-size:11px">Simulierte KI: regelbasierte Analyse im Browser, keine externe KI-API. Antworten vor Verwendung prüfen.</p>`);
+  addMsg('bot', `<div class="role-tag">Controlling AI Assistant</div><p>Hallo! Ich beantworte Fragen zum Umsatz-Forecast. Grundlage sind <b>die Daten und Filter des Dashboards</b>. Zu jeder Zahl nenne ich die Quelle.</p><p>Standardmäßig antworte ich auf Basis der <b>Erlöse Netto 4</b> (GuV-wirksam, so gehen sie an SAP) und erkläre Abweichungen über die <b>Erlöstreiber</b> Reichweite, Auslastung und TKP. Netto 2 lässt sich oben umschalten.</p><p>Rolle: <b>${ROLE[S.role]}</b>. Antworttiefe und Fachsprache passe ich daran an.</p><p>Ich kann Abweichungen analysieren, Ursachen und Maßnahmen ableiten, Szenarien rechnen und Kommentare schreiben. Längere Antworten gliedere ich in <b>Ergebnis · Ursachen · Handlungsempfehlung · Finanzielle Auswirkungen</b>.</p><p class="muted" style="font-size:11px">Simulierte KI: regelbasierte Analyse im Browser, keine externe KI-API. Antworten vor Verwendung prüfen.</p>`);
   renderSuggestions();
 }
 function initChat() {

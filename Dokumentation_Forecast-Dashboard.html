@@ -68,9 +68,25 @@ ul{padding-left:20px;margin:0 0 10px}
     <h1>KI-gestütztes Umsatz-Forecast-Dashboard</h1>
     <p class="muted">Begleitdokument zum klickbaren Prototyp <code>forecast_dashboard.html</code>. Alle Daten sind fiktiv und anonymisiert. Die Publisher heißen Alpha bis Epsilon, die Gesellschaften A bis C.</p>
     <nav class="toc" aria-label="Kapitel">
-      <a href="#analyse">Analyse</a><a href="#optimierung">Optimierung</a><a href="#aufbau">Aufbau</a><a href="#design">Erscheinungsbild</a><a href="#import">Excel-Import &amp; GuV</a><a href="#chat2">Controlling-Chat</a><a href="#vorschlag">KI-Vorschlag &amp; Freigabe</a><a href="#logik">Berechnungslogik</a><a href="#annahmen">Annahmen</a><a href="#chat">KI-Chat</a><a href="#grenzen">Einschränkungen</a><a href="#code">Code-Struktur</a>
+      <a href="#neu">Neu: Controlling-Vorgaben</a><a href="#analyse">Analyse</a><a href="#optimierung">Optimierung</a><a href="#aufbau">Aufbau</a><a href="#design">Erscheinungsbild</a><a href="#import">Excel-Import &amp; GuV</a><a href="#chat2">Controlling-Chat</a><a href="#vorschlag">KI-Vorschlag &amp; Freigabe</a><a href="#logik">Berechnungslogik</a><a href="#annahmen">Annahmen</a><a href="#chat">KI-Chat</a><a href="#grenzen">Einschränkungen</a><a href="#code">Code-Struktur</a>
     </nav>
   </header>
+
+  <section id="neu">
+    <h2>Neue Vorgaben aus dem Controlling</h2>
+    <p>Die zentrale Steuerungsgröße sind die <b>Erlöse Netto 4</b>, weil genau diese Werte in SAP eingespielt werden. Das Cockpit ist darauf ausgerichtet; Design, Struktur und alle übrigen Funktionen bleiben erhalten.</p>
+    <div class="tbl"><table>
+      <tr><th>Thema</th><th>Umsetzung</th></tr>
+      <tr><td>Zentrale KPI Erlöse Netto 4</td><td>Wertebene steht standardmäßig auf Netto 4, auch nach „Filter zurücksetzen“; Netto 2 bleibt umschaltbar. Erste, größte Kachel der Übersicht: „Erlöse Netto 4 (GuV-wirksam)“ mit Abweichung zu Budget und Vorjahr.</td></tr>
+      <tr><td>Erlöstreiber</td><td>Video Views, Page Impressions, Possible/Sold AIs, Auslastung und eTKP sind als „Erlöstreiber“ gekennzeichnet und stehen in einer eigenen, nachgeordneten Kachelreihe. Der Chat antwortet standardmäßig auf Erlöse N4 und erklärt sie über die Treiber; die Treiberzerlegung ist auf Netto 4 umgerechnet und summiert sich exakt zur Abweichung.</td></tr>
+      <tr><td>Upload-Datei (aktuelles SAP)</td><td>Excel-Datei (.xlsx) für den Bereich „Controllingsysteme“, im Browser mit SheetJS erzeugt. Spalten: Kostenrechnungskreis | Auftrag/Kostenstelle | Partnergesellschaft | Kostenart | Jan | Feb | Mär | Apr | Mai | Jun | Jul | Aug | Sep | Okt | Nov | Dez. Eine Zeile je Kontierungskombination, Monatswerte = Erlöse N4 in EUR. Blattname „Upload“, Hinweisblatt „Hinweis“.</td></tr>
+      <tr><td>Kontierung</td><td>Fiktive Kontierungstabelle im zentralen Datenobjekt je Publisher × Werbeform (Kostenrechnungskreis KR10–KR30, Auftrag AU-…, Partnergesellschaft PG-…, Kostenart 8801xx). Pflichtfelder: alle vier Kontierungsfelder. Prüffall: Gamma Out-Stream ohne Partnergesellschaft.</td></tr>
+      <tr><td>Neues SAP</td><td>Umschalter „Aktuelles SAP (Excel)“ / „Neues SAP (CSV)“. Das neue SAP nutzt GL-Account und WBS-Element statt Kostenart und Auftrag/Kostenstelle; die fiktive Mapping-Tabelle wird auf der Seite angezeigt. Hinweis: „Mit der SAP-Umstellung ändern sich Dateiformat und Kontierung. Der Agent erzeugt beide Formate aus denselben Forecast-Daten.“</td></tr>
+      <tr><td>Übergabe</td><td>Letzter Schritt heißt „Übergabe an Controllingsysteme (simuliert)“. Stepper, Vorschau, Validierung und Log sind an das neue Format angepasst. Ist der Download blockiert, erscheint die Datei zum Kopieren (Excel-Variante tabulatorgetrennt).</td></tr>
+      <tr><td>Ist-Erlöse</td><td>Quelle überall „Export AdABI / Power BI“. Prozess: Ist-Erlöse aus AdABI / Power BI → Templates (Brandmanager) → Konsolidierung → Netto 2 → Netto 4 → Upload-Datei → Controllingsysteme / SAP → GuV-Umsatzerlöse.</td></tr>
+      <tr><td>Offene Annahme</td><td><span class="tag">Annahme</span> Dass Brand die Template-Werte aus AdABI/Power BI übernimmt, ist noch mit Brand zu bestätigen.</td></tr>
+    </table></div>
+  </section>
 
   <section id="analyse">
     <h2>Analyse der Projektunterlagen</h2>
@@ -108,7 +124,7 @@ ul{padding-left:20px;margin:0 0 10px}
       <tr><td>1. Daten zusammenführen</td><td>Templates aller Publisher und Werbeformen in einer Datenbasis, Template-Matrix und Konsolidierung</td></tr>
       <tr><td>2. Daten prüfen</td><td>Bereich Datenqualität mit Ampellogik und Detailansicht je Auffälligkeit</td></tr>
       <tr><td>3. Forecast vorschlagen</td><td>KI-Forecast-Vorschlag für offene Monate aus Vorjahresmonat, Ist-Trend und Reichweitenannahme, im Vergleich zu den Template-Werten</td></tr>
-      <tr><td>4. In die GuV überleiten</td><td>Waterfall Netto 2 → Netto 4, Überleitungstabelle mit Rechenkontrolle, SAP-Upload-Datei</td></tr>
+      <tr><td>4. In die GuV überleiten</td><td>Waterfall Netto 2 → Netto 4, Überleitungstabelle mit Rechenkontrolle, Upload-Datei für die Controllingsysteme (Excel bzw. CSV)</td></tr>
       <tr><td>5. Abweichungen und Szenarien zeigen</td><td>Forecast vs. Budget und Vorjahr, Szenario-Regler, Chat mit „Was passiert, wenn …?“ und Management-Kommentar</td></tr>
       <tr><td>6. Prüfen und freigeben</td><td>Freigabe-Workflow Brand → Controlling → Geschäftsführung. Der Upload ist erst nach allen drei Freigaben möglich</td></tr>
     </table></div>
@@ -119,14 +135,14 @@ ul{padding-left:20px;margin:0 0 10px}
     <p>Zweispaltiges Layout: Navigation links, Controlling-Dashboard rechts daneben. Der KI-Chat öffnet sich als schwebendes Fenster über den Button unten rechts (auf dem Handy im Vollbild). Darüber liegt eine Kopfzeile mit Ad-Alliance-Logo, Titel, Forecast-Zeitraum, Version, Filtern und Status. Darunter steht der Pflichthinweis zum KI-Prototyp.</p>
     <div class="tbl"><table>
       <tr><th>Bereich</th><th>Inhalte</th></tr>
-      <tr><td><b>Übersicht</b></td><td>Management-Sicht: 6 Kennzahlen (Forecast, Budget, Abweichung € und %, Netto 4, Template-Vollständigkeit), Forecast vs. Budget je Monat, wesentliche Risiken &amp; Auffälligkeiten, Jahresverlauf, größte Abweichungen, Umsatz nach Publisher und Gesellschaft. Ampelübersicht je Publisher aufklappbar</td></tr>
+      <tr><td><b>Übersicht</b></td><td>Management-Sicht: zentrale Kachel „Erlöse Netto 4 (GuV-wirksam)“ mit Abweichung zu Budget und Vorjahr, dazu Budget, Abweichung € und %, Template-Vollständigkeit; darunter die Kachelreihe „Erlöstreiber“ (Video Views, Page Impressions, Possible/Sold AIs, Auslastung, eTKP), Forecast vs. Budget je Monat, wesentliche Risiken &amp; Auffälligkeiten, Jahresverlauf, größte Abweichungen, Umsatz nach Publisher und Gesellschaft. Ampelübersicht je Publisher aufklappbar</td></tr>
       <tr><td><b>Forecast</b></td><td>Monatsverlauf Forecast/Budget/Vorjahr, Waterfall Netto 2 → Netto 4, Reichweiten, TKP-Entwicklung, InStream-Auslastung, KI-Forecast-Vorschlag für offene Monate, Publisher × Werbeform, Gesellschaften, Monatsübersicht, interaktive Detailtabelle (sortierbar, durchsuchbar, Klick filtert)</td></tr>
       <tr><td><b>Szenarien</b></td><td>Regler für Auslastung (relativ oder Prozentpunkte), TKP und Reichweite. Schnellaktionen ±5 %, Wirkungsbereich (alle oder nur offene Monate), Ergebnis-Kennzahlen, monatliche Auswirkungen, Vergleich Basis/Alternativ, betroffene Publisher</td></tr>
       <tr><td><b>Datenqualität</b></td><td>Template-Eingang (Donut und Matrix), Vollständigkeit, fehlende und unplausible Werte, Vorjahresabweichung über 10 %, Zuordnungsfehler, auffällige TKP und Auslastungen. Publisher-Tabelle mit Ampel, jede Auffälligkeit ist anklickbar</td></tr>
-      <tr><td><b>Excel-Import &amp; SAP</b></td><td>Drei Reiter: 1) Excel-Import mit Drag &amp; Drop, Blatt- und Spaltenerkennung, Mapping und Validierung, 2) GuV-Überleitung mit Prozessfluss in acht Schritten und GuV-Staffel je Gesellschaft, Monat und Publisher, 3) SAP-Upload mit Validierung, Vorschau, CSV, Freigabe-Workflow und simuliertem Upload</td></tr>
+      <tr><td><b>Excel-Import &amp; SAP</b></td><td>Drei Reiter: 1) Excel-Import mit Drag &amp; Drop, Blatt- und Spaltenerkennung, Mapping und Validierung, 2) GuV-Überleitung mit Prozessfluss in sieben Schritten und GuV-Staffel je Gesellschaft, Monat und Publisher, 3) Upload-Datei &amp; Freigabe: Umschalter aktuelles/neues SAP, Kontierungs-Validierung, Vorschau der Upload-Datei mit Abstimmung, Excel- bzw. CSV-Datei, Freigabe-Workflow und simulierte Übergabe an die Controllingsysteme</td></tr>
       <tr><td><b>Methodik &amp; Annahmen</b></td><td>Kennzahlenübersicht aus der Analyse, Formeln, Annahmen, enthaltene Datenqualitätsfälle, Grenzen des Prototyps</td></tr>
     </table></div>
-    <p><b>Globale Filter:</b> Version (Budget, FC I–IV), Monat (Mehrfachauswahl, Quartale), Publisher, Gesellschaft (auch „Nicht zugeordnet“) und Wertebene Netto 2 oder Netto 4. Dazu kommt „Filter zurücksetzen“. In der Navigation lassen sich zusätzlich einzelne Templates (Publisher × Werbeform) auswählen; auf dem Handy öffnet sich die Auswahl als Panel von unten. Alle Kacheln, Diagramme, Tabellen und Chat-Antworten reagieren darauf.</p>
+    <p><b>Globale Filter:</b> Version (Budget, FC I–IV), Monat (Mehrfachauswahl, Quartale), Publisher, Gesellschaft (auch „Nicht zugeordnet“) und Wertebene Netto 4 (Standard) oder Netto 2. Dazu kommt „Filter zurücksetzen“. In der Navigation lassen sich zusätzlich einzelne Templates (Publisher × Werbeform) auswählen; auf dem Handy öffnet sich die Auswahl als Panel von unten. Alle Kacheln, Diagramme, Tabellen und Chat-Antworten reagieren darauf.</p>
   </section>
 
   <section id="design">
@@ -150,18 +166,18 @@ ul{padding-left:20px;margin:0 0 10px}
       <tr><th>Schritt</th><th>Funktion</th></tr>
       <tr><td>Hochladen</td><td>Drag &amp; Drop oder Dateiauswahl (.xlsx, .xls, .csv), Dateiname und Status, neue Datei, Import zurücksetzen. Eine Beispieldatei mit Demo-Daten und eingebauten Fehlern lässt sich direkt laden.</td></tr>
       <tr><td>Analysieren</td><td>Alle Tabellenblätter werden erkannt, das passendste automatisch gewählt. Die Kopfzeile wird gesucht, Lang- und Querformat (Monate als Spalten) werden unterschieden.</td></tr>
-      <tr><td>Zuordnen</td><td>Spalten werden über Synonyme erkannt (Publisher, Gesellschaft, Monat, Jahr, Werbeform, Netto 2, Budget, Vorjahr, Skonto, Agenturkosten, Provisionen, weitere Abzüge, Netto 4, Kontierung). Jede Zuordnung ist als „sicher“, „bitte prüfen“ oder „manuell“ markiert und per Auswahlfeld änderbar.</td></tr>
+      <tr><td>Zuordnen</td><td>Spalten werden über Synonyme erkannt (Publisher, Gesellschaft, Monat, Jahr, Werbeform, Netto 2, Budget, Vorjahr, Skonto, Agenturkosten, Provisionen, weitere Abzüge, Netto 4, Kontierung: Kostenrechnungskreis, Auftrag/Kostenstelle, Partnergesellschaft, Kostenart). Jede Zuordnung ist als „sicher“, „bitte prüfen“ oder „manuell“ markiert und per Auswahlfeld änderbar.</td></tr>
       <tr><td>Prüfen</td><td>Fehlende Werte, Duplikate, falsche Zahlenformate, unbekannte Publisher, fehlende Gesellschaft, ungültige Zeiträume, unplausible Umsätze (negativ, Ausreißer) und fehlerhafte Netto-2-/Netto-4-Werte – mit Ampel je Prüfung und Liste der Datensätze. Fehlerhafte Datensätze werden nie übernommen, Warnungen nur nach Bestätigung.</td></tr>
-      <tr><td>Übernehmen</td><td>Konsolidierung nach Publisher und Gesellschaft, Netto 2, Abzüge, Netto 4, GuV-Umsatzerlöse und SAP-Datensätze werden automatisch erzeugt.</td></tr>
+      <tr><td>Übernehmen</td><td>Konsolidierung nach Publisher und Gesellschaft, Netto 2, Abzüge, Netto 4, GuV-Umsatzerlöse und die Datensätze der Upload-Datei werden automatisch erzeugt.</td></tr>
     </table></div>
     <h3>Herkunft der Werte</h3>
     <ul>
       <li>Abzüge aus der Datei werden übernommen. Fehlen sie, berechnet das Dashboard sie mit den Annahmesätzen und kennzeichnet sie als „berechnet“. Enthält die Datei nur Netto 4, gilt Netto 2 − Netto 4 als „Abzüge laut Datei“.</li>
       <li>Budget und Vorjahr enthalten meist nur Netto 2. Ihr Netto 4 wird mit den Abzugsquoten der jeweiligen Forecast-Zeile berechnet, damit der Vergleich stimmig bleibt.</li>
-      <li>SAP-Kontierung (Buchungskreis, Erlöskonto, Profitcenter) erscheint nur, wenn sie in der Datei steht. Sonst steht „nicht hinterlegt“ – es werden keine SAP-Konten erfunden.</li>
+      <li>Kontierung: Bekannte Publisher × Werbeformen erhalten die fiktive Kontierung aus dem Datenobjekt. Andere Kombinationen werden nur kontiert, wenn die Datei die Felder enthält; sonst gilt der Datensatz als „Kontierung unvollständig“ und wird nicht übergeben.</li>
     </ul>
     <h3>GuV-Ansicht</h3>
-    <p>Prozessfluss in acht Schritten (Import, Prüfung, Konsolidierung, Netto 2, Abzüge, Netto 4, GuV, SAP-Datei), Kennzahlen und eine GuV-Staffel je Gesellschaft mit Spalte „Herkunft“. Dazu kommen Umsatzerlöse je Monat und je Publisher sowie die Abweichung zu Budget und Vorjahr.</p>
+    <p>Prozessfluss in sieben Schritten (Ist-Erlöse aus AdABI / Power BI, Templates, Konsolidierung, Netto 2 → Netto 4, Upload-Datei, Controllingsysteme / SAP, GuV-Umsatzerlöse), Kennzahlen und eine GuV-Staffel je Gesellschaft mit Spalte „Herkunft“. Dazu kommen Umsatzerlöse je Monat und je Publisher sowie die Abweichung zu Budget und Vorjahr.</p>
   </section>
 
   <section id="chat2">
@@ -189,12 +205,12 @@ Reichweite   = Annahme aus dem Template
 Pauschal     = Vorjahresmonat × Ist-Wachstum
 Erlös        = Reichweite × AI-Faktor × Auslastung' / 1.000 × TKP'</pre>
     <p>Weicht ein Publisher um mehr als 5 % ab, markiert der Prototyp das zur Plausibilisierung. Leere Felder im Template füllt der Vorschlag sichtbar auf. Im FC IV fallen so Beta (Auslastung über 100 % im November) und Gamma (fehlender TKP im Dezember) auf. Der Vorschlag ist immer ein Entwurf und ersetzt die Planung nicht.</p>
-    <h3>Prüfen und freigeben (Bereich SAP-Upload)</h3>
+    <h3>Prüfen und freigeben (Bereich Upload-Datei &amp; Freigabe)</h3>
     <ul>
       <li>Reihenfolge: Brand bestätigt die Planannahmen, Controlling prüft Datenqualität und Überleitung, die Geschäftsführung gibt Forecast und Upload frei.</li>
       <li>Jede Stufe kann mit Kommentar freigeben oder zurückweisen. Eine Zurückweisung setzt die nachfolgenden Stufen zurück.</li>
       <li>Bei kritischen Prüfpunkten kann das Controlling nur „mit Vorbehalt“ freigeben.</li>
-      <li>Der simulierte SAP-Upload ist erst nach allen drei Freigaben möglich. Freigaben gelten je Forecast-Version.</li>
+      <li>Die simulierte Übergabe an die Controllingsysteme ist erst nach allen drei Freigaben möglich. Freigaben gelten je Forecast-Version.</li>
     </ul>
   </section>
 
@@ -207,14 +223,15 @@ Erlös Netto 2       = Sold AIs / 1.000 × TKP               (In-Stream, In-Page
 Erlös Netto 2       = Pauschalerlös                        (Partner &amp; Affiliate)
 eTKP                = Σ AI-Erlöse / Σ Sold AIs × 1.000
 Netto 4             = Netto 2 − Skonto − Agenturkosten − Provisionen − Partner-Ausschüttung
-Abweichung absolut  = Forecast − Budget
-Abweichung relativ  = (Forecast − Budget) / Budget × 100</pre>
+Abweichung absolut  = Forecast − Budget            (Standard: Erlöse Netto 4)
+Abweichung relativ  = (Forecast − Budget) / Budget × 100
+Upload-Zeile        = Σ Erlöse N4 je Kontierung und Monat (Monate als Spalten)</pre>
     <ul>
       <li>Abhängige Werte werden nie gespeichert, sondern immer aus den Planungstreibern berechnet. So entstehen keine widersprüchlichen Zahlen.</li>
       <li>Auslastung und eTKP werden gewichtet aus Summen berechnet. Es werden keine Prozentwerte gemittelt.</li>
       <li>Page Impressions werden einmal gezählt, obwohl In-Page und Out-Stream dieselbe Basis nutzen.</li>
-      <li>Ist-Monate stammen aus dem Reporting (FC I: Jan–Feb, FC II: Jan–Mai, FC III: Jan–Aug, FC IV: Jan–Okt). Offene Monate stammen aus den Templates.</li>
-      <li>Der Chat zerlegt die Abweichung der AI-Erlöse nach der logarithmischen Methode in Reichweiten-, Auslastungs- und TKP-Effekt. Dazu kommt der Effekt der Pauschalerlöse.</li>
+      <li>Ist-Monate stammen aus dem Export AdABI / Power BI (FC I: Jan–Feb, FC II: Jan–Mai, FC III: Jan–Aug, FC IV: Jan–Okt). Offene Monate stammen aus den Templates.</li>
+      <li>Der Chat zerlegt die Abweichung der AI-Erlöse nach der logarithmischen Methode in Reichweiten-, Auslastungs- und TKP-Effekt. Dazu kommt der Effekt der Pauschalerlöse. Auf Netto 4 werden die AI-Effekte anteilig über die Abzugsquote umgerechnet, die Teile summieren sich exakt zur N4-Abweichung.</li>
     </ul>
     <h3>Kontrollrechnungen (im Browser geprüft)</h3>
     <div class="tbl"><table>
@@ -223,7 +240,12 @@ Abweichung relativ  = (Forecast − Budget) / Budget × 100</pre>
       <tr><td>Netto 2 − Σ Abzüge = Netto 4 je Datensatz</td><td class="n">Abweichung 0</td></tr>
       <tr><td>Σ Monate = Jahr, Σ Publisher = Gesamt (alle 6 Perioden)</td><td class="n">&lt; 0,0000001 €</td></tr>
       <tr><td>Szenario TKP −5 % → AI-Erlöse × 0,95</td><td class="n">0,9500</td></tr>
-      <tr><td>Summe der SAP-Datensätze (N4) = Netto 4 der Konsolidierung</td><td class="n">Abweichung 0</td></tr>
+      <tr><td>Netto 2 − Σ Abzüge = Netto 4 (Gesamt und je Publisher, FC IV)</td><td class="n">Abweichung 0</td></tr>
+      <tr><td>Upload-Datei aktuelles SAP: Σ Monatsspalten (19 Zeilen) + ausgeschlossene Fehler-Datensätze = Erlöse N4 im Dashboard</td><td class="n">66.754.675,66 + 2.812.157,92 = 69.566.833,58 €</td></tr>
+      <tr><td>Upload-Datei inkl. Fehler-Datensätze (20 Zeilen) = Erlöse N4 im Dashboard</td><td class="n">Abweichung 0</td></tr>
+      <tr><td>Upload-Datei neues SAP (CSV) = Upload-Datei aktuelles SAP</td><td class="n">Abweichung 0</td></tr>
+      <tr><td>Excel-Datei erzeugt und wieder eingelesen: Kopfzeile, Σ Monatswerte</td><td class="n">16 Spalten, 66.754.675,66 €</td></tr>
+      <tr><td>Treiberzerlegung Netto 4: Σ Effekte = Abweichung Erlöse N4</td><td class="n">Abweichung 0</td></tr>
       <tr><td>Import Beispieldatei: Σ übernommene Datensätze Netto 2 / Netto 4 = Dashboard-Werte</td><td class="n">Abweichung 0</td></tr>
       <tr><td>Import Querformat-Blatt: Forecast, Budget, Vorjahr = Demo-Daten</td><td class="n">77,69 / 80,53 / 76,82 Mio. €</td></tr>
       <tr><td>Forecast-Variante aus Maßnahmen: Δ Netto 2 / Δ Netto 4 = Summe der Maßnahmeneffekte</td><td class="n">Abweichung 0</td></tr>
@@ -244,18 +266,20 @@ Abweichung relativ  = (Forecast − Budget) / Budget × 100</pre>
       <tr><td>Übernahme der Ist-Abweichung in Forecast-Monate</td><td class="n">80 %</td></tr>
       <tr><td>Ampel Budget</td><td>grün ≥ −2 %, gelb bis −5 %, rot darunter</td></tr>
       <tr><td>Prüfgrenzen Datenqualität</td><td>Vorjahr ±10 % (Vorgabe), TKP ±20 % ggü. Vorjahresmonat, Auslastung &lt; 30 % oder &gt; 90 %</td></tr>
-      <tr><td>SAP-Kontierung</td><td>nicht hinterlegt – Buchungskreis, Erlöskonto und Profitcenter werden nicht erfunden, sondern nur aus einer Importdatei übernommen</td></tr>
+      <tr><td>Kontierung (aktuelles SAP)</td><td>fiktive Tabelle je Publisher × Werbeform: Kostenrechnungskreis KR10–KR30, Auftrag/Kostenstelle AU-…, Partnergesellschaft PG-…, Kostenart 8801xx</td></tr>
+      <tr><td>Mapping neues SAP</td><td>fiktiv: Kostenart → GL-Account 48001xx, Auftrag/Kostenstelle → WBS-Element P-26-…</td></tr>
+      <tr><td>Template-Werte aus AdABI / Power BI</td><td>Dass Brand die Template-Werte aus AdABI/Power BI übernimmt, ist noch mit Brand zu bestätigen.</td></tr>
     </table></div>
     <h3>Eingebaute Datenqualitätsfälle (FC IV)</h3>
-    <p>Zur Demonstration enthält FC IV drei ausstehende Templates (17 von 20), zwei Templates in Prüfung, einen fehlenden TKP (Gamma In-Page, Dezember), eine Auslastung über 100 % (Beta In-Stream, November), einen TKP-Sprung (Epsilon In-Stream, November und Dezember) und eine fehlende Gesellschaftszuordnung (Gamma Out-Stream).</p>
-    <h3>Kernaussage der fiktiven Daten (FC IV, Netto 2)</h3>
+    <p>Zur Demonstration enthält FC IV drei ausstehende Templates (17 von 20), zwei Templates in Prüfung, einen fehlenden TKP (Gamma In-Page, Dezember), eine Auslastung über 100 % (Beta In-Stream, November), einen TKP-Sprung (Epsilon In-Stream, November und Dezember) und eine fehlende Gesellschaftszuordnung sowie eine fehlende Partnergesellschaft in der Kontierung (Gamma Out-Stream).</p>
+    <h3>Kernaussage der fiktiven Daten (FC IV, Erlöse Netto 4)</h3>
     <div class="key">
-      <div><b>77,69 Mio. €</b><span>Forecast</span></div>
-      <div><b>80,53 Mio. €</b><span>Budget</span></div>
-      <div><b>−3,5 %</b><span>Abweichung zum Budget (−2,84 Mio. €)</span></div>
-      <div><b>69,57 Mio. €</b><span>Netto 4</span></div>
+      <div><b>69,57 Mio. €</b><span>Erlöse Netto 4 (Forecast)</span></div>
+      <div><b>72,25 Mio. €</b><span>Budget Netto 4</span></div>
+      <div><b>−3,7 %</b><span>Abweichung zum Budget (−2,68 Mio. €)</span></div>
+      <div><b>77,69 Mio. €</b><span>Netto 2 (vor Abzügen)</span></div>
     </div>
-    <p style="margin-top:12px">Der Forecast liegt 1,1 % über dem Vorjahr. Gamma (TKP-Druck) und Delta (Auslastung und Reichweite) belasten das Ergebnis. Alpha und Epsilon liegen über Plan.</p>
+    <p style="margin-top:12px">Die Erlöse Netto 4 liegen 1,1 % über dem Vorjahr. Erlöstreiber der Budgetlücke: Reichweite −1,43 Mio. €, Auslastung −0,70 Mio. €, TKP −0,56 Mio. €. Gamma (TKP-Druck) und Delta (Auslastung und Reichweite) belasten das Ergebnis. Alpha und Epsilon liegen über Plan.</p>
   </section>
 
   <section id="chat">
@@ -275,8 +299,8 @@ Abweichung relativ  = (Forecast − Budget) / Budget × 100</pre>
     <ul>
       <li>Klickbarer Prototyp in einer einzigen HTML-Datei (HTML5, CSS3, Vanilla JavaScript). Diagramme sind eigene SVG-Komponenten, ohne Chart-Bibliothek.</li>
       <li>Keine Persistenz: Beim Neuladen werden Filter, Szenarien und Chat zurückgesetzt.</li>
-      <li>Excel-Import im Browser (SheetJS über cdnjs): .xlsx/.xls brauchen eine Internetverbindung zum Laden der Bibliothek, CSV funktioniert offline. Importdaten bleiben nur bis zum Neuladen erhalten.</li>
-      <li>Keine echte SAP-Anbindung. Validierung und Upload sind simuliert. In der Online-Ansicht blockiert der Browser Downloads – die CSV wird dann zum Kopieren angezeigt.</li>
+      <li>Excel-Import und Excel-Upload-Datei im Browser (SheetJS über cdnjs): .xlsx/.xls brauchen eine Internetverbindung zum Laden der Bibliothek, CSV funktioniert offline. Importdaten bleiben nur bis zum Neuladen erhalten.</li>
+      <li>Keine echte Anbindung an Controllingsysteme oder SAP. Validierung und Übergabe sind simuliert, alle Kontierungen fiktiv. In der Online-Ansicht blockiert der Browser Downloads – die Upload-Datei wird dann zum Kopieren angezeigt.</li>
       <li>Der Chat ist eine simulierte KI: regelbasierte Analyse auf den Dashboard-Daten, keine externe KI-API. Er versteht Schlüsselwörter und feste Muster, keine freie Sprache.</li>
     </ul>
   </section>
@@ -288,7 +312,9 @@ Abweichung relativ  = (Forecast − Budget) / Budget × 100</pre>
       <tr><td><code>DATA</code></td><td>Zentrales Datenobjekt mit fiktiven Treibern, Versionen, Abzügen, Templates und Prüfgrenzen</td></tr>
       <tr><td><code>buildDataset()</code>, <code>calcRow()</code></td><td>Datenaufbau und zentrale Berechnung</td></tr>
       <tr><td><code>rowsFor()</code>, <code>agg()</code>, <code>kpis()</code></td><td>Filter und Aggregation</td></tr>
-      <tr><td><code>runScenario()</code>, <code>runQualityChecks()</code>, <code>sapRecords()</code></td><td>Szenarien, Datenqualität, SAP-Datensätze</td></tr>
+      <tr><td><code>runScenario()</code>, <code>runQualityChecks()</code>, <code>sapRecords()</code></td><td>Szenarien, Datenqualität, Datensätze der Upload-Datei inkl. Kontierungsprüfung</td></tr>
+      <tr><td><code>uploadLines()</code>, <code>buildUploadXlsx()</code>, <code>uploadText()</code></td><td>Verdichtung je Kontierung (Monate als Spalten), Excel- und CSV-Erzeugung</td></tr>
+      <tr><td><code>DATA.kontierung</code>, <code>DATA.sapMapping</code></td><td>Fiktive Kontierung (aktuelles SAP) und Mapping auf GL-Account / WBS-Element (neues SAP)</td></tr>
       <tr><td><code>barChart()</code> … <code>waterfallChart()</code></td><td>Diagramme</td></tr>
       <tr><td><code>answer()</code>, <code>ans…()</code></td><td>KI-Chat: Erkennung der Frage und Antwortbausteine</td></tr>
     </table></div>

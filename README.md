@@ -29,11 +29,13 @@ Die Farben liegen zentral als CSS-Variablen (`--pink` = Primäraktion, `--blue` 
 ## Funktionen
 
 - **Übersicht, Forecast-Analyse, Szenarien, Datenqualität, Excel-Import & SAP, Methodik**
-- Filter nach Version (Budget, FC I–IV), Monat, Publisher, Gesellschaft und Wertebene (Netto 2 / Netto 4)
+- **Zentrale KPI: Erlöse Netto 4** (GuV-wirksam, gehen an SAP) – Wertebene standardmäßig Netto 4, Netto 2 umschaltbar; Reichweite, Possible/Sold AIs, Auslastung und TKP als nachgeordnete „Erlöstreiber“
+- Filter nach Version (Budget, FC I–IV), Monat, Publisher, Gesellschaft und Wertebene (Netto 4 / Netto 2)
 - Template-Auswahl (Publisher × Werbeform) in der Navigation, auf dem Handy als Panel von unten
 - KI-Forecast-Vorschlag für offene Monate, Markierung bei Abweichungen über 5 %
 - Excel-Import mit automatischer Spaltenerkennung und 8-stufiger Prüfung
-- GuV-Überleitung Netto 2 → Netto 4 und SAP-Upload-Datei (simuliert)
+- GuV-Überleitung Netto 2 → Netto 4 und Upload-Datei für die Controllingsysteme: aktuelles SAP als Excel (.xlsx: Kostenrechnungskreis | Auftrag/Kostenstelle | Partnergesellschaft | Kostenart | Jan … Dez, Erlöse N4), neues SAP als CSV (GL-Account, WBS-Element) – fiktive Kontierung und Mapping, Übergabe simuliert
+- Ist-Erlöse aus „Export AdABI / Power BI“
 - Freigabe-Workflow Brand → Controlling → Geschäftsführung
 - Simulierter, regelbasierter Controlling-Chat mit drei Rollen, als schwebendes Fenster über den Button unten rechts
 
