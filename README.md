@@ -20,14 +20,22 @@ Dashboard und Dokumentation folgen dem RTL-Corporate-Design: Pink (`#E6007E`) al
 
 ## Funktionen
 
-- **Übersicht, Forecast-Analyse, Szenarien, Datenqualität, Excel-Import & SAP, Methodik**
-- Filter nach Version (Budget, FC I–IV), Monat, Publisher, Gesellschaft und Wertebene (Netto 2 / Netto 4)
+- **Statusübersicht** für das Controlling: Ist-Erlöse, Forecast, Budget, Abweichung (€ und %), GuV-relevanter Betrag; Zahlenmatrix je Publisher, gruppiert nach intern/extern; Vorjahr per Schaltfläche einblendbar
+- **Publisher-Differenzierung**: intern/extern und Owned & Operated, individueller Provisionssatz je Publisher
+  - Netto 4 = Netto 2 − Provision (Ausschüttungsgröße)
+  - GuV-relevant intern = Netto 4 + Provision · extern = Provision − weitere Kosten
+- **Konfiguration**: Typ, Provisionssatz, weitere Kosten, Ausnahmen, SAP-Zuordnung (Konto, Kostenart, Kostenstelle); Änderungen rechnen sofort alles neu. Provisionssätze sind mit einer Empfehlung vorbelegt (intern 15–18 %, extern 25–30 %), weitere Kosten extern vorläufig mit 5 % (Skonto 2 % + Agenturkosten 3 %); beides ist markiert und anpassbar
+- **Publisher-Vergleich**: intern vs. extern, O&O vs. übrige, zwei Publisher
+- **Datenquellen**: Power BI (Ist, Vorjahr, Vormonat), Publisher-Systeme, Publisher-Excel – Übernahme und tägliche Aktualisierung simuliert
+- Forecast-Analyse, Szenarien, Datenqualität, KI-Forecast-Vorschlag, Excel-Import mit Prüfung
+- GuV-Überleitung und **Übergabe an die Finanzbuchhaltung** (Information, keine SAP-Buchung) nach Freigabe Brand → Controlling → Geschäftsführung
 - **Template-Auswahl in der Navigation**: Publisher × Werbeform als Mehrfachauswahl, filtert das gesamte Dashboard
-- KI-Forecast-Vorschlag für offene Monate, Markierung bei Abweichungen über 5 %
-- Excel-Import mit automatischer Spaltenerkennung und 8-stufiger Prüfung
-- GuV-Überleitung Netto 2 → Netto 4 und SAP-Upload-Datei (simuliert)
-- Freigabe-Workflow Brand → Controlling → Geschäftsführung
 - Simulierter, regelbasierter Controlling-Chat mit drei Rollen
+- Weitere Kennzahlen der bisherigen Übersicht im eigenen Menüpunkt
+
+## Offene Konfigurationspunkte
+
+Provisionssätze je Publisher, „weitere Kosten“ bei externen Publishern, die tatsächliche Zuordnung intern/extern/O&O und die SAP-Zuordnung sind in den Projektunterlagen nicht genannt. Provisionssätze sind mit einer **Empfehlung** vorbelegt (Alpha 15 %, Beta 15 %, Gamma 18 %, Delta 25 %, Epsilon 30 %), weitere Kosten extern **vorläufig** mit 5 %. Beides ist im Dashboard markiert und im Bereich „Konfiguration“ zu bestätigen oder anzupassen. Die bisherigen pauschalen Abzüge (Skonto, Agenturkosten, Provision 1,5 %, Partner-Ausschüttung 55 %) sind entfernt und bleiben offen; ebenso die SAP-Zuordnung.
 
 ## Bedienung
 
@@ -42,9 +50,9 @@ Die linke Navigation enthält neben den Bereichen den Block **Templates** (Zähl
 | Pfeil ▶ | klappt die Werbeformen auf/zu, ohne die Auswahl zu ändern |
 | „✕ aufheben“, Pill „n Templates ausgewählt ✕“ oder „Filter zurücksetzen“ | hebt die Auswahl auf |
 
-Die Auswahl wirkt in der zentralen Datenabfrage (`rowsFor()`) und damit auf alle Kennzahlen, Diagramme, Tabellen, Datenqualität, GuV-Überleitung, SAP-Upload, Szenarien, KI-Vorschlag und Chat. Der Publisher-Filter folgt der Auswahl. Statuspunkte je Template: grün = eingegangen und unauffällig, gelb = in Prüfung bzw. Auffälligkeiten, rot = ausstehend bzw. kritischer Fehler.
+Die Auswahl wirkt in der zentralen Datenabfrage (`rowsFor()`) und damit auf alle Kennzahlen, Diagramme, Tabellen, Datenqualität, GuV-Überleitung, Übergabe an die FiBu, Statusübersicht, Publisher-Vergleich, Szenarien, KI-Vorschlag und Chat. Der Publisher-Filter folgt der Auswahl. Statuspunkte je Template: grün = eingegangen und unauffällig, gelb = in Prüfung bzw. Auffälligkeiten, rot = ausstehend bzw. kritischer Fehler.
 
-Die Schritte unter **Prozess** sind anklickbar und springen in den passenden Bereich (Datenqualität, SAP-Upload, GuV-Überleitung, Forecast-Analyse).
+Die Schritte unter **Prozess** sind anklickbar und springen in den passenden Bereich (Datenqualität, Freigabe & Übergabe, GuV-Überleitung, Forecast-Analyse).
 
 ### Hinweise und Erklärungen
 
@@ -73,6 +81,7 @@ Pinker Button **AI Assistant** unten rechts öffnet den Chat als schwebendes Fen
 | [#2](https://github.com/susannamuedop/Controlling-Projekt-/pull/2) | Responsive Ansicht, Chat als Button unten rechts, Hinweise per Klick/Hover |
 | [#3](https://github.com/susannamuedop/Controlling-Projekt-/pull/3) | Templates in der Navigation als Mehrfachauswahl, Prozess-Schritte anklickbar |
 | [#4](https://github.com/susannamuedop/Controlling-Projekt-/pull/4) | Template-Auswahl auf dem Handy (Auswahl-Panel) |
+| Dez. 2026 | Überarbeitung nach Controlling-Austausch: Publisher intern/extern und O&O, Provisionssatz je Publisher, GuV-relevanter Betrag, Statusübersicht, Publisher-Vergleich, Datenquellen, Konfiguration, Übergabe an die FiBu statt SAP-Upload |
 
 Online-Ansicht des Prototyps: Claude-Artefakt „Umsatz-Forecast-Cockpit“ (wird mit jedem Merge aktualisiert).
 

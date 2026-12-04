@@ -1,19 +1,22 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Umsatz-Forecast-Cockpit</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#161616; --navy-2:#262626; --navy-3:#3a3a3a; /* RTL CD: dunkles Anthrazit */
-  --pink:#e6007e; --pink-2:#c4006b; --pink-3:#f7a8d0; --pink-soft:#fde6f2;
-  --bg:#f5f5f5; --surface:#ffffff; --surface-2:#fafafa; --line:#e6e6e6; --line-2:#d2d2d2;
-  --text:#161616; --text-2:#4d4d4d; --text-3:#808080;
-  --blue:#e6007e; --blue-2:#f7a8d0; --blue-soft:#fde6f2; /* Akzent = RTL-Pink */
-  --green:#2f9e6b; --green-soft:#e6f5ee;
-  --orange:#e08a13; --orange-soft:#fdf2e1;
-  --red:#d14343; --red-soft:#fbe9e9;
-  --grey:#a6a6a6; --violet:#7a3fb8; --teal:#1f9aa8;
-  --radius:10px; --shadow:0 1px 2px rgba(0,0,0,.06),0 1px 3px rgba(0,0,0,.05);
+  /* Schlichtes Schwarz/Weiß-Design als Basis, Akzentfarben für Daten */
+  --navy:#000000; --navy-2:#1f1f1f; --navy-3:#333333;
+  --pink:#000000; --pink-2:#333333; --pink-3:#c5a4f8; --pink-soft:#f1e9fe; /* Primäraktion = Schwarz */
+  --bg:#f4f4f4; --surface:#ffffff; --surface-2:#f9f9f9; --line:#e5e5e5; --line-2:#cccccc;
+  --text:#000000; --text-2:#4a4a4a; --text-3:#7f7f7f;
+  --blue:#6e0ced; --blue-2:#c5a4f8; --blue-soft:#f1e9fe; /* Akzent 1 = Violett */
+  --link:#0c39ed; /* Hyperlink-Farbe der Vorlage */
+  --green:#00872a; --green-soft:#e3f5e8;
+  --orange:#d94e00; --orange-soft:#fff0e5;
+  --red:#d4000d; --red-soft:#fde7e8;
+  --grey:#a6a6a6; --violet:#6e0ced; --teal:#009699; --yellow:#edc00c;
+  --brand-grad:linear-gradient(90deg,#e30164 0%,#784898 50%,#00b6ed 100%); /* Verlauf des Logo-Signets */
+  --radius:4px; --shadow:none;
   --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   color-scheme:light; /* bewusst einheitliches helles Finance-Design */
 }
@@ -24,24 +27,25 @@ button,input,select{font-family:inherit;font-size:inherit;color:inherit}
 .num,td.n,.kpi-value{font-variant-numeric:tabular-nums}
 .app{display:grid;grid-template-columns:212px minmax(0,1fr);grid-template-rows:auto auto 1fr;height:100vh}
 /* Header */
-.topbar{grid-column:1/-1;display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--surface);border-bottom:1px solid var(--line);padding:10px 18px}
-.brand{display:flex;align-items:center;gap:10px;min-width:200px}
-.brand-mark{width:30px;height:30px;border-radius:7px;background:var(--pink);display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px}
-.brand h1{font-size:15px;margin:0;font-weight:700;letter-spacing:-.01em}
+.topbar{grid-column:1/-1;display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--surface);border-bottom:1px solid var(--line);padding:12px 18px;position:relative}
+.topbar::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--brand-grad)}
+.brand{display:flex;align-items:center;gap:14px;min-width:200px}
+.brand-mark{width:30px;height:30px;border-radius:var(--radius);background:var(--navy);display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px;flex:none}
+.brand h1{font-size:16px;margin:0;font-weight:800;letter-spacing:-.02em}
 .brand small{display:block;color:var(--text-3);font-size:11.5px}
-.period{font-size:12px;color:var(--text-2);background:var(--surface-2);border:1px solid var(--line);border-radius:7px;padding:5px 9px;white-space:nowrap}
+.period{font-size:12px;color:var(--text-2);background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:5px 9px;white-space:nowrap}
 .period b{color:var(--text)}
 .filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto}
 .ctl{display:flex;flex-direction:column;gap:2px}
 .ctl label,.ctl .lbl{font-size:10.5px;color:var(--text-3);text-transform:uppercase;letter-spacing:.04em;font-weight:600}
-select.sel,.ms-btn{height:30px;border:1px solid var(--line-2);border-radius:7px;background:#fff;padding:0 26px 0 9px;min-width:118px;cursor:pointer;text-align:left;position:relative;
-  appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%237a879c' fill='none' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center}
+select.sel,.ms-btn{height:30px;border:1px solid var(--line-2);border-radius:var(--radius);background:#fff;padding:0 26px 0 9px;min-width:118px;cursor:pointer;text-align:left;position:relative;
+  appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23000000' fill='none' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center}
 select.sel:focus,.ms-btn:focus{outline:2px solid var(--blue-2);outline-offset:1px}
-.seg{display:inline-flex;border:1px solid var(--line-2);border-radius:7px;overflow:hidden;height:30px}
+.seg{display:inline-flex;border:1px solid var(--line-2);border-radius:var(--radius);overflow:hidden;height:30px}
 .seg button{border:0;background:#fff;padding:0 10px;cursor:pointer;color:var(--text-2);font-weight:500}
 .seg button+button{border-left:1px solid var(--line-2)}
-.seg button.on{background:var(--pink);color:#fff}
-.btn{height:30px;border:1px solid var(--line-2);background:#fff;border-radius:7px;padding:0 11px;cursor:pointer;font-weight:500;color:var(--text);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.seg button.on{background:var(--pink);color:#fff;font-weight:600}
+.btn{height:30px;border:1px solid var(--line-2);background:#fff;border-radius:var(--radius);padding:0 11px;cursor:pointer;font-weight:500;color:var(--text);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .btn:hover{background:var(--surface-2)}
 .btn.primary{background:var(--pink);border-color:var(--pink);color:#fff}
 .btn.primary:hover{background:var(--pink-2);border-color:var(--pink-2)}
@@ -55,7 +59,7 @@ select.sel:focus,.ms-btn:focus{outline:2px solid var(--blue-2);outline-offset:1p
 /* multiselect */
 .ms{position:relative}
 .ms-btn{min-width:132px;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ms-pop{position:absolute;top:34px;left:0;z-index:50;background:#fff;border:1px solid var(--line-2);border-radius:9px;box-shadow:0 10px 30px rgba(0,0,0,.16);padding:8px;min-width:210px;display:none}
+.ms-pop{position:absolute;top:34px;left:0;z-index:50;background:#fff;border:1px solid var(--line-2);border-radius:var(--radius);box-shadow:0 10px 30px rgba(0,0,0,.16);padding:8px;min-width:210px;display:none}
 .ms.open .ms-pop{display:block}
 .ms-pop .ms-actions{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:6px;margin-bottom:6px;border-bottom:1px solid var(--line)}
 .ms-pop .ms-actions button{border:1px solid var(--line);background:var(--surface-2);border-radius:6px;padding:3px 7px;cursor:pointer;font-size:11.5px}
@@ -63,14 +67,14 @@ select.sel:focus,.ms-btn:focus{outline:2px solid var(--blue-2);outline-offset:1p
 .ms-pop label:hover{background:var(--surface-2)}
 .ms-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 4px}
 /* Disclaimer */
-.disclaimer{grid-column:1/-1;background:var(--orange-soft);border-bottom:1px solid #f3d9ad;color:#7a4a05;padding:7px 18px;font-size:12.5px;display:flex;gap:8px;align-items:center}
+.disclaimer{grid-column:1/-1;background:var(--orange-soft);border-bottom:1px solid #ffd2b3;color:#8a3400;padding:7px 18px;font-size:12.5px;display:flex;gap:8px;align-items:center}
 .disclaimer b{font-weight:600}
 /* Nav */
-.nav{background:var(--navy);color:#d9d9d9;padding:14px 10px;display:flex;flex-direction:column;gap:3px;overflow:auto}
+.nav{background:var(--navy);color:#cfcfcf;padding:14px 10px;display:flex;flex-direction:column;gap:3px;overflow:auto}
 .nav-title{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:#8c8c8c;padding:6px 10px 6px;font-weight:600}
-.nav button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;color:inherit;padding:9px 10px;border-radius:8px;cursor:pointer;font-size:13px;text-align:left}
+.nav button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;color:inherit;padding:9px 10px;border-radius:var(--radius);cursor:pointer;font-size:13px;text-align:left}
 .nav button:hover{background:var(--navy-2);color:#fff}
-.nav button.on{background:var(--navy-2);color:#fff;font-weight:600;box-shadow:inset 3px 0 0 var(--pink)}
+.nav button.on{background:var(--navy-2);color:#fff;font-weight:700;box-shadow:inset 3px 0 0 #fff}
 .nav button .ic{width:18px;height:18px;flex:none;opacity:.9}
 .nav button .badge{margin-left:auto;font-size:10.5px;background:var(--red);color:#fff;border-radius:999px;padding:1px 7px;font-weight:600}
 .nav-sep{height:1px;background:#333333;margin:10px 6px}
@@ -80,13 +84,13 @@ select.sel:focus,.ms-btn:focus{outline:2px solid var(--blue-2);outline-offset:1p
 /* Templates je Publisher in der Navigation */
 .tpl-title{display:flex;align-items:center;justify-content:space-between}
 .nav .tpl-toggle,.tpl-backdrop,.tpl-sheet-head{display:none}
-.nav .tpl-toggle .n{margin-left:2px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--pink);color:#fff;font-size:10.5px;font-weight:700;display:inline-grid;place-items:center}
+.nav .tpl-toggle .n{margin-left:2px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#fff;color:#000;font-size:10.5px;font-weight:700;display:inline-grid;place-items:center}
 .nav .tpl-toggle .n:empty{display:none}
 .tpl-title span{font-weight:600;color:#a6a6a6;letter-spacing:0}
 .tpl-nav{display:flex;flex-direction:column;gap:1px}
-.tpl-pub{display:flex;align-items:center;border-radius:7px}
+.tpl-pub{display:flex;align-items:center;border-radius:var(--radius)}
 .tpl-pub:hover{background:var(--navy-2)}
-.nav .tpl-chev,.nav .tpl-pubsel,.nav .tpl-item{display:flex;align-items:center;gap:8px;border:0;background:transparent;color:#d9d9d9;cursor:pointer;text-align:left;border-radius:7px}
+.nav .tpl-chev,.nav .tpl-pubsel,.nav .tpl-item{display:flex;align-items:center;gap:8px;border:0;background:transparent;color:#d9d9d9;cursor:pointer;text-align:left;border-radius:var(--radius)}
 .nav .tpl-chev{width:24px;flex:none;padding:6px 0 6px 8px}
 .nav .tpl-pubsel{flex:1;min-width:0;padding:6px 10px 6px 2px;font-size:12.5px;font-weight:500}
 .nav .tpl-chev:hover,.nav .tpl-pubsel:hover{background:transparent;color:#fff}
@@ -95,13 +99,13 @@ select.sel:focus,.ms-btn:focus{outline:2px solid var(--blue-2);outline-offset:1p
 .tpl-pub .cnt{margin-left:auto;font-size:10.5px;color:#8c8c8c;font-variant-numeric:tabular-nums;white-space:nowrap}
 .nav .tpl-pub.on .tpl-pubsel{color:#fff;font-weight:600}
 .cb{width:14px;height:14px;flex:none;border:1.5px solid #6b6b6b;border-radius:4px;display:inline-grid;place-items:center;font-size:10px;font-weight:700;line-height:1;color:#fff}
-.cb.all,.cb.part{background:var(--pink);border-color:var(--pink)}
-.tpl-selbar{white-space:nowrap;display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 4px 6px;padding:6px 8px;border-radius:7px;background:rgba(230,0,126,.16);color:#fff;font-size:11.5px;font-weight:600}
-.nav .tpl-selbar button{display:inline;width:auto;padding:2px 6px;font-size:11px;color:#ffb3d9;border-radius:5px}
+.cb.all,.cb.part{background:#fff;border-color:#fff;color:#000}
+.tpl-selbar{white-space:nowrap;display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 4px 6px;padding:6px 8px;border-radius:var(--radius);background:rgba(255,255,255,.12);color:#fff;font-size:11.5px;font-weight:600}
+.nav .tpl-selbar button{display:inline;width:auto;padding:2px 6px;font-size:11px;color:#cfcfcf;border-radius:5px}
 .nav .tpl-selbar button:hover{background:rgba(255,255,255,.08);color:#fff}
 .tpl-hint{font-size:11px;color:#8c8c8c;padding:0 10px 6px}
-.pill-sel{cursor:pointer;background:var(--pink-soft);border-color:var(--pink-3);color:var(--pink-2);font-family:inherit}
-.pill-sel:hover{background:#fbd3e8}
+.pill-sel{cursor:pointer;background:var(--blue-soft);border-color:var(--blue-2);color:var(--blue);font-family:inherit}
+.pill-sel:hover{background:#e4d4fc}
 .tpl-items{display:none;flex-direction:column;gap:1px;margin:1px 0 5px 22px;border-left:1px solid #333;padding-left:6px}
 .tpl-pub.open+.tpl-items{display:flex}
 .nav .tpl-item{padding:5px 8px;font-size:12px;color:#bfbfbf}
@@ -117,7 +121,7 @@ select.sel:focus,.ms-btn:focus{outline:2px solid var(--blue-2);outline-offset:1p
 .page{display:none}
 .page.on{display:block}
 .page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
-.page-head h2{font-size:17px;margin:0;font-weight:700;letter-spacing:-.01em}
+.page-head h2{font-size:22px;margin:0;font-weight:800;letter-spacing:-.025em;line-height:1.15}
 .page-head p{margin:3px 0 0;color:var(--text-2);font-size:12.5px}
 .ctx{font-size:11.5px;color:var(--text-3)}
 .grid{display:grid;gap:12px}
@@ -127,20 +131,20 @@ select.sel:focus,.ms-btn:focus{outline:2px solid var(--blue-2);outline-offset:1p
 .g21{grid-template-columns:2fr 1fr}
 .g12{grid-template-columns:1fr 2fr}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;min-width:0}
-.card h3{margin:0;font-size:13.5px;font-weight:600}
+.card h3{margin:0;font-size:13.5px;font-weight:700;letter-spacing:-.005em}
 .card .sub{color:var(--text-3);font-size:11.5px;margin-top:2px}
 .card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
 .mt{margin-top:12px}
 .kpi{padding:12px 14px;cursor:default;position:relative}
 .kpi .kpi-label{font-size:11.5px;color:var(--text-2);font-weight:500;display:flex;justify-content:space-between;gap:6px}
-.kpi .kpi-value{font-size:22px;font-weight:700;margin-top:4px;letter-spacing:-.02em;white-space:nowrap}
+.kpi .kpi-value{font-size:24px;font-weight:800;margin-top:4px;letter-spacing:-.02em;white-space:nowrap}
 .kpi .kpi-value .u{font-size:13px;font-weight:600;color:var(--text-2);margin-left:3px}
 .kpi .kpi-cmp{font-size:11.5px;margin-top:4px;color:var(--text-3);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .kpi .src{font-size:10.5px;color:var(--text-3);margin-top:6px;border-top:1px dashed var(--line);padding-top:5px}
 .pos{color:var(--green)}.neg{color:var(--red)}.warn{color:var(--orange)}.muted{color:var(--text-3)}
 .chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;padding:2px 7px;border-radius:999px}
 .chip.pos{background:var(--green-soft)}.chip.neg{background:var(--red-soft)}.chip.warn{background:var(--orange-soft)}.chip.info{background:var(--blue-soft);color:var(--blue)}.chip.grey{background:var(--surface-2);color:var(--text-2);border:1px solid var(--line)}
-.assume{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.03em;color:#7a4a05;background:var(--orange-soft);border:1px solid #f3d9ad;border-radius:4px;padding:0 5px;margin-left:4px;vertical-align:1px;text-transform:uppercase}
+.assume{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.03em;color:#8a3400;background:var(--orange-soft);border:1px solid #ffd2b3;border-radius:4px;padding:0 5px;margin-left:4px;vertical-align:1px;text-transform:uppercase}
 /* charts */
 .chart{width:100%;position:relative}
 .chart svg{display:block;width:100%;height:auto;overflow:visible}
@@ -155,10 +159,10 @@ select.sel:focus,.ms-btn:focus{outline:2px solid var(--blue-2);outline-offset:1p
 .legend i{width:10px;height:10px;border-radius:2px;display:inline-block}
 .legend i.line{height:2px;border-radius:0}
 .legend i.dash{height:0;border-top:2px dashed;width:12px;background:none !important}
-.tip{position:fixed;z-index:100;pointer-events:none;background:var(--navy);color:#fff;font-size:11.5px;padding:7px 9px;border-radius:7px;box-shadow:0 6px 18px rgba(0,0,0,.2);max-width:280px;line-height:1.45;display:none}
+.tip{position:fixed;z-index:100;pointer-events:none;background:var(--navy);color:#fff;font-size:11.5px;padding:7px 9px;border-radius:var(--radius);box-shadow:0 6px 18px rgba(0,0,0,.2);max-width:280px;line-height:1.45;display:none}
 .tip b{font-weight:600}
 /* tables */
-.tbl-wrap{overflow:auto;max-height:520px;border:1px solid var(--line);border-radius:8px}
+.tbl-wrap{overflow:auto;max-height:520px;border:1px solid var(--line);border-radius:var(--radius)}
 table.tbl{width:100%;border-collapse:collapse;font-size:12px}
 .tbl th{position:sticky;top:0;background:var(--surface-2);text-align:left;font-weight:600;color:var(--text-2);padding:8px 9px;border-bottom:1px solid var(--line);white-space:nowrap;z-index:1}
 .tbl th.sort{cursor:pointer;user-select:none}
@@ -166,19 +170,19 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12px}
 .tbl th .ar{color:var(--blue);margin-left:3px}
 .tbl td{padding:7px 9px;border-bottom:1px solid var(--line);white-space:nowrap}
 .tbl td.n,.tbl th.n{text-align:right}
-.tbl tr:hover td{background:#fff5fa}
+.tbl tr:hover td{background:#f6f1fe}
 .tbl tfoot td{font-weight:700;background:var(--surface-2);position:sticky;bottom:0}
-.tbl .link{color:var(--blue);cursor:pointer;font-weight:500;background:none;border:0;padding:0}
+.tbl .link{color:var(--link);cursor:pointer;font-weight:500;background:none;border:0;padding:0}
 .tbl .link:hover{text-decoration:underline}
 .tbl td.cell-neg{background:var(--red-soft)}
 .tbl td.cell-pos{background:var(--green-soft)}
 .tbl td.cell-warn{background:var(--orange-soft)}
 .tbl-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
-.tbl-tools input[type=search]{height:30px;border:1px solid var(--line-2);border-radius:7px;padding:0 9px;min-width:180px}
+.tbl-tools input[type=search]{height:30px;border:1px solid var(--line-2);border-radius:var(--radius);padding:0 9px;min-width:180px}
 .ampel{display:inline-flex;align-items:center;gap:6px;font-weight:500}
 /* lists */
 .list{display:flex;flex-direction:column;gap:6px}
-.list-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2)}
+.list-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 9px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface-2)}
 .list-row .l{min-width:0}
 .list-row .l b{font-weight:600}
 .list-row .l small{display:block;color:var(--text-3);font-size:11px}
@@ -186,29 +190,29 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12px}
 .issue:hover{border-color:var(--blue-2);background:#fff}
 /* scenario */
 .sc-ctrl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.slider-box{border:1px solid var(--line);border-radius:9px;padding:12px;background:var(--surface-2)}
+.slider-box{border:1px solid var(--line);border-radius:var(--radius);padding:12px;background:var(--surface-2)}
 .slider-box .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .slider-box .val{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
 .slider-box input[type=range]{width:100%;margin:10px 0 4px;accent-color:var(--pink)}
 .slider-box .hint{font-size:11.5px;color:var(--text-2);line-height:1.45;min-height:34px}
 .quick{display:flex;gap:6px;flex-wrap:wrap}
-.draft{display:flex;align-items:center;gap:8px;background:#fff7e8;border:1px dashed #e9b25e;color:#7a4a05;border-radius:8px;padding:7px 10px;font-size:12px;font-weight:500}
+.draft{display:flex;align-items:center;gap:8px;background:#fff6ef;border:1px dashed #ff9a5c;color:#8a3400;border-radius:var(--radius);padding:7px 10px;font-size:12px;font-weight:500}
 /* stepper */
 .stepper{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
-.step{border:1px solid var(--line);border-radius:9px;padding:10px;background:var(--surface-2);position:relative}
+.step{border:1px solid var(--line);border-radius:var(--radius);padding:10px;background:var(--surface-2);position:relative}
 .step .no{width:22px;height:22px;border-radius:50%;background:var(--line-2);color:#fff;display:grid;place-items:center;font-size:11.5px;font-weight:700}
 .step.done .no{background:var(--green)}.step.active .no{background:var(--blue)}.step.err .no{background:var(--red)}
 .step h4{margin:7px 0 2px;font-size:12.5px}
 .step p{margin:0;font-size:11.5px;color:var(--text-2);line-height:1.4}
 .progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
 .progress>div{height:100%;background:var(--blue);width:0;transition:width .25s}
-.log{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;background:#111111;color:#d9d9d9;border-radius:8px;padding:10px;height:190px;overflow:auto;line-height:1.55}
+.log{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;background:#111111;color:#d9d9d9;border-radius:var(--radius);padding:10px;height:190px;overflow:auto;line-height:1.55}
 .log .ok{color:#7fd6a8}.log .wa{color:#f3c27a}.log .er{color:#f19a9a}
-.sim-banner{background:repeating-linear-gradient(-45deg,#fff4e0,#fff4e0 10px,#fdecc8 10px,#fdecc8 20px);border:1px solid #efc983;color:#6e4304;border-radius:9px;padding:10px 12px;font-weight:600;display:flex;gap:10px;align-items:center}
+.sim-banner{background:repeating-linear-gradient(-45deg,#fff6ef,#fff6ef 10px,#ffe7d6 10px,#ffe7d6 20px);border:1px solid #ffbf94;color:#8a3400;border-radius:var(--radius);padding:10px 12px;font-weight:600;display:flex;gap:10px;align-items:center}
 /* templates matrix */
 .tmatrix{display:grid;grid-template-columns:130px repeat(4,minmax(0,1fr));gap:6px;align-items:center}
 .tmatrix .h{font-size:11px;color:var(--text-3);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
-.tcell{border-radius:7px;padding:6px 8px;font-size:11.5px;font-weight:500;display:flex;align-items:center;gap:6px;border:1px solid var(--line)}
+.tcell{border-radius:var(--radius);padding:6px 8px;font-size:11.5px;font-weight:500;display:flex;align-items:center;gap:6px;border:1px solid var(--line)}
 .tcell.g{background:var(--green-soft);border-color:#c5e8d6}.tcell.y{background:var(--orange-soft);border-color:#f3d9ad}.tcell.r{background:var(--red-soft);border-color:#f2c4c4}
 /* chat */
 /* Chat als schwebendes Fenster, geöffnet über den Button unten rechts */
@@ -218,21 +222,21 @@ body.chat-open .chat{display:flex;animation:chatIn .18s ease-out}
 @keyframes chatIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .chat-head{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:9px}
 .chat-head .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.chat-head h2{font-size:14px;margin:0;display:flex;align-items:center;gap:8px}
+.chat-head h2{font-size:15px;margin:0;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
 .ai-badge{font-size:10px;font-weight:700;background:var(--blue-soft);color:var(--blue);border-radius:4px;padding:1px 5px;letter-spacing:.04em}
-.role-seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line-2);border-radius:8px;overflow:hidden}
+.role-seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line-2);border-radius:var(--radius);overflow:hidden}
 .role-seg button{border:0;background:#fff;padding:6px 4px;cursor:pointer;font-size:11.5px;font-weight:500;color:var(--text-2)}
 .role-seg button+button{border-left:1px solid var(--line-2)}
 .role-seg button.on{background:var(--pink);color:#fff}
 .chat-ctx{font-size:11px;color:var(--text-3)}
 .chat-log{flex:1;overflow:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px;background:var(--surface-2)}
-.msg{max-width:94%;border-radius:10px;padding:9px 11px;line-height:1.5;font-size:12.5px}
+.msg{max-width:94%;border-radius:var(--radius);padding:9px 11px;line-height:1.5;font-size:12.5px}
 .msg.user{align-self:flex-end;background:var(--pink);color:#fff;border-bottom-right-radius:3px}
 .msg.bot{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:3px}
 .msg.bot p{margin:0 0 6px}.msg.bot p:last-child{margin-bottom:0}
 .msg.bot ul{margin:4px 0 6px;padding-left:17px}
 .msg.bot li{margin:1px 0}
-.msg .kv{display:grid;grid-template-columns:auto auto;gap:2px 12px;margin:6px 0;font-size:12px;background:var(--surface-2);border-radius:7px;padding:7px 9px}
+.msg .kv{display:grid;grid-template-columns:auto auto;gap:2px 12px;margin:6px 0;font-size:12px;background:var(--surface-2);border-radius:var(--radius);padding:7px 9px}
 .msg .kv span:nth-child(2n){text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
 .msg .srcs{margin-top:7px;padding-top:6px;border-top:1px dashed var(--line);font-size:10.5px;color:var(--text-3);line-height:1.45}
 .msg .calc{font-size:11px;color:var(--text-2);background:var(--blue-soft);border-radius:6px;padding:5px 7px;margin-top:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap}
@@ -243,23 +247,23 @@ body.chat-open .chat{display:flex;animation:chatIn .18s ease-out}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes bl{0%,100%{opacity:.3}50%{opacity:1}}
 .chat-sugg{padding:8px 12px;border-top:1px solid var(--line);display:flex;gap:6px;flex-wrap:wrap;max-height:112px;overflow:auto}
-.chat-sugg button{border:1px solid var(--blue-2);background:var(--blue-soft);color:var(--pink-2);border-radius:999px;padding:4px 10px;font-size:11.5px;cursor:pointer;font-weight:500}
-.chat-sugg button:hover{background:#fbd3e8}
+.chat-sugg button{border:1px solid var(--blue-2);background:var(--blue-soft);color:var(--blue);border-radius:999px;padding:4px 10px;font-size:11.5px;cursor:pointer;font-weight:500}
+.chat-sugg button:hover{background:#e4d4fc}
 .chat-input{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
-.chat-input input{flex:1;height:34px;border:1px solid var(--line-2);border-radius:8px;padding:0 10px}
+.chat-input input{flex:1;height:34px;border:1px solid var(--line-2);border-radius:var(--radius);padding:0 10px}
 .chat-input input:focus{outline:2px solid var(--blue-2)}
 /* modal */
 .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.38);display:none;align-items:center;justify-content:center;z-index:80;padding:16px}
 .modal-bg.on{display:flex}
-.modal{background:#fff;border-radius:12px;max-width:820px;width:100%;max-height:88vh;overflow:auto;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.modal{background:#fff;border-radius:var(--radius);max-width:820px;width:100%;max-height:88vh;overflow:auto;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
 .modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
 .modal-head h3{margin:0;font-size:16px}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:9px 14px;border-radius:8px;font-size:12.5px;z-index:120;display:none;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:9px 14px;border-radius:var(--radius);font-size:12.5px;z-index:120;display:none;box-shadow:0 8px 24px rgba(0,0,0,.2)}
 .method h4{margin:14px 0 6px;font-size:13px}
 .method p,.method li{color:var(--text-2);line-height:1.55}
-.formula{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--surface-2);border:1px solid var(--line);border-radius:7px;padding:8px 10px;font-size:12px;color:var(--text);white-space:pre-wrap;line-height:1.6}
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:8px 10px;font-size:12px;color:var(--text);white-space:pre-wrap;line-height:1.6}
 .kmap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.kmap div{border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--surface-2);font-size:11.5px;line-height:1.45}
+.kmap div{border:1px solid var(--line);border-radius:var(--radius);padding:8px;background:var(--surface-2);font-size:11.5px;line-height:1.45}
 .kmap b{display:block;font-size:12px;margin-bottom:2px}
 .empty{padding:20px;text-align:center;color:var(--text-3)}
 /* responsive */
@@ -287,7 +291,7 @@ body.chat-open .chat{display:flex;animation:chatIn .18s ease-out}
   @keyframes sheetIn{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
   body.tpl-open .chat-fab{display:none}
   .tpl-sheet-head{display:flex;align-items:center;justify-content:space-between;padding:14px 6px 8px;color:#fff;font-size:15px;position:sticky;top:0}
-  .nav .tpl-sheet-head button{width:auto;padding:7px 14px;border-radius:999px;background:var(--pink);color:#fff;font-weight:600;font-size:13px}
+  .nav .tpl-sheet-head button{width:auto;padding:7px 14px;border-radius:999px;background:#fff;color:#000;font-weight:600;font-size:13px}
   .tpl-sheet .tpl-title{display:flex}
   .tpl-sheet .tpl-nav{overflow:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
   .nav .tpl-pubsel,.nav .tpl-item{padding-top:11px;padding-bottom:11px;font-size:14.5px;white-space:normal}
@@ -314,24 +318,24 @@ body.chat-open .chat{display:flex;animation:chatIn .18s ease-out}
 .tabs{display:flex;gap:4px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line)}
 .tabs button{border:0;background:transparent;padding:9px 14px;cursor:pointer;font-weight:600;color:var(--text-2);border-bottom:2px solid transparent;margin-bottom:-1px;font-size:13px}
 .tabs button:hover{color:var(--text)}
-.tabs button.on{color:var(--pink);border-bottom-color:var(--pink)}
+.tabs button.on{color:var(--text);border-bottom:3px solid var(--text);padding-bottom:8px}
 .tabs-note{margin-left:auto}
-.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:2px dashed var(--line-2);border-radius:10px;padding:26px 14px;text-align:center;cursor:pointer;background:var(--surface-2);color:var(--text-2)}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:2px dashed var(--line-2);border-radius:var(--radius);padding:26px 14px;text-align:center;cursor:pointer;background:var(--surface-2);color:var(--text-2)}
 .drop:hover,.drop.over{border-color:var(--blue);background:var(--blue-soft);color:var(--text)}
 .drop b{font-size:14px;color:var(--text)}
 .flow{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
-.flow-step{border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--surface-2);display:flex;flex-direction:column;gap:2px;position:relative;min-width:0}
+.flow-step{border:1px solid var(--line);border-radius:var(--radius);padding:8px;background:var(--surface-2);display:flex;flex-direction:column;gap:2px;position:relative;min-width:0}
 .flow-step.done{border-color:#c5e8d6;background:var(--green-soft)}
 .flow-step .no{font-size:10.5px;font-weight:700;color:var(--text-3)}
 .flow-step b{font-size:12px}
 .flow-step small{font-size:11px;color:var(--text-2);overflow-wrap:anywhere}
-details>summary{cursor:pointer;font-weight:600;color:var(--blue);font-size:12.5px;padding:4px 0;list-style:none}
+details>summary{cursor:pointer;font-weight:600;color:var(--link);font-size:12.5px;padding:4px 0;list-style:none}
 details>summary::-webkit-details-marker{display:none}
 details>summary::before{content:"▸ ";color:var(--text-3)}
 details[open]>summary::before{content:"▾ "}
 details.card>summary{color:var(--text);font-size:13.5px}
 .term{border-bottom:1px dotted var(--text-3);cursor:help}
-.risk{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2)}
+.risk{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface-2)}
 .risk .bar{width:4px;align-self:stretch;border-radius:2px;flex:none}
 .risk b{display:block;font-size:12.5px}
 .risk small{color:var(--text-2);font-size:11.5px;line-height:1.45}
@@ -345,16 +349,16 @@ details.card>summary{color:var(--text);font-size:13.5px}
 .msg-actions button{border:1px solid var(--pink);background:#fff;color:var(--pink);border-radius:6px;padding:4px 9px;font-size:11.5px;cursor:pointer;font-weight:600}
 .msg-actions button:hover{background:var(--pink);color:#fff}
 .msg-actions button:disabled{opacity:.45;cursor:default;background:#fff;color:var(--pink)}
-.chat-fab{display:inline-flex;align-items:center;gap:8px;position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:95;border:0;background:var(--pink);color:#fff;border-radius:999px;padding:0 18px 0 14px;height:52px;font-weight:600;font-size:13.5px;box-shadow:0 8px 24px rgba(230,0,126,.35);cursor:pointer;transition:transform .15s,background .15s}
+.chat-fab{display:inline-flex;align-items:center;gap:8px;position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:95;border:0;background:var(--pink);color:#fff;border-radius:999px;padding:0 18px 0 14px;height:52px;font-weight:600;font-size:13.5px;box-shadow:0 8px 24px rgba(0,0,0,.3);cursor:pointer;transition:transform .15s,background .15s}
 .chat-fab:hover{background:var(--pink-2);transform:translateY(-1px)}
 .chat-fab .fab-ic{font-size:20px;line-height:1}
-body.chat-open .chat-fab{background:var(--navy);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+body.chat-open .chat-fab{background:var(--navy-3);box-shadow:0 8px 24px rgba(0,0,0,.3)}
 @media (max-width:1400px){.kpis.k6{grid-template-columns:repeat(3,minmax(0,1fr))}.flow{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .chat-close{display:inline-flex}
 /* Hinweise: per Klick/Tippen oder Mouseover sichtbar */
 .hint-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line-2);background:#fff;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:600;cursor:pointer;color:var(--text);white-space:nowrap}
 .hint-btn:hover,.hint-btn:focus-visible{border-color:var(--pink);color:var(--pink);outline:none}
-.hint-btn .i{font-style:normal;color:var(--pink)}
+.hint-btn .i{font-style:normal;color:var(--blue)}
 .pill[data-tip]{cursor:help}
 [data-tip]{-webkit-tap-highlight-color:transparent}
 .tip{max-width:min(320px,calc(100vw - 16px))}
@@ -408,7 +412,7 @@ body.chat-open .chat-fab{background:var(--navy);box-shadow:0 8px 24px rgba(0,0,0
       <div class="ctl"><span class="lbl">Publisher</span><div class="ms" id="fPub"></div></div>
       <div class="ctl"><span class="lbl">Gesellschaft</span><div class="ms" id="fGes"></div></div>
       <div class="ctl"><span class="lbl">Wertebene</span>
-        <div class="seg" id="fLevel"><button data-v="N2" class="on" title="Agenturnetto (Netto 2)">Netto 2</button><button data-v="N4" title="GuV-wirksamer Umsatz (Netto 4)">Netto 4</button></div></div>
+        <div class="seg" id="fLevel"><button data-v="N2" class="on" title="Netto 2 = Planungsebene">Netto 2</button><button data-v="N4" title="Netto 4 = Ausschüttungsgröße (Netto 2 − Provision)">Netto 4</button><button data-v="GUV" title="GuV-relevanter Betrag je nach Publisher-Typ: intern = Netto 4 + Provision, extern = Provision − weitere Kosten">GuV</button></div></div>
       <div class="ctl"><span class="lbl">&nbsp;</span><button class="btn" id="btnReset" title="Alle Filter zurücksetzen">↺ Filter zurücksetzen</button></div>
     </div>
     <div class="status-pills" id="statusPills"></div>
@@ -419,13 +423,17 @@ body.chat-open .chat-fab{background:var(--navy);box-shadow:0 8px 24px rgba(0,0,0
   <!-- ===== Navigation ===== -->
   <nav class="nav" id="nav">
     <div class="nav-title">Navigation</div>
-    <button data-page="overview" class="on"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Übersicht</button>
+    <button data-page="overview" class="on"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Statusübersicht</button>
+    <button data-page="compare"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 20V10M12 20V4M18 20v-7"/></svg>Publisher-Vergleich</button>
     <button data-page="forecast"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/></svg>Forecast-Analyse</button>
     <button data-page="scenario"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Szenarien</button>
     <button data-page="quality"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Datenqualität<span class="badge" id="dqBadge"></span></button>
-    <button data-page="sap"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 15V4M7 9l5-5 5 5"/><path d="M4 15v4a1 1 0 001 1h14a1 1 0 001-1v-4"/></svg>Excel-Import &amp; SAP</button>
+    <button data-page="sap"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 15V4M7 9l5-5 5 5"/><path d="M4 15v4a1 1 0 001 1h14a1 1 0 001-1v-4"/></svg>Import, GuV &amp; Übergabe</button>
     <div class="nav-sep"></div>
     <button data-page="method"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Methodik &amp; Annahmen</button>
+    <button data-page="more"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h10M7 17h6"/></svg>Weitere Kennzahlen</button>
+    <button data-page="sources"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>Datenquellen</button>
+    <button data-page="config"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>Konfiguration<span class="badge" id="cfgBadge"></span></button>
     <div class="nav-sep"></div>
     <button type="button" class="tpl-toggle" id="tplToggle" aria-expanded="false" aria-controls="tplSheet"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Templates<span class="n" id="tplToggleN"></span></button>
     <div class="tpl-backdrop" id="tplBackdrop"></div>
@@ -440,7 +448,7 @@ body.chat-open .chat-fab{background:var(--navy);box-shadow:0 8px 24px rgba(0,0,0
         <li><button type="button" data-step="quality">Templates (Brandmanager)</button></li>
         <li><button type="button" data-step="sap:upload">Konsolidierung</button></li>
         <li><button type="button" data-step="sap:guv">Netto 2 → Netto 4</button></li>
-        <li><button type="button" data-step="sap:upload">SAP-Upload-Datei</button></li>
+        <li><button type="button" data-step="sap:upload">Übergabe an FiBu (Info)</button></li>
         <li><button type="button" data-step="sap:guv">GuV-Umsatzerlöse</button></li>
         <li><button type="button" data-step="forecast">Soll-/Forecast-Vergleich</button></li>
       </ol>
@@ -456,6 +464,10 @@ body.chat-open .chat-fab{background:var(--navy);box-shadow:0 8px 24px rgba(0,0,0
     <section class="page" id="page-quality"></section>
     <section class="page" id="page-sap"></section>
     <section class="page" id="page-method"></section>
+    <section class="page" id="page-compare"></section>
+    <section class="page" id="page-more"></section>
+    <section class="page" id="page-sources"></section>
+    <section class="page" id="page-config"></section>
   </main>
 
   <!-- ===== KI-Chat ===== -->
@@ -512,10 +524,10 @@ const DATA = {
   ],
   // Werbeformen gemäß Template (In-Stream, In-Page, Out-Stream, Partner/Affiliate)
   formats: [
-    { id: 'IS', name: 'In-Stream',  long: 'In-Stream Video (inkl. Spot-Bundle)', type: 'ai', reach: 'vv', reachLabel: 'Video Views', ratioLabel: 'Poss. AI/VV', konto: '4400100', color: '#e6007e' },
-    { id: 'IP', name: 'In-Page',    long: 'In-Page Display',                     type: 'ai', reach: 'pi', reachLabel: 'Page Impressions', ratioLabel: 'Poss. AI/PI', konto: '4400200', color: '#3a3a3a' },
-    { id: 'OS', name: 'Out-Stream', long: 'Out-Stream Video',                    type: 'ai', reach: 'pi', reachLabel: 'Page Impressions', ratioLabel: 'Poss. AI/PI', konto: '4400300', color: '#7a3fb8' },
-    { id: 'PA', name: 'Partner & Affiliate', long: 'Content-Partner & Affiliate (pauschal)', type: 'flat', konto: '4400900', color: '#9aa6b8' }
+    { id: 'IS', name: 'In-Stream',  long: 'In-Stream Video (inkl. Spot-Bundle)', type: 'ai', reach: 'vv', reachLabel: 'Video Views', ratioLabel: 'Poss. AI/VV', konto: '4400100', color: '#6e0ced' },
+    { id: 'IP', name: 'In-Page',    long: 'In-Page Display',                     type: 'ai', reach: 'pi', reachLabel: 'Page Impressions', ratioLabel: 'Poss. AI/PI', konto: '4400200', color: '#000000' },
+    { id: 'OS', name: 'Out-Stream', long: 'Out-Stream Video',                    type: 'ai', reach: 'pi', reachLabel: 'Page Impressions', ratioLabel: 'Poss. AI/PI', konto: '4400300', color: '#0c39ed' },
+    { id: 'PA', name: 'Partner & Affiliate', long: 'Content-Partner & Affiliate (pauschal)', type: 'flat', konto: '4400900', color: '#a6a6a6' }
   ],
   // Forecast-Versionen: viermal jährlich, Ist-Monate werden mit jedem Forecast fortgeschrieben
   versions: [
@@ -525,14 +537,23 @@ const DATA = {
     { id: 'FC3', label: 'FC III 2026', kind: 'fc',     istMonths: 8,  stand: '11.09.2026' },
     { id: 'FC4', label: 'FC IV 2026',  kind: 'fc',     istMonths: 10, stand: '10.11.2026' }
   ],
-  // Überleitung Netto 2 → Netto 4. ANNAHMEN: Das Template enthält nur Agenturnetto (N2).
+  // Überleitung Netto 2 → Netto 4 (Ausschüttungsgröße). Provisionssätze sind publisher-individuell
+  // und werden im Bereich „Konfiguration“ gepflegt. Vorbelegt: empfohlene Provisionssätze und vorläufige weitere Kosten (siehe pubConfigDefault).
   deductions: [
-    { id: 'skonto',    label: 'Skonto',               short: 'Skonto',                rate: 0.020, base: 'all', note: '2,0 % auf Netto 2 (Annahme)' },
-    { id: 'agentur',   label: 'Agenturkosten',        short: 'Agentur-|kosten',       rate: 0.030, base: 'all', note: '3,0 % Agenturvergütung/-boni auf Netto 2 (Annahme)' },
-    { id: 'provision', label: 'Provisionen',          short: 'Provi-|sionen',         rate: 0.015, base: 'all', note: '1,5 % Vertriebs-/Vermittlungsprovision auf Netto 2 (Annahme)' },
-    { id: 'partner',   label: 'Partner-Ausschüttung', short: 'Partner-|ausschüttung', rate: 0.550, base: 'PA',  note: '55 % der Partner- & Affiliate-Erlöse an Content-Partner (Annahme; Salescluster „Partner“ im Template)' },
-    { id: 'sonstige',  label: 'Sonstige Abzüge',      short: 'Sonstige|Abzüge',       rate: 0,     base: 'none', note: 'nur bei Excel-Import: weitere Abzüge laut Datei bzw. N2 − N4, wenn die Datei Netto 4 ohne Aufschlüsselung enthält' }
+    { id: 'provision', label: 'Provision',               short: 'Provision',       base: 'all',  note: 'publisher-individueller Provisionssatz × Netto 2 (Konfiguration)' },
+    { id: 'sonstige',  label: 'Weitere Abzüge lt. Datei', short: 'Weitere|Abzüge', base: 'none', note: 'nur bei Excel-Import: weitere Abzüge laut Datei (z. B. Skonto, Agenturkosten)' }
   ],
+  // Publisher-Konfiguration. Typ, O&O und SAP-Zuordnung sind eine BEISPIEL-Zuordnung (fiktiv, anpassbar).
+  // Provisionssatz: EMPFEHLUNG (fiktiv, nicht aus den Unterlagen) – intern niedriger, extern höher; anpassbar.
+  // Weitere Kosten (nur extern): VORLÄUFIG Skonto 2 % + Agenturkosten 3 % = 5 % auf Netto 2; anpassbar.
+  // Bisherige pauschale Abzüge (Skonto, Agentur, Provision 1,5 %, Partner 55 %) sind entfernt und bleiben offen.
+  pubConfigDefault: {
+    ALP: { typ: 'intern', oo: true,  prov: 0.15, kosten: null, ausnahme: '', konto: '', kostenart: '', kostenstelle: '' },
+    BET: { typ: 'intern', oo: true,  prov: 0.15, kosten: null, ausnahme: '', konto: '', kostenart: '', kostenstelle: '' },
+    GAM: { typ: 'intern', oo: false, prov: 0.18, kosten: null, ausnahme: '', konto: '', kostenart: '', kostenstelle: '' },
+    DEL: { typ: 'extern', oo: false, prov: 0.25, kosten: 0.05, ausnahme: '', konto: '', kostenart: '', kostenstelle: '' },
+    EPS: { typ: 'extern', oo: false, prov: 0.30, kosten: 0.05, ausnahme: '', konto: '', kostenart: '', kostenstelle: '' }
+  },
   // Monatliche Planungstreiber Budget 2026 je Publisher × Werbeform (Basismonat, vor Saisonalität)
   drivers: {
     ALP: { IS: { reach: 42e6, ratio: 1.15, util: 0.62, tkp: 18.5 }, IP: { reach: 180e6, ratio: 2.40, util: 0.55, tkp: 4.20 }, OS: { reach: 180e6, ratio: 0.35, util: 0.40, tkp: 7.50 }, PA: { flat: 95000 } },
@@ -647,12 +668,12 @@ function buildDataset() {
       else i.flat *= 1 + (r2() - 0.5) * 0.04;
       ist[m] = i;
       push('BUD', p.id, f.id, m, bud[m], { src: 'Budgetplanung 2026' });
-      push('VJ', p.id, f.id, m, vjDrivers(p.id, bud[m], m, seeded(9000 + pi * 41 + fi * 13 + m)), { isIst: true, src: 'IST 2025 (Reporting-Export)' });
+      push('VJ', p.id, f.id, m, vjDrivers(p.id, bud[m], m, seeded(9000 + pi * 41 + fi * 13 + m)), { isIst: true, src: 'IST 2025 (Power BI, simuliert)' });
     }
     DATA.versions.filter(v => v.kind === 'fc').forEach(v => {
       const cut = v.istMonths, kNow = ramp(Math.max(0, cut - 1)) * DATA.fcAdoption;
       for (let m = 0; m < 12; m++) {
-        if (m < cut) push(v.id, p.id, f.id, m, ist[m], { isIst: true, src: 'IST 2026 (Reporting-Export)' });
+        if (m < cut) push(v.id, p.id, f.id, m, ist[m], { isIst: true, src: 'IST 2026 (Power BI, simuliert)' });
         else push(v.id, p.id, f.id, m, applyDev(bud[m], DATA.istDev[p.id], kNow), { src: `Publisher-Template ${p.name} (${f.name}), ${v.label}` });
       }
     });
@@ -693,28 +714,55 @@ function calcRow(r) {
   } else {
     if (!isNum(r.flat)) o.missing = true; else o.n2 = r.flat;
   }
-  let sum = 0;
+  // --- Netto 2 → Netto 4 (Ausschüttungsgröße) → GuV-relevanter Betrag, abhängig von der Publisher-Konfiguration ---
+  const cfg = pubCfg(r.pub);
+  let prov = 0, sonst = 0;
+  o.provOpen = false; o.provSrc = 'Konfiguration';
   if (r.imp) {
-    // Importierte Zeile: Abzüge aus der Datei übernehmen, sonst mit Annahmesätzen berechnen
-    const fileDed = r.impDed || {}, hasFileDed = Object.keys(fileDed).length > 0;
-    DATA.deductions.forEach(d => {
-      let v;
-      if (d.id in fileDed) v = fileDed[d.id] || 0;
-      else if (d.id === 'sonstige') v = (!hasFileDed && isNum(r.impN4)) ? o.n2 - r.impN4 : 0;
-      else if (!hasFileDed && isNum(r.impN4)) v = 0;
-      else v = (d.base === 'all' ? o.n2 : (d.base === r.fmt ? o.n2 : 0)) * d.rate;
-      o.ded[d.id] = v; sum += v;
-    });
-  } else {
-    DATA.deductions.forEach(d => {
-      const base = d.base === 'all' ? o.n2 : (d.base === r.fmt ? o.n2 : 0);
-      o.ded[d.id] = base * d.rate; sum += o.ded[d.id];
-    });
-  }
-  o.n4 = o.n2 - sum;
+    // Importierte Zeile: Provision und weitere Abzüge aus der Datei, sonst mit dem konfigurierten Satz
+    const fd = r.impDed || {}, keys = Object.keys(fd);
+    sonst = keys.filter(k => k !== 'provision').reduce((s, k) => s + (fd[k] || 0), 0);
+    if ('provision' in fd) { prov = fd.provision || 0; o.provSrc = 'Datei'; }
+    else if (!keys.length && isNum(r.impN4)) { prov = o.n2 - r.impN4; o.provSrc = 'Datei (Netto 2 − Netto 4)'; }
+    else if (isNum(cfg.prov)) prov = o.n2 * cfg.prov;
+    else o.provOpen = true;
+  } else if (isNum(cfg.prov)) prov = o.n2 * cfg.prov;
+  else o.provOpen = true;
+  o.ded = { provision: prov, sonstige: sonst };
+  o.n4 = o.n2 - prov - sonst;
+  o.kostenOpen = !isNum(cfg.kosten);
+  o.kosten = isNum(cfg.kosten) ? o.n2 * cfg.kosten : 0;
+  o.typ = cfg.typ;
+  if (cfg.typ === 'intern') { o.guv = o.n4 + prov; o.guvOpen = false; }            // intern: Netto 4 + Provision
+  else if (cfg.typ === 'extern') { o.guv = prov - o.kosten; o.guvOpen = o.provOpen || o.kostenOpen; } // extern: Provisionserlös − weitere Kosten
+  else { o.guv = 0; o.guvOpen = true; }                                               // nicht zugeordnet
   return o;
 }
+/* ---------- Publisher-Konfiguration (Typ, O&O, Provisionssatz, Kosten, SAP-Zuordnung) ---------- */
+const CFG_KEY = 'fc-cockpit-pubcfg-v2';
+const EMPTY_CFG = { typ: null, oo: false, prov: null, kosten: null, ausnahme: '', konto: '', kostenart: '', kostenstelle: '' };
+let PUBCFG = JSON.parse(JSON.stringify(DATA.pubConfigDefault));
+try { const saved = JSON.parse(localStorage.getItem(CFG_KEY) || 'null'); if (saved && typeof saved === 'object') Object.keys(saved).forEach(k => PUBCFG[k] = { ...EMPTY_CFG, ...(PUBCFG[k] || {}), ...saved[k] }); } catch (e) { /* Speicher nicht verfügbar */ }
+function pubCfg(id) { return PUBCFG[id] || (PUBCFG[id] = { ...EMPTY_CFG }); }
+function saveCfg() { try { localStorage.setItem(CFG_KEY, JSON.stringify(PUBCFG)); } catch (e) { /* ohne Speicher weiter */ } }
+// Herkunft eines Satzes: unverändert = Empfehlung/vorläufig, sonst manuell gepflegt
+function rateSrc(id, f) { const d = DATA.pubConfigDefault[id], v = pubCfg(id)[f]; if (!isNum(v)) return null; return d && d[f] === v ? (f === 'prov' ? 'Empfehlung' : 'vorläufig') : 'manuell'; }
+const rateChip = (id, f) => { const s = rateSrc(id, f); return s && s !== 'manuell' ? ` <span class="assume" title="${f === 'prov' ? 'Empfohlener Satz (fiktiv, nicht aus den Unterlagen) – bitte bestätigen oder anpassen' : 'Vorläufig: Skonto 2 % + Agenturkosten 3 % auf Netto 2 – bitte bestätigen oder anpassen'}">${s}</span>` : ''; };
+const typLabel = t => t === 'intern' ? 'intern' : t === 'extern' ? 'extern' : 'nicht zugeordnet';
+// Offene Konfigurationspunkte (fehlende Angaben werden nicht erfunden, sondern gelistet)
+function openConfigPoints(pubIds) {
+  const out = [];
+  (pubIds || DATA.publishers.map(p => p.id)).forEach(id => {
+    const c = pubCfg(id), n = PUB[id] ? PUB[id].name : id;
+    if (!c.typ) out.push({ pub: id, what: `${n}: Zuordnung intern/extern fehlt`, crit: true });
+    if (!isNum(c.prov)) out.push({ pub: id, what: `${n}: Provisionssatz nicht hinterlegt`, crit: c.typ === 'extern' });
+    if (c.typ === 'extern' && !isNum(c.kosten)) out.push({ pub: id, what: `${n}: weitere Kosten (extern) nicht hinterlegt`, crit: true });
+    if (!c.konto || !c.kostenart || !c.kostenstelle) out.push({ pub: id, what: `${n}: SAP-Zuordnung (Konto/Kostenart/Kostenstelle) unvollständig`, crit: false });
+  });
+  return out;
+}
 const activeDeductions = a => DATA.deductions.filter(d => d.id !== 'sonstige' || Math.abs((a && a.ded.sonstige) || 0) > 0.005);
+function recalcAll() { ROWS.forEach(withCalc); }
 function withCalc(r) { return Object.assign(r, { c: calcRow(r) }); }
 
 let ROWS = buildDataset().map(withCalc);
@@ -731,7 +779,8 @@ const S = {
   role: 'brand',
   scenario: { util: 0, utilMode: 'rel', tkp: 0, reach: 0, scope: 'all' },
   fcSort: { key: 'pub', dir: 1 },
-  fcGran: 'pm', fcFormat: 'all', fcSearch: ''
+  fcGran: 'pm', fcFormat: 'all', fcSearch: '',
+  showVj: false, cmp: { mode: 'typ', a: 'ALP', b: 'BET' }
 };
 
 /* ---------- Filterfunktionen ---------- */
@@ -755,13 +804,16 @@ const BUDV = (v = S.version) => isImportVersion(v) ? 'IMP_BUD' : 'BUD';
 const VJV = (v = S.version) => isImportVersion(v) ? 'IMP_VJ' : 'VJ';
 
 /* ---------- Aggregation ---------- */
-function emptyAgg() { return { n2: 0, n4: 0, ded: Object.fromEntries(DATA.deductions.map(d => [d.id, 0])), poss: 0, sold: 0, n2ai: 0, vv: 0, pi: 0, possIS: 0, soldIS: 0, n2IS: 0, rows: 0, missing: 0, istRows: 0 }; }
+function emptyAgg() { return { n2: 0, n4: 0, guv: 0, kosten: 0, guvInt: 0, guvExt: 0, n2Int: 0, n2Ext: 0, n2Na: 0, openPubs: new Set(), provOpenPubs: new Set(), ded: Object.fromEntries(DATA.deductions.map(d => [d.id, 0])), poss: 0, sold: 0, n2ai: 0, vv: 0, pi: 0, possIS: 0, soldIS: 0, n2IS: 0, rows: 0, missing: 0, istRows: 0 }; }
 function agg(rows) {
   const a = emptyAgg();
   rows.forEach(r => {
     const c = r.c; a.rows++; if (r.isIst) a.istRows++;
     if (c.missing) a.missing++;
-    a.n2 += c.n2; a.n4 += c.n4;
+    a.n2 += c.n2; a.n4 += c.n4; a.guv += c.guv; a.kosten += c.kosten;
+    if (c.typ === 'intern') { a.guvInt += c.guv; a.n2Int += c.n2; } else if (c.typ === 'extern') { a.guvExt += c.guv; a.n2Ext += c.n2; } else a.n2Na += c.n2;
+    if (c.guvOpen) a.openPubs.add(r.pub);
+    if (c.provOpen) a.provOpenPubs.add(r.pub);
     for (const k in c.ded) a.ded[k] += c.ded[k];
     if (FMT[r.fmt].type === 'ai') {
       a.poss += c.poss; a.sold += c.sold; a.n2ai += c.n2;
@@ -775,7 +827,7 @@ function agg(rows) {
   a.etkpIS = a.soldIS ? a.n2IS / a.soldIS * 1000 : null;
   return a;
 }
-const lv = (a, level = S.level) => level === 'N4' ? a.n4 : a.n2;
+const lv = (a, level = S.level) => level === 'N4' ? a.n4 : level === 'GUV' ? a.guv : a.n2;
 function dev(x, base) { return { abs: x - base, rel: base ? (x - base) / Math.abs(base) : null }; }
 function groupBy(rows, keyFn) { const m = new Map(); rows.forEach(r => { const k = keyFn(r); if (!m.has(k)) m.set(k, []); m.get(k).push(r); }); return m; }
 function aggBy(rows, keyFn) { const out = new Map(); groupBy(rows, keyFn).forEach((v, k) => out.set(k, agg(v))); return out; }
@@ -838,7 +890,7 @@ function runScenario(sc, opt = {}) {
   const months = [...Array(12).keys()].map(m => (opt.months || S.months).has(m) ? { m, base: bm.get(m) || agg([]), alt: sm.get(m) || agg([]), bud: budm.get(m) || agg([]) } : null);
   const openRows = baseRows.filter(r => sc.scope === 'all' || !r.isIst).length;
   return { sc, base, alt, bud, pubs, months, d2: dev(alt.n2, base.n2), d4: dev(alt.n4, base.n4),
-    budBase: dev(lv(base), lv(bud)), budAlt: dev(lv(alt), lv(bud)), openRows };
+    budBase: dev(lv(base), lv(bud)), budAlt: dev(lv(alt), lv(bud)), dg: dev(alt.guv, base.guv), openRows };
 }
 const scenarioActive = sc => sc.util !== 0 || sc.tkp !== 0 || sc.reach !== 0;
 
@@ -896,7 +948,7 @@ function kiSuggestionSummary(versionId = S.version, opt = {}) {
 const APPROVAL_STEPS = [
   { id: 'brand', label: 'Brand / Fachabteilung', desc: 'bestätigt die Planannahmen in den Templates' },
   { id: 'controlling', label: 'Controlling', desc: 'prüft Datenqualität und Überleitung Netto 2 → Netto 4' },
-  { id: 'gf', label: 'Geschäftsführung', desc: 'gibt Forecast und SAP-Upload frei' }
+  { id: 'gf', label: 'Geschäftsführung', desc: 'gibt Forecast und Übergabe an die FiBu frei' }
 ];
 const APPROVAL = {};
 function approvalState(v = S.version) { return APPROVAL[v] || (APPROVAL[v] = Object.fromEntries(APPROVAL_STEPS.map(s => [s.id, { status: 'offen' }]))); }
@@ -938,11 +990,11 @@ function runQualityChecks(versionId = S.version) {
   const missing = rows.filter(r => r.c.missing);
   missing.forEach(r => add({ sev: 'r', type: 'missing', pub: r.pub, fmt: r.fmt, months: [r.m], title: `Fehlender Wert: ${PUB[r.pub].name} – ${FMT[r.fmt].name}, ${MONTHS_LONG[r.m]}`,
     detail: `Pflichtfeld ${['reach', 'ratio', 'util', 'tkp', 'flat'].filter(k => FMT[r.fmt].type === 'ai' ? k !== 'flat' && !isNum(r[k]) : k === 'flat' && !isNum(r[k])).map(fieldLabel).join(', ')} ist leer. Erlös kann nicht berechnet werden und fließt mit 0 € ein.`,
-    value: '—', rule: 'Alle Erlöstreiber müssen befüllt sein', rec: 'Wert im Template nachtragen lassen; Datensatz ist für den SAP-Upload gesperrt.', src: r.src }));
+    value: '—', rule: 'Alle Erlöstreiber müssen befüllt sein', rec: 'Wert im Template nachtragen lassen; Datensatz ist für die Übergabe gesperrt.', src: r.src }));
   rows.filter(r => FMT[r.fmt].type === 'ai' && (isNum(r.util) && (r.util > 1 || r.util < 0) || isNum(r.tkp) && r.tkp <= 0 || isNum(r.reach) && r.reach < 0))
     .forEach(r => add({ sev: 'r', type: 'implausible', pub: r.pub, fmt: r.fmt, months: [r.m], title: `Unplausibler Wert: ${PUB[r.pub].name} – ${FMT[r.fmt].name}, ${MONTHS_LONG[r.m]}`,
       detail: `Auslastung ${fmtPct(r.util, 1)} – Sold AIs übersteigen die Possible AIs. Eine Auslastung über 100 % ist technisch nicht möglich.`, value: fmtPct(r.util, 1),
-      rule: '0 % ≤ Auslastung ≤ 100 %', rec: 'Sold AIs bzw. Possible AIs im Template korrigieren; Datensatz für SAP-Upload gesperrt.', src: r.src }));
+      rule: '0 % ≤ Auslastung ≤ 100 %', rec: 'Sold AIs bzw. Possible AIs im Template korrigieren; Datensatz für die Übergabe gesperrt.', src: r.src }));
   const mapErr = groupBy(rows.filter(r => !r.ges), r => r.pub + '-' + r.fmt);
   mapErr.forEach((list, key) => { const [pub, fmt] = key.split('-'); add({ sev: 'r', type: 'mapping', pub, fmt, months: list.map(r => r.m),
     title: `Fehlende Zuordnung: ${PUB[pub].name} – ${FMT[fmt].name}`, detail: `${list.length} Datensätze ohne Gesellschaft (Buchungskreis). Erwartet: ${(GES[PUB[pub].ges] ? GES[PUB[pub].ges].name : "die zuständige Gesellschaft")}. Umsatz erscheint unter „Nicht zugeordnet“.`,
@@ -989,9 +1041,11 @@ function sapRecords(versionId = S.version) {
     if (r.flags.includes('fallback')) warns.push('Fallback-Wert (Template ausstehend)');
     if (r.impWarn && r.impWarn.length) warns.push(...r.impWarn);
     // Kontierung nur, wenn sie in der Importdatei hinterlegt ist – keine erfundenen SAP-Konten
-    const NH = 'nicht hinterlegt';
-    return { r, ges: g ? g.name : '', bukrs: r.bukrs || NH, prctr: r.prctr || NH, konto: r.konto || NH, periode: String(r.m + 1).padStart(3, '0') + '.' + (r.jahr || DATA.meta.jahr),
-      version: versionId, n2: r.c.n2, n4: r.c.n4, status: errors.length ? 'Fehler' : warns.length ? 'Warnung' : 'OK', errors, warns };
+    const NH = 'nicht hinterlegt', cf = pubCfg(r.pub);
+    if (r.c.guvOpen) warns.push('GuV-Betrag unvollständig (offene Konfiguration)');
+    return { r, ges: g ? g.name : '', bukrs: r.bukrs || NH, prctr: r.prctr || NH, konto: r.konto || cf.konto || NH, kostenart: cf.kostenart || NH, kostenstelle: cf.kostenstelle || NH,
+      typ: typLabel(r.c.typ), periode: String(r.m + 1).padStart(3, '0') + '.' + (r.jahr || DATA.meta.jahr),
+      version: versionId, n2: r.c.n2, prov: r.c.ded.provision, n4: r.c.n4, guv: r.c.guv, status: errors.length ? 'Fehler' : warns.length ? 'Warnung' : 'OK', errors, warns };
   });
 }
 
@@ -1022,7 +1076,7 @@ function monthRangeLabel(set = S.months) {
 }
 function pubLabel(set = S.pubs) { return set.size === DATA.publishers.length ? 'alle Publisher' : [...set].map(id => PUB[id].name).join(', '); }
 function gesLabel(set = S.ges) { const real = [...set].filter(g => g !== NA_GES); return real.length === DATA.gesellschaften.length ? 'alle Gesellschaften' : real.map(id => GES[id].name).join(', ') || 'keine Gesellschaft'; }
-function levelLabel(l = S.level) { return l === 'N4' ? 'Netto 4' : 'Netto 2'; }
+function levelLabel(l = S.level) { return l === 'N4' ? 'Netto 4' : l === 'GUV' ? 'GuV-relevant' : 'Netto 2'; }
 function tplLabel(set = S.tplFilter) { if (!set.size) return ''; const l = [...set].map(k => { const [p, f] = k.split('-'); return `${PUB[p] ? PUB[p].name : p} ${FMT[f] ? FMT[f].name : f}`; }); return 'Templates: ' + (l.length > 3 ? l.slice(0, 3).join(', ') + ` +${l.length - 3}` : l.join(', ')); }
 function contextLabel() { return `${VER[S.version].label} · ${monthRangeLabel()} · ${pubLabel()} · ${gesLabel()}${S.tplFilter.size ? ' · ' + tplLabel() : ''} · ${levelLabel()}`; }
 function versionSourceLabel(v = S.version) {
@@ -1238,7 +1292,7 @@ function validateImport() {
       if (p.invalid) { add(req ? 'r' : 'y', 'format', `${IMPORT_FIELDS.find(x => x.id === f).label}: „${r.raw[f]}“ ist keine gültige Zahl`); return null; }
       return p.value; };
     r.n2 = num('n2', true); r.budget = num('budget'); r.vj = num('vj'); r.n4 = num('n4');
-    r.ded = {}; DED_FIELDS.forEach(f => { const v = num(f); if (has(f)) r.ded[f] = v === null ? 0 : Math.abs(v); });
+    r.ded = {}; DED_FIELDS.forEach(f => { const v = num(f); if (has(f) && v !== null) r.ded[f] = Math.abs(v); }); // leere Zellen: Satz laut Konfiguration
     if (isNum(r.n2) && r.n2 < 0) add('r', 'implausible', `Negativer Umsatz (${fmtEur(r.n2)})`);
     if (isNum(r.n2) && isNum(r.n4)) {
       if (r.n4 > r.n2 + 0.005) add('r', 'netto', 'Netto 4 größer als Netto 2');
@@ -1264,7 +1318,7 @@ function validateImport() {
 }
 
 /* ---------- Übernahme in die zentrale Datenbasis ---------- */
-const IMPORT_PALETTE = ['#e6007e', '#3a3a3a', '#7a3fb8', '#e08a13', '#1f9aa8', '#2f9e6b', '#f7a8d0', '#0f766e', '#b45309', '#808080'];
+const IMPORT_PALETTE = ['#6e0ced', '#000000', '#0c39ed', '#ff5c01', '#009699', '#edc00c', '#d4000d', '#c5a4f8', '#00af2c', '#7f7f7f'];
 function removeImportData() {
   ROWS = ROWS.filter(r => !String(r.v).startsWith('IMP') && !(VER[r.v] && VER[r.v].base && String(VER[r.v].base).startsWith('IMP')));
   DATA.versions = DATA.versions.filter(v => !(v.kind === 'import' || v.kind === 'importref' || (v.base && String(v.base).startsWith('IMP'))));
@@ -1312,10 +1366,9 @@ function applyImport() {
   const V = { id: 'IMP', label: `Excel-Import (${IMPORT.file})`, kind: 'import', istMonths: 0, stand, file: IMPORT.file, sheet: IMPORT.sheet, records: take.length, year: res.year };
   DATA.versions.push(V, { id: 'IMP_BUD', label: 'Budget (Import)', kind: 'importref', istMonths: 0, stand }, { id: 'IMP_VJ', label: 'Vorjahr (Import)', kind: 'importref', istMonths: 0, stand });
   DATA.versions.filter(v => v.id.startsWith('IMP')).forEach(v => VER[v.id] = v);
-  const lab = d => DATA.deductions.find(x => x.id === d);
-  IMPORT.dedSource = Object.fromEntries(DATA.deductions.map(d => [d.id, res.fields.ded.includes(d.id) ? 'aus Datei'
-    : (res.fields.ded.length === 0 && res.fields.n4) ? (d.id === 'sonstige' ? 'aus Datei (Netto 2 − Netto 4, nicht aufgeschlüsselt)' : 'nicht separat in Datei')
-    : d.id === 'sonstige' ? 'nicht in Datei' : d.base === 'all' ? `berechnet (Annahme ${fmtPct(lab(d.id).rate, 1)})` : 'nicht in Datei']));
+  const others = res.fields.ded.filter(d => d !== 'provision');
+  IMPORT.dedSource = { provision: res.fields.ded.includes('provision') ? 'aus Datei' : (res.fields.ded.length === 0 && res.fields.n4) ? 'aus Datei (Netto 2 − Netto 4)' : 'berechnet (Provisionssatz laut Konfiguration)',
+    sonstige: others.length ? 'aus Datei (' + others.map(d => IMPORT_FIELDS.find(f => f.id === d).label).join(', ') + ')' : 'nicht in Datei' };
   IMPORT.applied = true; IMPORT.status = 'applied'; IMPORT.excluded = res.recs.length - take.length; clearPubCache();
   return take.length;
 }
@@ -1327,8 +1380,8 @@ function buildSampleWorkbook() {
   const rows = [], find = (v, r) => ROWS.find(x => x.v === v && x.pub === r.pub && x.fmt === r.fmt && x.m === r.m);
   ROWS.filter(r => r.v === 'FC4' && !r.imp).forEach(r => {
     const c = r.c, b = find('BUD', r), v = find('VJ', r), rd = x => Math.round(x * 100) / 100;
-    const n2 = rd(c.n2), sk = rd(c.ded.skonto), ag = rd(c.ded.agentur), pr = rd(c.ded.provision), pa = rd(c.ded.partner);
-    rows.push([PUB[r.pub].name, r.ges ? GES[r.ges].name : '', r.m + 1, 2026, FMT[r.fmt].name, n2, rd(b.c.n2), rd(v.c.n2), sk, ag, pr, pa, rd(n2 - sk - ag - pr - pa)]);
+    const n2 = rd(c.n2);
+    rows.push([PUB[r.pub].name, r.ges ? GES[r.ges].name : '', r.m + 1, 2026, FMT[r.fmt].name, n2, rd(b.c.n2), rd(v.c.n2), '', '', '', '', '']); // Abzüge leer: Sätze laut Konfiguration
   });
   // Prüffälle für die Validierung
   const t = rows.length;
@@ -1358,9 +1411,9 @@ function buildSampleWorkbook() {
 /* =====================================================================
    4) DIAGRAMMFUNKTIONEN (eigene SVG-Charts, keine externe Abhängigkeit)
    ===================================================================== */
-const C = { blue: '#e6007e', blue2: '#f7a8d0', grey: '#c4c4c4', grey2: '#808080', navy: '#161616', green: '#2f9e6b', red: '#d14343', orange: '#e08a13', teal: '#1f9aa8', violet: '#7a3fb8' };
-const PUB_COLORS = { ALP: '#e6007e', BET: '#3a3a3a', GAM: '#7a3fb8', DEL: '#e08a13', EPS: '#2f9e6b' };
-const GES_COLORS = { GA: '#e6007e', GB: '#3a3a3a', GC: '#7a3fb8', NA: '#d14343' };
+const C = { blue: '#6e0ced', blue2: '#c5a4f8', grey: '#c4c4c4', grey2: '#7f7f7f', navy: '#000000', green: '#00a02a', red: '#d4000d', orange: '#ff5c01', teal: '#009699', violet: '#0c39ed' };
+const PUB_COLORS = { ALP: '#6e0ced', BET: '#000000', GAM: '#0c39ed', DEL: '#ff5c01', EPS: '#009699' };
+const GES_COLORS = { GA: '#6e0ced', GB: '#000000', GC: '#0c39ed', NA: '#d4000d' };
 
 function niceTicks(min, max, n = 4) {
   if (!isNum(min) || !isNum(max)) { min = 0; max = 1; }
@@ -1430,7 +1483,7 @@ function lineChart(el, o) {
   const x = i => m.l + (n === 1 ? iw / 2 : i * iw / (n - 1)), y = v => m.t + ih - (v - t0) / (t1 - t0) * ih;
   const fmt = o.fmt || fmtEur;
   let s = svgOpen(W, H) + yAxis(ticks, y, m, W, o.axis || axisEur);
-  if (isNum(o.markX)) s += `<rect x="${x(o.markX) - (n > 1 ? iw / (n - 1) / 2 : 0)}" y="${m.t}" width="${W - m.r - x(o.markX) + (n > 1 ? iw / (n - 1) / 2 : 0)}" height="${ih}" fill="#e6007e" opacity=".05"/><text x="${W - m.r - 4}" y="${m.t + 10}" text-anchor="end" style="font-size:9.5px">Forecast-Monate</text>`;
+  if (isNum(o.markX)) s += `<rect x="${x(o.markX) - (n > 1 ? iw / (n - 1) / 2 : 0)}" y="${m.t}" width="${W - m.r - x(o.markX) + (n > 1 ? iw / (n - 1) / 2 : 0)}" height="${ih}" fill="#6e0ced" opacity=".05"/><text x="${W - m.r - 4}" y="${m.t + 10}" text-anchor="end" style="font-size:9.5px">Forecast-Monate</text>`;
   o.series.forEach(se => {
     const pts = se.values.map((v, i) => isNum(v) ? [x(i), y(v)] : null);
     if (se.area) { const p = pts.filter(Boolean); if (p.length > 1) s += `<path d="M${p[0][0]} ${y(t0)} ${p.map(q => 'L' + q[0] + ' ' + q[1]).join(' ')} L${p[p.length - 1][0]} ${y(t0)}Z" fill="${se.color}" opacity=".08"/>`; }
@@ -1473,7 +1526,7 @@ function donutChart(el, o) {
     s += `<path class="${o.onClick ? 'hit' : ''}" data-k="${k}" d="M${x1} ${y1}A${r} ${r} 0 ${large} 1 ${x2} ${y2}L${x3} ${y3}A${ri} ${ri} 0 ${large} 0 ${x4} ${y4}Z" fill="${it.color}" stroke="#fff" stroke-width="1.5"${tipAttr(`<b>${esc(it.label)}</b><br>${(o.fmt || fmtEur)(it.value)} · ${fmtPct(frac, 1)}`)}/>`;
     a = a2;
   });
-  if (o.center) s += `<text x="${cx}" y="${cy - 1}" text-anchor="middle" style="font-size:${o.centerSize || 17}px;font-weight:700;fill:#161616">${esc(o.center.v)}</text><text x="${cx}" y="${cy + 14}" text-anchor="middle" style="font-size:10px">${esc(o.center.l)}</text>`;
+  if (o.center) s += `<text x="${cx}" y="${cy - 1}" text-anchor="middle" style="font-size:${o.centerSize || 17}px;font-weight:800;fill:#000000">${esc(o.center.v)}</text><text x="${cx}" y="${cy + 14}" text-anchor="middle" style="font-size:10px">${esc(o.center.l)}</text>`;
   s += '</svg>';
   const leg = `<div class="list" style="flex:1;min-width:150px">${o.items.map((it, k) => `<div class="list-row ${o.onClick ? 'issue' : ''}" data-k="${k}" style="padding:5px 8px"><span class="l"><span class="dot" style="background:${it.color};margin-right:6px"></span>${esc(it.label)}</span><span class="num"><b>${(o.fmt || fmtEur)(it.value)}</b> <span class="muted">${total ? fmtPct(it.value / total, 0) : ''}</span></span></div>`).join('')}</div>`;
   el.innerHTML = `<div class="chart" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">${s}${leg}</div>`;
@@ -1600,9 +1653,11 @@ function renderHeader() {
     <span class="pill"${tipAttr(`<b>Kritische Prüfpunkte</b><br>${q.issues.filter(i => i.sev === 'r').slice(0, 6).map(i => '• ' + esc(i.title)).join('<br>') || 'keine'}`)}><span class="dot ${crit ? 'r' : 'g'}"></span>${crit} kritische Prüfpunkte</span>
     <span class="pill"><span class="dot ${S.version === 'BUD' ? 'n' : a}"></span>${S.version === 'BUD' ? 'Budget = Referenz' : 'ggü. Budget ' + fmtPct(k.dBud.rel, 1, true)}</span>
     ${S.tplFilter.size ? `<button type="button" class="pill pill-sel" id="pillTplSel"${tipAttr(`<b>Template-Auswahl aktiv</b><br>${esc(tplLabel())}<br><i>Klick: Auswahl aufheben</i>`)}>☑ ${S.tplFilter.size} Template${S.tplFilter.size > 1 ? 's' : ''} ausgewählt <b>✕</b></button>` : ''}
+    ${(() => { const oc = openConfigPoints(visiblePubs().map(p => p.id)).filter(o => o.crit || /Provision/.test(o.what)).length; return `<span class="pill" title="Rechenrelevant offen: fehlende Provisionssätze, Kosten oder Zuordnungen – werden nicht geschätzt. Empfohlene bzw. vorläufige Sätze sind in der Konfiguration markiert."><span class="dot ${oc ? 'y' : 'g'}"></span>${oc ? oc + ' Sätze offen' : 'Sätze hinterlegt'}</span>`; })()}
     <span class="pill" title="Freigabe durch Brand, Controlling und Geschäftsführung"><span class="dot ${approvalDone() ? 'g' : approvalCount() ? 'y' : 'n'}"></span>Freigabe ${approvalCount()}/${APPROVAL_STEPS.length}</span>`;
   if ($('#pillTplSel')) $('#pillTplSel').onclick = () => setTplFilter(new Set());
   $('#dqBadge').textContent = crit || ''; $('#dqBadge').style.display = crit ? '' : 'none';
+  const oc = openConfigPoints().filter(o => o.crit || /Provision/.test(o.what)).length; $('#cfgBadge').textContent = oc || ''; $('#cfgBadge').style.display = oc ? '' : 'none';
 }
 function pageHead(title, desc) {
   return `<div class="page-head"><div><h2>${title}</h2><p>${desc}</p></div><div class="ctx">Filter: ${esc(contextLabel())}</div></div>`;
@@ -1616,16 +1671,16 @@ const chipDev = (rel, abs) => `<span class="chip ${cls(rel) === 'muted' ? 'grey'
 const mio = x => fmtMio(x, 2);
 
 /* ---------- Übersicht ---------- */
-function renderOverview() {
-  const el = $('#page-overview'), k = kpis(), q = runQualityChecks(), L = levelLabel();
+function renderMoreKpis() {
+  const el = $('#page-more'), k = kpis(), q = runQualityChecks(), L = levelLabel();
   const fcName = fcLabel();
-  el.innerHTML = pageHead('Übersicht', `Management-Sicht: ${fcName} gegenüber Budget (Soll) und Vorjahr auf Ebene ${L}.`) +
+  el.innerHTML = pageHead('Weitere Kennzahlen', `Ergänzende Sichten aus der bisherigen Übersicht: ${fcName} gegenüber Budget und Vorjahr auf Ebene ${L}, Gesellschaften, größte Abweichungen, Template-Eingang.`) +
     `<div class="grid kpis k6">
       ${kpiTile({ label: `Umsatz ${fcName} (${L})`, value: mio(lv(k.fc)), unit: 'Mio. €', cmp: `ggü. Vorjahr ${chipDev(k.dVj.rel)}`, src: 'Quelle: ' + esc(versionSourceLabel()) })}
       ${kpiTile({ label: `Umsatz Budget (${L})`, value: mio(lv(k.bud)), unit: 'Mio. €', cmp: `Vorjahr: ${fmtEur(lv(k.vj))}`, src: isImportVersion() ? 'Quelle: Budget aus Importdatei' : 'Quelle: Budgetplanung 2026' })}
       ${kpiTile({ label: 'Abweichung zum Budget', value: (k.dBud.abs > 0 ? '+' : k.dBud.abs < 0 ? '−' : '') + mio(Math.abs(k.dBud.abs)), unit: 'Mio. €', cls: cls(k.dBud.abs), cmp: `${fcName} − Budget`, src: 'Berechnung: Forecast − Budget' })}
       ${kpiTile({ label: 'Abweichung zum Budget in %', value: fmtPct(k.dBud.rel, 1, true).replace(' %', ''), unit: '%', cls: cls(k.dBud.rel), badge: `<span class="ampel"><span class="dot ${S.version === 'BUD' ? 'n' : ampelOf(k.dBud.rel)}"></span>${S.version === 'BUD' ? '' : ampelText[ampelOf(k.dBud.rel)]}</span>`, cmp: '(Forecast − Budget) / Budget × 100', src: `Ampel: ≥ −${fmtPct(DATA.thresholds.ampelBudgetY, 0)} grün · bis −${fmtPct(DATA.thresholds.ampelBudgetR, 0)} gelb · darunter rot` })}
-            ${kpiTile({ label: `Umsatz ${term('Netto 4')} (GuV-wirksam)`, value: mio(k.fc.n4), unit: 'Mio. €', cmp: `Abzüge: ${fmtEur(k.fc.n2 - k.fc.n4)} (${fmtPct(k.fc.n2 ? (k.fc.n2 - k.fc.n4) / k.fc.n2 : null, 1)})`, src: isImportVersion() ? 'Netto 2 − Abzüge (laut Datei bzw. berechnet)' : 'Berechnung: N2 − Skonto − Agenturkosten − Provisionen − Partner <span class="assume">Annahme</span>' })}
+            ${kpiTile({ label: `${term('Netto 4')} (Ausschüttungsgröße)`, value: mio(k.fc.n4), unit: 'Mio. €', cmp: `Provision: ${fmtEur(k.fc.n2 - k.fc.n4)} (${fmtPct(k.fc.n2 ? (k.fc.n2 - k.fc.n4) / k.fc.n2 : null, 1)})`, src: isImportVersion() ? 'Netto 2 − Provision (laut Datei bzw. Konfiguration)' : 'Berechnung: N2 − Provision (Satz je Publisher)' })}
             ${kpiTile({ label: isImportVersion() ? 'Datensätze im Import' : 'Template-Vollständigkeit', value: `${q.received}/${q.total}`, unit: '', cls: q.pending ? 'warn' : 'pos', cmp: `<span class="chip ${q.pending ? 'warn' : 'pos'}">${fmtPct(q.completeness, 0)}</span> ${q.pending ? q.pending + ' ausstehend' : 'vollständig'}`, src: `Quelle: Template-Eingang ${esc(VER[S.version].label)}` })}
     </div>
     <div class="grid g21 mt">
@@ -1692,8 +1747,9 @@ function overviewRisks(k, q, pt) {
 }
 /* Fachbegriffe mit Tooltip */
 const TERMS = {
-  'Netto 2': 'Agenturnetto: Umsatz nach Agenturprovision – so planen die Brandmanager in den Templates.',
-  'Netto 4': 'GuV-wirksamer Umsatz: Netto 2 abzüglich Skonto, Agenturkosten, Provisionen und weiterer Abzüge.',
+  'Netto 2': 'Planungsebene (Agenturnetto): so planen die Brandmanager in den Templates.',
+  'Netto 4': 'Ausschüttungsgröße: Netto 2 abzüglich der publisher-individuellen Provision. Netto 4 ist NICHT automatisch GuV-wirksam.',
+  'GuV-relevant': 'Hängt vom Publisher-Typ ab: intern = Netto 4 + Provision · extern = Provisionserlös − weitere Kosten (Ausschüttung an externe Publisher ist kein eigener Erlös).',
   'TKP': 'Tausend-Kontakt-Preis: Preis für 1.000 verkaufte Werbeeinblendungen.',
   'eTKP': 'Effektiver TKP: Σ Erlöse / Σ Sold AIs × 1.000 (mengengewichtet).',
   'Auslastung': 'Sold AIs / Possible AIs – Anteil des verkauften Werbeinventars.',
@@ -1714,7 +1770,7 @@ function renderForecast() {
     </div>
     <div class="grid g2 mt">
       <div class="card"><div class="card-head"><div><h3>${fcName} vs. Budget vs. Vorjahr</h3><div class="sub">Monatsverlauf ${L}</div></div></div><div id="fcLine"></div></div>
-      <div class="card"><div class="card-head"><div><h3>Überleitung Netto 2 → Netto 4</h3><div class="sub">Waterfall, gefilterter Zeitraum · Abzugssätze <span class="assume">Annahme</span></div></div></div><div id="fcWf"></div></div>
+      <div class="card"><div class="card-head"><div><h3>Überleitung Netto 2 → Netto 4</h3><div class="sub">Waterfall, gefilterter Zeitraum · Provisionssätze je Publisher laut Konfiguration</div></div></div><div id="fcWf"></div></div>
     </div>
     <div class="card mt" id="fcKi"></div>
     ${isImportVersion() ? '<div class="card mt"><div class="empty">Die Importdatei enthält keine Reichweiten, Auslastungen oder TKPs. Diese Analysen gibt es nur für treiberbasierte Forecast-Versionen.</div></div>' : `<div class="grid g3 mt">
@@ -1842,7 +1898,7 @@ function openPublisher(id) {
   const fc = agg(rowsFor(S.version, o)), bud = agg(rowsFor(BUDV(), o)), vj = agg(rowsFor(VJV(), o));
   const fmts = DATA.formats.map(f => { const oo = { ...o, fmt: f.id }; return { f, fc: agg(rowsFor(S.version, oo)), bud: agg(rowsFor(BUDV(), oo)), vj: agg(rowsFor(VJV(), oo)) }; });
   const q = runQualityChecks().pubStatus.find(s => s.p.id === id);
-  $('#modal').innerHTML = `<div class="modal-head"><div><h3>Publisher ${p.name}</h3><div class="sub">${p.segment} · ${p.ges && GES[p.ges] ? GES[p.ges].name : "Gesellschaft nicht zugeordnet"} · SAP-Kontierung nicht hinterlegt · ${esc(contextLabel().replace(pubLabel() + ' · ', ''))}</div></div><button class="btn" id="mClose">✕</button></div>
+  $('#modal').innerHTML = `<div class="modal-head"><div><h3>Publisher ${p.name}</h3><div class="sub">${p.segment} · ${p.ges && GES[p.ges] ? GES[p.ges].name : "Gesellschaft nicht zugeordnet"} · Typ: ${typLabel(pubCfg(id).typ)}${pubCfg(id).oo ? ' · O&amp;O' : ''} · Provisionssatz: ${isNum(pubCfg(id).prov) ? fmtPct(pubCfg(id).prov, 2) : 'offen'} · GuV-relevant: ${fmtEur(fc.guv)}${fc.openPubs.size ? ' (unvollständig)' : ''} · ${esc(contextLabel().replace(pubLabel() + ' · ', ''))}</div></div><button class="btn" id="mClose">✕</button></div>
     <div class="grid kpis">
       ${kpiTile({ label: `${fcName} (${L})`, value: mio(lv(fc)), unit: 'Mio. €', cmp: `ggü. Budget ${chipDev(dev(lv(fc), lv(bud)).rel)}` })}
       ${kpiTile({ label: `Budget (${L})`, value: mio(lv(bud)), unit: 'Mio. €', cmp: `Vorjahr ${fmtEur(lv(vj))}` })}
@@ -1918,7 +1974,7 @@ function renderScenarioResults() {
     <div class="grid kpis mt">
       ${kpiTile({ label: 'Ursprünglicher Forecast N2 / N4', value: mio(R.base.n2), unit: 'Mio. €', cmp: `N4: ${fmtEur(R.base.n4)}`, src: 'Quelle: ' + esc(versionSourceLabel()) })}
       ${kpiTile({ label: 'Szenario-Umsatz Netto 2', value: mio(R.alt.n2), unit: 'Mio. €', cls: cls(R.d2.abs), cmp: chipDev(R.d2.rel, R.d2.abs), src: 'Erlös = Sold AIs / 1.000 × TKP (neu berechnet)' })}
-      ${kpiTile({ label: 'Szenario-Umsatz Netto 4', value: mio(R.alt.n4), unit: 'Mio. €', cls: cls(R.d4.abs), cmp: chipDev(R.d4.rel, R.d4.abs), src: 'N4 = Szenario-N2 − Abzüge <span class="assume">Annahme</span>' })}
+      ${kpiTile({ label: 'Szenario-Umsatz Netto 4', value: mio(R.alt.n4), unit: 'Mio. €', cls: cls(R.d4.abs), cmp: chipDev(R.d4.rel, R.d4.abs), src: 'N4 = Szenario-N2 − Provision (Satz je Publisher)' })}
       ${kpiTile({ label: `Abweichung zum Budget (${L})`, value: (R.budAlt.abs > 0 ? '+' : R.budAlt.abs < 0 ? '−' : '') + mio(Math.abs(R.budAlt.abs)), unit: 'Mio. €', cls: cls(R.budAlt.abs), cmp: `${fmtPct(R.budAlt.rel, 1, true)} · Basis: ${fmtPct(R.budBase.rel, 1, true)}`, src: 'Szenario − Budget' })}
     </div>
     <div class="grid g2 mt">
@@ -2036,8 +2092,8 @@ const SAP = { excludeErrors: true, statusFilter: 'all', running: false, result: 
 /* ---------- Bereich „Excel-Import & SAP-Upload“ mit drei Reitern ---------- */
 function renderSap() {
   const el = $('#page-sap'), tab = S.sapTab || 'import';
-  const tabs = [['import', '1 · Excel-Import'], ['guv', '2 · GuV-Überleitung'], ['upload', '3 · SAP-Upload & Freigabe']];
-  el.innerHTML = pageHead('Excel-Import & SAP-Upload', 'Planungsdatei einlesen und prüfen, auf Netto 4 und GuV überleiten, SAP-Upload-Datei vorbereiten und freigeben.') +
+  const tabs = [['import', '1 · Excel-Import'], ['guv', '2 · GuV-Überleitung'], ['upload', '3 · Freigabe & Übergabe an FiBu']];
+  el.innerHTML = pageHead('Excel-Import, GuV & Übergabe', 'Planungsdatei einlesen und prüfen, zum GuV-relevanten Betrag überleiten, freigeben und als Information an die Finanzbuchhaltung übergeben (keine SAP-Buchung).') +
     `<div class="tabs" role="tablist">${tabs.map(([id, l]) => `<button role="tab" aria-selected="${tab === id}" class="${tab === id ? 'on' : ''}" data-tab="${id}">${l}</button>`).join('')}
       <span class="tabs-note">${IMPORT.applied ? `<span class="chip pos">Import aktiv: ${esc(IMPORT.file)}</span>` : '<span class="chip grey">Datenbasis: Demo-Daten</span>'}</span></div>
     <div id="sapBody" class="mt"></div>`;
@@ -2138,51 +2194,59 @@ function renderValidation() {
   };
 }
 
-/* ---------- Reiter 2: GuV-Überleitung ---------- */
+/* ---------- Reiter 2: GuV-Überleitung (abhängig von Publisher-Typ und Buchungslogik) ---------- */
 function renderGuv() {
-  const el = $('#sapBody'), V = VER[S.version], imp = isImportVersion(), opt = { ges: new Set([...S.ges, NA_GES]) };
+  const el = $('#sapBody'), imp = isImportVersion(), opt = { ges: new Set([...S.ges, NA_GES]) };
   const rows = rowsFor(S.version, opt), a = agg(rows), bud = agg(rowsFor(BUDV(), opt)), vj = agg(rowsFor(VJV(), opt)), dedL = activeDeductions(a);
-  const src = id => imp ? (IMPORT.dedSource[id] || 'nicht in Datei') : `berechnet (Annahme ${fmtPct(DATA.deductions.find(d => d.id === id).rate, 1)}${id === 'partner' ? ' auf Partner-Erlöse' : ''})`;
+  const src = id => imp ? (IMPORT.dedSource[id] || 'nicht in Datei') : id === 'provision' ? 'berechnet (Provisionssatz je Publisher, Konfiguration)' : 'nicht relevant';
   const srcChip = t => `<span class="chip ${/Datei/.test(t) && !/nicht/.test(t) ? 'info' : /berechnet/.test(t) ? 'warn' : 'grey'}" style="font-weight:500">${esc(t)}</span>`;
-  const R = imp && IMPORT.result;
-  const proc = [['Import der Planungsdatei', imp ? `${IMPORT.file}` : 'Demo-Daten (Templates)', true], ['Prüfung & Validierung', imp ? `${R.ok + R.warn} übernehmbar, ${R.err} ausgeschlossen` : 'Datenqualitätsprüfung', true],
-    ['Konsolidierung', `${visiblePubs().length} Publisher · ${new Set(rows.map(r => r.ges || NA_GES)).size} Gesellschaften`, true], ['Netto 2', fmtEur(a.n2), true],
-    ['Abzüge', fmtEur(-(a.n2 - a.n4)), true], ['Netto 4', fmtEur(a.n4), true], ['GuV-Umsatzerlöse', fmtEur(a.n4), true], ['SAP-Upload-Datei', 'im Reiter 3', false]];
+  const R = imp && IMPORT.result, open = openConfigPoints(visiblePubs().map(p => p.id)).filter(o => o.crit || /Provision/.test(o.what));
+  const proc = [['Datenbasis', imp ? `${IMPORT.file}` : 'Power BI (Ist) + Publisher-Templates', true], ['Prüfung & Validierung', imp ? `${R.ok + R.warn} übernehmbar, ${R.err} ausgeschlossen` : 'Datenqualitätsprüfung', true],
+    ['Konsolidierung', `${visiblePubs().length} Publisher · ${new Set(rows.map(r => r.ges || NA_GES)).size} Gesellschaften`, true], ['Netto 2 (Planung)', fmtEur(a.n2), true],
+    ['Provision', fmtEur(-a.ded.provision), !a.provOpenPubs.size], ['Netto 4 (Ausschüttung)', fmtEur(a.n4), true], ['GuV-relevanter Betrag', fmtEur(a.guv), !a.openPubs.size], ['Übergabe FiBu', 'im Reiter 3', false]];
   const gesIds = [...new Set(rows.map(r => r.ges || NA_GES))].sort();
   const byG = id => agg(rows.filter(r => (r.ges || NA_GES) === id)), gName = id => id === NA_GES ? 'Nicht zugeordnet' : GES[id].name;
+  const budG = id => agg(rowsFor(BUDV(), opt).filter(r => (r.ges || NA_GES) === id));
   const bm = aggBy(rowsFor(BUDV(), opt), r => r.m), vm = aggBy(rowsFor(VJV(), opt), r => r.m), fm = aggBy(rows, r => r.m);
-  const dB = dev(a.n4, bud.n4), dV = dev(a.n4, vj.n4), hasB = bud.rows > 0, hasV = vj.rows > 0;
-  el.innerHTML = `<div class="card"><div class="card-head"><div><h3>Überleitung von der Planung in die GuV</h3><div class="sub">${esc(versionSourceLabel())}</div></div><span class="chip ${imp ? 'pos' : 'grey'}">${imp ? 'Werte aus Importdatei' : 'Demo-Daten'}</span></div>
+  const dB = dev(a.guv, bud.guv), dV = dev(a.guv, vj.guv), hasB = bud.rows > 0, hasV = vj.rows > 0;
+  const line = (label, f, total, chip, c = '') => `<tr${c}><td>${label}</td>${gesIds.map(id => `<td class="n">${f(byG(id))}</td>`).join('')}<td class="n">${total}</td><td>${chip}</td></tr>`;
+  el.innerHTML = `<div class="card"><div class="card-head"><div><h3>Überleitung von der Planung zum GuV-relevanten Betrag</h3><div class="sub">${esc(versionSourceLabel())} · Netto 4 ist die Ausschüttungsgröße und wird nicht pauschal als GuV-Umsatz behandelt</div></div><span class="chip ${imp ? 'pos' : 'grey'}">${imp ? 'Werte aus Importdatei' : 'Demo-Daten'}</span></div>
       <div class="flow">${proc.map((p, i) => `<div class="flow-step ${p[2] ? 'done' : ''}"><span class="no">${i + 1}</span><b>${p[0]}</b><small>${esc(p[1])}</small></div>`).join('')}</div></div>
+    ${open.length ? `<div class="draft mt" style="flex-wrap:wrap">⚠ <b>Offene Konfigurationspunkte:</b> ${open.map(o => esc(o.what)).join(' · ')} – Werte werden nicht geschätzt. <button class="btn" data-go="config">Konfiguration öffnen</button></div>` : ''}
     <div class="grid kpis mt" style="grid-template-columns:repeat(5,minmax(0,1fr))">
-      ${kpiTile({ label: 'Umsatz Netto 2', value: mio(a.n2), unit: 'Mio. €', src: imp ? 'aus Datei' : 'aus Templates' })}
-      ${kpiTile({ label: 'Abzüge gesamt', value: '−' + mio(a.n2 - a.n4), unit: 'Mio. €', cls: 'neg', src: `${fmtPct(a.n2 ? (a.n2 - a.n4) / a.n2 : null, 1)} von Netto 2` })}
-      ${kpiTile({ label: 'Umsatzerlöse GuV (Netto 4)', value: mio(a.n4), unit: 'Mio. €', src: 'Netto 2 − Abzüge' })}
-      ${kpiTile({ label: 'Abweichung zum Budget (N4)', value: hasB ? fmtPct(dB.rel, 1, true).replace(' %', '') : '—', unit: hasB ? '%' : '', cls: cls(dB.rel), cmp: hasB ? fmtEur(dB.abs, true) : 'Budget nicht in Datei' })}
-      ${kpiTile({ label: 'Abweichung zum Vorjahr (N4)', value: hasV ? fmtPct(dV.rel, 1, true).replace(' %', '') : '—', unit: hasV ? '%' : '', cls: cls(dV.rel), cmp: hasV ? fmtEur(dV.abs, true) : 'Vorjahr nicht in Datei' })}
+      ${kpiTile({ label: 'Netto 2 (Planungsebene)', value: mio(a.n2), unit: 'Mio. €', src: imp ? 'aus Datei' : 'Templates + Ist (Power BI)' })}
+      ${kpiTile({ label: 'Provision', value: '−' + mio(a.ded.provision), unit: 'Mio. €', cls: 'neg', cmp: a.provOpenPubs.size ? `<span class="chip warn">${a.provOpenPubs.size} Satz/Sätze offen</span>` : '', src: 'Netto 2 × Provisionssatz je Publisher' })}
+      ${kpiTile({ label: 'Netto 4 (Ausschüttungsgröße)', value: mio(a.n4), unit: 'Mio. €', src: 'Netto 2 − Provision' })}
+      ${kpiTile({ label: 'GuV-relevanter Betrag', value: mio(a.guv), unit: 'Mio. €', cls: a.openPubs.size ? 'warn' : '', cmp: `intern ${fmtEur(a.guvInt)} · extern ${fmtEur(a.guvExt)}`, src: a.openPubs.size ? '⚠ unvollständig – offene Konfigurationspunkte' : 'intern N4 + Provision · extern Provision − Kosten' })}
+      ${kpiTile({ label: 'GuV ggü. Budget', value: hasB ? fmtPct(dB.rel, 1, true).replace(' %', '') : '—', unit: hasB ? '%' : '', cls: cls(dB.rel), cmp: hasB ? fmtEur(dB.abs, true) : 'Budget nicht in Datei' })}
     </div>
-    <div class="card mt"><div class="card-head"><div><h3>GuV-Staffel Umsatzerlöse je Gesellschaft</h3><div class="sub">Netto 2 − Abzüge = Umsatzerlöse (Netto 4) · Spalte „Herkunft“ zeigt, ob der Wert aus der Datei stammt oder berechnet ist</div></div></div>
+    <div class="card mt"><div class="card-head"><div><h3>Staffel je Gesellschaft</h3><div class="sub">Netto 2 − Provision = Netto 4 (Ausschüttung) · GuV-relevant je nach Publisher-Typ · Spalte „Herkunft“ zeigt die Quelle</div></div></div>
       <div class="tbl-wrap" style="max-height:none"><table class="tbl"><thead><tr><th>Position</th>${gesIds.map(id => `<th class="n">${esc(gName(id))}</th>`).join('')}<th class="n">Gesamt</th><th>Herkunft</th></tr></thead><tbody>
-        <tr><td><b>Umsatz Netto 2</b></td>${gesIds.map(id => `<td class="n">${fmtEur(byG(id).n2)}</td>`).join('')}<td class="n"><b>${fmtEur(a.n2)}</b></td><td>${srcChip(imp ? 'aus Datei' : 'aus Templates (Agenturnetto)')}</td></tr>
-        ${dedL.map(d => `<tr><td>− ${d.label}</td>${gesIds.map(id => `<td class="n neg">${fmtEur(-byG(id).ded[d.id])}</td>`).join('')}<td class="n neg">${fmtEur(-a.ded[d.id])}</td><td>${srcChip(src(d.id))}</td></tr>`).join('')}
-        <tr style="border-top:2px solid var(--navy)"><td><b>= Umsatzerlöse (Netto 4)</b></td>${gesIds.map(id => `<td class="n"><b>${fmtEur(byG(id).n4)}</b></td>`).join('')}<td class="n"><b>${fmtEur(a.n4)}</b></td><td>${srcChip(imp && R.fields.n4 ? 'aus Datei (geprüft)' : 'berechnet')}</td></tr>
-        <tr><td>Budget (Netto 4)</td>${gesIds.map(id => `<td class="n">${hasB ? fmtEur(agg(rowsFor(BUDV(), opt).filter(r => (r.ges || NA_GES) === id)).n4) : '—'}</td>`).join('')}<td class="n">${hasB ? fmtEur(bud.n4) : '—'}</td><td>${srcChip(imp ? (R.fields.budget ? 'Budget N2 aus Datei, N4 mit Abzugsquoten der Datei' : 'nicht in Datei') : 'Budgetplanung (berechnet)')}</td></tr>
-        <tr><td>Abweichung zum Budget</td>${gesIds.map(id => { const b = agg(rowsFor(BUDV(), opt).filter(r => (r.ges || NA_GES) === id)); const d = dev(byG(id).n4, b.n4); return `<td class="n ${cls(d.abs)}">${hasB ? fmtEur(d.abs, true) : '—'}</td>`; }).join('')}<td class="n ${cls(dB.abs)}">${hasB ? fmtEur(dB.abs, true) : '—'}</td><td></td></tr>
+        ${line('<b>Netto 2 (Planungsebene)</b>', x => fmtEur(x.n2), `<b>${fmtEur(a.n2)}</b>`, srcChip(imp ? 'aus Datei' : 'Templates / Ist'))}
+        ${dedL.map(d => line(`− ${d.label}`, x => `<span class="neg">${fmtEur(-x.ded[d.id])}</span>`, `<span class="neg">${fmtEur(-a.ded[d.id])}</span>`, srcChip(src(d.id)))).join('')}
+        ${line('<b>= Netto 4 (Ausschüttungsgröße)</b>', x => `<b>${fmtEur(x.n4)}</b>`, `<b>${fmtEur(a.n4)}</b>`, srcChip('berechnet'), ' style="border-top:2px solid var(--navy)"')}
+        ${line('GuV intern (Netto 4 + Provision)', x => fmtEur(x.guvInt), fmtEur(a.guvInt), srcChip('berechnet (Typ intern)'))}
+        ${line('GuV extern (Provision − weitere Kosten)', x => fmtEur(x.guvExt), fmtEur(a.guvExt), srcChip('berechnet (Typ extern)'))}
+        ${a.n2Na ? line('Netto 2 ohne Typ-Zuordnung (nicht in GuV)', x => fmtEur(x.n2Na), fmtEur(a.n2Na), srcChip('offen – Zuordnung fehlt')) : ''}
+        ${line('<b>= GuV-relevanter Betrag</b>', x => `<b>${fmtEur(x.guv)}</b>`, `<b>${fmtEur(a.guv)}</b>`, srcChip(a.openPubs.size ? 'unvollständig (offene Konfiguration)' : 'berechnet'), ' style="border-top:2px solid var(--navy)"')}
+        <tr><td>Budget (GuV-relevant)</td>${gesIds.map(id => `<td class="n">${hasB ? fmtEur(budG(id).guv) : '—'}</td>`).join('')}<td class="n">${hasB ? fmtEur(bud.guv) : '—'}</td><td>${srcChip(imp ? (R.fields.budget ? 'Budget N2 aus Datei, gleiche Logik' : 'nicht in Datei') : 'Budgetplanung (gleiche Logik)')}</td></tr>
+        <tr><td>Abweichung zum Budget</td>${gesIds.map(id => { const d = dev(byG(id).guv, budG(id).guv); return `<td class="n ${cls(d.abs)}">${hasB ? fmtEur(d.abs, true) : '—'}</td>`; }).join('')}<td class="n ${cls(dB.abs)}">${hasB ? fmtEur(dB.abs, true) : '—'}</td><td></td></tr>
       </tbody></table></div></div>
     <div class="grid g2 mt">
-      <div class="card"><h3>Umsatzerlöse je Monat</h3><div class="sub">Netto 4 · ${hasB ? 'Vergleich Budget' : 'kein Budget in Datei'}</div><div id="guvMonth" class="mt"></div>
-        <details class="mt"><summary>Monatstabelle anzeigen</summary><div class="tbl-wrap mt" style="max-height:320px"><table class="tbl"><thead><tr><th>Monat</th><th class="n">Netto 2</th><th class="n">Abzüge</th><th class="n">Netto 4</th><th class="n">Budget N4</th><th class="n">Abw. Budget</th><th class="n">Vorjahr N4</th><th class="n">Abw. VJ</th></tr></thead><tbody>
-        ${[...S.months].sort((x, y) => x - y).map(m => { const f = fm.get(m) || agg([]), b = bm.get(m), v = vm.get(m), d1 = b ? dev(f.n4, b.n4) : null, d2 = v ? dev(f.n4, v.n4) : null;
-          return `<tr><td>${MONTHS_LONG[m]}</td><td class="n">${fmtEur(f.n2)}</td><td class="n neg">${fmtEur(-(f.n2 - f.n4))}</td><td class="n"><b>${fmtEur(f.n4)}</b></td><td class="n">${b ? fmtEur(b.n4) : '—'}</td><td class="n ${d1 ? cls(d1.rel) : ''}">${d1 ? fmtPct(d1.rel, 1, true) : '—'}</td><td class="n">${v ? fmtEur(v.n4) : '—'}</td><td class="n ${d2 ? cls(d2.rel) : ''}">${d2 ? fmtPct(d2.rel, 1, true) : '—'}</td></tr>`; }).join('')}
+      <div class="card"><h3>GuV-relevanter Betrag je Monat</h3><div class="sub">${hasB ? 'Vergleich Budget' : 'kein Budget in Datei'}</div><div id="guvMonth" class="mt"></div>
+        <details class="mt"><summary>Monatstabelle anzeigen</summary><div class="tbl-wrap mt" style="max-height:320px"><table class="tbl"><thead><tr><th>Monat</th><th class="n">Netto 2</th><th class="n">Provision</th><th class="n">Netto 4</th><th class="n">GuV</th><th class="n">Budget GuV</th><th class="n">Abw. Budget</th><th class="n">Vorjahr GuV</th><th class="n">Abw. VJ</th></tr></thead><tbody>
+        ${[...S.months].sort((x, y) => x - y).map(m => { const f = fm.get(m) || agg([]), b = bm.get(m), v = vm.get(m), d1 = b ? dev(f.guv, b.guv) : null, d2 = v ? dev(f.guv, v.guv) : null;
+          return `<tr><td>${MONTHS_LONG[m]}</td><td class="n">${fmtEur(f.n2)}</td><td class="n neg">${fmtEur(-f.ded.provision)}</td><td class="n">${fmtEur(f.n4)}</td><td class="n"><b>${fmtEur(f.guv)}</b></td><td class="n">${b ? fmtEur(b.guv) : '—'}</td><td class="n ${d1 ? cls(d1.rel) : ''}">${d1 ? fmtPct(d1.rel, 1, true) : '—'}</td><td class="n">${v ? fmtEur(v.guv) : '—'}</td><td class="n ${d2 ? cls(d2.rel) : ''}">${d2 ? fmtPct(d2.rel, 1, true) : '—'}</td></tr>`; }).join('')}
         </tbody></table></div></details></div>
-      <div class="card"><h3>Umsatzerlöse je Publisher</h3><div class="sub">Netto 4 · Strich = Budget</div><div id="guvPub" class="mt"></div></div>
+      <div class="card"><h3>GuV-relevanter Betrag je Publisher</h3><div class="sub">Strich = Budget · Typ in Klammern</div><div id="guvPub" class="mt"></div></div>
     </div>
-    <p class="muted" style="font-size:11.5px;margin-top:10px">Alle Beträge in Euro. „aus Datei“ = unverändert aus der Importdatei übernommen · „berechnet“ = vom Dashboard ermittelt (Annahmesätze siehe Methodik). Keine Verbindung zu SAP.</p>`;
+    <p class="muted" style="font-size:11.5px;margin-top:10px">Alle Beträge in Euro. Der Prototyp stellt Prognosen und Informationen bereit – tatsächliche Umsätze, Abschlussbuchungen, Abgrenzungen und Rückstellungen bucht die Finanzbuchhaltung in SAP.</p>`;
   const ms = [...S.months].sort((x, y) => x - y);
-  barChart($('#guvMonth'), { height: 210, labels: ms.map(m => MONTHS[m]), series: [...(hasB ? [{ name: 'Budget N4', color: C.grey, values: ms.map(m => bm.get(m) ? bm.get(m).n4 : 0) }] : []), { name: 'Umsatzerlöse N4', color: C.blue, values: ms.map(m => fm.get(m) ? fm.get(m).n4 : 0) }] });
+  barChart($('#guvMonth'), { height: 210, labels: ms.map(m => MONTHS[m]), series: [...(hasB ? [{ name: 'Budget GuV', color: C.grey, values: ms.map(m => bm.get(m) ? bm.get(m).guv : 0) }] : []), { name: 'GuV-relevant', color: C.blue, values: ms.map(m => fm.get(m) ? fm.get(m).guv : 0) }] });
   const pubs = visiblePubs();
-  hbarChart($('#guvPub'), { items: pubs.map(p => { const x = agg(rows.filter(r => r.pub === p.id)), b = agg(rowsFor(BUDV(), { ...opt, pubs: new Set([p.id]) })); const d = dev(x.n4, b.n4);
-    return { label: p.name, value: x.n4, marker: hasB ? b.n4 : null, color: PUB_COLORS[p.id] || C.blue, note: hasB ? fmtPct(d.rel, 1, true) : '', noteColor: d.rel >= 0 ? C.green : C.red }; }), onClick: i => openPublisher(pubs[i].id) });
+  hbarChart($('#guvPub'), { items: pubs.map(p => { const x = agg(rows.filter(r => r.pub === p.id)), b = agg(rowsFor(BUDV(), { ...opt, pubs: new Set([p.id]) })); const d = dev(x.guv, b.guv);
+    return { label: `${p.name} (${typLabel(pubCfg(p.id).typ)})`, value: x.guv, marker: hasB ? b.guv : null, color: PUB_COLORS[p.id] || C.blue, note: hasB ? fmtPct(d.rel, 1, true) : '', noteColor: d.rel >= 0 ? C.green : C.red }; }), onClick: i => openPublisher(pubs[i].id) });
+  $$('[data-go]', el).forEach(b => b.onclick = () => { S.page = b.dataset.go; renderAll(); $('#main').scrollTop = 0; });
 }
 function rebuildFilters() {
   clearPubCache();
@@ -2202,24 +2266,24 @@ function renderSapUpload() {
   const apprN = approvalCount(), apprRej = APPROVAL_STEPS.some(s => approvalState()[s.id].status === 'zurückgewiesen');
   const stepCls = [ 'done', 'done', er.length ? 'err' : 'done', 'done', approvalDone() ? 'done' : apprRej ? 'err' : 'active', SAP.result ? (SAP.result.ok ? 'done' : 'err') : SAP.running ? 'active' : '' ];
   const sumN4 = recs.reduce((s, r) => s + r.n4, 0);
-  el.innerHTML = `<div class="sim-banner">⛔ SIMULATION – Es findet kein tatsächlicher SAP-Upload statt. Keine Verbindung zu einem SAP-System.</div>
-    ${recs.some(r => r.konto === 'nicht hinterlegt') ? `<div class="draft mt">ⓘ SAP-Kontierung (Buchungskreis, Erlöskonto, Profitcenter) ist in der Datenbasis nicht hinterlegt und wird nicht erfunden. Vor einem echten Upload muss sie ergänzt werden.</div>` : ''}
+  el.innerHTML = `<div class="sim-banner">ⓘ Forecast ≠ Buchung: Der Prototyp stellt Prognosen und Informationen für das Controlling bereit und führt keine SAP-Buchungen durch. Tatsächliche Umsätze, Abschlussbuchungen, Abgrenzungen und Rückstellungen bucht die Finanzbuchhaltung in SAP. Die Übergabe ist simuliert.</div>
+    ${recs.some(r => r.konto === 'nicht hinterlegt' || r.kostenart === 'nicht hinterlegt' || r.kostenstelle === 'nicht hinterlegt') ? `<div class="draft mt" style="flex-wrap:wrap">ⓘ SAP-Zuordnung (Konto, Kostenart, Kostenstelle) ist nicht vollständig hinterlegt und wird nicht erfunden. Sie ist je Publisher pflegbar. <button class="btn" data-go="config">Konfiguration öffnen</button></div>` : ''}
     <div class="stepper mt">
       ${[['Konsolidierung', `${q.received}/${q.total} Templates, ${q.pending} Fallback · ${recs.length} Datensätze`],
          ['Überleitung N2 → N4', `${fmtEur(a.n2)} → ${fmtEur(a.n4)}`],
          ['Prüfung der Daten', `${ok.length} OK · ${wa.length} Warnung · ${er.length} Fehler`],
-         ['Upload-Datei (CSV)', `${upl} Datensätze · Wert N4`],
+         ['Übergabedatei (CSV)', `${upl} Datensätze · N2, Provision, N4, GuV`],
          ['Prüfen & Freigeben', approvalDone() ? 'von allen 3 Rollen freigegeben' : apprRej ? 'zurückgewiesen – Überarbeitung nötig' : `${apprN}/3 Freigaben`],
-         ['Simulierter Upload', SAP.result ? SAP.result.msg : SAP.running ? 'läuft …' : approvalDone() ? 'bereit' : 'wartet auf Freigabe']]
+         ['Übergabe an FiBu', SAP.result ? SAP.result.msg : SAP.running ? 'läuft …' : approvalDone() ? 'bereit' : 'wartet auf Freigabe']]
         .map((s, i) => `<div class="step ${stepCls[i]}"><div class="no">${stepCls[i] === 'done' ? '✓' : stepCls[i] === 'err' ? '!' : i + 1}</div><h4>${i + 1}. ${s[0]}</h4><p>${s[1]}</p></div>`).join('')}
     </div>
     <div class="grid g2 mt">
-      <div class="card"><div class="card-head"><div><h3>1 · Konsolidierung der Publisher-Templates</h3><div class="sub">Basis für die Upload-Datei (Filter Publisher/Monat aktiv)</div></div></div>
+      <div class="card"><div class="card-head"><div><h3>1 · Konsolidierung der Publisher-Templates</h3><div class="sub">Basis für die Übergabedatei (Filter Publisher/Monat aktiv)</div></div></div>
         <div class="tbl-wrap" style="max-height:none"><table class="tbl"><thead><tr><th>Publisher</th><th>Gesellschaft</th><th>Templates</th><th class="n">Datensätze</th><th class="n">Netto 2</th></tr></thead><tbody>
         ${visiblePubs().map(p => { const rr = recs.filter(r => r.r.pub === p.id), s = q.pubStatus.find(x => x.p.id === p.id);
           return `<tr><td>${p.name}</td><td>${p.ges && GES[p.ges] ? GES[p.ges].name : '—'}</td><td><span class="ampel"><span class="dot ${s.tplReceived === s.tplTotal ? 'g' : 'r'}"></span>${s.tplReceived}/${s.tplTotal}</span></td><td class="n">${rr.length}</td><td class="n">${fmtEur(rr.reduce((x, r) => x + r.n2, 0))}</td></tr>`; }).join('')}
         </tbody><tfoot><tr><td colspan="3">Summe</td><td class="n">${recs.length}</td><td class="n">${fmtEur(a.n2)}</td></tr></tfoot></table></div></div>
-      <div class="card"><div class="card-head"><div><h3>2 · Überleitung Netto 2 → Netto 4</h3><div class="sub">${isImportVersion() ? 'Abzüge laut Datei bzw. berechnet – Quelle je Abzug im Reiter „GuV-Überleitung“' : 'Abzugssätze <span class="assume">Annahme</span> – siehe Methodik'}</div></div></div><div id="sapWf"></div></div>
+      <div class="card"><div class="card-head"><div><h3>2 · Überleitung Netto 2 → Netto 4</h3><div class="sub">${isImportVersion() ? 'Abzüge laut Datei bzw. berechnet – Quelle je Abzug im Reiter „GuV-Überleitung“' : 'Provisionssätze je Publisher laut Konfiguration'}</div></div></div><div id="sapWf"></div></div>
     </div>
     <div class="card mt"><div class="card-head"><div><h3>Netto-2-/Netto-4-Überleitungsübersicht je Publisher</h3><div class="sub">Rechenkontrolle: Netto 2 − Σ Abzüge = Netto 4</div></div></div>
       <div class="tbl-wrap" style="max-height:none"><table class="tbl"><thead><tr><th>Publisher</th><th class="n">Netto 2</th>${activeDeductions(a).map(d => `<th class="n">− ${d.label}</th>`).join('')}<th class="n">= Netto 4</th><th class="n">N4-Quote</th><th>Kontrolle</th></tr></thead><tbody>
@@ -2229,21 +2293,21 @@ function renderSapUpload() {
     <div class="grid g12 mt">
       <div class="card"><h3>3 · Validierung</h3><div class="sub">Pflichtfelder, Plausibilität, Kontierung</div><div id="sapDonut" class="mt"></div>
         <div class="list mt">${er.length ? er.slice(0, 8).map(r => `<div class="list-row"><span class="l"><b>${PUB[r.r.pub].name} · ${FMT[r.r.fmt].name} · ${MONTHS[r.r.m]}</b><small>${r.errors.join(', ')}</small></span><span class="chip neg">Fehler</span></div>`).join('') + (er.length > 8 ? `<div class="muted">… und ${er.length - 8} weitere fehlerhafte Datensätze (Filter „Fehler“ in der Vorschau)</div>` : '') : '<div class="empty">Keine fehlerhaften Datensätze</div>'}</div></div>
-      <div class="card"><div class="card-head"><div><h3>4 · Vorschau der Upload-Daten</h3><div class="sub">Gesellschaft | Periode | Umsatzwert N4 | Kontierung (nur, wenn in der Importdatei hinterlegt)</div></div>
+      <div class="card"><div class="card-head"><div><h3>4 · Vorschau der Übergabedaten</h3><div class="sub">Gesellschaft | Periode | Typ | N2, Provision, N4, GuV | SAP-Zuordnung (nur, wenn hinterlegt)</div></div>
         <select class="sel" id="sapFilter"><option value="all">Alle Datensätze (${recs.length})</option><option value="OK">OK (${ok.length})</option><option value="Warnung">Warnung (${wa.length})</option><option value="Fehler">Fehler (${er.length})</option></select></div>
-        <div class="tbl-wrap" style="max-height:330px"><table class="tbl"><thead><tr><th>Status</th><th>Gesellschaft</th><th>Periode</th><th>Buchungskreis</th><th>Erlöskonto</th><th>Profitcenter</th><th>Publisher</th><th>Werbeform</th><th class="n">Netto 2</th><th class="n">Betrag N4</th><th>Hinweis</th></tr></thead><tbody>
-        ${recs.filter(r => SAP.statusFilter === 'all' || r.status === SAP.statusFilter).map(r => `<tr><td><span class="chip ${r.status === 'OK' ? 'pos' : r.status === 'Warnung' ? 'warn' : 'neg'}">${r.status}</span></td><td>${r.ges || '<span class="neg">fehlt</span>'}</td><td>${r.periode}</td>${[r.bukrs, r.konto, r.prctr].map(x => x === 'nicht hinterlegt' ? '<td class="muted">nicht hinterlegt</td>' : `<td>${esc(x)}</td>`).join('')}<td>${PUB[r.r.pub].name}</td><td>${FMT[r.r.fmt].name}</td><td class="n">${fmtNum(r.n2, 2)}</td><td class="n">${fmtNum(r.n4, 2)}</td><td>${[...r.errors, ...r.warns].join('; ')}</td></tr>`).join('')}
-        </tbody><tfoot><tr><td colspan="8">Summe (${recs.length} Datensätze)</td><td class="n">${fmtNum(a.n2, 2)}</td><td class="n">${fmtNum(sumN4, 2)}</td><td></td></tr></tfoot></table></div>
+        <div class="tbl-wrap" style="max-height:330px"><table class="tbl"><thead><tr><th>Status</th><th>Gesellschaft</th><th>Periode</th><th>Konto</th><th>Kostenart</th><th>Kostenstelle</th><th>Publisher</th><th>Typ</th><th>Werbeform</th><th class="n">Netto 2</th><th class="n">Provision</th><th class="n">Netto 4</th><th class="n">GuV-relevant</th><th>Hinweis</th></tr></thead><tbody>
+        ${recs.filter(r => SAP.statusFilter === 'all' || r.status === SAP.statusFilter).map(r => `<tr><td><span class="chip ${r.status === 'OK' ? 'pos' : r.status === 'Warnung' ? 'warn' : 'neg'}">${r.status}</span></td><td>${r.ges || '<span class="neg">fehlt</span>'}</td><td>${r.periode}</td>${[r.konto, r.kostenart, r.kostenstelle].map(x => x === 'nicht hinterlegt' ? '<td class="muted">nicht hinterlegt</td>' : `<td>${esc(x)}</td>`).join('')}<td>${PUB[r.r.pub].name}</td><td>${r.typ}</td><td>${FMT[r.r.fmt].name}</td><td class="n">${fmtNum(r.n2, 2)}</td><td class="n">${fmtNum(r.prov, 2)}</td><td class="n">${fmtNum(r.n4, 2)}</td><td class="n">${fmtNum(r.guv, 2)}</td><td>${[...r.errors, ...r.warns].join('; ')}</td></tr>`).join('')}
+        </tbody><tfoot><tr><td colspan="9">Summe (${recs.length} Datensätze)</td><td class="n">${fmtNum(a.n2, 2)}</td><td class="n">${fmtNum(recs.reduce((s, r) => s + r.prov, 0), 2)}</td><td class="n">${fmtNum(sumN4, 2)}</td><td class="n">${fmtNum(recs.reduce((s, r) => s + r.guv, 0), 2)}</td><td></td></tr></tfoot></table></div>
         <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px">
           <label><input type="checkbox" id="sapExcl" ${SAP.excludeErrors ? 'checked' : ''}> fehlerhafte Datensätze ausschließen</label>
           <span style="margin-left:auto"></span>
-          <button class="btn" id="sapCsv">⬇ CSV herunterladen (simuliert)</button>
-          <button class="btn primary" id="sapRun" ${SAP.running || !approvalDone() ? 'disabled' : ''} title="${approvalDone() ? '' : 'Erst nach Freigabe durch Brand, Controlling und Geschäftsführung'}">▶ Upload simulieren</button></div></div>
+          <button class="btn" id="sapCsv">⬇ Übergabedatei (CSV)</button>
+          <button class="btn primary" id="sapRun" ${SAP.running || !approvalDone() ? 'disabled' : ''} title="${approvalDone() ? '' : 'Erst nach Freigabe durch Brand, Controlling und Geschäftsführung'}">▶ Übergabe an FiBu simulieren</button></div></div>
     </div>
     <div class="card mt" id="sapAppr"></div>
-    <div class="card mt"><div class="card-head"><div><h3>6 · Simulierter Upload</h3><div class="sub">Statusanzeige des Upload-Prozesses – rein visuell, keine Datenübertragung</div></div><span class="chip warn">SIMULATION</span></div>
+    <div class="card mt"><div class="card-head"><div><h3>6 · Übergabe an die Finanzbuchhaltung</h3><div class="sub">Information für die FiBu – keine Buchung, rein visuell, keine Datenübertragung</div></div><span class="chip warn">SIMULATION</span></div>
       <div class="progress"><div id="sapProg" style="width:${SAP.progress}%"></div></div>
-      <div class="log mt" id="sapLog">${SAP.log.join('') || '<span class="muted">Noch kein Upload simuliert. Die Werte werden erst nach Freigabe durch Controlling und Geschäftsführung als Umsatzerlöse in der GuV wirksam.</span>'}</div></div>`;
+      <div class="log mt" id="sapLog">${SAP.log.join('') || '<span class="muted">Noch keine Übergabe simuliert. Der Forecast ist eine Prognose – gebucht wird ausschließlich durch die Finanzbuchhaltung in SAP.</span>'}</div></div>`;
   waterfallChart($('#sapWf'), { steps: waterfallSteps(a), height: 230 });
   donutChart($('#sapDonut'), { size: 120, fmt: v => fmtNum(v, 0), center: { v: String(recs.length), l: 'Datensätze' }, centerSize: 15,
     items: [{ label: 'OK', value: ok.length, color: C.green }, { label: 'Warnung', value: wa.length, color: C.orange }, { label: 'Fehler', value: er.length, color: C.red }] });
@@ -2252,17 +2316,18 @@ function renderSapUpload() {
   $('#sapExcl').onchange = e => { SAP.excludeErrors = e.target.checked; SAP.result = null; renderSap(); };
   $('#sapCsv').onclick = () => downloadCsv(recs);
   $('#sapRun').onclick = () => simulateUpload(recs);
+  $$('[data-go]', el).forEach(b => b.onclick = () => { S.page = b.dataset.go; renderAll(); $('#main').scrollTop = 0; });
   renderApproval(q);
 }
 function renderApproval(q) {
   const st = approvalState(), crit = q.issues.filter(i => i.sev === 'r').length;
   const prevOk = i => i === 0 || st[APPROVAL_STEPS[i - 1].id].status === 'freigegeben';
-  $('#sapAppr').innerHTML = `<div class="card-head"><div><h3>5 · Prüfen &amp; Freigeben (Human in the Loop)</h3><div class="sub">Die KI bereitet vor, Menschen entscheiden. Reihenfolge: Brand → Controlling → Geschäftsführung. Erst danach ist der Upload möglich. Freigaben gelten je Version (${VER[S.version].label}).</div></div><button class="btn" id="apprReset">↺ Freigaben zurücksetzen</button></div>
+  $('#sapAppr').innerHTML = `<div class="card-head"><div><h3>5 · Prüfen &amp; Freigeben (Human in the Loop)</h3><div class="sub">Die KI bereitet vor, Menschen entscheiden. Reihenfolge: Brand → Controlling → Geschäftsführung. Erst danach ist die Übergabe möglich. Freigaben gelten je Version (${VER[S.version].label}).</div></div><button class="btn" id="apprReset">↺ Freigaben zurücksetzen</button></div>
     <div class="list">${APPROVAL_STEPS.map((s, i) => { const a = st[s.id], can = prevOk(i) && a.status !== 'freigegeben';
       const chip = a.status === 'freigegeben' ? 'pos' : a.status === 'zurückgewiesen' ? 'neg' : 'grey';
       return `<div class="list-row" style="flex-wrap:wrap;align-items:flex-start"><span class="l" style="flex:1;min-width:220px"><b>${s.label}</b> <span class="chip ${chip}">${a.status}</span><small>${s.desc}${a.at ? ` · ${a.status} am ${a.at}` : ''}${a.note ? ` · Kommentar: „${esc(a.note)}“` : ''}${a.reserve ? ' · mit Vorbehalt (kritische Prüfpunkte dokumentiert)' : ''}</small></span>
         ${can ? `<span style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-          <input id="apprNote-${s.id}" placeholder="Kommentar (optional)" style="height:30px;border:1px solid var(--line-2);border-radius:7px;padding:0 8px;min-width:170px">
+          <input id="apprNote-${s.id}" placeholder="Kommentar (optional)" style="height:30px;border:1px solid var(--line-2);border-radius:var(--radius);padding:0 8px;min-width:170px">
           ${s.id === 'controlling' && crit ? `<label style="font-size:11.5px"><input type="checkbox" id="apprRes"> mit Vorbehalt (${crit} kritische Punkte)</label>` : ''}
           <button class="btn" data-rej="${s.id}">Zurückweisen</button><button class="btn primary" data-ok="${s.id}">Freigeben</button></span>`
         : `<span class="muted" style="font-size:11.5px">${a.status === 'freigegeben' ? '✓ erledigt' : 'wartet auf vorherige Stufe'}</span>`}</div>`; }).join('')}</div>
@@ -2284,23 +2349,23 @@ function renderApproval(q) {
 }
 function csvNum(x) { return isNum(x) ? x.toFixed(2).replace('.', ',') : ''; }
 function buildCsv(recs) {
-  const head = ['Gesellschaft', 'Buchungskreis', 'Profitcenter', 'Erloeskonto', 'Periode', 'Geschaeftsjahr', 'Version', 'Publisher', 'Werbeform', 'Netto2_EUR', 'Netto4_EUR', 'Waehrung', 'Status', 'Hinweis'];
-  const lines = ['# SIMULATION - kein echter SAP-Upload - fiktive Daten', head.join(';')];
-  recs.filter(r => !SAP.excludeErrors || r.status !== 'Fehler').forEach(r => lines.push([r.ges, r.bukrs, r.prctr, r.konto, String(r.r.m + 1).padStart(3, '0'), r.r.jahr || DATA.meta.jahr, VER[r.version].label, PUB[r.r.pub].name, FMT[r.r.fmt].name, csvNum(r.n2), csvNum(r.n4), 'EUR', r.status, [...r.errors, ...r.warns].join(' / ')].join(';')));
+  const head = ['Gesellschaft', 'Konto', 'Kostenart', 'Kostenstelle', 'Periode', 'Geschaeftsjahr', 'Version', 'Publisher', 'Typ', 'Werbeform', 'Netto2_EUR', 'Provision_EUR', 'Netto4_EUR', 'GuV_relevant_EUR', 'Waehrung', 'Status', 'Hinweis'];
+  const lines = ['# INFORMATION FUER DIE FINANZBUCHHALTUNG - keine SAP-Buchung - fiktive Daten', head.join(';')];
+  recs.filter(r => !SAP.excludeErrors || r.status !== 'Fehler').forEach(r => lines.push([r.ges, r.konto, r.kostenart, r.kostenstelle, String(r.r.m + 1).padStart(3, '0'), r.r.jahr || DATA.meta.jahr, VER[r.version].label, PUB[r.r.pub].name, r.typ, FMT[r.r.fmt].name, csvNum(r.n2), csvNum(r.prov), csvNum(r.n4), csvNum(r.guv), 'EUR', r.status, [...r.errors, ...r.warns].join(' / ')].join(';')));
   return '﻿' + lines.join('\r\n');
 }
 function downloadCsv(recs) {
   const blob = new Blob([buildCsv(recs)], { type: 'text/csv;charset=utf-8' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `SAP_Upload_${S.version}_${DATA.meta.jahr}_SIMULATION.csv`;
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `Uebergabe_FiBu_${S.version}_${DATA.meta.jahr}_INFO.csv`;
   document.body.appendChild(a); try { a.click(); } catch (e) { /* Download in eingebetteten Ansichten ggf. blockiert */ } setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   // Zusätzlich Vorschau mit Kopierfunktion (falls der Browser/Viewer Downloads blockiert)
   const csv = buildCsv(recs).replace(/^﻿/, '');
-  $('#modal').innerHTML = `<div class="modal-head"><div><h3>SAP-Upload-Datei (Simulation)</h3><div class="sub">${a.download} · ${csv.split('\r\n').length - 2} Datensätze · Trennzeichen „;“. Falls kein Download startet: Inhalt kopieren und als .csv speichern.</div></div><button class="btn" id="mClose">✕</button></div>
-    <textarea id="csvText" readonly style="width:100%;height:320px;font-family:ui-monospace,Menlo,monospace;font-size:11px;border:1px solid var(--line-2);border-radius:8px;padding:8px">${esc(csv)}</textarea>
+  $('#modal').innerHTML = `<div class="modal-head"><div><h3>Übergabedatei an die Finanzbuchhaltung (Information, keine Buchung)</h3><div class="sub">${a.download} · ${csv.split('\r\n').length - 2} Datensätze · Trennzeichen „;“. Falls kein Download startet: Inhalt kopieren und als .csv speichern.</div></div><button class="btn" id="mClose">✕</button></div>
+    <textarea id="csvText" readonly style="width:100%;height:320px;font-family:ui-monospace,Menlo,monospace;font-size:11px;border:1px solid var(--line-2);border-radius:var(--radius);padding:8px">${esc(csv)}</textarea>
     <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><button class="btn primary" id="csvCopy">⧉ Inhalt kopieren</button></div>`;
   $('#modalBg').classList.add('on'); $('#mClose').onclick = closeModal;
   $('#csvCopy').onclick = () => { const t = $('#csvText'); (navigator.clipboard ? navigator.clipboard.writeText(csv) : Promise.reject()).then(() => toast('CSV-Inhalt kopiert'), () => { t.focus(); t.select(); toast('Text markiert – mit Strg/Cmd+C kopieren'); }); };
-  toast('CSV-Datei erstellt (Simulation)');
+  toast('Übergabedatei erstellt');
 }
 function simulateUpload(recs) {
   if (SAP.running) return;
@@ -2310,14 +2375,14 @@ function simulateUpload(recs) {
   const L = (c, s) => `<div class="${c}">[${t()}] ${esc(s)}</div>`;
   SAP.running = true; SAP.result = null; SAP.log = []; SAP.progress = 0;
   const steps = [
-    () => L('', `SIMULATION gestartet – ${VER[S.version].label}, ${send.length} Datensätze (kein SAP-System angebunden)`),
-    () => L('', 'Upload-Datei erzeugt (Format: CSV, Trennzeichen „;“, Betrag Netto 4)'),
+    () => L('', `Übergabe gestartet (Simulation) – ${VER[S.version].label}, ${send.length} Datensätze, keine SAP-Buchung`),
+    () => L('', 'Übergabedatei erzeugt (CSV, „;“): Netto 2, Provision, Netto 4, GuV-relevanter Betrag'),
     () => L(er.length ? 'wa' : 'ok', `Formatprüfung: ${recs.length - er.length} gültig, ${er.length} fehlerhaft${SAP.excludeErrors && er.length ? ' (ausgeschlossen)' : ''}`),
     () => wa.length ? L('wa', `${wa.length} Datensätze mit Warnung (Fallback-Werte aus Vorversion)`) : L('ok', 'Keine Warnungen'),
-    () => send.some(r => r.konto === 'nicht hinterlegt') ? L('wa', 'Kontierung (Buchungskreis, Erlöskonto, Profitcenter) nicht hinterlegt – im echten Prozess vor dem Upload zu ergänzen') : L('ok', 'Kontierung aus Importdatei vorhanden'),
-    () => (!SAP.excludeErrors && er.length) ? L('er', `Abbruch: ${er.length} Datensätze ohne gültige Kontierung bzw. mit unplausiblen Werten`) : L('ok', 'Kontierung vollständig'),
-    () => (!SAP.excludeErrors && er.length) ? null : L('ok', `Simulierte Übernahme: ${send.length} Datensätze, Summe N4 ${fmtEur(send.reduce((s, r) => s + r.n4, 0))}`),
-    () => (!SAP.excludeErrors && er.length) ? null : L('ok', 'Freigegeben durch Brand, Controlling und Geschäftsführung – Werte würden jetzt als Umsatzerlöse in der GuV wirksam (simuliert)')
+    () => send.some(r => r.konto === 'nicht hinterlegt' || r.kostenart === 'nicht hinterlegt' || r.kostenstelle === 'nicht hinterlegt') ? L('wa', 'SAP-Zuordnung (Konto, Kostenart, Kostenstelle) unvollständig – in der Konfiguration ergänzen') : L('ok', 'SAP-Zuordnung vollständig hinterlegt'),
+    () => (!SAP.excludeErrors && er.length) ? L('er', `Abbruch: ${er.length} Datensätze mit unplausiblen Werten`) : L('ok', 'Plausibilitätsprüfung bestanden'),
+    () => (!SAP.excludeErrors && er.length) ? null : L('ok', `Übergeben: ${send.length} Datensätze, GuV-relevant ${fmtEur(send.reduce((s, r) => s + r.guv, 0))}`),
+    () => (!SAP.excludeErrors && er.length) ? null : L('ok', 'Freigegeben durch Brand, Controlling und Geschäftsführung – Information liegt der Finanzbuchhaltung vor. Gebucht wird dort in SAP.')
   ];
   let i = 0;
   const tick = () => {
@@ -2330,10 +2395,10 @@ function simulateUpload(recs) {
     if (i < steps.length && !aborted) setTimeout(tick, 420);
     else {
       SAP.running = false;
-      SAP.result = aborted ? { ok: false, msg: `abgebrochen – ${er.length} Fehler` } : { ok: true, msg: `${send.length} Datensätze übernommen (simuliert)` };
+      SAP.result = aborted ? { ok: false, msg: `abgebrochen – ${er.length} Fehler` } : { ok: true, msg: `${send.length} Datensätze übergeben (simuliert)` };
       if (aborted) SAP.progress = 100;
       if (S.page === 'sap') renderSap();
-      toast(aborted ? 'Simulierter Upload abgebrochen' : 'Simulierter Upload abgeschlossen');
+      toast(aborted ? 'Übergabe abgebrochen' : 'Übergabe an FiBu abgeschlossen (Simulation)');
     }
   };
   renderSap(); setTimeout(tick, 250);
@@ -2347,21 +2412,21 @@ function renderMethod() {
     <h4>Ausgangslage und Optimierung (laut Themenzettel)</h4>
     <p>Heute pflegen Brandmanager Reichweiten- und Erlösannahmen in vielen einzelnen Excel-Templates. Ein Makro führt sie zusammen, danach werden sie manuell in eine Grob-Planungsdatei kopiert, in einer weiteren Excel-Datei auf SAP-Ebene umgerechnet und per Upload-Datei in SAP übernommen. Das passiert viermal im Jahr, dazu kommen Budget- und fünfjährige Trendplanung.</p>
     <div class="tbl-wrap" style="max-height:none"><table class="tbl"><thead><tr><th>Problem heute</th><th>Lösung im Prototyp</th><th>Wo im Dashboard</th></tr></thead><tbody>
-      <tr><td>1. Hoher Aufwand</td><td style="white-space:normal">Konsolidierung, Überleitung und Upload-Datei entstehen automatisch aus einer Datenbasis</td><td>SAP-Upload, Schritte 1–4</td></tr>
+      <tr><td>1. Hoher Aufwand</td><td style="white-space:normal">Konsolidierung, Überleitung und Übergabedatei entstehen automatisch aus einer Datenbasis</td><td>Import, GuV &amp; Übergabe</td></tr>
       <tr><td>2. Viele große, getrennte Excel-Dateien</td><td style="white-space:normal">Eine zentrale Datenbasis, auf der alle Sichten, Tabellen und der Chat aufbauen</td><td>alle Bereiche</td></tr>
-      <tr><td>3. Wiederholtes manuelles Übertragen</td><td style="white-space:normal">Netto 2 → Netto 4 und SAP-Datensätze werden berechnet statt kopiert</td><td>Forecast (Waterfall), SAP-Upload</td></tr>
+      <tr><td>3. Wiederholtes manuelles Übertragen</td><td style="white-space:normal">Netto 2 → Netto 4 und SAP-Datensätze werden berechnet statt kopiert</td><td>Forecast (Waterfall), GuV-Überleitung</td></tr>
       <tr><td>4. Dateiabstürze, hohe Fehleranfälligkeit</td><td style="white-space:normal">Automatische Prüfungen: fehlende Templates und Werte, Plausibilität, Zuordnung, Vorjahresabweichung</td><td>Datenqualität, Validierung</td></tr>
       <tr><td>5. Szenarien sind aufwendig</td><td style="white-space:normal">Regler und Chat rechnen Szenarien in Sekunden auf Netto 2 und Netto 4 durch</td><td>Szenarien, KI-Chat</td></tr>
-      <tr><td>6. GuV-Wirkung wird spät sichtbar</td><td style="white-space:normal">Netto 4 (GuV-wirksam) ist jederzeit umschaltbar, auch im Szenario</td><td>Kopfzeile „Wertebene“, Szenarien</td></tr>
+      <tr><td>6. GuV-Wirkung wird spät sichtbar</td><td style="white-space:normal">GuV-relevanter Betrag je Publisher-Typ ist jederzeit umschaltbar (Wertebene „GuV“)</td><td>Kopfzeile „Wertebene“, Szenarien</td></tr>
     </tbody></table></div>
     <h4>Vorgehen in sechs Schritten</h4>
     <div class="tbl-wrap" style="max-height:none"><table class="tbl"><thead><tr><th>Schritt</th><th>Umsetzung im Prototyp</th></tr></thead><tbody>
       <tr><td>1. Daten zusammenführen</td><td style="white-space:normal">Templates aller Publisher und Werbeformen in einer Datenbasis, Template-Matrix und Konsolidierung</td></tr>
       <tr><td>2. Daten prüfen</td><td style="white-space:normal">Bereich Datenqualität mit Ampellogik und Detailansicht je Auffälligkeit</td></tr>
       <tr><td>3. Forecast vorschlagen</td><td style="white-space:normal">KI-Forecast-Vorschlag für offene Monate (Bereich Forecast) aus Vorjahresmonat, Ist-Trend und Reichweitenannahme, im Vergleich zu den Template-Werten</td></tr>
-      <tr><td>4. In die GuV überleiten</td><td style="white-space:normal">Waterfall Netto 2 → Netto 4, Überleitungstabelle mit Rechenkontrolle, SAP-Upload-Datei</td></tr>
+      <tr><td>4. In die GuV überleiten</td><td style="white-space:normal">Waterfall Netto 2 → Netto 4, Überleitungstabelle mit Rechenkontrolle, GuV-Betrag je Publisher-Typ, Übergabedatei an die FiBu</td></tr>
       <tr><td>5. Abweichungen und Szenarien zeigen</td><td style="white-space:normal">Forecast vs. Budget und Vorjahr, Szenario-Regler, Chat mit „Was passiert, wenn …?“ und Management-Kommentar</td></tr>
-      <tr><td>6. Prüfen und freigeben</td><td style="white-space:normal">Freigabe-Workflow Brand → Controlling → Geschäftsführung im Bereich SAP-Upload. Der Upload ist erst nach allen drei Freigaben möglich</td></tr>
+      <tr><td>6. Prüfen und freigeben</td><td style="white-space:normal">Freigabe-Workflow Brand → Controlling → Geschäftsführung im Bereich „Import, GuV &amp; Übergabe“. Die Übergabe an die Finanzbuchhaltung ist erst nach allen drei Freigaben möglich; gebucht wird ausschließlich in SAP durch die FiBu</td></tr>
     </tbody></table></div>
     <h4>Interne Kennzahlenübersicht (aus dem Template abgeleitet)</h4>
     <div class="kmap">
@@ -2372,7 +2437,7 @@ function renderMethod() {
       <div><b>Auslastung</b>= Sold AIs / Possible AIs</div>
       <div><b>TKP / eTKP</b>Preis je 1.000 Sold AIs; eTKP = Erlös / Sold AIs × 1.000</div>
       <div><b>Erlöse (N2)</b>Erlöse AI (TKP) bzw. pauschal; Salescluster AdA / Partner</div>
-      <div><b>Netto 4</b>= N2 − Skonto − Agenturkosten − Provisionen − Partner-Ausschüttung <span class="assume">Annahme</span></div>
+      <div><b>Netto 4</b>= N2 − Provision (Ausschüttungsgröße)</div><div><b>GuV-relevant</b>intern: N4 + Provision · extern: Provision − weitere Kosten</div>
       <div><b>Dimensionen</b>Gesellschaft → Publisher → Werbeform → Monat</div>
       <div><b>Perioden</b>IST 2025 (Vorjahr), Budget 2026, FC I–IV 2026</div>
       <div><b>Abweichungen</b>FC − Budget, FC − VJ (absolut und relativ)</div>
@@ -2384,19 +2449,25 @@ Sold AIs             = Possible AIs × Auslastung
 Auslastung           = Sold AIs / Possible AIs × 100          (bei Possible AIs = 0 → „—“)
 Erlös Netto 2        = Sold AIs / 1.000 × TKP                 (In-Stream, In-Page, Out-Stream)
 Erlös Netto 2        = Pauschalerlös                          (Partner & Affiliate)
-Netto 4              = Netto 2 − Skonto − Agenturkosten − Provisionen − Partner-Ausschüttung
+Provision            = Netto 2 × Provisionssatz des Publishers   (Konfiguration)
+Netto 4              = Netto 2 − Provision                    (Ausschüttungsgröße)
+GuV-relevant intern  = Netto 4 + Provision
+GuV-relevant extern  = Provision − weitere Kosten              (Ausschüttung ist kein eigener Erlös)
 Abweichung absolut   = Forecast − Budget
 Abweichung relativ   = (Forecast − Budget) / Budget × 100
 Forecast-Monat       = Ist-Monat (bis Stichtag) | Template-Planwert (offene Monate)</div>
     <p>Alle abhängigen Werte werden zur Laufzeit aus den Planungstreibern berechnet. Monatswerte summieren sich zum Jahr, Publisher zum Gesamtwert. Gewichtete Kennzahlen wie Auslastung und eTKP werden aus den Summen neu berechnet und nicht gemittelt. Page Impressions werden nur einmal gezählt, obwohl Out-Stream dieselbe Reichweitenbasis nutzt.</p>
     <h4>Annahmen <span class="assume">fiktiv</span></h4>
     <div class="tbl-wrap" style="max-height:none"><table class="tbl"><thead><tr><th>Annahme</th><th>Wert</th><th>Begründung</th></tr></thead><tbody>
-      ${DATA.deductions.map(d => `<tr><td>Abzug ${d.label}</td><td>${fmtPct(d.rate, 1)} ${d.base === 'all' ? 'auf Netto 2' : 'auf Partner-Erlöse'}</td><td style="white-space:normal">${esc(d.note)}. Das Template enthält nur Agenturnetto (N2), keine Abzugssätze.</td></tr>`).join('')}
+      <tr><td>Provisionssatz je Publisher</td><td>${DATA.publishers.map(p => `${esc(p.name)} ${isNum(pubCfg(p.id).prov) ? fmtPct(pubCfg(p.id).prov, 1) : '<span class="chip warn">offen</span>'}`).join('<br>')}</td><td style="white-space:normal">Nicht aus den Unterlagen bekannt. Vorbelegt ist eine Empfehlung (fiktiv): intern 15–18 %, extern 25–30 %, da externe Publisher für die Vermarktung üblicherweise eine höhere Provision abgeben. Bestätigung bzw. Pflege im Bereich „Konfiguration“.</td></tr>
+      <tr><td>Weitere Kosten (extern)</td><td>${openConfigPoints().filter(o => /Kosten \(extern/.test(o.what)).length ? '<span class="chip warn">offen</span>' : '5 % (vorläufig)'}</td><td style="white-space:normal">Vorläufig: Skonto 2 % + Agenturkosten 3 % auf Netto 2. Anpassbar im Bereich „Konfiguration“.</td></tr>
+      <tr><td>Bisherige pauschale Abzüge</td><td><span class="chip warn">offen</span></td><td style="white-space:normal">Skonto, Agenturkosten, Provision 1,5 % und Partner-Ausschüttung 55 % als Pauschale für alle Publisher wurden entfernt. Ob und wie sie zusätzlich gelten, ist offen.</td></tr>
+      <tr><td>Zuordnung intern/extern, O&amp;O</td><td>Beispiel-Zuordnung</td><td style="white-space:normal">Fiktiv und anpassbar (Konfiguration). Alpha, Beta, Gamma intern (Alpha, Beta O&amp;O); Delta, Epsilon extern.</td></tr>
       <tr><td>Fallback bei fehlendem Template</td><td>Werte der Vorversion</td><td style="white-space:normal">Offene Monate werden aus dem letzten Forecast fortgeschrieben und als Warnung markiert.</td></tr>
       <tr><td>Übernahme Ist-Abweichung in Forecast-Monate</td><td>${fmtPct(DATA.fcAdoption, 0)}</td><td style="white-space:normal">Die Brandmanager übernehmen die bisherige Abweichung nur teilweise in die offenen Monate.</td></tr>
       <tr><td>Ampel Budgetabweichung</td><td>grün ≥ −${fmtPct(th.ampelBudgetY, 0)}, gelb bis −${fmtPct(th.ampelBudgetR, 0)}, rot darunter</td><td style="white-space:normal">Wesentlichkeitsgrenzen für die Management-Sicht</td></tr>
       <tr><td>Prüfgrenzen Datenqualität</td><td>VJ ±${fmtPct(th.yoy, 0)}, TKP ±${fmtPct(th.tkpVsVj, 0)}, Auslastung &lt;${fmtPct(th.utilLow, 0)} / &gt;${fmtPct(th.utilHigh, 0)}</td><td style="white-space:normal">VJ-Grenze laut Aufgabenstellung, übrige Grenzen als Annahme</td></tr>
-      <tr><td>Kontierung SAP</td><td>nicht hinterlegt</td><td style="white-space:normal">Es werden keine SAP-Konten, Buchungskreise oder Profitcenter erfunden. Sie erscheinen nur, wenn sie in einer Importdatei enthalten sind.</td></tr>
+      <tr><td>SAP-Zuordnung</td><td>nicht hinterlegt</td><td style="white-space:normal">Konto, Kostenart und Kostenstelle werden nicht erfunden. Sie sind je Publisher im Bereich „Konfiguration“ pflegbar oder kommen aus einer Importdatei.</td></tr>
       <tr><td>Szenarien</td><td>nur AI-basierte Werbeformen</td><td style="white-space:normal">Pauschalerlöse hängen nicht von Auslastung oder TKP ab. Die Auslastung wird auf 0–100 % begrenzt.</td></tr>
     </tbody></table></div>
     <h4>Enthaltene Datenqualitätsfälle (zu Demonstrationszwecken, FC IV)</h4>
@@ -2406,11 +2477,220 @@ Forecast-Monat       = Ist-Monat (bis Stichtag) | Template-Planwert (offene Mona
     <p>Der Assistent arbeitet regelbasiert und ohne externe KI-API. Er erkennt Absicht, Publisher, Monate, Prozentwerte und den Unterschied zwischen relativer Änderung und Prozentpunkten. Er rechnet mit denselben Funktionen wie das Dashboard, berücksichtigt die aktiven Filter und passt Antworttiefe und Fachsprache an die gewählte Rolle an. Zu jeder Zahl nennt er die Quelle. Fragen außerhalb der Datenbasis beantwortet er nicht, sondern sagt das offen. Bei Budgetabweichungen zerlegt er die Lücke in Reichweiten-, Auslastungs-, TKP- und Pauschaleffekt, nennt betroffene Publisher, Gesellschaften und Monate, kennzeichnet Ursachen als „nachgewiesen“, „mögliche Erklärung“ oder „allgemein“ und bewertet abgeleitete Maßnahmen mit der Szenariofunktion auf Netto 2, Netto 4 und GuV. Aktions-Buttons führen Simulationen direkt aus, legen Forecast-Varianten an oder fassen Maßnahmen für die Geschäftsführung zusammen. Bei unklaren Anfragen stellt er Rückfragen.</p>
     <h4>Technische Einschränkungen</h4>
     <ul><li>Klickbarer Prototyp: eine HTML-Datei ohne Backend und ohne Datenbank, keine Persistenz (Neuladen setzt den Zustand zurück)</li>
-      <li>Keine echte SAP-Anbindung. Upload und Validierung sind simuliert, die CSV-Datei enthält fiktive Kontierungen</li>
+      <li>Keine SAP-Buchungen: Der Prototyp liefert Forecast-Informationen für das Controlling. Tatsächliche Umsätze, Abschlussbuchungen, Abgrenzungen und Rückstellungen bucht die Finanzbuchhaltung in SAP. Die Übergabedatei ist simuliert</li>
+      <li>Power BI ist nicht angebunden: Die Übernahme der Ist-Erlöse und die tägliche Aktualisierung sind simuliert (Bereich „Datenquellen“)</li>
+      <li>Die Publisher-Konfiguration wird nur im Browser gespeichert (localStorage)</li>
       <li>Excel-Import (SheetJS) für .xlsx, .xls und .csv: Langformat (ein Datensatz je Zeile) oder Querformat (Monate als Spalten). Die Bibliothek lädt über das Internet; CSV funktioniert auch offline. Die Datei bleibt im Browser, Importdaten gehen beim Neuladen verloren</li>
       <li>Der Chat ist eine simulierte KI: regelbasierte Analyse auf den Dashboard-Daten, keine externe KI-API. Er versteht vordefinierte Fragemuster und Schlüsselwörter, keine freie Sprache</li>
       <li>Die Schriftart wird optional über Google Fonts geladen. Offline greift die Systemschrift</li></ul>
   </div>`;
+}
+</script>
+<script>
+'use strict';
+/* =====================================================================
+   9) CONTROLLING-STATUSÜBERSICHT, PUBLISHER-VERGLEICH, DATENQUELLEN, KONFIGURATION
+   (Umsetzung Verbesserungskonzept aus dem Controlling-Austausch)
+   ===================================================================== */
+const goPage = p => { S.page = p; renderAll(); $('#main').scrollTop = 0; };
+const levelExplain = () => S.level === 'N4' ? 'Netto 4 = Ausschüttungsgröße (Netto 2 − Provision), nicht automatisch GuV-wirksam'
+  : S.level === 'GUV' ? 'GuV-relevanter Betrag: intern Netto 4 + Provision · extern Provision − weitere Kosten' : 'Netto 2 = Planungsebene (Agenturnetto)';
+function vjToggleBtn() { return `<button class="btn${S.showVj ? ' primary' : ''}" id="vjToggle" title="Vorjahreswerte zusätzlich anzeigen">${S.showVj ? '✓ Vorjahr eingeblendet' : '+ Vorjahr einblenden'}</button>`; }
+function bindVjToggle(render) { const b = $('#vjToggle'); if (b) b.onclick = () => { S.showVj = !S.showVj; render(); }; }
+const pubsOfTyp = (typ, base = S.pubs) => new Set([...base].filter(id => (pubCfg(id).typ || null) === typ));
+function istMonthsSet(v = S.version) { const n = (VER[v] && VER[v].istMonths) || 0; return new Set([...S.months].filter(m => m < n)); }
+
+/* ---------- Statusübersicht (zentrale Sicht für das Controlling) ---------- */
+function renderOverview() {
+  const el = $('#page-overview'), V = VER[S.version], L = levelLabel(), fcName = fcLabel(), k = kpis();
+  const istM = istMonthsSet(), istFc = agg(rowsFor(S.version, { months: istM })), istBud = agg(rowsFor(BUDV(), { months: istM })), dIst = dev(lv(istFc), lv(istBud));
+  const all = agg(rowsFor(S.version)), budAll = agg(rowsFor(BUDV())), dGuv = dev(all.guv, budAll.guv);
+  const openList = [...all.openPubs].map(id => PUB[id].name);
+  const istLabel = istM.size ? monthRangeLabel(istM) : '';
+  el.innerHTML = `<div class="page-head"><div><h2>Statusübersicht Controlling</h2><p>Wie entwickeln sich die Erlöse, welcher Betrag ist tatsächlich GuV-relevant und wo entstehen Abweichungen zum Budget?</p></div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${vjToggleBtn()}<button class="btn" data-go="more">Weitere Kennzahlen →</button></div></div>
+    <div class="card" style="display:flex;gap:18px;flex-wrap:wrap;align-items:center;padding:10px 14px">
+      <span><span class="muted">Dargestellt:</span> <b>${esc(V.label)}</b>${V.stand ? ` · Stand ${V.stand}` : ''}${V.istMonths ? ` · Ist Jan–${MONTHS[V.istMonths - 1]}, Forecast ${MONTHS[V.istMonths] || ''}–Dez` : ''}</span>
+      <span><span class="muted">Erlösgröße:</span> <b>${L}</b> <span class="muted">(${esc(levelExplain())})</span></span>
+      <span><span class="muted">Filter:</span> ${esc(monthRangeLabel())} · ${esc(pubLabel())} · Gattung Digital</span></div>
+    <div class="grid kpis k6 mt">
+      ${kpiTile({ label: `Ist-Erlöse (${L})`, value: istM.size ? mio(lv(istFc)) : '—', unit: istM.size ? 'Mio. €' : '', cmp: istM.size ? `${istLabel} · ggü. Budget ${chipDev(dIst.rel)}` : 'keine Ist-Monate in Auswahl/Version', src: 'Quelle: Power BI, tägliche Aktualisierung (simuliert)' })}
+      ${kpiTile({ label: `${fcName} Gesamtjahr (${L})`, value: mio(lv(k.fc)), unit: 'Mio. €', cmp: S.showVj ? `ggü. Vorjahr ${chipDev(k.dVj.rel, k.dVj.abs)}` : (V.istMonths ? `Ist + Prognose ${MONTHS[V.istMonths] || ''}–Dez` : ''), src: 'Quelle: ' + esc(versionSourceLabel()) })}
+      ${kpiTile({ label: `Budget (${L})`, value: mio(lv(k.bud)), unit: 'Mio. €', cmp: S.showVj ? `Vorjahr: ${fmtEur(lv(k.vj))}` : '', src: isImportVersion() ? 'Quelle: Budget aus Importdatei' : 'Quelle: Budgetplanung 2026' })}
+      ${kpiTile({ label: 'Abweichung FC − Budget', value: S.version === 'BUD' ? '—' : (k.dBud.abs > 0 ? '+' : k.dBud.abs < 0 ? '−' : '') + mio(Math.abs(k.dBud.abs)), unit: 'Mio. €', cls: cls(k.dBud.abs), cmp: `${fcName} − Budget (${L})`, src: 'Berechnung: Forecast − Budget' })}
+      ${kpiTile({ label: 'Abw. in %', value: S.version === 'BUD' ? '—' : fmtPct(k.dBud.rel, 1, true).replace(' %', ''), unit: '%', cls: cls(k.dBud.rel), badge: `<span class="ampel"><span class="dot ${S.version === 'BUD' ? 'n' : ampelOf(k.dBud.rel)}"></span>${S.version === 'BUD' ? '' : ampelText[ampelOf(k.dBud.rel)]}</span>`, cmp: '(Forecast − Budget) / Budget', src: `Ampel: ≥ −${fmtPct(DATA.thresholds.ampelBudgetY, 0)} grün · bis −${fmtPct(DATA.thresholds.ampelBudgetR, 0)} gelb` })}
+      ${kpiTile({ label: `${term('GuV-relevant', 'GuV-relevanter Betrag')}`, value: mio(all.guv), unit: 'Mio. €', cls: openList.length ? 'warn' : '', cmp: `intern ${fmtEur(all.guvInt)} · extern ${fmtEur(all.guvExt)}${S.version !== 'BUD' ? ` · ggü. Budget ${fmtPct(dGuv.rel, 1, true)}` : ''}`, src: openList.length ? `⚠ unvollständig: offene Konfiguration bei ${esc(openList.join(', '))}` : 'intern N4 + Provision · extern Provision − weitere Kosten' })}
+    </div>
+    ${openList.length ? `<div class="draft mt" style="flex-wrap:wrap">⚠ <b>Offene Konfigurationspunkte:</b> Für ${esc(openList.join(', '))} fehlen Provisionssatz bzw. weitere Kosten. Diese Werte stehen nicht in den Unterlagen und werden nicht geschätzt – Provision und GuV-Betrag sind dort bis zur Pflege 0 bzw. unvollständig. <button class="btn" data-go="config">Konfiguration öffnen</button></div>` : ''}
+    <div class="card mt"><div class="card-head"><div><h3>Status je Publisher</h3><div class="sub">Gruppiert nach intern / extern · Werte ${L}, Provision/Netto 4/GuV unabhängig von der Wertebene · Klick auf Publisher öffnet Details</div></div></div><div id="ovMatrix"></div></div>
+    <div class="grid g21 mt">
+      <div class="card"><div class="card-head"><div><h3>${fcName} vs. Budget je Monat${S.showVj ? ' und Vorjahr' : ''}</h3><div class="sub">${L} · Ist-Monate markiert · Klick auf Monat setzt Monatsfilter</div></div></div><div id="ovMonth"></div></div>
+      <div class="card"><div class="card-head"><div><h3>Wo entstehen Abweichungen?</h3><div class="sub">automatisch aus den Daten abgeleitet</div></div></div><div id="ovRisk" class="list"></div></div>
+    </div>`;
+  // Statusmatrix
+  const cols = [['Ist', x => lv(x.ist)], [fcName, x => lv(x.fc)], ['Budget', x => lv(x.bud)], ['Abw. €', x => lv(x.fc) - lv(x.bud), true], ['Abw. %', x => dev(lv(x.fc), lv(x.bud)).rel, true, 'pct'],
+    ...(S.showVj ? [['Vorjahr', x => lv(x.vj)], ['ggü. VJ %', x => dev(lv(x.fc), lv(x.vj)).rel, true, 'pct']] : []),
+    ['Provision', x => x.fc.ded.provision], ['Netto 4', x => x.fc.n4], ['GuV-relevant', x => x.fc.guv]];
+  const row4 = set => ({ ist: agg(rowsFor(S.version, { pubs: set, months: istM })), fc: agg(rowsFor(S.version, { pubs: set })), bud: agg(rowsFor(BUDV(), { pubs: set })), vj: agg(rowsFor(VJV(), { pubs: set })) });
+  const cell = (c, x) => { const v = c[1](x); const txt = c[3] === 'pct' ? fmtPct(v, 1, true) : fmtEur(v, c[2]); return `<td class="n ${c[2] ? cls(v) : ''}">${txt}</td>`; };
+  const pubsVis = visiblePubs(), groups = [['intern', 'Interne Publisher'], ['extern', 'Externe Publisher'], [null, 'Nicht zugeordnet']];
+  let body = '';
+  groups.forEach(([typ, lab]) => {
+    const ps = pubsVis.filter(p => (pubCfg(p.id).typ || null) === typ); if (!ps.length) return;
+    const g = row4(new Set(ps.map(p => p.id)));
+    body += `<tr style="background:var(--surface-2)"><td><b>${lab}</b></td>${cols.map(c => cell(c, g).replace('<td', '<td style="font-weight:700"')).join('')}</tr>`;
+    ps.forEach(p => { const x = row4(new Set([p.id])), c = pubCfg(p.id);
+      body += `<tr><td style="padding-left:20px"><button class="link" data-pub="${p.id}">${esc(p.name)}</button>${c.oo ? ' <span class="chip info" title="Owned &amp; Operated">O&amp;O</span>' : ''}${x.fc.openPubs.size ? ' <span class="chip warn" title="Provisionssatz bzw. weitere Kosten fehlen">offen</span>' : ''}<div class="muted" style="font-size:10.5px">Provision ${isNum(c.prov) ? fmtPct(c.prov, 1) : 'offen'}</div></td>${cols.map(cc => cell(cc, x)).join('')}</tr>`; });
+  });
+  const tot = row4(new Set(pubsVis.map(p => p.id)));
+  $('#ovMatrix').innerHTML = `<div class="tbl-wrap" style="max-height:none"><table class="tbl"><thead><tr><th>Publisher</th>${cols.map(c => `<th class="n">${c[0]}</th>`).join('')}</tr></thead><tbody>${body}</tbody>
+    <tfoot><tr><td>Gesamt</td>${cols.map(c => cell(c, tot)).join('')}</tr></tfoot></table></div>
+    <p class="muted" style="font-size:11px;margin:6px 0 0">Ist = abgeschlossene Monate (${istM.size ? esc(istLabel) : 'keine'}) aus Power BI · ${fcName} = Ist + Prognose · GuV-relevant: intern Netto 4 + Provision, extern Provision − weitere Kosten (Ausschüttung an externe Publisher ist kein eigener Erlös).</p>`;
+  $$('#ovMatrix [data-pub]').forEach(b => b.onclick = () => openPublisher(b.dataset.pub));
+  // Monatsverlauf
+  const ms = [...S.months].sort((a, b) => a - b), fcM = monthly(rowsFor(S.version)), budM = monthly(rowsFor(BUDV())), vjM = monthly(rowsFor(VJV())), ist = V.istMonths || 0;
+  barChart($('#ovMonth'), { labels: ms.map(m => MONTHS[m]), sublabels: ms.map(m => m < ist ? 'Ist' : 'FC'),
+    series: [...(S.showVj ? [{ name: 'Vorjahr', color: C.blue2, values: ms.map(m => lv(vjM[m])) }] : []), { name: 'Budget', color: C.grey, values: ms.map(m => lv(budM[m])) }, { name: fcName, color: C.blue, values: ms.map(m => lv(fcM[m])) }],
+    tipExtra: i => { const m = ms[i], d = dev(lv(fcM[m]), lv(budM[m])); return `<br>Abweichung: ${fmtEur(d.abs, true)} (${fmtPct(d.rel, 1, true)})`; },
+    onClick: i => setMonthFilter(ms[i]) });
+  const q = runQualityChecks(), risks = overviewRisks(k, q, publisherTable());
+  if (openList.length) risks.unshift({ sev: 'y', title: `GuV-Betrag unvollständig (${openList.length} Publisher)`, text: 'Provisionssatz bzw. weitere Kosten in der Konfiguration hinterlegen', go: () => goPage('config') });
+  $('#ovRisk').innerHTML = risks.slice(0, 5).map((r, i) => `<div class="risk issue" data-r="${i}"><span class="bar" style="background:${r.sev === 'r' ? C.red : r.sev === 'y' ? C.orange : C.green}"></span><span><b>${r.title}</b><small>${r.text}</small></span></div>`).join('');
+  $$('#ovRisk [data-r]').forEach(e => e.onclick = () => risks[+e.dataset.r].go());
+  $$('[data-go]', el).forEach(b => b.onclick = () => goPage(b.dataset.go));
+  bindVjToggle(renderOverview);
+}
+
+/* ---------- Publisher-Vergleich (optional) ---------- */
+function renderCompare() {
+  const el = $('#page-compare'), L = levelLabel(), fcName = fcLabel(), c = S.cmp, pubsVis = visiblePubs();
+  if (!PUB[c.a] || !pubsVis.some(p => p.id === c.a)) c.a = pubsVis[0] ? pubsVis[0].id : null;
+  if (!PUB[c.b] || !pubsVis.some(p => p.id === c.b)) c.b = pubsVis[1] ? pubsVis[1].id : c.a;
+  const sets = c.mode === 'typ' ? [['Intern', pubsOfTyp('intern')], ['Extern', pubsOfTyp('extern')]]
+    : c.mode === 'oo' ? [['Owned & Operated', new Set([...S.pubs].filter(id => pubCfg(id).oo))], ['Übrige', new Set([...S.pubs].filter(id => !pubCfg(id).oo))]]
+    : [[PUB[c.a] ? PUB[c.a].name : '—', new Set(c.a ? [c.a] : [])], [PUB[c.b] ? PUB[c.b].name : '—', new Set(c.b ? [c.b] : [])]];
+  const data = sets.map(([n, set]) => ({ n, set, fc: agg(rowsFor(S.version, { pubs: set })), bud: agg(rowsFor(BUDV(), { pubs: set })), vj: agg(rowsFor(VJV(), { pubs: set })), ist: agg(rowsFor(S.version, { pubs: set, months: istMonthsSet() })) }));
+  const total = agg(rowsFor(S.version));
+  const metrics = [
+    [`Ist-Erlöse (${L})`, d => fmtEur(lv(d.ist))], [`${fcName} (${L})`, d => `<b>${fmtEur(lv(d.fc))}</b>`], [`Budget (${L})`, d => fmtEur(lv(d.bud))],
+    ['Abweichung zum Budget', d => { const x = dev(lv(d.fc), lv(d.bud)); return `<span class="${cls(x.abs)}">${fmtEur(x.abs, true)} (${fmtPct(x.rel, 1, true)})</span>`; }],
+    ...(S.showVj ? [['Vorjahr', d => fmtEur(lv(d.vj))], ['ggü. Vorjahr', d => { const x = dev(lv(d.fc), lv(d.vj)); return `<span class="${cls(x.rel)}">${fmtPct(x.rel, 1, true)}</span>`; }]] : []),
+    ['Netto 2 (Planungsebene)', d => fmtEur(d.fc.n2)], ['Provision', d => fmtEur(d.fc.ded.provision)], ['Netto 4 (Ausschüttung)', d => fmtEur(d.fc.n4)],
+    ['GuV-relevanter Betrag', d => `<b>${fmtEur(d.fc.guv)}</b>${d.fc.openPubs.size ? ' <span class="chip warn">unvollständig</span>' : ''}`],
+    ['GuV-Quote (GuV / Netto 2)', d => fmtPct(d.fc.n2 ? d.fc.guv / d.fc.n2 : null, 1)], ['Anteil am Netto 2 gesamt', d => fmtPct(total.n2 ? d.fc.n2 / total.n2 : null, 1)],
+    ['Publisher', d => esc([...d.set].map(id => PUB[id].name).join(', ') || '—')]];
+  const sel = (id, v) => `<select class="sel" id="${id}">${pubsVis.map(p => `<option value="${p.id}" ${p.id === v ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>`;
+  el.innerHTML = pageHead('Publisher-Vergleich', 'Optionale Detailanalyse: interne und externe Publisher, Owned-and-Operated-Angebote oder zwei ähnliche Publisher gegenüberstellen.') +
+    `<div class="card" style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+      <div class="ctl"><span class="lbl">Vergleich</span><div class="seg" id="cmpMode"><button data-m="typ" class="${c.mode === 'typ' ? 'on' : ''}">Intern vs. extern</button><button data-m="oo" class="${c.mode === 'oo' ? 'on' : ''}">O&amp;O vs. übrige</button><button data-m="pub" class="${c.mode === 'pub' ? 'on' : ''}">Zwei Publisher</button></div></div>
+      ${c.mode === 'pub' ? `<div class="ctl"><span class="lbl">Publisher A</span>${sel('cmpA', c.a)}</div><div class="ctl"><span class="lbl">Publisher B</span>${sel('cmpB', c.b)}</div>` : ''}
+      <span style="margin-left:auto">${vjToggleBtn()}</span></div>
+    <div class="grid g2 mt">
+      <div class="card"><h3>Kennzahlen im Vergleich</h3><div class="sub">${esc(VER[S.version].label)} · ${esc(monthRangeLabel())} · Zuordnung laut Konfiguration</div>
+        <div class="tbl-wrap mt" style="max-height:none"><table class="tbl"><thead><tr><th>Kennzahl</th>${data.map(d => `<th class="n">${esc(d.n)}</th>`).join('')}</tr></thead><tbody>
+        ${metrics.map(m => `<tr><td>${m[0]}</td>${data.map(d => `<td class="n" style="white-space:normal">${m[1](d)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>
+      <div class="card"><h3>Monatsverlauf ${L}</h3><div class="sub">${fcName} je Gruppe</div><div id="cmpChart" class="mt"></div></div>
+    </div>`;
+  const ms = [...S.months].sort((a, b) => a - b), colors = [C.blue, C.orange];
+  barChart($('#cmpChart'), { height: 230, labels: ms.map(m => MONTHS[m]), series: data.map((d, i) => { const mm = monthly(rowsFor(S.version, { pubs: d.set })); return { name: d.n, color: colors[i], values: ms.map(m => lv(mm[m])) }; }) });
+  $$('#cmpMode button').forEach(b => b.onclick = () => { c.mode = b.dataset.m; renderCompare(); });
+  if ($('#cmpA')) { $('#cmpA').onchange = e => { c.a = e.target.value; renderCompare(); }; $('#cmpB').onchange = e => { c.b = e.target.value; renderCompare(); }; }
+  bindVjToggle(renderCompare);
+}
+
+/* ---------- Datenquellen & Aktualisierung (Power BI simuliert) ---------- */
+const DS = { lastRefresh: new Date(), auto: true, log: [] };
+function renderSources() {
+  const el = $('#page-sources'), V = VER[S.version], imp = isImportVersion(), n = V.istMonths || 0;
+  const rows = rowsFor(S.version), istRows = rows.filter(r => r.isIst), fcRows = rows.filter(r => !r.isIst), vjRows = rowsFor(VJV());
+  const stamp = d => d.toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' });
+  const last = n - 1, prev = n - 2;
+  const momRows = last >= 1 ? visiblePubs().map(p => { const a = agg(ROWS.filter(r => r.v === S.version && r.pub === p.id && r.m === last)), b = agg(ROWS.filter(r => r.v === S.version && r.pub === p.id && r.m === prev)); return { p, a, b, d: dev(lv(a), lv(b)) }; }) : [];
+  const src = [
+    ['Power BI / Adawi', 'Historische Umsatzdaten: Ist laufendes Jahr, Vorjahres- und Vormonatswerte', `${istRows.length + vjRows.length} Datensätze`, 'simuliert', 'b'],
+    ['Publisher-Systeme', 'Reichweiten- und Nutzungsdaten (Video Views, Page Impressions) der Ist-Monate', `${istRows.filter(r => isNum(r.reach)).length} Datensätze`, 'simuliert', 'b'],
+    ['Publisher-Excel (Templates)', 'Manuell erstellte Prognosen zukünftiger Reichweiten sowie Auslastung und TKP der offenen Monate', `${fcRows.length} Datensätze`, 'Templates / Import', 'g'],
+    ['Konfiguration', 'Publisher-Typ, Provisionssätze, Ausnahmen, SAP-Zuordnung (Konto, Kostenart, Kostenstelle)', `${openConfigPoints().length} offene Punkte`, 'im Dashboard gepflegt', openConfigPoints().some(o => o.crit || /Provision/.test(o.what)) ? 'y' : 'g']];
+  el.innerHTML = pageHead('Datenquellen & Aktualisierung', 'Welche Daten fließen in die Prognose ein und woher stammen sie? Ziel: vorhandene Power-BI-Daten nutzen, keine doppelte Datenpflege.') +
+    `<div class="sim-banner">ⓘ Simulation: Im Prototyp ist kein Power-BI-System angebunden. Übernahme und tägliche Aktualisierung zeigen den geplanten Ablauf mit den fiktiven Demo-Daten.</div>
+    <div class="grid g2 mt">
+      <div class="card"><div class="card-head"><div><h3>Ist-Erlöse aus Power BI</h3><div class="sub">automatische Übernahme statt manueller Übertragung in Excel</div></div><span class="chip info">Simulation</span></div>
+        <div class="kv" style="display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:12.5px">
+          <span class="muted">Letzte Aktualisierung</span><b id="dsStamp">${stamp(DS.lastRefresh)}</b>
+          <span class="muted">Rhythmus</span><span><label><input type="checkbox" id="dsAuto" ${DS.auto ? 'checked' : ''}> täglich automatisch (06:00 Uhr)</label></span>
+          <span class="muted">Übernommene Ist-Monate</span><span>${n ? `Jan–${MONTHS[last]} ${DATA.meta.jahr} (${istRows.length} Datensätze)` : 'keine (Version ohne Ist)'}</span>
+          <span class="muted">Vorjahr</span><span>IST ${DATA.meta.vorjahr} (${vjRows.length} Datensätze)</span>
+          <span class="muted">Wirkung</span><span>Ist-Werte fließen automatisch in Statusübersicht, GuV und Chat ein</span></div>
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn primary" id="dsRefresh" ${imp ? 'disabled title="Bei Excel-Import nicht verfügbar"' : ''}>↻ Jetzt aus Power BI aktualisieren</button></div>
+        ${DS.log.length ? `<div class="log mt" style="height:auto;max-height:140px">${DS.log.join('')}</div>` : ''}</div>
+      <div class="card"><div class="card-head"><div><h3>Vormonatsvergleich (Ist)</h3><div class="sub">${last >= 1 ? `${MONTHS_LONG[last]} vs. ${MONTHS_LONG[prev]} · ${levelLabel()} · Quelle Power BI` : 'für diese Version nicht verfügbar'}</div></div></div>
+        ${momRows.length ? `<div class="tbl-wrap" style="max-height:none"><table class="tbl"><thead><tr><th>Publisher</th><th class="n">${MONTHS[prev]}</th><th class="n">${MONTHS[last]}</th><th class="n">Veränderung</th></tr></thead><tbody>
+          ${momRows.map(x => `<tr><td>${esc(x.p.name)}</td><td class="n">${fmtEur(lv(x.b))}</td><td class="n">${fmtEur(lv(x.a))}</td><td class="n ${cls(x.d.rel)}">${fmtPct(x.d.rel, 1, true)}</td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">Keine zwei Ist-Monate vorhanden.</div>'}</div>
+    </div>
+    <div class="card mt"><h3>Zusammengeführte Datenbereiche</h3><div class="sub">Grundlage der Umsatzprognose · ${esc(V.label)}</div>
+      <div class="tbl-wrap mt" style="max-height:none"><table class="tbl"><thead><tr><th>Quelle</th><th>Inhalt</th><th>Umfang</th><th>Anbindung</th></tr></thead><tbody>
+        ${src.map(x => `<tr><td><span class="ampel"><span class="dot ${x[4]}"></span><b>${x[0]}</b></span></td><td style="white-space:normal">${x[1]}</td><td>${x[2]}</td><td>${x[3]}</td></tr>`).join('')}</tbody></table></div></div>
+    <div class="card mt"><h3>So entsteht ein Forecast-Wert</h3><div class="sub">Nachvollziehbarkeit: welche Daten für welchen Monat verwendet werden</div>
+      <div class="tbl-wrap mt" style="max-height:none"><table class="tbl"><thead><tr><th>Baustein</th><th>Ist-Monate${n ? ` (Jan–${MONTHS[last]})` : ''}</th><th>Offene Monate${n < 12 ? ` (${MONTHS[n]}–Dez)` : ''}</th></tr></thead><tbody>
+        <tr><td>Reichweite (VV / PI)</td><td>Publisher-Systeme (Ist)</td><td>Publisher-Excel (Prognose)</td></tr>
+        <tr><td>Auslastung, TKP, Pauschalerlöse</td><td>Power BI (Ist-Erlöse)</td><td>Publisher-Templates</td></tr>
+        <tr><td>Netto 2</td><td>Power BI</td><td>berechnet: Sold AIs / 1.000 × TKP</td></tr>
+        <tr><td>Provision, Netto 4, GuV-relevanter Betrag</td><td colspan="2">berechnet aus Netto 2 mit Publisher-Typ und Provisionssatz (Konfiguration)</td></tr>
+        <tr><td>Vergleichswerte</td><td colspan="2">Budget (Budgetplanung), Vorjahr und Vormonat (Power BI)</td></tr></tbody></table></div></div>
+    <div class="card mt"><h3>Erweiterbarkeit</h3><div class="sub">perspektivisch weitere Gattungen</div>
+      <div class="quick mt"><span class="chip pos">Digital – aktiv</span><span class="chip grey">Print – perspektivisch, nicht angebunden</span><span class="chip grey">TV – perspektivisch, nicht angebunden</span></div>
+      <p class="muted" style="font-size:11.5px;margin:8px 0 0">Die Datenstruktur (Gesellschaft → Publisher → Werbeform → Monat) lässt sich um eine Gattung erweitern. Weitere Datenquellen und Schnittstellen sollen dabei vermieden werden.</p></div>`;
+  $('#dsAuto').onchange = e => { DS.auto = e.target.checked; toast(DS.auto ? 'Tägliche Aktualisierung aktiviert (Simulation)' : 'Tägliche Aktualisierung deaktiviert'); };
+  if ($('#dsRefresh')) $('#dsRefresh').onclick = () => {
+    DS.lastRefresh = new Date(); recalcAll(); clearPubCache();
+    DS.log.unshift(`<div class="ok">[${DS.lastRefresh.toLocaleTimeString('de-DE')}] Power BI abgefragt (Simulation): ${istRows.length} Ist-Datensätze, keine Änderungen in den Demo-Daten – Berechnungen aktualisiert</div>`);
+    renderAll(); toast('Ist-Daten aktualisiert (Simulation)');
+  };
+}
+
+/* ---------- Konfiguration: Publisher-Typ, Provisionssätze, Ausnahmen, SAP-Zuordnung ---------- */
+const CFGLOG = [];
+function parsePctInput(v) { const t = String(v).trim().replace('%', '').replace(',', '.'); if (t === '') return { ok: true, value: null }; const n = Number(t); return isFinite(n) && n >= 0 && n <= 100 ? { ok: true, value: n / 100 } : { ok: false }; }
+function renderConfig() {
+  const el = $('#page-config'), pubs = DATA.publishers.filter(p => ROWS.some(r => r.pub === p.id)), open = openConfigPoints(pubs.map(p => p.id));
+  const pctVal = x => isNum(x) ? String(Math.round(x * 10000) / 100).replace('.', ',') : '';
+  const inp = (id, f, v, ph, w = 90) => `<input class="cfg-in" data-id="${id}" data-f="${f}" value="${esc(v)}" placeholder="${ph}" style="height:28px;border:1px solid var(--line-2);border-radius:6px;padding:0 7px;width:${w}px">`;
+  el.innerHTML = pageHead('Konfiguration', 'Publisher-Typ, individuelle Provisionssätze, Ausnahmen und SAP-Zuordnung pflegen. Änderungen aktualisieren alle Berechnungen sofort.') +
+    `<div class="card method"><h4 style="margin-top:0">Berechnungslogik</h4>
+      <div class="formula">Provision            = Netto 2 × Provisionssatz des Publishers
+Netto 4              = Netto 2 − Provision                 (Ausschüttungsgröße)
+GuV-relevant intern  = Netto 4 + Provision
+GuV-relevant extern  = Provision − weitere Kosten           (Ausschüttung an den Publisher ist kein eigener Erlös)</div>
+      <p style="font-size:12px;margin:8px 0 0">Provisionssätze und weitere Kosten sind in den Projektunterlagen nicht genannt. Vorbelegt sind daher <b>Empfehlungen</b> (fiktiv): Provision intern 15–18 %, extern 25–30 %; weitere Kosten extern <b>vorläufig</b> 5 % (Skonto 2 % + Agenturkosten 3 %). Markierte Werte bitte bestätigen oder anpassen – ein geänderter Wert gilt als „manuell“. Die bisherigen pauschalen Abzüge sind entfernt und bleiben offen. Leere Felder sind offene Konfigurationspunkte. Die Zuordnung intern/extern und O&amp;O ist eine fiktive Beispiel-Zuordnung.</p></div>
+    <div class="card mt"><div class="card-head"><div><h3>Publisher</h3><div class="sub">Sätze in % (z. B. 15 oder 12,5) · Speicherung nur in diesem Browser</div></div><button class="btn" id="cfgReset">↺ Beispiel-Zuordnung wiederherstellen</button></div>
+      <div class="tbl-wrap" style="max-height:none"><table class="tbl"><thead><tr><th>Publisher</th><th>Typ</th><th>O&amp;O</th><th>Provisionssatz %</th><th>Weitere Kosten %<br><span class="muted" style="font-weight:400">extern</span></th><th>Ausnahme / Notiz</th><th>Konto</th><th>Kostenart</th><th>Kostenstelle</th><th>Status</th></tr></thead><tbody>
+      ${pubs.map(p => { const c = pubCfg(p.id), o = open.filter(x => x.pub === p.id), crit = o.some(x => x.crit || /Provision/.test(x.what));
+        return `<tr><td><b>${esc(p.name)}</b><div class="muted" style="font-size:11px">${p.ges && GES[p.ges] ? esc(GES[p.ges].name) : 'Gesellschaft offen'}</div></td>
+          <td><select class="sel cfg-in" data-id="${p.id}" data-f="typ" style="min-width:110px"><option value="" ${!c.typ ? 'selected' : ''}>– offen –</option><option value="intern" ${c.typ === 'intern' ? 'selected' : ''}>intern</option><option value="extern" ${c.typ === 'extern' ? 'selected' : ''}>extern</option></select></td>
+          <td><input type="checkbox" class="cfg-in" data-id="${p.id}" data-f="oo" ${c.oo ? 'checked' : ''} aria-label="Owned and Operated"></td>
+          <td style="white-space:nowrap">${inp(p.id, 'prov', pctVal(c.prov), 'offen', 70)}${rateChip(p.id, 'prov')}</td><td style="white-space:nowrap">${inp(p.id, 'kosten', pctVal(c.kosten), c.typ === 'extern' ? 'offen' : '–', 70)}${rateChip(p.id, 'kosten')}</td>
+          <td>${inp(p.id, 'ausnahme', c.ausnahme, 'z. B. Sonderkondition', 150)}</td><td>${inp(p.id, 'konto', c.konto, 'offen')}</td><td>${inp(p.id, 'kostenart', c.kostenart, 'offen')}</td><td>${inp(p.id, 'kostenstelle', c.kostenstelle, 'offen')}</td>
+          <td>${o.length ? `<span class="chip ${crit ? 'warn' : 'grey'}" title="${esc(o.map(x => x.what).join(' · '))}">${o.length} offen</span>` : '<span class="chip pos">vollständig</span>'}</td></tr>`; }).join('')}
+      </tbody></table></div></div>
+    <div class="grid g2 mt">
+      <div class="card"><h3>Offene Konfigurationspunkte (${open.length})</h3><div class="sub">fehlende Angaben werden nicht geschätzt</div>
+        <div class="list mt">${open.map(o => `<div class="list-row"><span class="l">${esc(o.what)}</span><span class="chip ${o.crit || /Provision/.test(o.what) ? 'warn' : 'grey'}">${o.crit || /Provision/.test(o.what) ? 'rechenrelevant' : 'für Übergabe'}</span></div>`).join('') || '<div class="empty">Keine offenen Punkte</div>'}</div></div>
+      <div class="card"><h3>Änderungsprotokoll</h3><div class="sub">in dieser Sitzung</div>
+        <div class="list mt">${CFGLOG.slice(0, 12).map(l => `<div class="list-row"><span class="l">${esc(l.what)}<small>${l.at}</small></span></div>`).join('') || '<div class="empty">Noch keine Änderungen</div>'}</div></div>
+    </div>`;
+  $$('.cfg-in', el).forEach(i => i.onchange = () => {
+    const id = i.dataset.id, f = i.dataset.f, c = pubCfg(id), old = c[f]; let v;
+    if (f === 'oo') v = i.checked;
+    else if (f === 'typ') v = i.value || null;
+    else if (f === 'prov' || f === 'kosten') { const r = parsePctInput(i.value); if (!r.ok) { toast('Ungültiger Satz – bitte eine Zahl zwischen 0 und 100 eingeben. Der bisherige Wert bleibt erhalten.'); i.value = pctVal(old); return; } v = r.value; }
+    else v = i.value.trim();
+    if (v === old) return;
+    c[f] = v; saveCfg(); recalcAll();
+    const show = x => f === 'prov' || f === 'kosten' ? (isNum(x) ? fmtPct(x, 2) : 'offen') : f === 'oo' ? (x ? 'ja' : 'nein') : (x || 'offen');
+    CFGLOG.unshift({ at: new Date().toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' }), what: `${PUB[id].name} · ${{ typ: 'Typ', oo: 'O&O', prov: 'Provisionssatz', kosten: 'Weitere Kosten', ausnahme: 'Ausnahme', konto: 'Konto', kostenart: 'Kostenart', kostenstelle: 'Kostenstelle' }[f]}: ${show(old)} → ${show(v)}` });
+    renderAll(); toast('Gespeichert – alle Berechnungen aktualisiert');
+  });
+  $('#cfgReset').onclick = () => { PUBCFG = JSON.parse(JSON.stringify(DATA.pubConfigDefault)); saveCfg(); recalcAll(); CFGLOG.unshift({ at: new Date().toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' }), what: 'Beispiel-Zuordnung und empfohlene Sätze wiederhergestellt' }); renderAll(); toast('Beispiel-Zuordnung wiederhergestellt'); };
 }
 </script>
 <script>
@@ -2466,7 +2746,7 @@ function srcFc(scope) {
   return s;
 }
 const srcBud = scope => isImportVersion() ? `Quelle: Budget aus Importdatei „${esc(IMPORT.file || '')}“` : `Quelle: Budgetplanung 2026, ${scope.single ? 'Publisher ' + scope.single.name : gesLabel()}`;
-const srcVj = () => isImportVersion() ? `Quelle: Vorjahr aus Importdatei „${esc(IMPORT.file || '')}“` : 'Quelle: IST 2025 (Reporting-Export Vorjahr)';
+const srcVj = () => isImportVersion() ? `Quelle: Vorjahr aus Importdatei „${esc(IMPORT.file || '')}“` : 'Quelle: IST 2025 (Power BI, Vorjahr – simuliert)';
 const filterNote = scope => `<p class="muted" style="font-size:11px">Betrachtung: ${esc(scope.label)}</p>`;
 
 /* ---------- Abweichungsanalyse (Treiberzerlegung, logarithmische Methode) ---------- */
@@ -2508,18 +2788,14 @@ const GLOSSARY = [
     brand: 'Sold AIs sind die tatsächlich verkauften Werbeeinblendungen.',
     gf: 'Sold AIs sind das tatsächlich verkaufte Inventar – die Mengenbasis des Umsatzes.',
     controlling: 'Sold AIs = Possible AIs × Auslastung; Basis für die Erlösformel Erlös = Sold AIs / 1.000 × TKP.' },
-  { re: /skonto/, name: 'Skonto',
-    brand: 'Skonto ist ein Preisnachlass, den Kunden bei schneller Zahlung abziehen dürfen.',
-    gf: 'Skonto mindert den Umsatz bei vorzeitiger Zahlung.',
-    controlling: `Skonto wird im Prototyp mit ${fmtPct(DATA.deductions[0].rate, 1)} auf Netto 2 angesetzt (Annahme, im Template nicht enthalten).` },
-  { re: /agenturkost|agenturvergüt/, name: 'Agenturkosten',
-    brand: 'Agenturkosten sind Vergütungen bzw. Boni, die an Mediaagenturen gehen.',
-    gf: 'Agenturkosten reduzieren den Umsatz zwischen Netto 2 und Netto 4.',
-    controlling: `Agenturkosten werden mit ${fmtPct(DATA.deductions[1].rate, 1)} auf Netto 2 angesetzt (Annahme).` },
-  { re: /provision/, name: 'Provisionen',
-    brand: 'Provisionen sind Vergütungen für den Verkauf bzw. die Vermittlung von Werbung.',
-    gf: 'Provisionen mindern den GuV-wirksamen Umsatz.',
-    controlling: `Provisionen: ${fmtPct(DATA.deductions[2].rate, 1)} auf Netto 2; zusätzlich Partner-Ausschüttung ${fmtPct(DATA.deductions[3].rate, 0)} auf Partner- & Affiliate-Erlöse (beides Annahmen).` },
+  { re: /provision/, name: 'Provision',
+    brand: 'Die Provision ist der Anteil von Netto 2, den wir als Vermarkter einbehalten. Der Satz ist je Publisher individuell.',
+    gf: 'Die Provision ist bei externen Publishern unser eigentlicher Erlös – die Ausschüttung an den Publisher ist kein eigener Umsatz.',
+    controlling: 'Provision = Netto 2 × publisher-individueller Provisionssatz (Bereich „Konfiguration“). Netto 4 = Netto 2 − Provision. GuV-relevant: intern N4 + Provision, extern Provision − weitere Kosten. Fehlende Sätze sind offene Konfigurationspunkte.' },
+  { re: /guv|gu v/, name: 'GuV-relevanter Betrag',
+    brand: 'Der GuV-relevante Betrag ist das, was wirklich als unser Erlös zählt. Bei externen Publishern ist das nur unsere Provision.',
+    gf: 'GuV-relevant ist bei internen Publishern Netto 4 + Provision, bei externen nur der Provisionserlös abzüglich weiterer Kosten.',
+    controlling: 'GuV intern = Netto 4 + Provision; GuV extern = Provision − weitere Kosten. Netto 4 wird nicht pauschal mit dem GuV-wirksamen Umsatz gleichgesetzt.' },
   { re: /forecast/, name: 'Forecast',
     brand: 'Der Forecast ist die aktuelle Hochrechnung für das Jahr: abgeschlossene Monate mit Ist-Werten, offene Monate mit deinen Planwerten aus dem Template.',
     gf: 'Der Forecast ist die aktuelle Jahreserwartung – viermal jährlich aktualisiert (FC I–IV) und gegen das Budget gespiegelt.',
@@ -2565,13 +2841,16 @@ function ansStatus(q, decomp) {
   return { html: head + body + filterNote(sc) + srcHtml([...srcFc(sc), srcBud(sc), srcVj()]) };
 }
 function ansNetto(q) {
-  const sc = chatScope(q), a = agg(rowsFor(S.version, sc.opt)), sumD = a.n2 - a.n4;
-  const pairs = [['Netto 2 (Agenturnetto)', fmtEur(a.n2)], ...DATA.deductions.map(d => [`− ${d.label} (${fmtPct(d.rate, 1)}${d.base === 'PA' ? ' auf Partner' : ''})`, `<span class="neg">${fmtEur(-a.ded[d.id])}</span>`]), ['= Netto 4 (GuV-wirksam)', `<b>${fmtEur(a.n4)}</b>`]];
+  const sc = chatScope(q), a = agg(rowsFor(S.version, sc.opt)), open = [...a.openPubs].map(id => PUB[id].name);
+  const pairs = [['Netto 2 (Planungsebene)', fmtEur(a.n2)], ['− Provision (Satz je Publisher)', `<span class="neg">${fmtEur(-a.ded.provision)}</span>`],
+    ...(Math.abs(a.ded.sonstige) > 0.005 ? [['− Weitere Abzüge lt. Datei', `<span class="neg">${fmtEur(-a.ded.sonstige)}</span>`]] : []),
+    ['= Netto 4 (Ausschüttungsgröße)', `<b>${fmtEur(a.n4)}</b>`], ['GuV-relevant intern (N4 + Provision)', fmtEur(a.guvInt)], ['GuV-relevant extern (Provision − Kosten)', fmtEur(a.guvExt)], ['= GuV-relevanter Betrag', `<b>${fmtEur(a.guv)}</b>`]];
+  const warn = open.length ? `<p class="warn">⚠ Offene Konfigurationspunkte (${open.join(', ')}): Provisionssatz bzw. weitere Kosten fehlen. Diese Werte werden nicht geschätzt – bitte im Bereich „Konfiguration“ pflegen.</p>` : '';
   const html = byRole(
-    `<p><b>Netto 2</b> ist der Umsatz, den du im Template planst (nach Abzug der Agenturprovision). <b>Netto 4</b> ist das, was am Ende tatsächlich als Umsatz in der GuV landet – nach Skonto, Agenturkosten, Provisionen und der Ausschüttung an Partner.</p>${kvHtml(pairs)}<p>Von jedem Euro Netto 2 bleiben rund <b>${fmtNum(a.n2 ? a.n4 / a.n2 * 100 : null, 1)} Cent</b> als Netto 4.</p>`,
-    `<p>Überleitung Netto 2 → Netto 4 (${esc(sc.label)}):</p>${kvHtml(pairs)}${calcHtml(`N4 = N2 − Σ Abzüge = ${fmtNum(a.n2, 2)} − ${fmtNum(sumD, 2)} = ${fmtNum(a.n4, 2)} €\nKontrolle: Σ Abzüge = ${fmtNum(Object.values(a.ded).reduce((s, v) => s + v, 0), 2)} € ✓\nAbzugsquote: ${fmtPct(a.n2 ? sumD / a.n2 : null, 2)}`)}<p>Die Abzugssätze sind <b>Annahmen</b>, da das Template ausschließlich Agenturnetto (N2) enthält.</p>`,
-    `<p>Von <b>${fmtEur(a.n2)}</b> Netto 2 werden <b>${fmtEur(a.n4)}</b> (${fmtPct(a.n2 ? a.n4 / a.n2 : null, 1)}) als Umsatzerlöse GuV-wirksam. Größter Abzug: ${DATA.deductions.map(d => [d.label, a.ded[d.id]]).sort((x, y) => y[1] - x[1])[0][0]}.</p>${kvHtml(pairs)}`);
-  return { html: html + filterNote(sc) + srcHtml([...srcFc(sc), 'Annahme: Abzugssätze N2→N4 (siehe Methodik & Annahmen)']) };
+    `<p><b>Netto 2</b> ist die Planungsebene im Template. Davon geht unsere <b>Provision</b> ab – übrig bleibt <b>Netto 4</b>, also der Betrag, der an den Publisher ausgeschüttet wird. Was wirklich unser Erlös ist, hängt davon ab, ob der Publisher <b>intern</b> oder <b>extern</b> ist.</p>${kvHtml(pairs)}`,
+    `<p>Überleitung (${esc(sc.label)}):</p>${kvHtml(pairs)}${calcHtml(`N4 = N2 − Provision − weitere Abzüge = ${fmtNum(a.n2, 2)} − ${fmtNum(a.n2 - a.n4, 2)} = ${fmtNum(a.n4, 2)} €\nGuV intern = N4 + Provision; GuV extern = Provision − weitere Kosten\nGuV gesamt = ${fmtNum(a.guvInt, 2)} + ${fmtNum(a.guvExt, 2)} = ${fmtNum(a.guv, 2)} €`)}`,
+    `<p>Von <b>${fmtEur(a.n2)}</b> Netto 2 sind <b>${fmtEur(a.guv)}</b> GuV-relevant (intern ${fmtEur(a.guvInt)}, extern ${fmtEur(a.guvExt)}).</p>${kvHtml(pairs)}`);
+  return { html: html + warn + filterNote(sc) + srcHtml([...srcFc(sc), 'Konfiguration: Publisher-Typ und Provisionssätze (Bereich „Konfiguration“)']) };
 }
 function ansTemplates() {
   const q = runQualityChecks(), pend = q.tpl.filter(t => t.status === 'ausstehend'), rev = q.tpl.filter(t => t.status === 'in Prüfung');
@@ -2579,7 +2858,7 @@ function ansTemplates() {
   const list = pend.length ? `<ul>${pend.map(t => `<li><b>${t.p.name}</b> – ${t.f.name}${t.fallback ? ` <span class="muted">(Fallback ${VER[t.fallback].label})</span>` : ''}</li>`).join('')}</ul>` : '<p>Alle Templates sind eingegangen.</p>';
   const html = byRole(
     `<p><b>${q.received} von ${q.total}</b> Templates sind da. ${pend.length ? `Es fehlen noch ${pend.length}:` : ''}</p>${list}${rev.length ? `<p>In Prüfung beim Controlling: ${rev.map(t => `${t.p.name} – ${t.f.name}`).join(', ')}.</p>` : ''}${pend.length ? '<p>Bis zur Abgabe rechnet das Dashboard mit den Werten aus dem letzten Forecast weiter.</p>' : ''}`,
-    `<p>Template-Eingang ${VER[S.version].label}: <b>${q.received}/${q.total}</b> (${fmtPct(q.completeness, 0)}), ${rev.length} in Prüfung.</p>${list}${pend.length ? kvHtml([['Datensätze mit Fallback', String(fbRows.length)], ['N2 aus Fallback-Werten', fmtEur(fbN2)], ['Anteil am Forecast N2', fmtPct(agg(rowsFor(S.version)).n2 ? fbN2 / agg(rowsFor(S.version)).n2 : null, 1)]]) + '<p>Fallback-Datensätze sind im SAP-Upload als Warnung markiert.</p>' : ''}`,
+    `<p>Template-Eingang ${VER[S.version].label}: <b>${q.received}/${q.total}</b> (${fmtPct(q.completeness, 0)}), ${rev.length} in Prüfung.</p>${list}${pend.length ? kvHtml([['Datensätze mit Fallback', String(fbRows.length)], ['N2 aus Fallback-Werten', fmtEur(fbN2)], ['Anteil am Forecast N2', fmtPct(agg(rowsFor(S.version)).n2 ? fbN2 / agg(rowsFor(S.version)).n2 : null, 1)]]) + '<p>Fallback-Datensätze sind in der Übergabedatei als Warnung markiert.</p>' : ''}`,
     `<p><b>${q.received}/${q.total} Templates</b> liegen vor${pend.length ? `; ${pend.length} fehlen (${pend.map(t => t.p.name).join(', ')}). Betroffenes Volumen: ${fmtEur(fbN2)} N2 auf Basis von Vorversionswerten.` : ' – vollständig.'}</p>`);
   return { html: html + srcHtml([`Quelle: Template-Eingang ${VER[S.version].label} (Stand ${VER[S.version].stand})`]) };
 }
@@ -2734,7 +3013,7 @@ function ansApproval() {
   const st = approvalState(), q = runQualityChecks(), crit = q.issues.filter(i => i.sev === 'r').length;
   const next = APPROVAL_STEPS.find(s => st[s.id].status !== 'freigegeben');
   const rows = kvHtml(APPROVAL_STEPS.map(s => [s.label, `<span class="${st[s.id].status === 'freigegeben' ? 'pos' : st[s.id].status === 'zurückgewiesen' ? 'neg' : 'muted'}">${st[s.id].status}${st[s.id].at ? ' · ' + st[s.id].at : ''}</span>`]));
-  const html = `<p>Freigabestand ${VER[S.version].label}: <b>${approvalCount()}/${APPROVAL_STEPS.length}</b>.</p>${rows}<p>${next ? `Nächster Schritt: <b>${next.label}</b> – ${next.desc}.${next.id === 'controlling' && crit ? ` Achtung: ${crit} kritische Prüfpunkte, Freigabe nur mit Vorbehalt möglich.` : ''}` : 'Alle Rollen haben freigegeben. Der simulierte SAP-Upload ist möglich.'}</p><p class="muted" style="font-size:11.5px">Die Entscheidung bleibt beim Menschen (Human in the Loop). Freigaben erfolgen im Bereich SAP-Upload, nicht im Chat.</p>`;
+  const html = `<p>Freigabestand ${VER[S.version].label}: <b>${approvalCount()}/${APPROVAL_STEPS.length}</b>.</p>${rows}<p>${next ? `Nächster Schritt: <b>${next.label}</b> – ${next.desc}.${next.id === 'controlling' && crit ? ` Achtung: ${crit} kritische Prüfpunkte, Freigabe nur mit Vorbehalt möglich.` : ''}` : 'Alle Rollen haben freigegeben. Die Übergabe an die Finanzbuchhaltung ist möglich.'}</p><p class="muted" style="font-size:11.5px">Die Entscheidung bleibt beim Menschen (Human in the Loop). Freigaben erfolgen im Bereich „Import, GuV &amp; Übergabe“, nicht im Chat.</p>`;
   return { html: html + srcHtml([`Quelle: Freigabe-Workflow ${VER[S.version].label}`, `Quelle: Datenqualitätsprüfung ${VER[S.version].label}`]) };
 }
 function ansExplain(q) {
@@ -2828,7 +3107,7 @@ function deriveMeasures(A) {
 }
 function measureTotals(ms) {
   const sim = ms.filter(m => m.R);
-  return { n2: sim.reduce((s, m) => s + m.R.d2.abs, 0), n4: sim.reduce((s, m) => s + m.R.d4.abs, 0), count: sim.length };
+  return { n2: sim.reduce((s, m) => s + m.R.d2.abs, 0), n4: sim.reduce((s, m) => s + m.R.d4.abs, 0), guv: sim.reduce((s, m) => s + (m.R.dg ? m.R.dg.abs : 0), 0), count: sim.length };
 }
 /* „Warum liegen wir unter Budget?“ – vollständige Abweichungsanalyse */
 function ansGapAnalysis(q) {
@@ -2851,8 +3130,8 @@ function ansGapAnalysis(q) {
   if (pend.length) causes.push(`${tagPe} ${pend.length} Template(s) ausstehend – Werte aus der Vorversion können veraltet sein.`);
   if (A.hasDrivers && isNum(A.drv.tkp) && A.drv.tkp < -0.03) causes.push(`${tagGe} Ein TKP-Rückgang kann auf Preisdruck im Werbemarkt oder einen veränderten Werbeform-Mix hindeuten – das ist aus den Daten nicht belegbar und sollte mit dem Vertrieb geklärt werden.`);
   const rec = `<ul>${ms.map(m => `<li><b>${m.label}</b> – ${m.text}</li>`).join('')}</ul>`;
-  const remain = (S.level === 'N4' ? T.n4 : T.n2) + k.dBud.abs;
-  const fin = T.count ? kvHtml([['Summe der simulierten Maßnahmen Netto 2', hl(fmtEur(T.n2, true), cls(T.n2))], ['Wirkung Netto 4 / GuV-Umsatzerlöse', hl(fmtEur(T.n4, true), cls(T.n4))], [`Budgetabweichung danach (${L})`, `${fmtEur(remain, true)} (${fmtPct(k.dBud.abs ? 1 - remain / k.dBud.abs : null, 0)} der Lücke geschlossen)`]])
+  const remain = (S.level === 'N4' ? T.n4 : S.level === 'GUV' ? T.guv : T.n2) + k.dBud.abs;
+  const fin = T.count ? kvHtml([['Summe der simulierten Maßnahmen Netto 2', hl(fmtEur(T.n2, true), cls(T.n2))], ['Wirkung Netto 4 (Ausschüttung)', fmtEur(T.n4, true)], ['Wirkung GuV-relevanter Betrag', hl(fmtEur(T.guv, true), cls(T.guv))], [`Budgetabweichung danach (${L})`, `${fmtEur(remain, true)} (${fmtPct(k.dBud.abs ? 1 - remain / k.dBud.abs : null, 0)} der Lücke geschlossen)`]])
       + `<p class="muted" style="font-size:11.5px">Einzeleffekte je Publisher, berechnet mit der zentralen Szenariofunktion (${scopeText(measureScope())}). ${ms.filter(m => m.R).map(m => `${m.label}: ${m.effect}`).join(' · ')}</p>`
     : '<p>Für die identifizierten Ursachen liegen keine simulierbaren Treiber vor.</p>';
   const html = sectionsHtml([res1, `<ul>${causes.map(c => `<li>${c}</li>`).join('')}</ul>`, rec, fin]) + (S.role === 'controlling' ? calcHtml('Zerlegung: ln-Methode über Possible AIs × Auslastung × eTKP (AI-Erlöse) + Δ Pauschalerlöse\nMaßnahmen: runScenario() je Publisher, Netto 4 über unveränderte Abzugslogik') : '')
@@ -2886,11 +3165,12 @@ function ansGuvImpact() {
   if (!ms.length) return { html: '<p>Es liegen keine simulierbaren Maßnahmen vor. Frage zuerst z. B. „Warum liegen wir unter unserem Budget?“.</p>' };
   const T = measureTotals(ms), base = agg(rowsFor(S.version)), bud = agg(rowsFor(BUDV()));
   const ded = T.n2 - T.n4;
-  const html = sectionsHtml([`<p>Die ${ms.length} simulierten Maßnahmen erhöhen die GuV-Umsatzerlöse (Netto 4) um ${hl(fmtEur(T.n4, true), cls(T.n4))}.</p>`, '',
+  const openNote = base.openPubs.size ? `<p class="warn" style="font-size:11.5px">⚠ Offene Konfigurationspunkte bei ${[...base.openPubs].map(id => PUB[id].name).join(', ')} – der GuV-Betrag ist dort unvollständig (Bereich „Konfiguration“).</p>` : '';
+  const html = sectionsHtml([`<p>Die ${ms.length} simulierten Maßnahmen verändern den GuV-relevanten Betrag um ${hl(fmtEur(T.guv, true), cls(T.guv))}.</p>${openNote}`, '',
     `<p>Freigabe der Maßnahmen durch Brand, Controlling und Geschäftsführung, danach als Forecast-Variante übernehmen.</p>`,
-    kvHtml([['Δ Netto 2', fmtEur(T.n2, true)], ['Δ Abzüge (Skonto, Agentur, Provision …)', fmtEur(-ded, true)], ['Δ Umsatzerlöse GuV (Netto 4)', hl(fmtEur(T.n4, true), cls(T.n4))],
-      ['Umsatzerlöse GuV vorher', fmtEur(base.n4)], ['Umsatzerlöse GuV nachher', hl(fmtEur(base.n4 + T.n4))], ['Abweichung zum Budget (N4) nachher', fmtEur(base.n4 + T.n4 - bud.n4, true)]])]);
-  return { html: html + draftHtml() + srcHtml(['Berechnung: zentrale Szenariofunktion + Netto-4-Logik (Abzüge wie in der GuV-Überleitung)']), actions: [{ label: 'GuV-Überleitung öffnen', run: () => { S.page = 'sap'; S.sapTab = 'guv'; renderAll(); return null; } }, { label: 'Alternative Forecast-Variante erstellen', run: () => ansCreateVariant() }] };
+    kvHtml([['Δ Netto 2 (Planungsebene)', fmtEur(T.n2, true)], ['Δ Provision', fmtEur(-ded, true)], ['Δ Netto 4 (Ausschüttungsgröße)', fmtEur(T.n4, true)], ['Δ GuV-relevanter Betrag', hl(fmtEur(T.guv, true), cls(T.guv))],
+      ['GuV-relevant vorher', fmtEur(base.guv)], ['GuV-relevant nachher', hl(fmtEur(base.guv + T.guv))], ['Abweichung zum Budget (GuV) nachher', fmtEur(base.guv + T.guv - bud.guv, true)]])]);
+  return { html: html + draftHtml() + srcHtml(['Berechnung: zentrale Szenariofunktion + GuV-Logik je Publisher-Typ (intern: N4 + Provision · extern: Provision − weitere Kosten)']), actions: [{ label: 'GuV-Überleitung öffnen', run: () => { S.page = 'sap'; S.sapTab = 'guv'; renderAll(); return null; } }, { label: 'Alternative Forecast-Variante erstellen', run: () => ansCreateVariant() }] };
 }
 /* Alternative Forecast-Variante aus Maßnahmen bzw. Szenario anlegen */
 let VARIANT_NO = 0;
@@ -3039,7 +3319,7 @@ function answer(text) {
   if (has(/szenari/) && has(/gefährd|welche szenarien|stresstest|kritisch/)) return ansScenarioRisk(q);
   if (Object.keys(q.sc).length && has(/szenario|was passiert|was wäre|wenn|wirkt sich|auswirk|verändert sich|bei \d|sinkt|steigt|weniger|mehr |um [+-]?\d|[+-]\s?\d|reduz|senk|rückgang|erhöh|steiger/) && has(/\d|weniger|mehr|sinkt|steigt|reduz|senk|rückgang|erhöh|steiger/)) return ansScenario(q);
   if (has(/was (bedeutet|ist|sind|heißt)|erklär|definition|was versteht man/)) { const e = ansExplain(q); if (e) return e; }
-  if (has(/netto|überleitung|abzüg|abzug|skonto|provision|agenturkost/)) return ansNetto(q);
+  if (has(/netto|überleitung|abzüg|abzug|skonto|provision|agenturkost|ausschüttung|guv-relevant|intern|extern/)) return ansNetto(q);
   if (has(/template/)) return ansTemplates(q);
   if (has(/datenqualität|qualität|unplausib|fehlerhaft|probleme|auffällig/)) return ansQuality(q);
   if (has(/10 ?%|zehn prozent/) && has(/vorjahr|vj/)) return ansYoy10(q);
@@ -3148,7 +3428,7 @@ function initChat() {
 /* =====================================================================
    8) STEUERUNG / INITIALISIERUNG
    ===================================================================== */
-const PAGES = { overview: renderOverview, forecast: renderForecast, scenario: renderScenario, quality: renderQuality, sap: renderSap, method: renderMethod };
+const PAGES = { overview: renderOverview, compare: renderCompare, forecast: renderForecast, scenario: renderScenario, quality: renderQuality, sap: renderSap, method: renderMethod, more: renderMoreKpis, sources: renderSources, config: renderConfig };
 function syncNav() { $$('#nav button[data-page]').forEach(b => b.classList.toggle('on', b.dataset.page === S.page)); $$('.page').forEach(p => p.classList.toggle('on', p.id === 'page-' + S.page)); }
 /* ---------- Navigation: Templates je Publisher × Werbeform als Mehrfachauswahl (filtert das Dashboard) ---------- */
 S.navOpen = new Set();
