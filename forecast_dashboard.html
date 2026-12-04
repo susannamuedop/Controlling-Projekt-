@@ -534,19 +534,21 @@ const DATA = {
     { id: 'FC4', label: 'FC IV 2026',  kind: 'fc',     istMonths: 10, stand: '10.11.2026' }
   ],
   // Überleitung Netto 2 → Netto 4 (Ausschüttungsgröße). Provisionssätze sind publisher-individuell
-  // und werden im Bereich „Konfiguration“ gepflegt. Es sind KEINE Sätze vorbelegt (offene Konfigurationspunkte).
+  // und werden im Bereich „Konfiguration“ gepflegt. Vorbelegt: empfohlene Provisionssätze und vorläufige weitere Kosten (siehe pubConfigDefault).
   deductions: [
     { id: 'provision', label: 'Provision',               short: 'Provision',       base: 'all',  note: 'publisher-individueller Provisionssatz × Netto 2 (Konfiguration)' },
     { id: 'sonstige',  label: 'Weitere Abzüge lt. Datei', short: 'Weitere|Abzüge', base: 'none', note: 'nur bei Excel-Import: weitere Abzüge laut Datei (z. B. Skonto, Agenturkosten)' }
   ],
   // Publisher-Konfiguration. Typ, O&O und SAP-Zuordnung sind eine BEISPIEL-Zuordnung (fiktiv, anpassbar).
-  // Provisionssatz und weitere Kosten: in den Unterlagen nicht genannt → null = offener Konfigurationspunkt.
+  // Provisionssatz: EMPFEHLUNG (fiktiv, nicht aus den Unterlagen) – intern niedriger, extern höher; anpassbar.
+  // Weitere Kosten (nur extern): VORLÄUFIG Skonto 2 % + Agenturkosten 3 % = 5 % auf Netto 2; anpassbar.
+  // Bisherige pauschale Abzüge (Skonto, Agentur, Provision 1,5 %, Partner 55 %) sind entfernt und bleiben offen.
   pubConfigDefault: {
-    ALP: { typ: 'intern', oo: true,  prov: null, kosten: null, ausnahme: '', konto: '', kostenart: '', kostenstelle: '' },
-    BET: { typ: 'intern', oo: true,  prov: null, kosten: null, ausnahme: '', konto: '', kostenart: '', kostenstelle: '' },
-    GAM: { typ: 'intern', oo: false, prov: null, kosten: null, ausnahme: '', konto: '', kostenart: '', kostenstelle: '' },
-    DEL: { typ: 'extern', oo: false, prov: null, kosten: null, ausnahme: '', konto: '', kostenart: '', kostenstelle: '' },
-    EPS: { typ: 'extern', oo: false, prov: null, kosten: null, ausnahme: '', konto: '', kostenart: '', kostenstelle: '' }
+    ALP: { typ: 'intern', oo: true,  prov: 0.15, kosten: null, ausnahme: '', konto: '', kostenart: '', kostenstelle: '' },
+    BET: { typ: 'intern', oo: true,  prov: 0.15, kosten: null, ausnahme: '', konto: '', kostenart: '', kostenstelle: '' },
+    GAM: { typ: 'intern', oo: false, prov: 0.18, kosten: null, ausnahme: '', konto: '', kostenart: '', kostenstelle: '' },
+    DEL: { typ: 'extern', oo: false, prov: 0.25, kosten: 0.05, ausnahme: '', konto: '', kostenart: '', kostenstelle: '' },
+    EPS: { typ: 'extern', oo: false, prov: 0.30, kosten: 0.05, ausnahme: '', konto: '', kostenart: '', kostenstelle: '' }
   },
   // Monatliche Planungstreiber Budget 2026 je Publisher × Werbeform (Basismonat, vor Saisonalität)
   drivers: {
@@ -733,12 +735,15 @@ function calcRow(r) {
   return o;
 }
 /* ---------- Publisher-Konfiguration (Typ, O&O, Provisionssatz, Kosten, SAP-Zuordnung) ---------- */
-const CFG_KEY = 'fc-cockpit-pubcfg-v1';
+const CFG_KEY = 'fc-cockpit-pubcfg-v2';
 const EMPTY_CFG = { typ: null, oo: false, prov: null, kosten: null, ausnahme: '', konto: '', kostenart: '', kostenstelle: '' };
 let PUBCFG = JSON.parse(JSON.stringify(DATA.pubConfigDefault));
 try { const saved = JSON.parse(localStorage.getItem(CFG_KEY) || 'null'); if (saved && typeof saved === 'object') Object.keys(saved).forEach(k => PUBCFG[k] = { ...EMPTY_CFG, ...(PUBCFG[k] || {}), ...saved[k] }); } catch (e) { /* Speicher nicht verfügbar */ }
 function pubCfg(id) { return PUBCFG[id] || (PUBCFG[id] = { ...EMPTY_CFG }); }
 function saveCfg() { try { localStorage.setItem(CFG_KEY, JSON.stringify(PUBCFG)); } catch (e) { /* ohne Speicher weiter */ } }
+// Herkunft eines Satzes: unverändert = Empfehlung/vorläufig, sonst manuell gepflegt
+function rateSrc(id, f) { const d = DATA.pubConfigDefault[id], v = pubCfg(id)[f]; if (!isNum(v)) return null; return d && d[f] === v ? (f === 'prov' ? 'Empfehlung' : 'vorläufig') : 'manuell'; }
+const rateChip = (id, f) => { const s = rateSrc(id, f); return s && s !== 'manuell' ? ` <span class="assume" title="${f === 'prov' ? 'Empfohlener Satz (fiktiv, nicht aus den Unterlagen) – bitte bestätigen oder anpassen' : 'Vorläufig: Skonto 2 % + Agenturkosten 3 % auf Netto 2 – bitte bestätigen oder anpassen'}">${s}</span>` : ''; };
 const typLabel = t => t === 'intern' ? 'intern' : t === 'extern' ? 'extern' : 'nicht zugeordnet';
 // Offene Konfigurationspunkte (fehlende Angaben werden nicht erfunden, sondern gelistet)
 function openConfigPoints(pubIds) {
@@ -1644,7 +1649,7 @@ function renderHeader() {
     <span class="pill"${tipAttr(`<b>Kritische Prüfpunkte</b><br>${q.issues.filter(i => i.sev === 'r').slice(0, 6).map(i => '• ' + esc(i.title)).join('<br>') || 'keine'}`)}><span class="dot ${crit ? 'r' : 'g'}"></span>${crit} kritische Prüfpunkte</span>
     <span class="pill"><span class="dot ${S.version === 'BUD' ? 'n' : a}"></span>${S.version === 'BUD' ? 'Budget = Referenz' : 'ggü. Budget ' + fmtPct(k.dBud.rel, 1, true)}</span>
     ${S.tplFilter.size ? `<button type="button" class="pill pill-sel" id="pillTplSel"${tipAttr(`<b>Template-Auswahl aktiv</b><br>${esc(tplLabel())}<br><i>Klick: Auswahl aufheben</i>`)}>☑ ${S.tplFilter.size} Template${S.tplFilter.size > 1 ? 's' : ''} ausgewählt <b>✕</b></button>` : ''}
-    ${(() => { const oc = openConfigPoints(visiblePubs().map(p => p.id)).filter(o => o.crit || /Provision/.test(o.what)).length; return `<span class="pill" title="Fehlende Provisionssätze, Kosten oder Zuordnungen – werden nicht geschätzt"><span class="dot ${oc ? 'y' : 'g'}"></span>${oc} offene Konfig.-Punkte</span>`; })()}
+    ${(() => { const oc = openConfigPoints(visiblePubs().map(p => p.id)).filter(o => o.crit || /Provision/.test(o.what)).length; return `<span class="pill" title="Rechenrelevant offen: fehlende Provisionssätze, Kosten oder Zuordnungen – werden nicht geschätzt. Empfohlene bzw. vorläufige Sätze sind in der Konfiguration markiert."><span class="dot ${oc ? 'y' : 'g'}"></span>${oc ? oc + ' Sätze offen' : 'Sätze hinterlegt'}</span>`; })()}
     <span class="pill" title="Freigabe durch Brand, Controlling und Geschäftsführung"><span class="dot ${approvalDone() ? 'g' : approvalCount() ? 'y' : 'n'}"></span>Freigabe ${approvalCount()}/${APPROVAL_STEPS.length}</span>`;
   if ($('#pillTplSel')) $('#pillTplSel').onclick = () => setTplFilter(new Set());
   $('#dqBadge').textContent = crit || ''; $('#dqBadge').style.display = crit ? '' : 'none';
@@ -2450,8 +2455,9 @@ Forecast-Monat       = Ist-Monat (bis Stichtag) | Template-Planwert (offene Mona
     <p>Alle abhängigen Werte werden zur Laufzeit aus den Planungstreibern berechnet. Monatswerte summieren sich zum Jahr, Publisher zum Gesamtwert. Gewichtete Kennzahlen wie Auslastung und eTKP werden aus den Summen neu berechnet und nicht gemittelt. Page Impressions werden nur einmal gezählt, obwohl Out-Stream dieselbe Reichweitenbasis nutzt.</p>
     <h4>Annahmen <span class="assume">fiktiv</span></h4>
     <div class="tbl-wrap" style="max-height:none"><table class="tbl"><thead><tr><th>Annahme</th><th>Wert</th><th>Begründung</th></tr></thead><tbody>
-      <tr><td>Provisionssatz je Publisher</td><td>${openConfigPoints().filter(o => /Provision/.test(o.what)).length ? '<span class="chip warn">offen</span>' : 'hinterlegt'}</td><td style="white-space:normal">Nicht aus den Unterlagen bekannt – wird nicht erfunden. Pflege im Bereich „Konfiguration“; bis dahin offener Konfigurationspunkt.</td></tr>
-      <tr><td>Weitere Kosten (extern)</td><td>${openConfigPoints().filter(o => /Kosten \(extern/.test(o.what)).length ? '<span class="chip warn">offen</span>' : 'hinterlegt'}</td><td style="white-space:normal">Nicht aus den Unterlagen bekannt – Pflege im Bereich „Konfiguration“.</td></tr>
+      <tr><td>Provisionssatz je Publisher</td><td>${DATA.publishers.map(p => `${esc(p.name)} ${isNum(pubCfg(p.id).prov) ? fmtPct(pubCfg(p.id).prov, 1) : '<span class="chip warn">offen</span>'}`).join('<br>')}</td><td style="white-space:normal">Nicht aus den Unterlagen bekannt. Vorbelegt ist eine Empfehlung (fiktiv): intern 15–18 %, extern 25–30 %, da externe Publisher für die Vermarktung üblicherweise eine höhere Provision abgeben. Bestätigung bzw. Pflege im Bereich „Konfiguration“.</td></tr>
+      <tr><td>Weitere Kosten (extern)</td><td>${openConfigPoints().filter(o => /Kosten \(extern/.test(o.what)).length ? '<span class="chip warn">offen</span>' : '5 % (vorläufig)'}</td><td style="white-space:normal">Vorläufig: Skonto 2 % + Agenturkosten 3 % auf Netto 2. Anpassbar im Bereich „Konfiguration“.</td></tr>
+      <tr><td>Bisherige pauschale Abzüge</td><td><span class="chip warn">offen</span></td><td style="white-space:normal">Skonto, Agenturkosten, Provision 1,5 % und Partner-Ausschüttung 55 % als Pauschale für alle Publisher wurden entfernt. Ob und wie sie zusätzlich gelten, ist offen.</td></tr>
       <tr><td>Zuordnung intern/extern, O&amp;O</td><td>Beispiel-Zuordnung</td><td style="white-space:normal">Fiktiv und anpassbar (Konfiguration). Alpha, Beta, Gamma intern (Alpha, Beta O&amp;O); Delta, Epsilon extern.</td></tr>
       <tr><td>Fallback bei fehlendem Template</td><td>Werte der Vorversion</td><td style="white-space:normal">Offene Monate werden aus dem letzten Forecast fortgeschrieben und als Warnung markiert.</td></tr>
       <tr><td>Übernahme Ist-Abweichung in Forecast-Monate</td><td>${fmtPct(DATA.fcAdoption, 0)}</td><td style="white-space:normal">Die Brandmanager übernehmen die bisherige Abweichung nur teilweise in die offenen Monate.</td></tr>
@@ -2651,14 +2657,14 @@ function renderConfig() {
 Netto 4              = Netto 2 − Provision                 (Ausschüttungsgröße)
 GuV-relevant intern  = Netto 4 + Provision
 GuV-relevant extern  = Provision − weitere Kosten           (Ausschüttung an den Publisher ist kein eigener Erlös)</div>
-      <p style="font-size:12px;margin:8px 0 0">Provisionssätze und weitere Kosten sind in den Projektunterlagen nicht genannt und werden <b>nicht vorbelegt</b>. Leere Felder sind offene Konfigurationspunkte. Die Zuordnung intern/extern und O&amp;O ist eine fiktive Beispiel-Zuordnung.</p></div>
+      <p style="font-size:12px;margin:8px 0 0">Provisionssätze und weitere Kosten sind in den Projektunterlagen nicht genannt. Vorbelegt sind daher <b>Empfehlungen</b> (fiktiv): Provision intern 15–18 %, extern 25–30 %; weitere Kosten extern <b>vorläufig</b> 5 % (Skonto 2 % + Agenturkosten 3 %). Markierte Werte bitte bestätigen oder anpassen – ein geänderter Wert gilt als „manuell“. Die bisherigen pauschalen Abzüge sind entfernt und bleiben offen. Leere Felder sind offene Konfigurationspunkte. Die Zuordnung intern/extern und O&amp;O ist eine fiktive Beispiel-Zuordnung.</p></div>
     <div class="card mt"><div class="card-head"><div><h3>Publisher</h3><div class="sub">Sätze in % (z. B. 15 oder 12,5) · Speicherung nur in diesem Browser</div></div><button class="btn" id="cfgReset">↺ Beispiel-Zuordnung wiederherstellen</button></div>
       <div class="tbl-wrap" style="max-height:none"><table class="tbl"><thead><tr><th>Publisher</th><th>Typ</th><th>O&amp;O</th><th>Provisionssatz %</th><th>Weitere Kosten %<br><span class="muted" style="font-weight:400">extern</span></th><th>Ausnahme / Notiz</th><th>Konto</th><th>Kostenart</th><th>Kostenstelle</th><th>Status</th></tr></thead><tbody>
       ${pubs.map(p => { const c = pubCfg(p.id), o = open.filter(x => x.pub === p.id), crit = o.some(x => x.crit || /Provision/.test(x.what));
         return `<tr><td><b>${esc(p.name)}</b><div class="muted" style="font-size:11px">${p.ges && GES[p.ges] ? esc(GES[p.ges].name) : 'Gesellschaft offen'}</div></td>
           <td><select class="sel cfg-in" data-id="${p.id}" data-f="typ" style="min-width:110px"><option value="" ${!c.typ ? 'selected' : ''}>– offen –</option><option value="intern" ${c.typ === 'intern' ? 'selected' : ''}>intern</option><option value="extern" ${c.typ === 'extern' ? 'selected' : ''}>extern</option></select></td>
           <td><input type="checkbox" class="cfg-in" data-id="${p.id}" data-f="oo" ${c.oo ? 'checked' : ''} aria-label="Owned and Operated"></td>
-          <td>${inp(p.id, 'prov', pctVal(c.prov), 'offen', 70)}</td><td>${inp(p.id, 'kosten', pctVal(c.kosten), c.typ === 'extern' ? 'offen' : '–', 70)}</td>
+          <td style="white-space:nowrap">${inp(p.id, 'prov', pctVal(c.prov), 'offen', 70)}${rateChip(p.id, 'prov')}</td><td style="white-space:nowrap">${inp(p.id, 'kosten', pctVal(c.kosten), c.typ === 'extern' ? 'offen' : '–', 70)}${rateChip(p.id, 'kosten')}</td>
           <td>${inp(p.id, 'ausnahme', c.ausnahme, 'z. B. Sonderkondition', 150)}</td><td>${inp(p.id, 'konto', c.konto, 'offen')}</td><td>${inp(p.id, 'kostenart', c.kostenart, 'offen')}</td><td>${inp(p.id, 'kostenstelle', c.kostenstelle, 'offen')}</td>
           <td>${o.length ? `<span class="chip ${crit ? 'warn' : 'grey'}" title="${esc(o.map(x => x.what).join(' · '))}">${o.length} offen</span>` : '<span class="chip pos">vollständig</span>'}</td></tr>`; }).join('')}
       </tbody></table></div></div>
@@ -2680,7 +2686,7 @@ GuV-relevant extern  = Provision − weitere Kosten           (Ausschüttung an 
     CFGLOG.unshift({ at: new Date().toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' }), what: `${PUB[id].name} · ${{ typ: 'Typ', oo: 'O&O', prov: 'Provisionssatz', kosten: 'Weitere Kosten', ausnahme: 'Ausnahme', konto: 'Konto', kostenart: 'Kostenart', kostenstelle: 'Kostenstelle' }[f]}: ${show(old)} → ${show(v)}` });
     renderAll(); toast('Gespeichert – alle Berechnungen aktualisiert');
   });
-  $('#cfgReset').onclick = () => { PUBCFG = JSON.parse(JSON.stringify(DATA.pubConfigDefault)); saveCfg(); recalcAll(); CFGLOG.unshift({ at: new Date().toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' }), what: 'Beispiel-Zuordnung wiederhergestellt (alle Sätze offen)' }); renderAll(); toast('Beispiel-Zuordnung wiederhergestellt'); };
+  $('#cfgReset').onclick = () => { PUBCFG = JSON.parse(JSON.stringify(DATA.pubConfigDefault)); saveCfg(); recalcAll(); CFGLOG.unshift({ at: new Date().toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' }), what: 'Beispiel-Zuordnung und empfohlene Sätze wiederhergestellt' }); renderAll(); toast('Beispiel-Zuordnung wiederhergestellt'); };
 }
 </script>
 <script>

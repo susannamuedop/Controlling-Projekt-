@@ -24,7 +24,7 @@ Dashboard und Dokumentation folgen dem RTL-Corporate-Design: Pink (`#E6007E`) al
 - **Publisher-Differenzierung**: intern/extern und Owned & Operated, individueller Provisionssatz je Publisher
   - Netto 4 = Netto 2 − Provision (Ausschüttungsgröße)
   - GuV-relevant intern = Netto 4 + Provision · extern = Provision − weitere Kosten
-- **Konfiguration**: Typ, Provisionssatz, weitere Kosten, Ausnahmen, SAP-Zuordnung (Konto, Kostenart, Kostenstelle); Änderungen rechnen sofort alles neu. Sätze sind nicht vorbelegt und erscheinen bis zur Pflege als offene Konfigurationspunkte
+- **Konfiguration**: Typ, Provisionssatz, weitere Kosten, Ausnahmen, SAP-Zuordnung (Konto, Kostenart, Kostenstelle); Änderungen rechnen sofort alles neu. Provisionssätze sind mit einer Empfehlung vorbelegt (intern 15–18 %, extern 25–30 %), weitere Kosten extern vorläufig mit 5 % (Skonto 2 % + Agenturkosten 3 %); beides ist markiert und anpassbar
 - **Publisher-Vergleich**: intern vs. extern, O&O vs. übrige, zwei Publisher
 - **Datenquellen**: Power BI (Ist, Vorjahr, Vormonat), Publisher-Systeme, Publisher-Excel – Übernahme und tägliche Aktualisierung simuliert
 - Forecast-Analyse, Szenarien, Datenqualität, KI-Forecast-Vorschlag, Excel-Import mit Prüfung
@@ -35,7 +35,7 @@ Dashboard und Dokumentation folgen dem RTL-Corporate-Design: Pink (`#E6007E`) al
 
 ## Offene Konfigurationspunkte
 
-Provisionssätze je Publisher, „weitere Kosten“ bei externen Publishern, die tatsächliche Zuordnung intern/extern/O&O und die SAP-Zuordnung sind in den Projektunterlagen nicht genannt. Sie werden nicht geschätzt, sondern im Bereich „Konfiguration“ gepflegt.
+Provisionssätze je Publisher, „weitere Kosten“ bei externen Publishern, die tatsächliche Zuordnung intern/extern/O&O und die SAP-Zuordnung sind in den Projektunterlagen nicht genannt. Provisionssätze sind mit einer **Empfehlung** vorbelegt (Alpha 15 %, Beta 15 %, Gamma 18 %, Delta 25 %, Epsilon 30 %), weitere Kosten extern **vorläufig** mit 5 %. Beides ist im Dashboard markiert und im Bereich „Konfiguration“ zu bestätigen oder anzupassen. Die bisherigen pauschalen Abzüge (Skonto, Agenturkosten, Provision 1,5 %, Partner-Ausschüttung 55 %) sind entfernt und bleiben offen; ebenso die SAP-Zuordnung.
 
 ## Bedienung
 

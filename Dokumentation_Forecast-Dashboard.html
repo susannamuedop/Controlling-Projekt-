@@ -73,8 +73,9 @@ GuV-rel. extern  = Provision − weitere Kosten</pre>
     <ul>
       <li>Netto 2 ist die Planungsebene. Netto 4 ist die Ausschüttungsgröße und wird nicht mehr pauschal als GuV-wirksamer Umsatz behandelt.</li>
       <li>Die Unterscheidung intern/extern greift bereits in der Berechnung jedes Datensatzes, nicht erst in der Darstellung.</li>
-      <li>Provisionssätze und weitere Kosten stehen nicht in den Unterlagen. Sie sind <b>nicht vorbelegt</b>; bis zur Pflege sind Provision und GuV-Betrag der betroffenen Publisher unvollständig und überall als „offen“ markiert.</li>
-      <li>Die bisher angenommenen Abzüge (Skonto 2 %, Agenturkosten 3 %, Provision 1,5 %, Partner-Ausschüttung 55 %) wurden entfernt.</li>
+      <li>Provisionssätze und weitere Kosten stehen nicht in den Unterlagen. Vorbelegt sind deshalb <b>Empfehlungen</b> (fiktiv): Alpha 15 %, Beta 15 %, Gamma 18 % (intern), Delta 25 %, Epsilon 30 % (extern). Externe Publisher geben für die Vermarktung üblicherweise eine höhere Provision ab als interne. Die Werte sind im Dashboard als „Empfehlung“ markiert und müssen bestätigt oder angepasst werden.</li>
+      <li>Weitere Kosten bei externen Publishern: <b>vorläufig</b> 5 % auf Netto 2 (Skonto 2 % + Agenturkosten 3 %), als „vorläufig“ markiert.</li>
+      <li>Die bisher pauschal für alle Publisher angenommenen Abzüge (Skonto 2 %, Agenturkosten 3 %, Provision 1,5 %, Partner-Ausschüttung 55 %) wurden entfernt. Ob sie zusätzlich gelten, ist ein offener Konfigurationspunkt.</li>
       <li>Zuordnung intern/extern und Owned &amp; Operated ist eine fiktive Beispiel-Zuordnung: Alpha, Beta, Gamma intern (Alpha und Beta O&amp;O), Delta und Epsilon extern. Sie ist in der Konfiguration änderbar.</li>
     </ul>
     <h3>Umsetzung der Maßnahmen</h3>
@@ -284,8 +285,9 @@ Abweichung relativ  = (Forecast − Budget) / Budget × 100</pre>
     <p>Annahmen sind im Dashboard gekennzeichnet. Fehlende Werte aus den Unterlagen sind offene Konfigurationspunkte.</p>
     <div class="tbl"><table>
       <tr><th>Annahme</th><th>Wert</th></tr>
-      <tr><td>Provisionssatz je Publisher</td><td>offen – nicht vorbelegt, Pflege in der Konfiguration</td></tr>
-      <tr><td>Weitere Kosten (extern)</td><td>offen – nicht vorbelegt, Pflege in der Konfiguration</td></tr>
+      <tr><td>Provisionssatz je Publisher</td><td>Empfehlung (fiktiv): Alpha 15 %, Beta 15 %, Gamma 18 %, Delta 25 %, Epsilon 30 %, anpassbar</td></tr>
+      <tr><td>Weitere Kosten (extern)</td><td>vorläufig 5 % auf Netto 2 (Skonto 2 % + Agenturkosten 3 %), anpassbar</td></tr>
+      <tr><td>Bisherige pauschale Abzüge</td><td>entfernt – offener Konfigurationspunkt</td></tr>
       <tr><td>Zuordnung intern/extern, O&amp;O</td><td>fiktive Beispiel-Zuordnung, änderbar</td></tr>
       <tr><td>Fallback bei fehlendem Template</td><td>offene Monate aus der Vorversion, als Warnung markiert</td></tr>
       <tr><td>Übernahme der Ist-Abweichung in Forecast-Monate</td><td class="n">80 %</td></tr>
