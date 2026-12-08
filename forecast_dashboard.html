@@ -124,6 +124,8 @@ select.sel:focus,.ms-btn:focus{outline:2px solid var(--blue-2);outline-offset:1p
 .page-head h2{font-size:22px;margin:0;font-weight:800;letter-spacing:-.025em;line-height:1.15}
 .page-head p{margin:3px 0 0;color:var(--text-2);font-size:12.5px}
 .ctx{font-size:11.5px;color:var(--text-3)}
+.ph-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:right}
+@media (max-width:760px){.ph-right{align-items:flex-start;text-align:left}}
 .grid{display:grid;gap:12px}
 .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
 .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -577,6 +579,18 @@ const DATA = {
     DEL: { reach: 0.04, tkp: 0.02, util: 0.020, flat: 0.03 },
     EPS: { reach: 0.03, tkp: 0.02, util: 0.010, flat: 0.03 }
   },
+  // Vorjahr (IST 2025) zusätzlich je Werbeform: Marktentwicklung 2025 → 2026
+  // (Video wächst, Display stagniert leicht, Out-Stream wird ausgebaut, Partner stabil)
+  vjFmtGrowth: {
+    IS: { reach: 0.025, tkp: 0.008, util: 0.004 },
+    IP: { reach: -0.020, tkp: -0.005, util: -0.004 },
+    OS: { reach: 0.035, tkp: 0.010, util: 0.008 },
+    PA: { flat: 0.005 }
+  },
+  // Saisonverlauf 2025 relativ zur Budget-Saison: schwächerer Jahresstart, tieferes Sommerloch, leicht schwächeres Q4
+  vjSeason: [0.985, 0.99, 1.005, 1.01, 1.005, 0.995, 0.98, 0.985, 1.005, 1.01, 1.00, 0.995],
+  // Sondereffekte im Vorjahr (Monat → Faktor): Beta Q4 2025 mit großer TV-Show (Entertainment, starke Basis), Delta Juni/Juli 2025 ohne Sport-Großereignis (schwächere Basis)
+  vjEvents: { BET: { 9: 1.04, 10: 1.07, 11: 1.05 }, DEL: { 5: 0.97, 6: 0.97 } },
   // Tatsächliche Entwicklung 2026 ggü. Budget (wächst über das Jahr an, Dezember = voller Effekt)
   istDev: {
     ALP: { reach:  0.035, tkp:  0.020, util:  0.008, flat:  0.03 },
@@ -641,12 +655,15 @@ function applyDev(base, dev, k) {
   o.util = Math.min(0.97, Math.max(0.05, base.util + dev.util * k));
   return o;
 }
-function vjDrivers(pub, base, m, rnd) {
-  const g = DATA.vjGrowth[pub], o = { ...base };
-  if ('flat' in o) { o.flat = base.flat / (1 + g.flat) * (1 + (rnd() - 0.5) * 0.04); return o; }
-  o.reach = base.reach / (1 + g.reach) * (1 + (rnd() - 0.5) * 0.04);
-  o.tkp = base.tkp / (1 + g.tkp);
-  o.util = Math.max(0.05, base.util - g.util + (rnd() - 0.5) * 0.01);
+// Vorjahr (IST 2025): Budget 2026 zurückgerechnet um Publisher- und Werbeform-Wachstum,
+// eigener Saisonverlauf 2025, Sondereffekte und Monatsschwankungen (Ist-Werte sind nie glatt)
+function vjDrivers(pub, base, m, rnd, fmt) {
+  const g = DATA.vjGrowth[pub], fg = DATA.vjFmtGrowth[fmt] || {}, o = { ...base };
+  const seas = DATA.vjSeason[m] * ((DATA.vjEvents[pub] || {})[m] || 1);
+  if ('flat' in o) { o.flat = base.flat / (1 + g.flat + (fg.flat || 0)) * seas * (1 + (rnd() - 0.5) * 0.06); return o; }
+  o.reach = base.reach / (1 + g.reach + (fg.reach || 0)) * seas * (1 + (rnd() - 0.5) * 0.05);
+  o.tkp = base.tkp / (1 + g.tkp + (fg.tkp || 0)) * (1 + (rnd() - 0.5) * 0.03);
+  o.util = Math.min(0.95, Math.max(0.05, base.util - g.util - (fg.util || 0) + (rnd() - 0.5) * 0.02));
   return o;
 }
 const ramp = m => 0.5 + 0.5 * m / 11;
@@ -668,7 +685,7 @@ function buildDataset() {
       else i.flat *= 1 + (r2() - 0.5) * 0.04;
       ist[m] = i;
       push('BUD', p.id, f.id, m, bud[m], { src: 'Budgetplanung 2026' });
-      push('VJ', p.id, f.id, m, vjDrivers(p.id, bud[m], m, seeded(9000 + pi * 41 + fi * 13 + m)), { isIst: true, src: 'IST 2025 (Power BI, simuliert)' });
+      push('VJ', p.id, f.id, m, vjDrivers(p.id, bud[m], m, seeded(9000 + pi * 41 + fi * 13 + m), f.id), { isIst: true, src: 'IST 2025 (Power BI, simuliert)' });
     }
     DATA.versions.filter(v => v.kind === 'fc').forEach(v => {
       const cut = v.istMonths, kNow = ramp(Math.max(0, cut - 1)) * DATA.fcAdoption;
@@ -1659,8 +1676,8 @@ function renderHeader() {
   $('#dqBadge').textContent = crit || ''; $('#dqBadge').style.display = crit ? '' : 'none';
   const oc = openConfigPoints().filter(o => o.crit || /Provision/.test(o.what)).length; $('#cfgBadge').textContent = oc || ''; $('#cfgBadge').style.display = oc ? '' : 'none';
 }
-function pageHead(title, desc) {
-  return `<div class="page-head"><div><h2>${title}</h2><p>${desc}</p></div><div class="ctx">Filter: ${esc(contextLabel())}</div></div>`;
+function pageHead(title, desc, vj) {
+  return `<div class="page-head"><div><h2>${title}</h2><p>${desc}</p></div><div class="ph-right">${vj ? vjToggleBtn() : ''}<div class="ctx">Filter: ${esc(contextLabel())}</div></div></div>`;
 }
 function kpiTile(o) {
   return `<div class="card kpi"${o.tip ? tipAttr(o.tip) : ''}><div class="kpi-label"><span>${o.label}</span>${o.badge || ''}</div>
@@ -1674,21 +1691,21 @@ const mio = x => fmtMio(x, 2);
 function renderMoreKpis() {
   const el = $('#page-more'), k = kpis(), q = runQualityChecks(), L = levelLabel();
   const fcName = fcLabel();
-  el.innerHTML = pageHead('Weitere Kennzahlen', `Ergänzende Sichten aus der bisherigen Übersicht: ${fcName} gegenüber Budget und Vorjahr auf Ebene ${L}, Gesellschaften, größte Abweichungen, Template-Eingang.`) +
+  el.innerHTML = pageHead('Weitere Kennzahlen', `Ergänzende Sichten aus der bisherigen Übersicht: ${fcName} gegenüber Budget und Vorjahr auf Ebene ${L}, Gesellschaften, größte Abweichungen, Template-Eingang.`, true) +
     `<div class="grid kpis k6">
-      ${kpiTile({ label: `Umsatz ${fcName} (${L})`, value: mio(lv(k.fc)), unit: 'Mio. €', cmp: `ggü. Vorjahr ${chipDev(k.dVj.rel)}`, src: 'Quelle: ' + esc(versionSourceLabel()) })}
-      ${kpiTile({ label: `Umsatz Budget (${L})`, value: mio(lv(k.bud)), unit: 'Mio. €', cmp: `Vorjahr: ${fmtEur(lv(k.vj))}`, src: isImportVersion() ? 'Quelle: Budget aus Importdatei' : 'Quelle: Budgetplanung 2026' })}
+      ${kpiTile({ label: `Umsatz ${fcName} (${L})`, value: mio(lv(k.fc)), unit: 'Mio. €', cmp: S.showVj ? `ggü. Vorjahr ${chipDev(k.dVj.rel, k.dVj.abs)}` : `ggü. Budget ${chipDev(k.dBud.rel)}`, src: 'Quelle: ' + esc(versionSourceLabel()) })}
+      ${kpiTile({ label: `Umsatz Budget (${L})`, value: mio(lv(k.bud)), unit: 'Mio. €', cmp: S.showVj ? `Vorjahr: ${fmtEur(lv(k.vj))} (${fmtPct(dev(lv(k.bud), lv(k.vj)).rel, 1, true)})` : '', src: isImportVersion() ? 'Quelle: Budget aus Importdatei' : 'Quelle: Budgetplanung 2026' })}
       ${kpiTile({ label: 'Abweichung zum Budget', value: (k.dBud.abs > 0 ? '+' : k.dBud.abs < 0 ? '−' : '') + mio(Math.abs(k.dBud.abs)), unit: 'Mio. €', cls: cls(k.dBud.abs), cmp: `${fcName} − Budget`, src: 'Berechnung: Forecast − Budget' })}
       ${kpiTile({ label: 'Abweichung zum Budget in %', value: fmtPct(k.dBud.rel, 1, true).replace(' %', ''), unit: '%', cls: cls(k.dBud.rel), badge: `<span class="ampel"><span class="dot ${S.version === 'BUD' ? 'n' : ampelOf(k.dBud.rel)}"></span>${S.version === 'BUD' ? '' : ampelText[ampelOf(k.dBud.rel)]}</span>`, cmp: '(Forecast − Budget) / Budget × 100', src: `Ampel: ≥ −${fmtPct(DATA.thresholds.ampelBudgetY, 0)} grün · bis −${fmtPct(DATA.thresholds.ampelBudgetR, 0)} gelb · darunter rot` })}
             ${kpiTile({ label: `${term('Netto 4')} (Ausschüttungsgröße)`, value: mio(k.fc.n4), unit: 'Mio. €', cmp: `Provision: ${fmtEur(k.fc.n2 - k.fc.n4)} (${fmtPct(k.fc.n2 ? (k.fc.n2 - k.fc.n4) / k.fc.n2 : null, 1)})`, src: isImportVersion() ? 'Netto 2 − Provision (laut Datei bzw. Konfiguration)' : 'Berechnung: N2 − Provision (Satz je Publisher)' })}
             ${kpiTile({ label: isImportVersion() ? 'Datensätze im Import' : 'Template-Vollständigkeit', value: `${q.received}/${q.total}`, unit: '', cls: q.pending ? 'warn' : 'pos', cmp: `<span class="chip ${q.pending ? 'warn' : 'pos'}">${fmtPct(q.completeness, 0)}</span> ${q.pending ? q.pending + ' ausstehend' : 'vollständig'}`, src: `Quelle: Template-Eingang ${esc(VER[S.version].label)}` })}
     </div>
     <div class="grid g21 mt">
-      <div class="card"><div class="card-head"><div><h3>${fcName} vs. Budget je Monat</h3><div class="sub">${L}, gruppierte Balken · Klick auf Monat setzt Monatsfilter</div></div></div><div id="ovMonth"></div></div>
+      <div class="card"><div class="card-head"><div><h3>${fcName} vs. Budget je Monat${S.showVj ? ' und Vorjahr' : ''}</h3><div class="sub">${L}, gruppierte Balken · Klick auf Monat setzt Monatsfilter</div></div></div><div id="ovMonth"></div></div>
       <div class="card"><div class="card-head"><div><h3>Wesentliche Risiken &amp; Auffälligkeiten</h3><div class="sub">automatisch aus den Daten abgeleitet · Klick öffnet die Analyse</div></div></div><div id="ovRisk" class="list"></div></div>
     </div>
     <div class="grid g2 mt">
-      <div class="card"><div class="card-head"><div><h3>Umsatzentwicklung im Jahresverlauf</h3><div class="sub">${fcName} vs. Vorjahr je Monat (${L})</div></div><div id="ovYoyChip"></div></div><div id="ovYoy"></div></div>
+      <div class="card"><div class="card-head"><div><h3>Umsatzentwicklung im Jahresverlauf</h3><div class="sub">${fcName} vs. ${S.showVj ? 'Vorjahr' : 'Budget'} je Monat (${L})</div></div><div id="ovYoyChip"></div></div><div id="ovYoy"></div></div>
       <div class="card"><div class="card-head"><div><h3>Größte Abweichungen zum Budget</h3><div class="sub">Publisher × Werbeform, ${L}</div></div></div><div id="ovTop"></div></div>
     </div>
     <div class="grid g21 mt">
@@ -1699,23 +1716,23 @@ function renderMoreKpis() {
   const ms = [...S.months].sort((a, b) => a - b), fcM = monthly(rowsFor(S.version)), budM = monthly(rowsFor(BUDV())), vjM = monthly(rowsFor(VJV()));
   const ist = VER[S.version].istMonths;
   barChart($('#ovMonth'), { labels: ms.map(m => MONTHS[m]), sublabels: ms.map(m => m < ist ? 'Ist' : 'FC'),
-    series: [{ name: 'Budget', color: C.grey, values: ms.map(m => lv(budM[m])) }, { name: fcName, color: C.blue, values: ms.map(m => lv(fcM[m])) }],
-    tipExtra: i => { const m = ms[i], d = dev(lv(fcM[m]), lv(budM[m])); return `<br>Abweichung: ${fmtEur(d.abs, true)} (${fmtPct(d.rel, 1, true)})`; },
+    series: [...(S.showVj ? [{ name: 'Vorjahr', color: C.blue2, values: ms.map(m => lv(vjM[m])) }] : []), { name: 'Budget', color: C.grey, values: ms.map(m => lv(budM[m])) }, { name: fcName, color: C.blue, values: ms.map(m => lv(fcM[m])) }],
+    tipExtra: i => { const m = ms[i], d = dev(lv(fcM[m]), lv(budM[m])), dv = dev(lv(fcM[m]), lv(vjM[m])); return `<br>Abweichung Budget: ${fmtEur(d.abs, true)} (${fmtPct(d.rel, 1, true)})${S.showVj ? `<br>ggü. Vorjahr: ${fmtEur(dv.abs, true)} (${fmtPct(dv.rel, 1, true)})` : ''}`; },
     onClick: i => setMonthFilter(ms[i]) });
   const gm = aggBy(rowsFor(S.version), r => r.ges || NA_GES);
   const gItems = [...DATA.gesellschaften.map(g => g.id), NA_GES].filter(id => gm.has(id)).map(id => ({ id, label: id === NA_GES ? 'Nicht zugeordnet' : GES[id].name, value: lv(gm.get(id)), color: GES_COLORS[id] }));
   donutChart($('#ovGes'), { items: gItems, center: { v: mio(lv(k.fc)), l: 'Mio. € gesamt' }, onClick: k2 => { const id = gItems[k2].id; S.ges = new Set([id]); MS.ges.render(); renderAll(); toast('Filter gesetzt: ' + gItems[k2].label); } });
-  $('#ovYoyChip').innerHTML = chipDev(k.dVj.rel, k.dVj.abs);
+  $('#ovYoyChip').innerHTML = S.showVj ? chipDev(k.dVj.rel, k.dVj.abs) : chipDev(k.dBud.rel, k.dBud.abs);
   lineChart($('#ovYoy'), { labels: ms.map(m => MONTHS[m]), markX: ist > 0 && ist < 12 ? ms.indexOf(ms.find(m => m >= ist)) : null,
-    series: [{ name: `${fcName} 2026`, color: C.blue, values: ms.map(m => lv(fcM[m])), area: true }, { name: 'IST 2025 (Vorjahr)', color: C.grey2, dash: true, values: ms.map(m => lv(vjM[m])) }] });
+    series: [{ name: `${fcName} 2026`, color: C.blue, values: ms.map(m => lv(fcM[m])), area: true }, S.showVj ? { name: 'IST 2025 (Vorjahr)', color: C.grey2, dash: true, values: ms.map(m => lv(vjM[m])) } : { name: 'Budget', color: C.grey2, dash: true, values: ms.map(m => lv(budM[m])) }] });
   const pt = publisherTable();
   hbarChart($('#ovPub'), { items: pt.map(x => ({ label: x.p.name, value: lv(x.fc), marker: lv(x.bud), color: PUB_COLORS[x.p.id], note: fmtPct(x.dBud.rel, 1, true), noteColor: x.dBud.rel >= 0 ? C.green : C.red })),
     onClick: i => openPublisher(pt[i].p.id), legend: [{ name: fcName, color: C.blue }, { name: 'Budget (Marker)', color: C.navy, line: true }] });
   const qs = q.pubStatus;
-  $('#ovAmpel').innerHTML = `<div class="tbl-wrap" style="max-height:none"><table class="tbl"><thead><tr><th>Publisher</th><th class="n">${fcName}</th><th class="n">Abw. Budget</th><th>Budget-Ampel</th><th class="n">ggü. VJ</th><th>Datenqualität</th></tr></thead><tbody>
+  $('#ovAmpel').innerHTML = `<div class="tbl-wrap" style="max-height:none"><table class="tbl"><thead><tr><th>Publisher</th><th class="n">${fcName}</th><th class="n">Abw. Budget</th><th>Budget-Ampel</th>${S.showVj ? '<th class="n">Vorjahr</th><th class="n">ggü. VJ</th>' : ''}<th>Datenqualität</th></tr></thead><tbody>
     ${pt.map(x => { const s = qs.find(y => y.p.id === x.p.id) || { sev: 'g', issues: [] }, a = ampelOf(x.dBud.rel); return `<tr><td><button class="link" data-pub="${x.p.id}">${x.p.name}</button><div class="muted" style="font-size:11px">${x.p.ges && GES[x.p.ges] ? GES[x.p.ges].name : '—'}</div></td>
       <td class="n">${fmtEur(lv(x.fc))}</td><td class="n ${cls(x.dBud.rel)}">${fmtPct(x.dBud.rel, 1, true)}</td><td><span class="ampel"><span class="dot ${S.version === 'BUD' ? 'n' : a}"></span>${S.version === 'BUD' ? '–' : ampelText[a]}</span></td>
-      <td class="n ${cls(x.dVj.rel)}">${fmtPct(x.dVj.rel, 1, true)}</td><td>${s.issues.length ? `<button type="button" class="hint-btn tip-hover-only" data-hints="${x.p.id}"${tipAttr(hintsTip(s.issues))}><span class="dot ${s.sev}"></span>${s.issues.length} Hinweis(e) <i class="i">ⓘ</i></button>` : '<span class="ampel"><span class="dot g"></span>ok</span>'}</td></tr>`; }).join('')}
+      ${S.showVj ? `<td class="n">${fmtEur(lv(x.vj))}</td><td class="n ${cls(x.dVj.rel)}">${fmtPct(x.dVj.rel, 1, true)}</td>` : ''}<td>${s.issues.length ? `<button type="button" class="hint-btn tip-hover-only" data-hints="${x.p.id}"${tipAttr(hintsTip(s.issues))}><span class="dot ${s.sev}"></span>${s.issues.length} Hinweis(e) <i class="i">ⓘ</i></button>` : '<span class="ampel"><span class="dot g"></span>ok</span>'}</td></tr>`; }).join('')}
     </tbody></table></div>`;
   $$('#ovAmpel [data-pub]').forEach(b => b.onclick = () => openPublisher(b.dataset.pub));
   $$('#ovAmpel [data-hints]').forEach(b => b.onclick = () => openHints(b.dataset.hints));
@@ -1761,21 +1778,21 @@ const term = (t, label) => `<span class="term"${tipAttr(`<b>${t}</b><br>${TERMS[
 /* ---------- Forecast ---------- */
 function renderForecast() {
   const el = $('#page-forecast'), k = kpis(), L = levelLabel(), fcName = fcLabel(), V = VER[S.version];
-  el.innerHTML = pageHead('Forecast-Analyse', `Detailanalyse ${V.label}: Monatsverlauf, Netto-Überleitung, Reichweiten, TKP und Auslastung.`) +
+  el.innerHTML = pageHead('Forecast-Analyse', `Detailanalyse ${V.label}: Monatsverlauf, Netto-Überleitung, Reichweiten, TKP und Auslastung.`, true) +
     `<div class="grid kpis">
-      ${kpiTile({ label: `${fcName} (${L})`, value: mio(lv(k.fc)), unit: 'Mio. €', cmp: `ggü. Budget ${chipDev(k.dBud.rel, k.dBud.abs)}`, src: 'Quelle: ' + esc(versionSourceLabel()) })}
-      ${kpiTile({ label: 'Video Views / Page Impressions', value: fmtCount(k.fc.vv).replace(' Mio.', '').replace(' Mrd.', ''), unit: k.fc.vv >= 1e9 ? 'Mrd. VV' : 'Mio. VV', cmp: `PIs ${fmtCount(k.fc.pi)} · VJ VV ${fmtPct(dev(k.fc.vv, k.vj.vv).rel, 1, true)}`, src: 'Quelle: Reichweiten aus Templates/Reporting' })}
+      ${kpiTile({ label: `${fcName} (${L})`, value: mio(lv(k.fc)), unit: 'Mio. €', cmp: `ggü. Budget ${chipDev(k.dBud.rel, k.dBud.abs)}${S.showVj ? `<br>ggü. Vorjahr ${chipDev(k.dVj.rel, k.dVj.abs)}` : ''}`, src: 'Quelle: ' + esc(versionSourceLabel()) })}
+      ${kpiTile({ label: 'Video Views / Page Impressions', value: fmtCount(k.fc.vv).replace(' Mio.', '').replace(' Mrd.', ''), unit: k.fc.vv >= 1e9 ? 'Mrd. VV' : 'Mio. VV', cmp: `PIs ${fmtCount(k.fc.pi)}${S.showVj ? ` · VV ggü. VJ ${fmtPct(dev(k.fc.vv, k.vj.vv).rel, 1, true)}` : ''}`, src: 'Quelle: Reichweiten aus Templates/Reporting' })}
       ${kpiTile({ label: `${term('Sold AIs')} / ${term('Possible AIs')}`, value: fmtCount(k.fc.sold).replace(' Mio.', '').replace(' Mrd.', ''), unit: k.fc.sold >= 1e9 ? 'Mrd.' : 'Mio.', cmp: `von ${fmtCount(k.fc.poss)} possible · Auslastung ${fmtPct(k.fc.util, 1)}`, src: 'Possible AIs = Reichweite × AI-Faktor' })}
-      ${kpiTile({ label: `${term('eTKP')} (alle AI-Formate)`, value: fmtNum(k.fc.etkp, 2), unit: '€', cmp: `In-Stream ${fmtNum(k.fc.etkpIS, 2)} € · VJ ${fmtNum(k.vj.etkp, 2)} €`, src: 'Berechnung: Σ AI-Erlöse / Σ Sold AIs × 1.000' })}
+      ${kpiTile({ label: `${term('eTKP')} (alle AI-Formate)`, value: fmtNum(k.fc.etkp, 2), unit: '€', cmp: `In-Stream ${fmtNum(k.fc.etkpIS, 2)} €${S.showVj ? ` · VJ ${fmtNum(k.vj.etkp, 2)} €` : ''}`, src: 'Berechnung: Σ AI-Erlöse / Σ Sold AIs × 1.000' })}
     </div>
     <div class="grid g2 mt">
-      <div class="card"><div class="card-head"><div><h3>${fcName} vs. Budget vs. Vorjahr</h3><div class="sub">Monatsverlauf ${L}</div></div></div><div id="fcLine"></div></div>
+      <div class="card"><div class="card-head"><div><h3>${fcName} vs. Budget${S.showVj ? ' vs. Vorjahr' : ''}</h3><div class="sub">Monatsverlauf ${L}</div></div></div><div id="fcLine"></div></div>
       <div class="card"><div class="card-head"><div><h3>Überleitung Netto 2 → Netto 4</h3><div class="sub">Waterfall, gefilterter Zeitraum · Provisionssätze je Publisher laut Konfiguration</div></div></div><div id="fcWf"></div></div>
     </div>
     <div class="card mt" id="fcKi"></div>
     ${isImportVersion() ? '<div class="card mt"><div class="empty">Die Importdatei enthält keine Reichweiten, Auslastungen oder TKPs. Diese Analysen gibt es nur für treiberbasierte Forecast-Versionen.</div></div>' : `<div class="grid g3 mt">
       <div class="card"><h3>Reichweitenentwicklung</h3><div class="sub">Video Views und Page Impressions (Mio.)</div><div id="fcReach" class="mt"></div></div>
-      <div class="card"><h3>${term('TKP')}-Entwicklung</h3><div class="sub">eTKP je Werbeform in € (FC vs. VJ)</div><div id="fcTkp" class="mt"></div></div>
+      <div class="card"><h3>${term('TKP')}-Entwicklung</h3><div class="sub">eTKP je Werbeform in €${S.showVj ? ' (FC vs. VJ)' : ''}</div><div id="fcTkp" class="mt"></div></div>
       <div class="card"><h3>InStream-${term('Auslastung')}</h3><div class="sub">Sold AIs / Possible AIs</div><div id="fcUtil" class="mt"></div></div>
     </div>`}
     <div class="grid g2 mt">
@@ -1787,20 +1804,20 @@ function renderForecast() {
   const ms = [...S.months].sort((a, b) => a - b), rows = rowsFor(S.version), fcM = monthly(rows), budM = monthly(rowsFor(BUDV())), vjM = monthly(rowsFor(VJV()));
   const markX = V.istMonths > 0 && V.istMonths < 12 && ms.some(m => m >= V.istMonths) ? ms.findIndex(m => m >= V.istMonths) : null;
   lineChart($('#fcLine'), { labels: ms.map(m => MONTHS[m]), markX, series: [
-    { name: fcName, color: C.blue, values: ms.map(m => lv(fcM[m])), area: true }, { name: 'Budget', color: C.navy, values: ms.map(m => lv(budM[m])) }, { name: 'Vorjahr', color: C.grey2, dash: true, values: ms.map(m => lv(vjM[m])) }] });
+    { name: fcName, color: C.blue, values: ms.map(m => lv(fcM[m])), area: true }, { name: 'Budget', color: C.navy, values: ms.map(m => lv(budM[m])) }, ...(S.showVj ? [{ name: 'Vorjahr', color: C.grey2, dash: true, values: ms.map(m => lv(vjM[m])) }] : [])] });
   waterfallChart($('#fcWf'), { steps: waterfallSteps(k.fc) });
   renderKiCard();
   if (!isImportVersion()) {
   const fm = f => monthly(rowsFor(S.version, { fmt: f })), vm = f => monthly(rowsFor(VJV(), { fmt: f }));
   const isF = fm('IS'), ipF = fm('IP'), isV = vm('IS'), ipV = vm('IP'), isB = monthly(rowsFor(BUDV(), { fmt: 'IS' }));
   lineChart($('#fcReach'), { labels: ms.map(m => MONTHS[m]), height: 190, ml: 48, axis: axisCount, fmt: v => fmtCount(v), markX, series: [
-    { name: 'Page Impressions', color: C.teal, values: ms.map(m => ipF[m].pi) }, { name: 'PI Vorjahr', color: C.teal, dash: true, values: ms.map(m => ipV[m].pi) },
-    { name: 'Video Views', color: C.blue, values: ms.map(m => isF[m].vv) }, { name: 'VV Vorjahr', color: C.blue, dash: true, values: ms.map(m => isV[m].vv) }] });
+    { name: 'Page Impressions', color: C.teal, values: ms.map(m => ipF[m].pi) }, ...(S.showVj ? [{ name: 'PI Vorjahr', color: C.teal, dash: true, values: ms.map(m => ipV[m].pi) }] : []),
+    { name: 'Video Views', color: C.blue, values: ms.map(m => isF[m].vv) }, ...(S.showVj ? [{ name: 'VV Vorjahr', color: C.blue, dash: true, values: ms.map(m => isV[m].vv) }] : [])] });
   lineChart($('#fcTkp'), { labels: ms.map(m => MONTHS[m]), height: 190, ml: 48, axis: axisTkp, fmt: v => fmtNum(v, 2) + ' €', markX, series: [
-    { name: 'In-Stream', color: C.blue, values: ms.map(m => isF[m].etkp) }, { name: 'In-Stream VJ', color: C.blue, dash: true, values: ms.map(m => isV[m].etkp) },
-    { name: 'In-Page', color: C.teal, values: ms.map(m => ipF[m].etkp) }, { name: 'In-Page VJ', color: C.teal, dash: true, values: ms.map(m => ipV[m].etkp) }] });
+    { name: 'In-Stream', color: C.blue, values: ms.map(m => isF[m].etkp) }, ...(S.showVj ? [{ name: 'In-Stream VJ', color: C.blue, dash: true, values: ms.map(m => isV[m].etkp) }] : []),
+    { name: 'In-Page', color: C.teal, values: ms.map(m => ipF[m].etkp) }, ...(S.showVj ? [{ name: 'In-Page VJ', color: C.teal, dash: true, values: ms.map(m => ipV[m].etkp) }] : [])] });
   lineChart($('#fcUtil'), { labels: ms.map(m => MONTHS[m]), height: 190, ml: 44, axis: axisPct, fmt: v => fmtPct(v, 1), markX, series: [
-    { name: fcName, color: C.blue, values: ms.map(m => isF[m].utilIS) }, { name: 'Budget', color: C.navy, values: ms.map(m => isB[m].utilIS) }, { name: 'Vorjahr', color: C.grey2, dash: true, values: ms.map(m => isV[m].utilIS) }] });
+    { name: fcName, color: C.blue, values: ms.map(m => isF[m].utilIS) }, { name: 'Budget', color: C.navy, values: ms.map(m => isB[m].utilIS) }, ...(S.showVj ? [{ name: 'Vorjahr', color: C.grey2, dash: true, values: ms.map(m => isV[m].utilIS) }] : [])] });
   }
   const pt = publisherTable();
   hbarChart($('#fcPub'), { items: pt.map(x => ({ label: x.p.name, value: lv(x.fc), marker: lv(x.bud),
@@ -1814,8 +1831,8 @@ function renderForecast() {
   // Monatsübersicht
   const tot = { fc: agg(rows), bud: agg(rowsFor(BUDV())), vj: agg(rowsFor(VJV())) };
   const mrow = (lab, f, b, v, m, ist) => { const d = dev(lv(f), lv(b)), dv = dev(lv(f), lv(v));
-    return `<tr><td>${m !== null ? `<button class="link" data-m="${m}">${lab}</button>` : lab}</td><td>${ist}</td><td class="n">${fmtEur(lv(b))}</td><td class="n">${fmtEur(lv(f))}</td><td class="n ${cls(d.abs)}">${fmtEur(d.abs, true)}</td><td class="n ${cls(d.rel)}">${fmtPct(d.rel, 1, true)}</td><td class="n">${fmtEur(lv(v))}</td><td class="n ${cls(dv.rel)}">${fmtPct(dv.rel, 1, true)}</td><td class="n">${fmtEur(f.n2)}</td><td class="n">${fmtEur(f.n4)}</td><td class="n">${fmtPct(f.util, 1)}</td><td class="n">${fmtNum(f.etkp, 2)} €</td></tr>`; };
-  $('#fcMonthTbl').innerHTML = `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Monat</th><th>Basis</th><th class="n">Budget</th><th class="n">${fcName}</th><th class="n">Abw. €</th><th class="n">Abw. %</th><th class="n">Vorjahr</th><th class="n">ggü. VJ</th><th class="n">Netto 2</th><th class="n">Netto 4</th><th class="n">Auslastung</th><th class="n">eTKP</th></tr></thead>
+    return `<tr><td>${m !== null ? `<button class="link" data-m="${m}">${lab}</button>` : lab}</td><td>${ist}</td><td class="n">${fmtEur(lv(b))}</td><td class="n">${fmtEur(lv(f))}</td><td class="n ${cls(d.abs)}">${fmtEur(d.abs, true)}</td><td class="n ${cls(d.rel)}">${fmtPct(d.rel, 1, true)}</td>${S.showVj ? `<td class="n">${fmtEur(lv(v))}</td><td class="n ${cls(dv.rel)}">${fmtPct(dv.rel, 1, true)}</td>` : ''}<td class="n">${fmtEur(f.n2)}</td><td class="n">${fmtEur(f.n4)}</td><td class="n">${fmtPct(f.util, 1)}</td><td class="n">${fmtNum(f.etkp, 2)} €</td></tr>`; };
+  $('#fcMonthTbl').innerHTML = `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Monat</th><th>Basis</th><th class="n">Budget</th><th class="n">${fcName}</th><th class="n">Abw. €</th><th class="n">Abw. %</th>${S.showVj ? '<th class="n">Vorjahr</th><th class="n">ggü. VJ</th>' : ''}<th class="n">Netto 2</th><th class="n">Netto 4</th><th class="n">Auslastung</th><th class="n">eTKP</th></tr></thead>
     <tbody>${ms.map(m => mrow(MONTHS_LONG[m], fcM[m], budM[m], vjM[m], m, S.version === 'BUD' ? '<span class="chip grey">Plan</span>' : m < V.istMonths ? '<span class="chip info">Ist</span>' : '<span class="chip warn">Forecast</span>')).join('')}</tbody>
     <tfoot>${mrow('Summe ' + monthRangeLabel(), tot.fc, tot.bud, tot.vj, null, '')}</tfoot></table></div>`;
   $$('#fcMonthTbl [data-m]').forEach(b => b.onclick = () => setMonthFilter(+b.dataset.m));
@@ -1901,13 +1918,13 @@ function openPublisher(id) {
   $('#modal').innerHTML = `<div class="modal-head"><div><h3>Publisher ${p.name}</h3><div class="sub">${p.segment} · ${p.ges && GES[p.ges] ? GES[p.ges].name : "Gesellschaft nicht zugeordnet"} · Typ: ${typLabel(pubCfg(id).typ)}${pubCfg(id).oo ? ' · O&amp;O' : ''} · Provisionssatz: ${isNum(pubCfg(id).prov) ? fmtPct(pubCfg(id).prov, 2) : 'offen'} · GuV-relevant: ${fmtEur(fc.guv)}${fc.openPubs.size ? ' (unvollständig)' : ''} · ${esc(contextLabel().replace(pubLabel() + ' · ', ''))}</div></div><button class="btn" id="mClose">✕</button></div>
     <div class="grid kpis">
       ${kpiTile({ label: `${fcName} (${L})`, value: mio(lv(fc)), unit: 'Mio. €', cmp: `ggü. Budget ${chipDev(dev(lv(fc), lv(bud)).rel)}` })}
-      ${kpiTile({ label: `Budget (${L})`, value: mio(lv(bud)), unit: 'Mio. €', cmp: `Vorjahr ${fmtEur(lv(vj))}` })}
-      ${kpiTile({ label: 'Auslastung In-Stream', value: fmtPct(fc.utilIS, 1).replace(' %', ''), unit: '%', cmp: `Budget ${fmtPct(bud.utilIS, 1)} · VJ ${fmtPct(vj.utilIS, 1)}` })}
+      ${kpiTile({ label: `Budget (${L})`, value: mio(lv(bud)), unit: 'Mio. €', cmp: S.showVj ? `Vorjahr ${fmtEur(lv(vj))}` : '' })}
+      ${kpiTile({ label: 'Auslastung In-Stream', value: fmtPct(fc.utilIS, 1).replace(' %', ''), unit: '%', cmp: `Budget ${fmtPct(bud.utilIS, 1)}${S.showVj ? ` · VJ ${fmtPct(vj.utilIS, 1)}` : ''}` })}
       ${kpiTile({ label: 'Datenqualität', value: `<span class="ampel"><span class="dot ${q.sev}"></span>${sevText[q.sev]}</span>`, unit: '', cmp: `Templates ${q.tplReceived}/${q.tplTotal} · ${q.issues.length} Hinweis(e)` })}
     </div>
     <div class="card mt"><h3>Werbeformen</h3><div class="sub">Treiberkette: Reichweite → Possible AIs → Sold AIs → Erlös (N2) → N4</div>
-    <div class="tbl-wrap mt"><table class="tbl"><thead><tr><th>Werbeform</th><th class="n">Reichweite</th><th class="n">Possible AIs</th><th class="n">Sold AIs</th><th class="n">Auslastung</th><th class="n">eTKP</th><th class="n">Netto 2</th><th class="n">Netto 4</th><th class="n">Budget</th><th class="n">Abw. %</th><th class="n">ggü. VJ</th></tr></thead><tbody>
-    ${fmts.map(x => { const d = dev(lv(x.fc), lv(x.bud)), dv = dev(lv(x.fc), lv(x.vj)), ai = x.f.type === 'ai'; return `<tr><td>${x.f.name}</td><td class="n">${ai ? fmtCount(x.f.reach === 'vv' ? x.fc.vv : x.fc.pi) + ' ' + (x.f.reach === 'vv' ? 'VV' : 'PI') : '—'}</td><td class="n">${ai ? fmtCount(x.fc.poss) : '—'}</td><td class="n">${ai ? fmtCount(x.fc.sold) : '—'}</td><td class="n">${ai ? fmtPct(x.fc.util, 1) : '—'}</td><td class="n">${ai ? fmtNum(x.fc.etkp, 2) + ' €' : 'pauschal'}</td><td class="n">${fmtEur(x.fc.n2)}</td><td class="n">${fmtEur(x.fc.n4)}</td><td class="n">${fmtEur(lv(x.bud))}</td><td class="n ${cls(d.rel)}">${fmtPct(d.rel, 1, true)}</td><td class="n ${cls(dv.rel)}">${fmtPct(dv.rel, 1, true)}</td></tr>`; }).join('')}
+    <div class="tbl-wrap mt"><table class="tbl"><thead><tr><th>Werbeform</th><th class="n">Reichweite</th><th class="n">Possible AIs</th><th class="n">Sold AIs</th><th class="n">Auslastung</th><th class="n">eTKP</th><th class="n">Netto 2</th><th class="n">Netto 4</th><th class="n">Budget</th><th class="n">Abw. %</th>${S.showVj ? '<th class="n">ggü. VJ</th>' : ''}</tr></thead><tbody>
+    ${fmts.map(x => { const d = dev(lv(x.fc), lv(x.bud)), dv = dev(lv(x.fc), lv(x.vj)), ai = x.f.type === 'ai'; return `<tr><td>${x.f.name}</td><td class="n">${ai ? fmtCount(x.f.reach === 'vv' ? x.fc.vv : x.fc.pi) + ' ' + (x.f.reach === 'vv' ? 'VV' : 'PI') : '—'}</td><td class="n">${ai ? fmtCount(x.fc.poss) : '—'}</td><td class="n">${ai ? fmtCount(x.fc.sold) : '—'}</td><td class="n">${ai ? fmtPct(x.fc.util, 1) : '—'}</td><td class="n">${ai ? fmtNum(x.fc.etkp, 2) + ' €' : 'pauschal'}</td><td class="n">${fmtEur(x.fc.n2)}</td><td class="n">${fmtEur(x.fc.n4)}</td><td class="n">${fmtEur(lv(x.bud))}</td><td class="n ${cls(d.rel)}">${fmtPct(d.rel, 1, true)}</td>${S.showVj ? `<td class="n ${cls(dv.rel)}">${fmtPct(dv.rel, 1, true)}</td>` : ''}</tr>`; }).join('')}
     </tbody></table></div></div>
     <div class="card mt"><h3>Monatsverlauf ${fcName} vs. Budget</h3><div id="mChart" class="mt"></div></div>
     ${q.issues.length ? `<div class="card mt"><h3>Datenqualitäts-Hinweise</h3><div class="list mt">${q.issues.map(i => `<div class="list-row"><span class="l"><span class="dot ${i.sev}" style="margin-right:6px"></span><b>${esc(i.title)}</b><small>${esc(i.detail)}</small></span></div>`).join('')}</div></div>` : ''}
@@ -1935,7 +1952,7 @@ function utilHint(sc) {
 function renderScenario() {
   const el = $('#page-scenario'), sc = S.scenario, R = runScenario(sc), L = levelLabel(), V = VER[S.version];
   const sign = x => (x > 0 ? '+' : x < 0 ? '−' : '±') + fmtNum(Math.abs(x), 1);
-  el.innerHTML = pageHead('Szenario-Simulation', `Wirkung veränderter Planungsannahmen auf Netto 2 und Netto 4. Basis: ${V.label}.`) +
+  el.innerHTML = pageHead('Szenario-Simulation', `Wirkung veränderter Planungsannahmen auf Netto 2 und Netto 4. Basis: ${V.label}.`, true) +
     `<div class="draft">✎ Entwurf – noch nicht durch Controlling und Geschäftsführung freigegeben.</div>
     <div class="card mt"><div class="card-head"><div><h3>Planungsannahmen</h3><div class="sub">Gilt für alle AI-basierten Werbeformen (In-Stream, In-Page, Out-Stream). Pauschale Partner-/Affiliate-Erlöse bleiben unverändert.</div></div>
       <div class="quick"><button class="btn" data-q="u-5">Auslastung −5 %</button><button class="btn" data-q="u5">Auslastung +5 %</button><button class="btn" data-q="t-5">TKP −5 %</button><button class="btn" data-q="t5">TKP +5 %</button><button class="btn primary" data-q="reset">↺ Alle Annahmen zurücksetzen</button><button class="btn" id="scVariant" title="Szenario als eigene Forecast-Version speichern">＋ Als Forecast-Variante speichern</button></div></div>
@@ -1975,16 +1992,16 @@ function renderScenarioResults() {
       ${kpiTile({ label: 'Ursprünglicher Forecast N2 / N4', value: mio(R.base.n2), unit: 'Mio. €', cmp: `N4: ${fmtEur(R.base.n4)}`, src: 'Quelle: ' + esc(versionSourceLabel()) })}
       ${kpiTile({ label: 'Szenario-Umsatz Netto 2', value: mio(R.alt.n2), unit: 'Mio. €', cls: cls(R.d2.abs), cmp: chipDev(R.d2.rel, R.d2.abs), src: 'Erlös = Sold AIs / 1.000 × TKP (neu berechnet)' })}
       ${kpiTile({ label: 'Szenario-Umsatz Netto 4', value: mio(R.alt.n4), unit: 'Mio. €', cls: cls(R.d4.abs), cmp: chipDev(R.d4.rel, R.d4.abs), src: 'N4 = Szenario-N2 − Provision (Satz je Publisher)' })}
-      ${kpiTile({ label: `Abweichung zum Budget (${L})`, value: (R.budAlt.abs > 0 ? '+' : R.budAlt.abs < 0 ? '−' : '') + mio(Math.abs(R.budAlt.abs)), unit: 'Mio. €', cls: cls(R.budAlt.abs), cmp: `${fmtPct(R.budAlt.rel, 1, true)} · Basis: ${fmtPct(R.budBase.rel, 1, true)}`, src: 'Szenario − Budget' })}
+      ${kpiTile({ label: `Abweichung zum Budget (${L})`, value: (R.budAlt.abs > 0 ? '+' : R.budAlt.abs < 0 ? '−' : '') + mio(Math.abs(R.budAlt.abs)), unit: 'Mio. €', cls: cls(R.budAlt.abs), cmp: `${fmtPct(R.budAlt.rel, 1, true)} · Basis: ${fmtPct(R.budBase.rel, 1, true)}${S.showVj ? (vjA => ` · ggü. Vorjahr ${fmtPct(dev(lv(R.alt), lv(vjA)).rel, 1, true)}`)(agg(rowsFor(VJV()))) : ''}`, src: 'Szenario − Budget' })}
     </div>
     <div class="grid g2 mt">
-      <div class="card"><div class="card-head"><div><h3>Monatliche Auswirkungen</h3><div class="sub">Basis vs. Szenario vs. Budget (${L})</div></div></div><div id="scMonth"></div></div>
+      <div class="card"><div class="card-head"><div><h3>Monatliche Auswirkungen</h3><div class="sub">Basis vs. Szenario vs. Budget${S.showVj ? ' und Vorjahr' : ''} (${L})</div></div></div><div id="scMonth"></div></div>
       <div class="card"><div class="card-head"><div><h3>Vergleich Basisszenario / Alternativszenario</h3><div class="sub">gefilterter Zeitraum</div></div></div><div id="scCmp"></div></div>
     </div>
     <div class="card mt"><div class="card-head"><div><h3>Betroffene Publisher</h3><div class="sub">Veränderung Netto 2 und Netto 4 je Publisher</div></div></div><div id="scPub"></div></div>`;
   const ms = R.months.filter(Boolean);
   barChart($('#scMonth'), { labels: ms.map(x => MONTHS[x.m]), series: [{ name: 'Basis', color: C.blue2, values: ms.map(x => lv(x.base)) }, { name: 'Szenario', color: C.blue, values: ms.map(x => lv(x.alt)) }],
-    lines: [{ name: 'Budget', color: C.navy, values: ms.map(x => lv(x.bud)) }], tipExtra: i => { const d = dev(lv(ms[i].alt), lv(ms[i].base)); return `<br>Δ Szenario: ${fmtEur(d.abs, true)} (${fmtPct(d.rel, 1, true)})`; } });
+    lines: [{ name: 'Budget', color: C.navy, values: ms.map(x => lv(x.bud)) }, ...(S.showVj ? [{ name: 'Vorjahr', color: C.grey2, dash: true, values: (vjm => ms.map(x => lv(vjm.get(x.m) || agg([]))))(aggBy(rowsFor(VJV()), r => r.m)) }] : [])], tipExtra: i => { const d = dev(lv(ms[i].alt), lv(ms[i].base)); return `<br>Δ Szenario: ${fmtEur(d.abs, true)} (${fmtPct(d.rel, 1, true)})`; } });
   const rowsCmp = [['Umsatz Netto 2', R.base.n2, R.alt.n2, fmtEur], ['Umsatz Netto 4', R.base.n4, R.alt.n4, fmtEur], ['Abweichung Budget (' + L + ')', R.budBase.abs, R.budAlt.abs, v => fmtEur(v, true)],
     ['Abweichung Budget in %', R.budBase.rel, R.budAlt.rel, v => fmtPct(v, 1, true)], ['Possible AIs', R.base.poss, R.alt.poss, fmtCount], ['Sold AIs', R.base.sold, R.alt.sold, fmtCount],
     ['Ø Auslastung', R.base.util, R.alt.util, v => fmtPct(v, 1)], ['eTKP', R.base.etkp, R.alt.etkp, v => fmtNum(v, 2) + ' €']];
@@ -2093,7 +2110,7 @@ const SAP = { excludeErrors: true, statusFilter: 'all', running: false, result: 
 function renderSap() {
   const el = $('#page-sap'), tab = S.sapTab || 'import';
   const tabs = [['import', '1 · Excel-Import'], ['guv', '2 · GuV-Überleitung'], ['upload', '3 · Freigabe & Übergabe an FiBu']];
-  el.innerHTML = pageHead('Excel-Import, GuV & Übergabe', 'Planungsdatei einlesen und prüfen, zum GuV-relevanten Betrag überleiten, freigeben und als Information an die Finanzbuchhaltung übergeben (keine SAP-Buchung).') +
+  el.innerHTML = pageHead('Excel-Import, GuV & Übergabe', 'Planungsdatei einlesen und prüfen, zum GuV-relevanten Betrag überleiten, freigeben und als Information an die Finanzbuchhaltung übergeben (keine SAP-Buchung).', tab === 'guv') +
     `<div class="tabs" role="tablist">${tabs.map(([id, l]) => `<button role="tab" aria-selected="${tab === id}" class="${tab === id ? 'on' : ''}" data-tab="${id}">${l}</button>`).join('')}
       <span class="tabs-note">${IMPORT.applied ? `<span class="chip pos">Import aktiv: ${esc(IMPORT.file)}</span>` : '<span class="chip grey">Datenbasis: Demo-Daten</span>'}</span></div>
     <div id="sapBody" class="mt"></div>`;
@@ -2208,7 +2225,7 @@ function renderGuv() {
   const byG = id => agg(rows.filter(r => (r.ges || NA_GES) === id)), gName = id => id === NA_GES ? 'Nicht zugeordnet' : GES[id].name;
   const budG = id => agg(rowsFor(BUDV(), opt).filter(r => (r.ges || NA_GES) === id));
   const bm = aggBy(rowsFor(BUDV(), opt), r => r.m), vm = aggBy(rowsFor(VJV(), opt), r => r.m), fm = aggBy(rows, r => r.m);
-  const dB = dev(a.guv, bud.guv), dV = dev(a.guv, vj.guv), hasB = bud.rows > 0, hasV = vj.rows > 0;
+  const dB = dev(a.guv, bud.guv), dV = dev(a.guv, vj.guv), hasB = bud.rows > 0, hasV = vj.rows > 0 && S.showVj;
   const line = (label, f, total, chip, c = '') => `<tr${c}><td>${label}</td>${gesIds.map(id => `<td class="n">${f(byG(id))}</td>`).join('')}<td class="n">${total}</td><td>${chip}</td></tr>`;
   el.innerHTML = `<div class="card"><div class="card-head"><div><h3>Überleitung von der Planung zum GuV-relevanten Betrag</h3><div class="sub">${esc(versionSourceLabel())} · Netto 4 ist die Ausschüttungsgröße und wird nicht pauschal als GuV-Umsatz behandelt</div></div><span class="chip ${imp ? 'pos' : 'grey'}">${imp ? 'Werte aus Importdatei' : 'Demo-Daten'}</span></div>
       <div class="flow">${proc.map((p, i) => `<div class="flow-step ${p[2] ? 'done' : ''}"><span class="no">${i + 1}</span><b>${p[0]}</b><small>${esc(p[1])}</small></div>`).join('')}</div></div>
@@ -2218,7 +2235,7 @@ function renderGuv() {
       ${kpiTile({ label: 'Provision', value: '−' + mio(a.ded.provision), unit: 'Mio. €', cls: 'neg', cmp: a.provOpenPubs.size ? `<span class="chip warn">${a.provOpenPubs.size} Satz/Sätze offen</span>` : '', src: 'Netto 2 × Provisionssatz je Publisher' })}
       ${kpiTile({ label: 'Netto 4 (Ausschüttungsgröße)', value: mio(a.n4), unit: 'Mio. €', src: 'Netto 2 − Provision' })}
       ${kpiTile({ label: 'GuV-relevanter Betrag', value: mio(a.guv), unit: 'Mio. €', cls: a.openPubs.size ? 'warn' : '', cmp: `intern ${fmtEur(a.guvInt)} · extern ${fmtEur(a.guvExt)}`, src: a.openPubs.size ? '⚠ unvollständig – offene Konfigurationspunkte' : 'intern N4 + Provision · extern Provision − Kosten' })}
-      ${kpiTile({ label: 'GuV ggü. Budget', value: hasB ? fmtPct(dB.rel, 1, true).replace(' %', '') : '—', unit: hasB ? '%' : '', cls: cls(dB.rel), cmp: hasB ? fmtEur(dB.abs, true) : 'Budget nicht in Datei' })}
+      ${kpiTile({ label: 'GuV ggü. Budget', value: hasB ? fmtPct(dB.rel, 1, true).replace(' %', '') : '—', unit: hasB ? '%' : '', cls: cls(dB.rel), cmp: (hasB ? fmtEur(dB.abs, true) : 'Budget nicht in Datei') + (hasV ? `<br>ggü. Vorjahr ${fmtPct(dV.rel, 1, true)} (${fmtEur(dV.abs, true)})` : '') })}
     </div>
     <div class="card mt"><div class="card-head"><div><h3>Staffel je Gesellschaft</h3><div class="sub">Netto 2 − Provision = Netto 4 (Ausschüttung) · GuV-relevant je nach Publisher-Typ · Spalte „Herkunft“ zeigt die Quelle</div></div></div>
       <div class="tbl-wrap" style="max-height:none"><table class="tbl"><thead><tr><th>Position</th>${gesIds.map(id => `<th class="n">${esc(gName(id))}</th>`).join('')}<th class="n">Gesamt</th><th>Herkunft</th></tr></thead><tbody>
@@ -2233,16 +2250,16 @@ function renderGuv() {
         <tr><td>Abweichung zum Budget</td>${gesIds.map(id => { const d = dev(byG(id).guv, budG(id).guv); return `<td class="n ${cls(d.abs)}">${hasB ? fmtEur(d.abs, true) : '—'}</td>`; }).join('')}<td class="n ${cls(dB.abs)}">${hasB ? fmtEur(dB.abs, true) : '—'}</td><td></td></tr>
       </tbody></table></div></div>
     <div class="grid g2 mt">
-      <div class="card"><h3>GuV-relevanter Betrag je Monat</h3><div class="sub">${hasB ? 'Vergleich Budget' : 'kein Budget in Datei'}</div><div id="guvMonth" class="mt"></div>
-        <details class="mt"><summary>Monatstabelle anzeigen</summary><div class="tbl-wrap mt" style="max-height:320px"><table class="tbl"><thead><tr><th>Monat</th><th class="n">Netto 2</th><th class="n">Provision</th><th class="n">Netto 4</th><th class="n">GuV</th><th class="n">Budget GuV</th><th class="n">Abw. Budget</th><th class="n">Vorjahr GuV</th><th class="n">Abw. VJ</th></tr></thead><tbody>
+      <div class="card"><h3>GuV-relevanter Betrag je Monat</h3><div class="sub">${hasB ? 'Vergleich Budget' : 'kein Budget in Datei'}${hasV ? ' und Vorjahr' : ''}</div><div id="guvMonth" class="mt"></div>
+        <details class="mt"><summary>Monatstabelle anzeigen</summary><div class="tbl-wrap mt" style="max-height:320px"><table class="tbl"><thead><tr><th>Monat</th><th class="n">Netto 2</th><th class="n">Provision</th><th class="n">Netto 4</th><th class="n">GuV</th><th class="n">Budget GuV</th><th class="n">Abw. Budget</th>${hasV ? '<th class="n">Vorjahr GuV</th><th class="n">Abw. VJ</th>' : ''}</tr></thead><tbody>
         ${[...S.months].sort((x, y) => x - y).map(m => { const f = fm.get(m) || agg([]), b = bm.get(m), v = vm.get(m), d1 = b ? dev(f.guv, b.guv) : null, d2 = v ? dev(f.guv, v.guv) : null;
-          return `<tr><td>${MONTHS_LONG[m]}</td><td class="n">${fmtEur(f.n2)}</td><td class="n neg">${fmtEur(-f.ded.provision)}</td><td class="n">${fmtEur(f.n4)}</td><td class="n"><b>${fmtEur(f.guv)}</b></td><td class="n">${b ? fmtEur(b.guv) : '—'}</td><td class="n ${d1 ? cls(d1.rel) : ''}">${d1 ? fmtPct(d1.rel, 1, true) : '—'}</td><td class="n">${v ? fmtEur(v.guv) : '—'}</td><td class="n ${d2 ? cls(d2.rel) : ''}">${d2 ? fmtPct(d2.rel, 1, true) : '—'}</td></tr>`; }).join('')}
+          return `<tr><td>${MONTHS_LONG[m]}</td><td class="n">${fmtEur(f.n2)}</td><td class="n neg">${fmtEur(-f.ded.provision)}</td><td class="n">${fmtEur(f.n4)}</td><td class="n"><b>${fmtEur(f.guv)}</b></td><td class="n">${b ? fmtEur(b.guv) : '—'}</td><td class="n ${d1 ? cls(d1.rel) : ''}">${d1 ? fmtPct(d1.rel, 1, true) : '—'}</td>${hasV ? `<td class="n">${v ? fmtEur(v.guv) : '—'}</td><td class="n ${d2 ? cls(d2.rel) : ''}">${d2 ? fmtPct(d2.rel, 1, true) : '—'}</td>` : ''}</tr>`; }).join('')}
         </tbody></table></div></details></div>
       <div class="card"><h3>GuV-relevanter Betrag je Publisher</h3><div class="sub">Strich = Budget · Typ in Klammern</div><div id="guvPub" class="mt"></div></div>
     </div>
     <p class="muted" style="font-size:11.5px;margin-top:10px">Alle Beträge in Euro. Der Prototyp stellt Prognosen und Informationen bereit – tatsächliche Umsätze, Abschlussbuchungen, Abgrenzungen und Rückstellungen bucht die Finanzbuchhaltung in SAP.</p>`;
   const ms = [...S.months].sort((x, y) => x - y);
-  barChart($('#guvMonth'), { height: 210, labels: ms.map(m => MONTHS[m]), series: [...(hasB ? [{ name: 'Budget GuV', color: C.grey, values: ms.map(m => bm.get(m) ? bm.get(m).guv : 0) }] : []), { name: 'GuV-relevant', color: C.blue, values: ms.map(m => fm.get(m) ? fm.get(m).guv : 0) }] });
+  barChart($('#guvMonth'), { height: 210, labels: ms.map(m => MONTHS[m]), series: [...(hasV ? [{ name: 'Vorjahr GuV', color: C.blue2, values: ms.map(m => vm.get(m) ? vm.get(m).guv : 0) }] : []), ...(hasB ? [{ name: 'Budget GuV', color: C.grey, values: ms.map(m => bm.get(m) ? bm.get(m).guv : 0) }] : []), { name: 'GuV-relevant', color: C.blue, values: ms.map(m => fm.get(m) ? fm.get(m).guv : 0) }] });
   const pubs = visiblePubs();
   hbarChart($('#guvPub'), { items: pubs.map(p => { const x = agg(rows.filter(r => r.pub === p.id)), b = agg(rowsFor(BUDV(), { ...opt, pubs: new Set([p.id]) })); const d = dev(x.guv, b.guv);
     return { label: `${p.name} (${typLabel(pubCfg(p.id).typ)})`, value: x.guv, marker: hasB ? b.guv : null, color: PUB_COLORS[p.id] || C.blue, note: hasB ? fmtPct(d.rel, 1, true) : '', noteColor: d.rel >= 0 ? C.green : C.red }; }), onClick: i => openPublisher(pubs[i].id) });
@@ -2495,8 +2512,8 @@ Forecast-Monat       = Ist-Monat (bis Stichtag) | Template-Planwert (offene Mona
 const goPage = p => { S.page = p; renderAll(); $('#main').scrollTop = 0; };
 const levelExplain = () => S.level === 'N4' ? 'Netto 4 = Ausschüttungsgröße (Netto 2 − Provision), nicht automatisch GuV-wirksam'
   : S.level === 'GUV' ? 'GuV-relevanter Betrag: intern Netto 4 + Provision · extern Provision − weitere Kosten' : 'Netto 2 = Planungsebene (Agenturnetto)';
-function vjToggleBtn() { return `<button class="btn${S.showVj ? ' primary' : ''}" id="vjToggle" title="Vorjahreswerte zusätzlich anzeigen">${S.showVj ? '✓ Vorjahr eingeblendet' : '+ Vorjahr einblenden'}</button>`; }
-function bindVjToggle(render) { const b = $('#vjToggle'); if (b) b.onclick = () => { S.showVj = !S.showVj; render(); }; }
+function vjToggleBtn() { return `<button type="button" class="btn vj-toggle${S.showVj ? ' primary' : ''}" aria-pressed="${S.showVj}"${tipAttr(`<b>Vorjahr (IST 2025)</b><br>${S.showVj ? 'Klick: Vorjahreswerte ausblenden' : 'Klick: Vorjahreswerte in Kennzahlen, Diagrammen und Tabellen zusätzlich anzeigen'}<br>Gilt für alle Übersichten.`)}>${S.showVj ? '✓ Vorjahr eingeblendet' : '+ Vorjahr einblenden'}</button>`; }
+function bindVjToggle() { $$('.vj-toggle').forEach(b => b.onclick = () => { S.showVj = !S.showVj; renderAll(); toast(S.showVj ? 'Vorjahr (IST 2025) eingeblendet' : 'Vorjahr ausgeblendet'); }); }
 const pubsOfTyp = (typ, base = S.pubs) => new Set([...base].filter(id => (pubCfg(id).typ || null) === typ));
 function istMonthsSet(v = S.version) { const n = (VER[v] && VER[v].istMonths) || 0; return new Set([...S.months].filter(m => m < n)); }
 
@@ -3479,7 +3496,7 @@ function renderAll() {
   try { renderTplNav(); } catch (e) { console.error(e); }
   syncNav();
   try { PAGES[S.page](); } catch (e) { console.error(e); $('#page-' + S.page).innerHTML = `<div class="card empty">Fehler bei der Darstellung: ${esc(e.message)}</div>`; }
-  updateChatCtx(); renderSuggestions();
+  updateChatCtx(); renderSuggestions(); bindVjToggle();
 }
 function initNav() {
   $('#tplToggle').onclick = () => setTplSheet(!document.body.classList.contains('tpl-open'));
