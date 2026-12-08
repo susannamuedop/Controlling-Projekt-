@@ -60,6 +60,12 @@ Die Schritte unter **Prozess** sind anklickbar und springen in den passenden Ber
 - Handy/Tablet: dieselben Erklärungen erscheinen beim Antippen; erneutes Tippen oder Tippen daneben schließt sie.
 - „Hinweis(e)“ in der Ampelübersicht: Kurzliste beim Überfahren, Klick öffnet alle Hinweise mit Befund, Prüfregel und Empfehlung.
 
+### Vorjahr einblenden
+
+Die Schaltfläche **„+ Vorjahr einblenden“** steht oben rechts in jeder Übersicht (Statusübersicht, Publisher-Vergleich, Forecast-Analyse, Szenarien, GuV-Überleitung, Weitere Kennzahlen). Sie gilt seitenübergreifend und ist standardmäßig aus. Eingeblendet zeigen Kennzahlen „ggü. Vorjahr“, Diagramme das Vorjahr als zusätzlichen Balken bzw. gestrichelte Linie (auch Reichweite, TKP, Auslastung) und Tabellen die Spalten „Vorjahr“ und „ggü. VJ“.
+
+**Vorjahresdaten (IST 2025, fiktiv):** aus dem Budget 2026 zurückgerechnet um das unterstellte Wachstum je Publisher und je Werbeform (Video wächst, Display stagniert, Out-Stream ausgebaut, Partner stabil), mit eigenem Saisonverlauf 2025 (schwächerer Jahresstart, tieferes Sommerloch), Sondereffekten (Beta: starke TV-Show im Q4 2025; Delta: kein Sport-Großereignis im Juni/Juli 2025) und Monatsschwankungen. Ergebnis Netto 2: Vorjahr 77,13 Mio. €, Budget +4,4 %, Forecast +0,7 %.
+
 ### Controlling-Chat
 
 Pinker Button **AI Assistant** unten rechts öffnet den Chat als schwebendes Fenster (Handy: Vollbild). Schließen per ✕, Button oder Esc. Aktionen im Dashboard, die eine Chat-Analyse starten, öffnen ihn automatisch.
@@ -81,7 +87,8 @@ Pinker Button **AI Assistant** unten rechts öffnet den Chat als schwebendes Fen
 | [#2](https://github.com/susannamuedop/Controlling-Projekt-/pull/2) | Responsive Ansicht, Chat als Button unten rechts, Hinweise per Klick/Hover |
 | [#3](https://github.com/susannamuedop/Controlling-Projekt-/pull/3) | Templates in der Navigation als Mehrfachauswahl, Prozess-Schritte anklickbar |
 | [#4](https://github.com/susannamuedop/Controlling-Projekt-/pull/4) | Template-Auswahl auf dem Handy (Auswahl-Panel) |
-| Dez. 2026 | Überarbeitung nach Controlling-Austausch: Publisher intern/extern und O&O, Provisionssatz je Publisher, GuV-relevanter Betrag, Statusübersicht, Publisher-Vergleich, Datenquellen, Konfiguration, Übergabe an die FiBu statt SAP-Upload |
+| [#6](https://github.com/susannamuedop/Controlling-Projekt-/pull/6) | Überarbeitung nach Controlling-Austausch: Publisher intern/extern und O&O, Provisionssatz je Publisher, GuV-relevanter Betrag, Statusübersicht, Publisher-Vergleich, Datenquellen, Konfiguration, Übergabe an die FiBu statt SAP-Upload |
+| [#7](https://github.com/susannamuedop/Controlling-Projekt-/pull/7) | Plausibles Vorjahr (IST 2025) je Werbeform mit Saison und Sondereffekten; „Vorjahr einblenden“ in allen Übersichten |
 
 Online-Ansicht des Prototyps: Claude-Artefakt „Umsatz-Forecast-Cockpit“ (wird mit jedem Merge aktualisiert).
 
