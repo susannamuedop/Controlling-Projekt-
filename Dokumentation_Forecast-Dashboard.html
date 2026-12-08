@@ -85,7 +85,7 @@ GuV-rel. extern  = Provision − weitere Kosten</pre>
       <tr><td>4–5 Datenquellen, Ist aus Power BI</td><td>Bereich <b>Datenquellen</b>: Power BI / Adawi (Ist, Vorjahr, Vormonat), Publisher-Systeme (Reichweite), Publisher-Excel (Prognose). Simulierte Übernahme mit „Jetzt aktualisieren“ und täglicher Aktualisierung, Vormonatsvergleich, Herkunft jedes Forecast-Bausteins.</td></tr>
       <tr><td>6–7, 13 Automatische Aktualisierung, flexible Logik, SAP-Strukturen</td><td>Jede Änderung in der Konfiguration rechnet alle Datensätze sofort neu. Ungültige Eingaben werden abgewiesen, der bisherige Wert bleibt erhalten. Konto, Kostenart und Kostenstelle sind je Publisher pflegbar. Änderungsprotokoll.</td></tr>
       <tr><td>8, 11 Zentrale Statusübersicht</td><td>Neue <b>Statusübersicht</b>: Ist-Erlöse, Forecast, Budget, Abweichung € und %, GuV-relevanter Betrag. Klar angegeben, welche Version und welche Erlösgröße dargestellt ist. Zahlenmatrix je Publisher, gruppiert intern/extern. Die übrigen Kennzahlen liegen im Menüpunkt <b>Weitere Kennzahlen</b>.</td></tr>
-      <tr><td>9 Vorjahresvergleich optional</td><td>Schaltfläche „Vorjahr einblenden“ in Statusübersicht und Publisher-Vergleich; standardmäßig ausgeblendet.</td></tr>
+      <tr><td>9 Vorjahresvergleich optional</td><td>Schaltfläche „Vorjahr einblenden“ in allen Übersichten (Statusübersicht, Publisher-Vergleich, Forecast-Analyse, Szenarien, GuV-Überleitung, Weitere Kennzahlen), seitenübergreifend; standardmäßig ausgeblendet.</td></tr>
       <tr><td>10 Publisher-Vergleich</td><td>Bereich <b>Publisher-Vergleich</b>: intern vs. extern, O&amp;O vs. übrige oder zwei frei gewählte Publisher.</td></tr>
       <tr><td>12 Power-BI-Integration, Gattungen</td><td>Power BI als führende Quelle für Ist-Daten (simuliert). Gattungen Print und TV sind als perspektivische Erweiterung ausgewiesen, nicht angebunden.</td></tr>
       <tr><td>14 Forecast vs. SAP-Buchung</td><td>Der frühere „SAP-Upload“ heißt jetzt <b>Übergabe an die Finanzbuchhaltung</b>: eine Informationsdatei mit Netto 2, Provision, Netto 4 und GuV-Betrag. Der Prototyp bucht nicht; Umsätze, Abschlussbuchungen, Abgrenzungen und Rückstellungen bucht die FiBu in SAP.</td></tr>
@@ -175,6 +175,8 @@ GuV-rel. extern  = Provision − weitere Kosten</pre>
     <p>Die Schritte unter „Prozess“ (Templates, Konsolidierung, Netto 2 → Netto 4, Übergabe an FiBu, GuV-Umsatzerlöse, Soll-/Forecast-Vergleich) sind anklickbar und führen in den jeweiligen Bereich.</p>
     <h3>Hinweise und Erklärungen</h3>
     <p>Erklärungen zu Diagrammwerten, Statuspills, Hinweis-Chips und Templates erscheinen mit der Maus beim Überfahren, auf Handy und Tablet beim Antippen. „Hinweis(e)“ in der Ampelübersicht zeigt beim Überfahren eine Kurzliste und öffnet per Klick alle Hinweise mit Befund, Prüfregel und Empfehlung.</p>
+    <h3>Vorjahr einblenden</h3>
+    <p>Oben rechts in jeder Übersicht steht „+ Vorjahr einblenden“. Der Schalter gilt für alle Seiten gleichzeitig und ist standardmäßig aus. Eingeblendet zeigen Kennzahlen die Veränderung ggü. Vorjahr, Diagramme das Vorjahr als zusätzlichen Balken bzw. gestrichelte Linie (auch Reichweite, TKP und Auslastung) und Tabellen die Spalten „Vorjahr“ und „ggü. VJ“. In der GuV-Überleitung wird zusätzlich der GuV-relevante Betrag des Vorjahres verglichen, in den Szenarien die Abweichung des Szenarios zum Vorjahr. Ausgeblendet verschwinden alle Vorjahreswerte; wo vorher nur gegen das Vorjahr verglichen wurde, steht dann das Budget.</p>
     <h3>Controlling-Chat</h3>
     <p>Der Button „AI Assistant“ unten rechts öffnet den Chat als schwebendes Fenster, auf dem Handy als Vollbild. Schließen per ✕, Button oder Esc. Klickt man im Dashboard eine Aktion an, die eine Chat-Analyse startet, öffnet sich der Chat automatisch.</p>
     <h3>Darstellung je Endgerät</h3>
@@ -274,7 +276,7 @@ Abweichung relativ  = (Forecast − Budget) / Budget × 100</pre>
       <tr><td>Szenario TKP −5 % → AI-Erlöse × 0,95</td><td class="n">0,9500</td></tr>
       <tr><td>Import: Provision aus Netto 2 − Netto 4 der Datei bzw. aus Konfiguration, GuV extern = Provision − Kosten</td><td class="n">Abweichung 0</td></tr>
       <tr><td>Import Beispieldatei: Σ übernommene Datensätze Netto 2 / Netto 4 = Dashboard-Werte</td><td class="n">Abweichung 0</td></tr>
-      <tr><td>Import Querformat-Blatt: Forecast, Budget, Vorjahr = Demo-Daten</td><td class="n">77,69 / 80,53 / 76,82 Mio. €</td></tr>
+      <tr><td>Import Querformat-Blatt: Forecast, Budget, Vorjahr = Demo-Daten</td><td class="n">77,69 / 80,53 / 77,13 Mio. €</td></tr>
       <tr><td>Forecast-Variante aus Maßnahmen: Δ Netto 2 / Δ Netto 4 = Summe der Maßnahmeneffekte</td><td class="n">Abweichung 0</td></tr>
       <tr><td>JavaScript-Fehler in allen Bereichen, Versionen und Filtern</td><td class="n">keine</td></tr>
     </table></div>
@@ -289,6 +291,7 @@ Abweichung relativ  = (Forecast − Budget) / Budget × 100</pre>
       <tr><td>Weitere Kosten (extern)</td><td>vorläufig 5 % auf Netto 2 (Skonto 2 % + Agenturkosten 3 %), anpassbar</td></tr>
       <tr><td>Bisherige pauschale Abzüge</td><td>entfernt – offener Konfigurationspunkt</td></tr>
       <tr><td>Zuordnung intern/extern, O&amp;O</td><td>fiktive Beispiel-Zuordnung, änderbar</td></tr>
+      <tr><td>Vorjahr (IST 2025)</td><td>Budget 2026 zurückgerechnet um Wachstum je Publisher und je Werbeform (In-Stream +2,5 % Reichweite, In-Page −2 %, Out-Stream +3,5 %, Partner +0,5 %, zuzüglich TKP- und Auslastungseffekte), eigener Saisonverlauf 2025, Sondereffekte (Beta Q4 2025 +4 bis +7 % durch TV-Show, Delta Juni/Juli 2025 −3 % ohne Sport-Großereignis), Monatsschwankungen ±2,5 % Reichweite, ±1,5 % TKP, ±1 Pp Auslastung</td></tr>
       <tr><td>Fallback bei fehlendem Template</td><td>offene Monate aus der Vorversion, als Warnung markiert</td></tr>
       <tr><td>Übernahme der Ist-Abweichung in Forecast-Monate</td><td class="n">80 %</td></tr>
       <tr><td>Ampel Budget</td><td>grün ≥ −2 %, gelb bis −5 %, rot darunter</td></tr>
@@ -302,9 +305,10 @@ Abweichung relativ  = (Forecast − Budget) / Budget × 100</pre>
       <div><b>77,69 Mio. €</b><span>Forecast</span></div>
       <div><b>80,53 Mio. €</b><span>Budget</span></div>
       <div><b>−3,5 %</b><span>Abweichung zum Budget (−2,84 Mio. €)</span></div>
+      <div><b>77,13 Mio. €</b><span>Vorjahr (IST 2025) – Forecast +0,7 %, Budget +4,4 %</span></div>
       <div><b>offen</b><span>GuV-relevanter Betrag – abhängig von den noch zu pflegenden Provisionssätzen</span></div>
     </div>
-    <p style="margin-top:12px">Der Forecast liegt 1,1 % über dem Vorjahr. Gamma (TKP-Druck) und Delta (Auslastung und Reichweite) belasten das Ergebnis. Alpha und Epsilon liegen über Plan.</p>
+    <p style="margin-top:12px">Der Forecast liegt 0,7 % über dem Vorjahr, das Budget hatte 4,4 % Wachstum unterstellt. Video (In-Stream) und Out-Stream wachsen, Display (In-Page) liegt unter Vorjahr. Gamma (TKP-Druck) und Delta (Auslastung und Reichweite) belasten das Ergebnis. Alpha und Epsilon liegen über Plan.</p>
   </section>
 
   <section id="chat">
@@ -356,6 +360,8 @@ Abweichung relativ  = (Forecast − Budget) / Budget × 100</pre>
       <tr><td>#2</td><td>Responsive Ansicht, Chat als Button unten rechts, Hinweise per Klick/Hover</td></tr>
       <tr><td>#3</td><td>Templates in der Navigation als Mehrfachauswahl, Prozess-Schritte anklickbar</td></tr>
       <tr><td>#4</td><td>Template-Auswahl auf dem Handy (Auswahl-Panel)</td></tr>
+      <tr><td>#6</td><td>Überarbeitung nach Controlling-Austausch: Publisher intern/extern und O&amp;O, Provisionssatz je Publisher, GuV-relevanter Betrag, neue Bereiche, Übergabe an die FiBu</td></tr>
+      <tr><td>#7</td><td>Plausibles Vorjahr (IST 2025) je Werbeform mit Saison und Sondereffekten; „Vorjahr einblenden“ in allen Übersichten</td></tr>
       <tr><td>Dez. 2026</td><td>Überarbeitung nach Controlling-Austausch (siehe Kapitel „Überarbeitung Dez. 2026“)</td></tr>
     </table></div>
   </section>
