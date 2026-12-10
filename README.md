@@ -62,9 +62,25 @@ Die Schritte unter **Prozess** sind anklickbar und springen in den passenden Ber
 
 ### Vorjahr einblenden
 
-Die Schaltfläche **„+ Vorjahr einblenden“** steht oben rechts in jeder Übersicht (Statusübersicht, Publisher-Vergleich, Forecast-Analyse, Szenarien, GuV-Überleitung, Weitere Kennzahlen). Sie gilt seitenübergreifend und ist standardmäßig aus. Eingeblendet zeigen Kennzahlen „ggü. Vorjahr“, Diagramme das Vorjahr als zusätzlichen Balken bzw. gestrichelte Linie (auch Reichweite, TKP, Auslastung) und Tabellen die Spalten „Vorjahr“ und „ggü. VJ“.
+Die Schaltfläche **„+ Vorjahr einblenden“** steht oben rechts in jeder Übersicht (Statusübersicht, Publisher-Vergleich, Forecast-Analyse, Szenarien, GuV-Überleitung, Weitere Kennzahlen). Sie gilt seitenübergreifend und ist standardmäßig aus. Eingeblendet zeigen Kennzahlen „ggü. Vorjahr“, Diagramme das Vorjahr als zusätzlichen Balken bzw. gestrichelte Linie (auch Reichweite, TKP, Auslastung) und Tabellen die Spalten „Vorjahr“ und „ggü. VJ“ (in „Status je Publisher“: „IST 2025“ ganz links und „Abw. Forecast zu Vorjahr“).
 
 **Vorjahresdaten (IST 2025, fiktiv):** aus dem Budget 2026 zurückgerechnet um das unterstellte Wachstum je Publisher und je Werbeform (Video wächst, Display stagniert, Out-Stream ausgebaut, Partner stabil), mit eigenem Saisonverlauf 2025 (schwächerer Jahresstart, tieferes Sommerloch), Sondereffekten (Beta: starke TV-Show im Q4 2025; Delta: kein Sport-Großereignis im Juni/Juli 2025) und Monatsschwankungen. Ergebnis Netto 2: Vorjahr 77,13 Mio. €, Budget +4,4 %, Forecast +0,7 %.
+
+### Darstellung nach Controller-Feedback (Dez. 2026)
+
+Abgestimmte Änderungen; Berechnungslogik und Kennzahlen bleiben unverändert.
+
+| Punkt | Umsetzung |
+|---|---|
+| Kennzahlen-Kästen | 5 statt 6 Kästen: Abweichung in € und % in einem Kasten „Abweichung Forecast zu Budget“ (Prozent groß mit Ampel, Betrag darunter); Ist-Kasten zeigt zusätzlich den Betrag der Abweichung |
+| Abweichungen benennen | Tabelle „Status je Publisher“: zweizeilige Überschriften „Abw. Ist zu Budget“, „Abw. Forecast zu Budget“, „Abw. Forecast zu Vorjahr“ mit „Mio. € \| %“ darunter |
+| Ist vs. Budget (YTD) | Spaltenblock „Year-to-Date (YTD)“: Ist, Budget desselben Zeitraums, Abweichung; daneben Block „Gesamtjahr“ mit Forecast, Budget, Abweichung. Der YTD-Zeitraum läuft mit der Version mit (FC IV: Jan–Okt) |
+| Zeiträume | Variante A: ein übergeordneter Hinweis „Zeiträume“ über den Kästen (Forecast, Budget, Vorjahr = Gesamtjahr; Ist = YTD) |
+| Weitere Kosten | GuV-Überleitung: eigene Zeilen „Provision extern“, „− weitere Kosten extern“ (Satz je Publisher, vorläufig) und „= GuV extern“; offene Punkte (Kostenarten, Bezugsbasis, Quelle) gekennzeichnet |
+| Vorjahr | Vorjahresspalte (IST 2025, Gesamtjahr) ganz links vor dem Ist |
+| Zahlenformat | Beträge einheitlich in Mio. € mit 2 Nachkommastellen, kaufmännisch gerundet; in Tabellen steht die Einheit im Spaltenkopf; Prozente mit 1 Nachkommastelle; Hinweis „Rundungsdifferenzen möglich“. Detailtabellen (Datensatzebene, Import-Prüfung, Übergabedaten) zeigen genaue Euro-Beträge |
+
+Noch offen: Aufbau des Forecast-Kastens mit beiden Vergleichen (zu Budget und zu Vorjahr, Punkt 7) – Abstimmung zum Verhältnis mit dem Abweichungskasten steht aus.
 
 ### Controlling-Chat
 
@@ -89,6 +105,7 @@ Pinker Button **AI Assistant** unten rechts öffnet den Chat als schwebendes Fen
 | [#4](https://github.com/susannamuedop/Controlling-Projekt-/pull/4) | Template-Auswahl auf dem Handy (Auswahl-Panel) |
 | [#6](https://github.com/susannamuedop/Controlling-Projekt-/pull/6) | Überarbeitung nach Controlling-Austausch: Publisher intern/extern und O&O, Provisionssatz je Publisher, GuV-relevanter Betrag, Statusübersicht, Publisher-Vergleich, Datenquellen, Konfiguration, Übergabe an die FiBu statt SAP-Upload |
 | [#7](https://github.com/susannamuedop/Controlling-Projekt-/pull/7) | Plausibles Vorjahr (IST 2025) je Werbeform mit Saison und Sondereffekten; „Vorjahr einblenden“ in allen Übersichten |
+| Dez. 2026 | Darstellung nach Controller-Feedback: weniger Kästen, eindeutige Abweichungen, Ist vs. Budget YTD, Zeitraum-Hinweis, weitere Kosten in der GuV-Überleitung, Vorjahr links, einheitlich Mio. € |
 
 Online-Ansicht des Prototyps: Claude-Artefakt „Umsatz-Forecast-Cockpit“ (wird mit jedem Merge aktualisiert).
 

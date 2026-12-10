@@ -57,7 +57,7 @@ ul{padding-left:20px;margin:0 0 10px}
     <h1>KI-gestütztes Umsatz-Forecast-Dashboard</h1>
     <p class="muted">Begleitdokument zum klickbaren Prototyp <code>forecast_dashboard.html</code>. Alle Daten sind fiktiv und anonymisiert. Die Publisher heißen Alpha bis Epsilon, die Gesellschaften A bis C.</p>
     <nav class="toc" aria-label="Kapitel">
-      <a href="#update">Überarbeitung Dez. 2026</a><a href="#analyse">Analyse</a><a href="#optimierung">Optimierung</a><a href="#aufbau">Aufbau</a><a href="#bedienung">Bedienung &amp; Endgeräte</a><a href="#import">Excel-Import &amp; GuV</a><a href="#chat2">Controlling-Chat</a><a href="#vorschlag">KI-Vorschlag &amp; Freigabe</a><a href="#logik">Berechnungslogik</a><a href="#annahmen">Annahmen</a><a href="#chat">KI-Chat</a><a href="#grenzen">Einschränkungen</a><a href="#code">Code-Struktur</a><a href="#aenderungen">Änderungen</a>
+      <a href="#update">Überarbeitung Dez. 2026</a><a href="#feedback">Controller-Feedback</a><a href="#analyse">Analyse</a><a href="#optimierung">Optimierung</a><a href="#aufbau">Aufbau</a><a href="#bedienung">Bedienung &amp; Endgeräte</a><a href="#import">Excel-Import &amp; GuV</a><a href="#chat2">Controlling-Chat</a><a href="#vorschlag">KI-Vorschlag &amp; Freigabe</a><a href="#logik">Berechnungslogik</a><a href="#annahmen">Annahmen</a><a href="#chat">KI-Chat</a><a href="#grenzen">Einschränkungen</a><a href="#code">Code-Struktur</a><a href="#aenderungen">Änderungen</a>
     </nav>
   </header>
 
@@ -98,6 +98,22 @@ GuV-rel. extern  = Provision − weitere Kosten</pre>
       <li>SAP-Zuordnung: Konto, Kostenart, Kostenstelle je Publisher</li>
       <li>Technische Power-BI-Anbindung (Datenmodell, Berechtigungen)</li>
     </ul>
+  </section>
+
+  <section id="feedback">
+    <h2>Darstellung nach Controller-Feedback <span class="tag">Dez. 2026</span></h2>
+    <p>Das Feedback eines Controllers zur Statusübersicht wurde analysiert, die Alternativen wurden gegenübergestellt und einzeln abgestimmt. Berechnungslogik und Kennzahlen bleiben unverändert; es wurden keine Werte oder Kostenarten ergänzt.</p>
+    <div class="tbl"><table>
+      <tr><th>Punkt</th><th>Entscheidung</th><th>Umsetzung</th></tr>
+      <tr><td>1 Kennzahlen-Kästen</td><td>1B</td><td>5 statt 6 Kästen. Abweichung in € und % in einem Kasten „Abweichung Forecast zu Budget“ (Prozent mit Ampel, Betrag darunter). Ist-Kasten zusätzlich mit Abweichungsbetrag zum Budget desselben Zeitraums.</td></tr>
+      <tr><td>2 Beschriftung der Abweichungen</td><td>2B</td><td>Zweizeilige Spaltenüberschriften „Abw. Ist zu Budget“, „Abw. Forecast zu Budget“, „Abw. Forecast zu Vorjahr“, darunter „Mio. € | %“.</td></tr>
+      <tr><td>3 Ist vs. Budget</td><td>3B</td><td>Spaltenblock „Year-to-Date (YTD)“ (Ist, Budget YTD, Abweichung) und Block „Gesamtjahr“ (Forecast, Budget, Abweichung). Der YTD-Zeitraum läuft mit der Version mit (FC IV: Jan–Okt). Ist YTD gegen das Gesamtjahresbudget wäre nur ein Erreichungsgrad (75,3 %), keine Abweichung.</td></tr>
+      <tr><td>4 Zeiträume</td><td>Variante A</td><td>Übergeordneter Hinweis „Zeiträume“ über den Kästen: Forecast, Budget und Vorjahr = Gesamtjahr, Ist = YTD.</td></tr>
+      <tr><td>5 Weitere Kosten</td><td>5B</td><td>GuV-Überleitung mit eigenen Zeilen „Provision extern“, „− weitere Kosten extern“ und „= GuV extern“. Satz je externem Publisher laut Konfiguration (vorläufig 5 % von Netto 2). Offen: tatsächliche Kostenarten, Bezugsbasis (Netto 2 oder Provision), Quelle.</td></tr>
+      <tr><td>6 Position Vorjahr</td><td>6A</td><td>Spalte „IST 2025“ (Gesamtjahr) ganz links vor dem Ist. Der Vorjahreswert im Budget-Kasten bleibt.</td></tr>
+      <tr><td>7 Vorjahresabweichung</td><td>7B (Farbe grün/rot)</td><td>Noch nicht umgesetzt: Abstimmung offen, ob die Budgetabweichung zusätzlich im Forecast-Kasten erscheinen soll, obwohl es den Abweichungskasten (1B) gibt.</td></tr>
+      <tr><td>8 Zahlenformat</td><td>8B</td><td>Beträge einheitlich in Mio. € mit 2 Nachkommastellen, kaufmännisch gerundet; Einheit im Tabellenkopf; Prozente mit 1 Nachkommastelle; Hinweis „Rundungsdifferenzen möglich“. Detailtabellen (Datensatzebene, Import-Prüfung, Übergabedaten) zeigen genaue Euro-Beträge.</td></tr>
+    </table></div>
   </section>
 
   <section id="analyse">
@@ -363,6 +379,7 @@ Abweichung relativ  = (Forecast − Budget) / Budget × 100</pre>
       <tr><td>#6</td><td>Überarbeitung nach Controlling-Austausch: Publisher intern/extern und O&amp;O, Provisionssatz je Publisher, GuV-relevanter Betrag, neue Bereiche, Übergabe an die FiBu</td></tr>
       <tr><td>#7</td><td>Plausibles Vorjahr (IST 2025) je Werbeform mit Saison und Sondereffekten; „Vorjahr einblenden“ in allen Übersichten</td></tr>
       <tr><td>Dez. 2026</td><td>Überarbeitung nach Controlling-Austausch (siehe Kapitel „Überarbeitung Dez. 2026“)</td></tr>
+      <tr><td>Dez. 2026</td><td>Darstellung nach Controller-Feedback (siehe Kapitel „Darstellung nach Controller-Feedback“)</td></tr>
     </table></div>
   </section>
 </div>
