@@ -368,6 +368,9 @@ chain('Gesprächskette Empfehlung', [
  (C, 'Was empfiehlst du dagegen?', 'Gegenmaßnahme'),
 ])
 
+# „Und ein optimistischer?“ bezieht sich auf die vorsichtige Variante davor
+for k in K:
+    if k[4] == 'Und ein optimistischer?': k[2] = 'Rückfrage'; k[3] = -1
 # Brandmanager-Fragen zu „meinem Publisher“: ohne eindeutigen Publisher-Filter Rückfrage erwartet
 for k in K:
     if k[1] == B and any(w in k[4] for w in ['mein', 'meine', 'ich ']): k[5] += ' – ist nicht genau ein Publisher gefiltert: kurze Rückfrage, welcher Publisher gemeint ist'

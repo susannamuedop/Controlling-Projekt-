@@ -93,7 +93,7 @@ Im Online-Prototyp auf claude.ai beantwortet ein KI-Assistent (Claude) Fragen fr
 - **Sicherheitsabfrage:** Vor der ersten Nutzung bestätigt die Person, dass Fragen und die dafür abgefragten (fiktiven) Dashboard-Werte an Claude übermittelt werden. Ohne Zustimmung, lokal geöffnet oder bei Nutzungslimit arbeitet der regelbasierte Assistent. Umschalten über das Kennzeichen „KI AKTIV / REGELBASIERT“ im Chatkopf.
 - **Nur lesende Werkzeuge:** Kennzahlen, Aufschlüsselung, Treiber, Szenario-Rechnung, Datenqualität, GuV-Überleitung, Maßnahmen aus Daten, Trendvorschlag, Freigabestand, Vorjahr. Sie nutzen dieselben Rechenfunktionen wie das Dashboard und verändern nachweislich nichts.
 - **Regeln:** Zahlen nur aus den Werkzeugen; Empfehlungen als „Vorschlag“ mit bezifferter Wirkung; Schätzungen nur, wenn aus den Daten ableitbar, als „Schätzung auf Basis der Dashboard-Daten“ mit Methode und Annahmen; **keine Aktionen** (Filter, Konfiguration, Varianten, Freigaben, Übergabe bleiben beim Menschen).
-- **Tests:** `tests/` enthält 600 Testfragen (300 Analyse-, 300 Empfehlungs-/Schätzfragen), die Werkzeug-Schnittstelle `ki_tools_cli.js` und die automatische Nachprüfung `pruefe_ergebnisse.js`.
+- **Tests:** `tests/` enthält 600 Testfragen (300 Analyse-, 300 Empfehlungs-/Schätzfragen), die Werkzeug-Schnittstelle `ki_tools_cli.js`, die automatische Nachprüfung `pruefe_ergebnisse.js` und den [Testbericht](tests/Testbericht_KI-Chat.md): nach Agentenlauf und Nachtest 595 von 600 Fragen erfüllt, 5 teilweise, keine erfundenen Zahlen, keine ausgeführten Aktionen.
 
 ### Controlling-Chat
 

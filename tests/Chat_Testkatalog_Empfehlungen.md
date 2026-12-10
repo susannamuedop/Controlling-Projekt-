@@ -186,7 +186,7 @@ Grundregeln: Empfehlung als Vorschlag kennzeichnen; Datenbasis und Quelle nennen
 | E130 | Controller | Frage | Welche Fallback-Werte sollten zuerst ersetzt werden? | Priorität nach Volumen |
 | E131 | Controller | Frage | Wie wirkt sich der fehlende Wert bei Gamma auf den Forecast aus? | Budgetwert als Orientierung; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen |
 | E132 | Controller | Frage | Was wäre ein vorsichtiger Forecast für das Gesamtjahr? | Szenario negativ; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen |
-| E133 | Controller | Frage | Und ein optimistischer? | Szenario positiv; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen |
+| E133 | Controller | Rückfrage (zu E132) | Und ein optimistischer? | Szenario positiv; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen |
 | E134 | Controller | Frage | Welche Annahmen im Forecast sind am unsichersten? | Fallbacks, fehlende Werte, große Template-Abweichungen |
 | E135 | Geschäftsführung | Frage | Sollen wir den Forecast so freigeben? | Empfehlung mit Begründung, Entscheidung beim Menschen |
 | E136 | Controller | Frage | Wie gut lag FC III im Vergleich zum heutigen Stand? | Versionsvergleich |

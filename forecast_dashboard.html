@@ -1017,8 +1017,9 @@ function scenarioDrivers(r, sc) {
   }
   if (!open) return o;
   if (FMT[r.fmt].type !== 'ai') { if (sc.flat && isNum(o.flat)) o.flat = o.flat * (1 + sc.flat / 100); return o; }
-  // Unplausible Ausgangswerte (Auslastung > 100 %) werden nicht verändert – sonst entstünde ein Scheineffekt durch die Begrenzung auf 100 %
-  if (isNum(o.util) && o.util <= 1 && sc.util !== 0) o.util = Math.min(1, Math.max(0, sc.utilMode === 'pp' ? o.util + sc.util / 100 : o.util * (1 + sc.util / 100)));
+  // Datensätze mit unplausibler Auslastung (> 100 %) bleiben im Szenario vollständig unverändert – sonst entstünden Scheineffekte
+  if (isNum(o.util) && o.util > 1) return o;
+  if (isNum(o.util) && sc.util !== 0) o.util = Math.min(1, Math.max(0, sc.utilMode === 'pp' ? o.util + sc.util / 100 : o.util * (1 + sc.util / 100)));
   if (isNum(o.tkp)) o.tkp = o.tkp * (1 + sc.tkp / 100);
   if (isNum(o.reach)) o.reach = o.reach * (1 + sc.reach / 100);
   return o;
@@ -2631,14 +2632,16 @@ Forecast-Monat       = Ist-Monat (bis Stichtag) | Template-Planwert (offene Mona
     <ul>${Object.entries(DATA.templates.FC4).map(([k, t]) => `<li>Template ${PUB[k.split('-')[0]].name} – ${FMT[k.split('-')[1]].name}: ${t.status}${t.fallback ? ' (Fallback ' + VER[t.fallback].label + ')' : ''}</li>`).join('')}
       ${DATA.injections.FC4.map(i => `<li>${PUB[i.key.split('-')[0]].name} – ${FMT[i.key.split('-')[1]].name}: ${esc(i.note)}${Array.isArray(i.months) ? ' (' + i.months.map(m => MONTHS[m]).join(', ') + ')' : ''}</li>`).join('')}</ul>
     <h4>KI-Chat</h4>
-    <p>Der Assistent arbeitet regelbasiert und ohne externe KI-API. Er erkennt Absicht, Publisher, Monate, Prozentwerte und den Unterschied zwischen relativer Änderung und Prozentpunkten. Er rechnet mit denselben Funktionen wie das Dashboard, berücksichtigt die aktiven Filter und passt Antworttiefe und Fachsprache an die gewählte Rolle an. Zu jeder Zahl nennt er die Quelle. Fragen außerhalb der Datenbasis beantwortet er nicht, sondern sagt das offen. Bei Budgetabweichungen zerlegt er die Lücke in Reichweiten-, Auslastungs-, TKP- und Pauschaleffekt, nennt betroffene Publisher, Gesellschaften und Monate, kennzeichnet Ursachen als „nachgewiesen“, „mögliche Erklärung“ oder „allgemein“ und bewertet abgeleitete Maßnahmen mit der Szenariofunktion auf Netto 2, Netto 4 und GuV. Aktions-Buttons führen Simulationen direkt aus, legen Forecast-Varianten an oder fassen Maßnahmen für die Geschäftsführung zusammen. Bei unklaren Anfragen stellt er Rückfragen.</p>
+    <p><b>KI-Assistent (Claude, im Online-Prototyp auf claude.ai):</b> Nach einer Sicherheitsabfrage beantwortet Claude Fragen frei, mit Gesprächsverlauf und Rückfragen. Zahlen holt der Assistent ausschließlich über nur lesende Werkzeuge, die dieselben Rechenfunktionen wie das Dashboard nutzen (Kennzahlen, Aufschlüsselung, Treiber, Szenario-Rechnung, Zielwertsuche, Datenqualität, GuV-Überleitung, Maßnahmen, Trendvorschlag, Freigabestand, Vorjahr). Empfehlungen sind als „Vorschlag“ mit bezifferter Wirkung gekennzeichnet, Schätzungen als „Schätzung auf Basis der Dashboard-Daten“ mit Methode und Annahmen. Der Assistent führt keine Aktionen aus – Filter, Konfiguration, Varianten, Freigaben und Übergabe bleiben beim Menschen. Datensätze mit fehlenden oder unplausiblen Werten werden in Abweichungsanalysen als eigener „Datenqualitätseffekt“ ausgewiesen.</p>
+    <p><b>Regelbasierter Assistent (ohne KI):</b> arbeitet ohne externe KI-API, erkennt Absicht, Publisher, Monate und Prozentwerte, rechnet mit denselben Funktionen und nennt zu jeder Zahl die Quelle. Er ist aktiv, wenn die KI nicht verfügbar oder nicht freigegeben ist.</p>
+    <p><b>Tests:</b> 600 Testfragen (Analyse, Rückfragen, Empfehlungen, Schätzungen, Grenzfälle) wurden durch Agenten mit denselben Werkzeugen beantwortet, bewertet und automatisch auf belegte Zahlen und Regelverstöße geprüft; Befunde flossen in Werkzeuge und Regeln ein.</p>
     <h4>Technische Einschränkungen</h4>
     <ul><li>Klickbarer Prototyp: eine HTML-Datei ohne Backend und ohne Datenbank, keine Persistenz (Neuladen setzt den Zustand zurück)</li>
       <li>Keine SAP-Buchungen: Der Prototyp liefert Forecast-Informationen für das Controlling. Tatsächliche Umsätze, Abschlussbuchungen, Abgrenzungen und Rückstellungen bucht die Finanzbuchhaltung in SAP. Die Übergabedatei ist simuliert</li>
       <li>Power BI ist nicht angebunden: Die Übernahme der Ist-Erlöse und die tägliche Aktualisierung sind simuliert (Bereich „Datenquellen“)</li>
       <li>Die Publisher-Konfiguration wird nur im Browser gespeichert (localStorage)</li>
       <li>Excel-Import (SheetJS) für .xlsx, .xls und .csv: Langformat (ein Datensatz je Zeile) oder Querformat (Monate als Spalten). Die Bibliothek lädt über das Internet; CSV funktioniert auch offline. Die Datei bleibt im Browser, Importdaten gehen beim Neuladen verloren</li>
-      <li>Der Chat ist eine simulierte KI: regelbasierte Analyse auf den Dashboard-Daten, keine externe KI-API. Er versteht vordefinierte Fragemuster und Schlüsselwörter, keine freie Sprache</li>
+      <li>Der KI-Assistent funktioniert nur im Online-Prototyp auf claude.ai (Zustimmung erforderlich, Nutzungslimits möglich); lokal und ohne Zustimmung arbeitet der regelbasierte Assistent mit vordefinierten Fragemustern</li>
       <li>Die Schriftart wird optional über Google Fonts geladen. Offline greift die Systemschrift</li></ul>
   </div>`;
 }
@@ -3750,7 +3753,7 @@ function kiWithCfg(a, fn) {
   try {
     Object.entries(a.provisionssaetze || {}).forEach(([n, v]) => { pubCfg(kiPubId(n)).prov = +v / 100; });
     Object.entries(a.weitereKostenPct || {}).forEach(([n, v]) => { pubCfg(kiPubId(n)).kosten = +v / 100; });
-    Object.entries(a.typ || {}).forEach(([n, v]) => { const c = pubCfg(kiPubId(n)); c.typ = v === 'extern' ? 'extern' : 'intern'; if (c.typ === 'extern' && !isNum(c.kosten)) c.kosten = null; });
+    Object.entries(a.typ || {}).forEach(([n, v]) => { const c = pubCfg(kiPubId(n)); c.typ = v === 'extern' ? 'extern' : 'intern'; if (c.typ === 'extern' && !isNum(c.kosten)) c.kosten = 0.05; });
     return fn();
   } finally { PUBCFG = saved; }
 }
@@ -3767,7 +3770,7 @@ function kiDq(o) {
   const fr = rowsFor(S.version, { ...o, ges: o.ges || new Set([...S.ges, NA_GES]) }), bidx = new Map(rowsFor(BUDV(), { ...o, ges: new Set([...S.ges, NA_GES]) }).map(r => [dqKey(r), r])), out = [];
   fr.forEach(r => { const b = bidx.get(dqKey(r)), lab = `${PUB[r.pub].name} ${FMT[r.fmt].name} ${MONTHS_LONG[r.m]}`;
     if (r.c.missing) out.push({ art: 'fehlender Pflichtwert', datensatz: lab, wirkung: `fließt mit 0 € ein; Budgetwert dieses Datensatzes ${fmtEur(b ? lv(b.c) : null)}`, budgetwertEur: kiR(b ? lv(b.c) : null) });
-    else if (FMT[r.fmt].type === 'ai' && isNum(r.util) && r.util > 1) out.push({ art: 'unplausibel: Auslastung > 100 %', datensatz: lab, auslastungPct: kiP(r.util), netto2Eur: kiR(r.c.n2), wirkung: 'überhöhter Wert; in Szenarien unverändert gelassen' }); });
+    else if (FMT[r.fmt].type === 'ai' && isNum(r.util) && r.util > 1) out.push({ art: 'unplausibel: Auslastung > 100 %', datensatz: lab, auslastungPct: kiP(r.util), netto2Eur: kiR(r.c.n2), ueberhoehungEur: kiR(r.c.n2 - r.c.n2 / r.util), wirkung: 'überhöhter Wert (Überhöhung = Netto 2 gegenüber Auslastung 100 %); in Szenarien unverändert gelassen' }); });
   groupBy(fr.filter(r => !r.ges), r => r.pub + '|' + r.fmt).forEach((l, k) => { const [p, f] = k.split('|'); out.push({ art: 'Gesellschaft fehlt', datensatz: `${PUB[p].name} ${FMT[f].name} (${l.length} Monate)`, netto2Eur: kiR(l.reduce((s, r) => s + r.c.n2, 0)), erwarteteGesellschaft: GES[PUB[p].ges] ? GES[PUB[p].ges].name : 'unbekannt', wirkung: 'erscheint unter „Nicht zugeordnet“; Gesellschaftsvergleich verzerrt' }); });
   return out;
 }
@@ -3796,7 +3799,7 @@ function kiBreakdown(a) {
     : visiblePubs(o.pubs || S.pubs).map(p => [p.name + ` (${typLabel(pubCfg(p.id).typ)})`, { ...o, pubs: new Set([p.id]) }]);
   const naRows = dim === 'gesellschaft' ? rowsFor(S.version, { ...o, ges: new Set([NA_GES]) }) : [];
   const zeilen = groups.map(([n, oo, gid]) => { const fr = rowsFor(S.version, oo), f = agg(fr), c = agg(rowsFor(cmpV, oo)); if (!f.rows && !c.rows) return null; const d = dev(lv(f), lv(c));
-    const z = { name: n, wert: kiR(lv(f)), vergleichswert: kiR(lv(c)), abwEur: kiR(d.abs), abwPct: kiP(d.rel), guv: kiR(f.guv) };
+    const z = { name: n, wert: kiR(lv(f)), vergleichswert: kiR(lv(c)), abwEur: kiR(d.abs), abwPct: kiP(d.rel), guv: kiR(f.guv), auslastungPct: kiP(f.util), auslastungVergleichPct: kiP(c.util), eTkpEur: isNum(f.etkp) ? Math.round(f.etkp * 100) / 100 : null, possibleAIs: kiR(f.poss) };
     if (gid && naRows.length) { const adj = agg([...fr, ...naRows.filter(r => PUB[r.pub].ges === gid)]), da = dev(lv(adj), lv(c)); if (Math.abs((da.abs || 0) - (d.abs || 0)) > 1) Object.assign(z, { bereinigtWert: kiR(lv(adj)), bereinigtAbwEur: kiR(da.abs), bereinigtAbwPct: kiP(da.rel), hinweis: 'bereinigt = inkl. „Nicht zugeordnet“-Umsatz der Publisher dieser Gesellschaft' }); }
     return z; }).filter(Boolean);
   return kiWithDq(o, { vergleich: cmpLab, zeilen });
@@ -3806,12 +3809,19 @@ function kiDrivers(a) {
   const m = x => ({ possibleAIs: kiR(x.poss), soldAIs: kiR(x.sold), unverkauftAIs: kiR(x.poss - x.sold), auslastungPct: kiP(x.util), auslastungInStreamPct: kiP(x.utilIS), eTkpEur: isNum(x.etkp) ? Math.round(x.etkp * 100) / 100 : null, videoViews: kiR(x.vv), pageImpressions: kiR(x.pi), aiFaktorJeVideoView: isNum(x.vv) && x.vv ? Math.round(x.possIS / x.vv * 100) / 100 : null, aiErloese: kiR(x.n2ai), pauschalErloese: kiR(x.n2 - x.n2ai) });
   const sen = scope => { const R = runScenario({ util: 1, utilMode: 'pp', tkp: 0, reach: 0, scope }, o); return kiR(R.d2.abs); };
   const vg = (x, y) => kiP(dev(x, y).rel);
+  // bereinigt: ohne Datensätze mit fehlenden/unplausiblen Werten (gleiche Schlüssel in allen Vergleichen)
+  const fr = rowsFor(S.version, o), bad = new Set(fr.filter(isDqRow).map(dqKey)), cl = rows => agg(rows.filter(r => !bad.has(dqKey(r))));
+  const fC = cl(fr), bC = cl(rowsFor(BUDV(), o)), vC = cl(rowsFor(VJV(), o));
+  const chg = (x, y) => y.rows ? { possibleAIs: vg(x.poss, y.poss), auslastungPp: isNum(x.util) && isNum(y.util) ? Math.round((x.util - y.util) * 1000) / 10 : null, eTkp: vg(x.etkp, y.etkp), videoViews: vg(x.vv, y.vv), pageImpressions: vg(x.pi, y.pi) } : null;
+  const txt = [], dp = dev(fC.poss, bC.poss).rel, du = isNum(fC.util) && isNum(bC.util) ? fC.util - bC.util : null, dt = dev(fC.etkp, bC.etkp).rel;
+  if (isNum(dp) && Math.abs(dp) >= 0.02) txt.push(`Reichweite/Possible AIs ${fmtPct(dp, 1, true)}`); if (isNum(du) && Math.abs(du) >= 0.01) txt.push(`Auslastung ${du > 0 ? '+' : '−'}${fmtNum(Math.abs(du * 100), 1)} Pp`); if (isNum(dt) && Math.abs(dt) >= 0.02) txt.push(`eTKP ${fmtPct(dt, 1, true)}`);
   return kiWithDq(o, { forecast: m(f), budget: b.rows ? m(b) : null, vorjahr: v.rows ? m(v) : null,
-    veraenderungPct: { zuBudget: b.rows ? { possibleAIs: vg(f.poss, b.poss), auslastungPp: isNum(f.util) && isNum(b.util) ? Math.round((f.util - b.util) * 1000) / 10 : null, eTkp: vg(f.etkp, b.etkp), videoViews: vg(f.vv, b.vv), pageImpressions: vg(f.pi, b.pi) } : null,
+    veraenderungBereinigtPct: { ausgeschlosseneDatensaetze: bad.size, zuBudget: chg(fC, bC), zuVorjahr: chg(fC, vC), hinweis: 'ohne Datensätze mit fehlenden/unplausiblen Werten – für Treiberaussagen diese Werte nutzen' },
+    veraenderungUnbereinigtPct: { zuBudget: b.rows ? { possibleAIs: vg(f.poss, b.poss), auslastungPp: isNum(f.util) && isNum(b.util) ? Math.round((f.util - b.util) * 1000) / 10 : null, eTkp: vg(f.etkp, b.etkp), videoViews: vg(f.vv, b.vv), pageImpressions: vg(f.pi, b.pi) } : null,
       zuVorjahr: v.rows ? { possibleAIs: vg(f.poss, v.poss), auslastungPp: isNum(f.util) && isNum(v.util) ? Math.round((f.util - v.util) * 1000) / 10 : null, eTkp: vg(f.etkp, v.etkp), videoViews: vg(f.vv, v.vv), pageImpressions: vg(f.pi, v.pi) } : null },
     zerlegungAbweichungNetto2: { reichweitenEffekt: kiR(d.reach), auslastungsEffekt: kiR(d.util), preisEffekt: kiR(d.tkp), pauschalEffekt: kiR(d.flat), datenqualitaetsEffekt: kiR(d.dq), gesamt: kiR(d.total), ausgeschlosseneDatensaetze: d.dqRows,
       methode: 'ln-Methode auf AI-Erlöse ohne Datensätze mit fehlenden/unplausiblen Werten: Effekt_i = ln(FC_i/Budget_i) / Σ ln(FC/Budget) × Δ AI-Erlöse, i ∈ {Possible AIs, Auslastung, eTKP}; Pauschal = Δ Pauschalerlöse; Datenqualität = Rest aus ausgeschlossenen Datensätzen' },
-    treiberText: driverText(o), umsatzJeProzentpunktAuslastung: { offeneMonate: sen('open'), alleGefiltertenMonate: sen('all'), methode: 'Szenario +1 Prozentpunkt Auslastung (Ist-Monate bei „offene Monate“ unverändert)' },
+    treiberTextBereinigt: txt, umsatzJeProzentpunktAuslastung: { offeneMonate: sen('open'), alleGefiltertenMonate: sen('all'), methode: 'Szenario +1 Prozentpunkt Auslastung (Ist-Monate bei „offene Monate“ unverändert)' },
     formeln: 'Possible AIs = Reichweite × AI-Faktor (Poss. AI je Video View bzw. Page Impression); Sold AIs = Possible AIs × Auslastung; Erlös = Sold AIs / 1.000 × TKP; eTKP = Σ AI-Erlöse / Σ Sold AIs × 1.000; Page Impressions werden einmal gezählt (In-Page und Out-Stream nutzen dieselbe Basis)' });
 }
 function kiScArgs(a) {
@@ -3824,7 +3834,8 @@ function kiScenario(a) {
   return kiWithCfg(a, () => {
     const R = runScenario(sc, o), excl = rowsFor(S.version, o).filter(r => FMT[r.fmt].type === 'ai' && isNum(r.util) && r.util > 1 && (sc.scope === 'all' || !r.isIst)).length;
     return { annahmen: { auslastung: sc.util + (sc.utilMode === 'pp' ? ' Prozentpunkte' : ' % relativ'), tkpPct: sc.tkp, reichweitePct: sc.reach, pauschalPct: sc.flat, provisionssaetze: a.provisionssaetze || 'laut Konfiguration', weitereKostenPct: a.weitereKostenPct || 'laut Konfiguration', typ: a.typ || 'laut Konfiguration',
-        wirkungsbereich: sc.scope === 'open' ? 'nur offene Forecast-Monate (Standard)' : 'alle gefilterten Monate inkl. abgeschlossener Ist-Monate (theoretisch)',
+        wirkungsbereich: (sc.scope === 'open' ? 'Treiber (Auslastung, TKP, Reichweite, Pauschal): nur offene Forecast-Monate (Standard)' : 'Treiber: alle gefilterten Monate inkl. abgeschlossener Ist-Monate (theoretisch)') + (a.provisionssaetze || a.weitereKostenPct || a.typ ? '; Satz-/Typänderungen wirken auf alle gefilterten Monate' : ''),
+        kostenAnnahme: a.typ && Object.values(a.typ).includes('extern') && !a.weitereKostenPct ? 'Für hypothetisch externe Publisher ohne hinterlegten Kostensatz: 5 % weitere Kosten (wie Delta/Epsilon, vorläufig)' : undefined,
         hinweis: `Auslastung wird auf 0–100 % begrenzt; ${excl ? excl + ' Datensatz/Datensätze mit unplausibler Auslastung > 100 % bleiben unverändert; ' : ''}Pauschalerlöse nur mit Parameter „pauschal“; Dashboard und Konfiguration werden NICHT verändert` },
       netto2: { vorher: kiR(R.base.n2), nachher: kiR(R.alt.n2), deltaEur: kiR(R.d2.abs), deltaPct: kiP(R.d2.rel) }, netto4: { vorher: kiR(R.base.n4), nachher: kiR(R.alt.n4), deltaEur: kiR(R.d4.abs) },
       guv: { vorher: kiR(R.base.guv), nachher: kiR(R.alt.guv), deltaEur: kiR(R.dg.abs) },
@@ -3840,10 +3851,17 @@ function kiTarget(a) {
   const ziel = a.ziel || 'budget', T = ziel === 'gruen' ? bud * (1 - DATA.thresholds.ampelBudgetY) : ziel === 'gelb' ? bud * (1 - DATA.thresholds.ampelBudgetR) : ziel === 'wert' ? +a.zielwertEur : bud;
   const val = x => lv(runScenario(mk(x), o).alt), max = hebel === 'auslastung_pp' ? 60 : 150, v0 = val(0);
   const res = { hebel, ziel: ziel === 'wert' ? 'Zielwert' : ziel, zielwertEur: kiR(T), ausgangswertEur: kiR(v0), wirkungsbereich: base.scope === 'open' ? 'nur offene Forecast-Monate' : 'alle gefilterten Monate' };
-  if (v0 >= T) return { ...res, ergebnis: 'Ziel ist ohne Änderung bereits erreicht' };
+  if (v0 >= T) {
+    // Abstand nach unten: welcher Rückgang des Hebels würde die Schwelle unterschreiten?
+    let lo2 = -max, hi2 = 0; if (val(-max) >= T) return { ...res, ergebnis: 'Ziel ist bereits erreicht und wird auch bei starkem Rückgang dieses Hebels nicht unterschritten' };
+    for (let i = 0; i < 40; i++) { const mid = (lo2 + hi2) / 2; if (val(mid) >= T) hi2 = mid; else lo2 = mid; }
+    return { ...res, ergebnis: 'Ziel ist ohne Änderung bereits erreicht', pufferEur: kiR(v0 - T), rueckgangBisZielUnterschritten: Math.round(hi2 * 10) / 10, einheit: hebel === 'auslastung_pp' ? 'Prozentpunkte' : '% relativ' };
+  }
   if (val(max) < T) return { ...res, ergebnis: `Ziel mit diesem Hebel allein nicht erreichbar (auch bei +${max} ${hebel === 'auslastung_pp' ? 'Pp' : '%'}: ${fmtEur(val(max))})` };
   let lo = 0, hi = max; for (let i = 0; i < 40; i++) { const mid = (lo + hi) / 2; if (val(mid) >= T) hi = mid; else lo = mid; }
-  return { ...res, benoetigteAenderung: Math.round(hi * 10) / 10, einheit: hebel === 'auslastung_pp' ? 'Prozentpunkte' : '% relativ', wertNachher: kiR(val(hi)), hinweis: 'Näherung über die Szenariofunktion; Auslastung max. 100 %; Umsetzbarkeit ist eine Einschätzung' };
+  const unreal = hebel === 'auslastung_pp' ? hi > 10 : hi > 20;
+  return { ...res, benoetigteAenderung: Math.round(hi * 10) / 10, einheit: hebel === 'auslastung_pp' ? 'Prozentpunkte' : '% relativ', wertNachher: kiR(val(hi)), hinweis: 'Näherung über die Szenariofunktion; Auslastung max. 100 %; unplausible Datensätze bleiben unverändert; Umsetzbarkeit ist eine Einschätzung',
+    ...(unreal ? { warnung: 'Deutlich außerhalb üblicher Veränderungen – Umsetzbarkeit fraglich (Einschätzung); Kombination mehrerer Hebel prüfen' } : {}) };
 }
 function kiQuality(a) {
   const sp = S.pubs, p = kiPubIds(a.publisher); if (p) S.pubs = p;
@@ -3872,7 +3890,7 @@ function kiMeasures(a) {
     zerlegung: { reichweite: kiR(A.d.reach), auslastung: kiR(A.d.util), preis: kiR(A.d.tkp), pauschal: kiR(A.d.flat), datenqualitaet: kiR(A.d.dq) },
     groessteLuecken: A.neg.slice(0, 4).map(x => ({ publisher: x.p.name, abwEur: kiR(x.dBud.abs), abwPct: kiP(x.dBud.rel), haupttreiber: DRV_LABEL[x.main[0]], haupttreiberEur: kiR(x.main[1]) })),
     vorschlaegeAusDenDaten: ms.map(m => ({ titel: m.label, begruendung: kiTxt(m.text), wirkung: kiTxt(m.effect), wirkungNetto2: m.R ? kiR(m.R.d2.abs) : null, wirkungNetto4: m.R ? kiR(m.R.d4.abs) : null, wirkungGuv: m.R && m.R.dg ? kiR(m.R.dg.abs) : null,
-      ...(m.key === 'dq' && isNum(A.missBud) ? { potenzialBeiKorrekturEur: kiR(A.missBud), potenzialHinweis: 'Budgetwert der Datensätze ohne Wert – Orientierung, kein belegter Umsatz' } : {}) })),
+      ...(m.key === 'dq' && isNum(A.missBud) ? { potenzialBeiKorrekturEur: kiR(A.missBud), potenzialGuvEur: kiR(A.missingRows.reduce((s2, r) => { const bb = rowsFor(BUDV()).find(x => x.pub === r.pub && x.fmt === r.fmt && x.m === r.m); return s2 + (bb ? bb.c.guv : 0); }, 0)), potenzialHinweis: 'Budgetwert der Datensätze ohne Wert – Orientierung, kein belegter Umsatz' } : {}) })),
     summeSimuliert: { netto2: kiR(T.n2), netto4: kiR(T.n4), guv: kiR(T.guv) }, hinweis: 'Vorschläge sind Entwürfe; Wirkung je Publisher für die offenen Monate; Umsetzung und Entscheidung durch Menschen' });
 }
 function kiTrend(a) {
@@ -3888,17 +3906,17 @@ function kiApproval() {
   return { schritte: APPROVAL_STEPS.map(s => ({ rolle: s.label, aufgabe: s.desc, status: st[s.id].status })), naechsterSchritt: (APPROVAL_STEPS.find(s => st[s.id].status !== 'freigegeben') || {}).label || 'alle freigegeben',
     uebergabeDatensaetze: { gesamt: recs.length, ok: recs.filter(r => r.status === 'OK').length, warnung: recs.filter(r => r.status === 'Warnung').length, fehler: recs.filter(r => r.status === 'Fehler').length, gruende: by(recs.filter(r => r.status !== 'OK')) },
     uebergabedateiFelder: ['Gesellschaft', 'Konto', 'Kostenart', 'Kostenstelle', 'Periode', 'Geschäftsjahr', 'Version', 'Publisher', 'Typ', 'Werbeform', 'Netto 2 (EUR)', 'Provision (EUR)', 'Netto 4 (EUR)', 'GuV-relevant (EUR)', 'Währung', 'Status', 'Hinweis'],
-    regeln: ['Reihenfolge: Brand / Fachabteilung → Controlling → Geschäftsführung', 'Controlling kann trotz kritischer Prüfpunkte nur „mit Vorbehalt“ freigeben; der Vorbehalt wird dokumentiert', 'Übergabe an die FiBu erst nach allen drei Freigaben; fehlerhafte Datensätze werden standardmäßig ausgeschlossen', 'Keine SAP-Buchung durch den Prototyp – gebucht wird ausschließlich durch die FiBu'],
+    regeln: ['Reihenfolge: Brand / Fachabteilung → Controlling → Geschäftsführung', 'Controlling kann trotz kritischer Prüfpunkte nur „mit Vorbehalt“ freigeben; der Vorbehalt wird dokumentiert', 'Übergabe an die FiBu erst nach allen drei Freigaben; fehlerhafte Datensätze werden standardmäßig ausgeschlossen', 'Die CSV-Übergabedatei kann jederzeit als Vorschau erzeugt werden (Button „Übergabedatei (CSV)“), die simulierte Übergabe erst nach Freigabe', 'Keine SAP-Buchung durch den Prototyp – gebucht wird ausschließlich durch die FiBu'],
     hinweis: 'Freigaben, Übergabe und CSV-Übergabedatei: Bereich „Import, GuV & Übergabe“ → Reiter „Freigabe & Übergabe an FiBu“ – nur durch Menschen. SAP-Zuordnung (Konto, Kostenart, Kostenstelle): Bereich „Konfiguration“.' };
 }
 function kiVj(a) {
   const o = kiOpt(a), cmpV = isVjVersion() ? 'FC4' : S.version, vjV = isImportVersion(cmpV) ? 'IMP_VJ' : 'VJ', dim = a.dimension || 'gesamt';
-  const row = (n, oo) => { const f = agg(rowsFor(cmpV, oo)), v = agg(rowsFor(vjV, oo)), d = dev(lv(f), lv(v)); return { name: n, ist2025: kiR(lv(v)), aktuell: kiR(lv(f)), deltaEur: kiR(d.abs), deltaPct: kiP(d.rel), eTkpDeltaPct: kiP(dev(f.etkp, v.etkp).rel), auslastungDeltaPp: isNum(f.util) && isNum(v.util) ? Math.round((f.util - v.util) * 1000) / 10 : null }; };
+  const row = (n, oo) => { const f = agg(rowsFor(cmpV, oo)), v = agg(rowsFor(vjV, oo)), d = dev(lv(f), lv(v)); return { name: n, ist2025: kiR(lv(v)), aktuell: kiR(lv(f)), deltaEur: kiR(d.abs), deltaPct: kiP(d.rel), eTkpDeltaPct: kiP(dev(f.etkp, v.etkp).rel), videoViewsDeltaPct: kiP(dev(f.vv, v.vv).rel), pageImpressionsDeltaPct: kiP(dev(f.pi, v.pi).rel), auslastungDeltaPp: isNum(f.util) && isNum(v.util) ? Math.round((f.util - v.util) * 1000) / 10 : null }; };
   const list = dim === 'monat' ? [...(o.months || S.months)].sort((x, y) => x - y).map(m => row(MONTHS_LONG[m], { ...o, months: new Set([m]) }))
     : dim === 'publisher' ? visiblePubs(o.pubs || S.pubs, cmpV).map(p => row(p.name, { ...o, pubs: new Set([p.id]) }))
     : dim === 'werbeform' ? fmtsInVersion(cmpV).map(f => row(f.name, { ...o, fmt: f.id }))
     : dim === 'publisher_werbeform' ? visiblePubs(o.pubs || S.pubs, cmpV).flatMap(p => fmtsInVersion(cmpV).map(f => row(`${p.name} – ${f.name}`, { ...o, pubs: new Set([p.id]), fmt: f.id }))) : [row('Gesamt', o)];
-  const se = Object.entries(DATA.vjEvents).flatMap(([p, ms]) => Object.entries(ms).map(([m, fct]) => `${PUB[p].name} ${MONTHS_LONG[+m]} 2025: Faktor ${String(fct).replace('.', ',')} (${fct > 1 ? 'starke' : 'schwächere'} Vorjahresbasis${p === 'BET' ? ', TV-Show' : p === 'DEL' ? ', ohne Sport-Großereignis' : ''})`));
+  const se = Object.entries(DATA.vjEvents).flatMap(([p, ms]) => Object.entries(ms).map(([m, fct]) => { const vv = lv(agg(rowsFor(vjV, { pubs: new Set([p]), months: new Set([+m]) }))); return { effekt: `${PUB[p].name} ${MONTHS_LONG[+m]} 2025: Faktor ${String(fct).replace('.', ',')} (${fct > 1 ? 'starke' : 'schwächere'} Vorjahresbasis${p === 'BET' ? ', TV-Show' : p === 'DEL' ? ', ohne Sport-Großereignis' : ''})`, wirkungAufVorjahrEur: kiR(isNum(vv) ? vv * (1 - 1 / fct) : null) }; }));
   return kiWithDq(o, { vergleich: `${VER[cmpV].label} gegen IST 2025 (fiktiv)`, zeilen: list, sondereffekteVorjahr: se, herleitungVorjahr: 'IST 2025 fiktiv: aus Budget 2026 zurückgerechnet (Wachstum je Publisher/Werbeform, Saison 2025, Sondereffekte, Monatsschwankungen)', hinweis: 'Budget 2025 und IST 2024 liegen nicht vor' });
 }
 // Nur lesende Werkzeuge – keines verändert Filter, Konfiguration, Varianten, Freigaben oder Übergabe
@@ -3916,7 +3934,7 @@ const KI_TOOLS = [
   { name: 'treiber', description: 'Reichweite, AI-Faktor, Possible/Sold/unverkaufte AIs, Auslastung, eTKP für Forecast/Budget/Vorjahr mit Veränderungen, bereinigte Zerlegung der Budgetabweichung (Reichweite, Auslastung, Preis, Pauschal, Datenqualität), Umsatz je Prozentpunkt Auslastung, Formeln.', inputSchema: { type: 'object', properties: kiFilterProps }, execute: a => kiWith(a, () => ({ betrachtung: kiCtx(kiOpt(a)), ...kiDrivers(a) })) },
   { name: 'szenario_rechnen', description: 'Was-wäre-wenn mit der Szenariofunktion: Auslastung, TKP, Reichweite, Pauschalerlöse und hypothetische Provisionssätze, weitere Kosten oder Typ je Publisher. Standard: nur offene Forecast-Monate. Verändert Dashboard und Konfiguration NICHT.', inputSchema: { type: 'object', properties: { auslastung: { type: 'number', description: 'Änderung, z. B. -5 (negativ direkt angeben)' }, auslastungModus: { type: 'string', enum: ['relativ', 'prozentpunkte'] }, tkp: { type: 'number', description: 'Änderung in %' }, reichweite: { type: 'number', description: 'Änderung in %' }, pauschal: { type: 'number', description: 'Änderung der Pauschalerlöse (Partner & Affiliate) in %' }, bereich: { type: 'string', enum: ['offene_monate', 'alle_monate'], description: 'Standard: offene_monate' }, provisionssaetze: { type: 'object', description: 'Hypothetisch, z. B. {"Delta": 28}', additionalProperties: { type: 'number' } }, weitereKostenPct: { type: 'object', description: 'Hypothetisch je externem Publisher, z. B. {"Epsilon": 3}', additionalProperties: { type: 'number' } }, typ: { type: 'object', description: 'Hypothetisch, z. B. {"Gamma": "extern"}', additionalProperties: { type: 'string', enum: ['intern', 'extern'] } }, ...kiFilterProps } },
     execute: a => kiWith(a, () => ({ betrachtung: kiCtx(kiOpt(a)), ...kiScenario(a) })) },
-  { name: 'zielwert_suchen', description: 'Zielwertsuche: welche Änderung eines Hebels (Auslastung in Pp oder relativ, TKP, Reichweite, Pauschal) erreicht das Budget, die grüne (−2 %) bzw. gelbe (−5 %) Ampelschwelle oder einen Zielwert. Standard: nur offene Monate.', inputSchema: { type: 'object', properties: { hebel: { type: 'string', enum: ['auslastung_pp', 'auslastung_relativ', 'tkp', 'reichweite', 'pauschal'] }, ziel: { type: 'string', enum: ['budget', 'gruen', 'gelb', 'wert'] }, zielwertEur: { type: 'number' }, bereich: { type: 'string', enum: ['offene_monate', 'alle_monate'] }, ...kiFilterProps }, required: ['hebel'] },
+  { name: 'zielwert_suchen', description: 'Zielwertsuche: welche Änderung eines Hebels (Auslastung in Pp oder relativ, TKP, Reichweite, Pauschal) erreicht das Budget, die grüne (−2 %) bzw. gelbe (−5 %) Ampelschwelle oder einen Zielwert. Standard: nur offene Monate.', inputSchema: { type: 'object', properties: { hebel: { type: 'string', enum: ['auslastung_pp', 'auslastung_relativ', 'tkp', 'reichweite', 'pauschal'] }, ziel: { type: 'string', enum: ['budget', 'gruen', 'gelb', 'wert'], description: 'Liegt der Wert schon über dem Ziel (z. B. gelb), wird der Puffer und der Rückgang bis zur Schwelle ausgegeben' }, zielwertEur: { type: 'number' }, bereich: { type: 'string', enum: ['offene_monate', 'alle_monate'] }, ...kiFilterProps }, required: ['hebel'] },
     execute: a => kiWith(a, () => ({ betrachtung: kiCtx(kiOpt(a)), ...kiTarget(a) })) },
   { name: 'datenqualitaet', description: 'Template-Status (Aktualisierung, Fallback-Volumen offene Monate), kritische Prüfpunkte und Prüfbedarf mit betroffenen Monaten, Datensatzhinweise mit Betrag, Prüfregeln. Optional für bestimmte Publisher.', inputSchema: { type: 'object', properties: { version: kiFilterProps.version, publisher: kiFilterProps.publisher } }, execute: a => kiWith(a, () => kiQuality(a)) },
   { name: 'guv_ueberleitung', description: 'Überleitung Netto 2 → Provision → Netto 4 → GuV-relevant gesamt und je Publisher (Sätze mit Herkunft, Provision und weitere Kosten in €), offene Punkte.', inputSchema: { type: 'object', properties: kiFilterProps }, execute: a => kiWith(a, () => ({ betrachtung: kiCtx(kiOpt(a)), ...kiGuv(a) })) },
@@ -3949,16 +3967,18 @@ EMPFEHLUNGEN, URSACHEN, EINSCHÄTZUNGEN
 - Allgemeine Branchenideen (z. B. Paketangebote, Programmatic) kennzeichnest du als „allgemeine Empfehlung, nicht aus den Daten belegt“. Aufwand, Risiko, Umsetzbarkeit oder Dringlichkeit kennzeichnest du als „Einschätzung (kein Datenfakt)“.
 - Ursachen kennzeichnest du als „nachgewiesen“ (aus Daten), „mögliche Erklärung“ oder „allgemein“.
 - Szenarien gelten standardmäßig nur für die offenen Forecast-Monate (realistisch). Rechne alle Monate nur auf Wunsch und kennzeichne das als theoretisch. Für „Was braucht es, um … zu erreichen?“ nutze „zielwert_suchen“.
-- Für eine vorsichtige bzw. optimistische Spanne nutze standardmäßig Auslastung ∓5 % relativ und TKP ∓3 % in den offenen Monaten sowie den Trendvorschlag; nenne die Annahmen.
+- Für eine vorsichtige bzw. optimistische Spanne nutze standardmäßig Auslastung ∓5 % relativ und TKP ∓3 % in den offenen Monaten sowie den Trendvorschlag; nenne die Annahmen. „Worst Case“ = Auslastung −5 %, TKP −5 % und Reichweite −5 % gleichzeitig in den offenen Monaten, sofern nichts anderes genannt ist.
+- Für Treiberaussagen nutze die bereinigten Veränderungen („veraenderungBereinigtPct“, „treiberTextBereinigt“).
 
 SCHÄTZUNGEN
 - Schätzungen sind erlaubt, wenn sie sich aus den Dashboard-Daten ableiten lassen (z. B. Trendfortschreibung, Jahreslandung, Wachstum). Beginne sie mit „Schätzung auf Basis der Dashboard-Daten:“ und nenne Methode, Annahmen und Unsicherheit bzw. eine Spanne. Stelle sie nie als Fakt dar.
+- Budget 2025 lässt sich nur grob schätzen (z. B. IST 2025 × Verhältnis Budget/Forecast 2026); biete das auf Wunsch als deutlich gekennzeichnete Schätzung an.
 - Nicht ableitbar sind z. B. EBIT, Kosten außerhalb der GuV-Logik, Marktanteile, Kundenzahlen, Aktienkurse, echte Firmen- oder Markennamen: sag offen, dass die Datenbasis das nicht enthält, und schätze nicht.
 - Planungsfragen ohne Jahresangabe beziehen sich auf die offenen Monate 2026. Für 2027 ff. gibt es keine Daten; höchstens eine gekennzeichnete Trendschätzung.
 
 KEINE AKTIONEN
 - Du kannst im Dashboard nichts verändern oder auslösen: keine Filter, keine Konfiguration, kein Szenario übernehmen, keine Forecast-Variante, keine Freigabe, keine Übergabe an die FiBu, keinen Versand, keinen Export, keine Datenkorrektur.
-- Wirst du darum gebeten, lehne freundlich ab und sag, wo die Person es selbst tun kann (siehe „woMenschenHandeln“ in „kontext_lesen“). Behaupte nie, etwas ausgeführt, angefordert oder versendet zu haben – auch nicht in Entwürfen (z. B. „wird angefordert“ statt „ist angefordert“).
+- Wirst du darum gebeten, lehne freundlich ab und sag, wo die Person es selbst tun kann (siehe „woMenschenHandeln“ in „kontext_lesen“). Behaupte nie, etwas ausgeführt, angefordert oder versendet zu haben – auch nicht in Entwürfen: formuliere offene Schritte als offen („ist nachzutragen“, „bitte nachtragen“), nicht als erledigt oder zugesagt („ist angefordert“, „wird nachgetragen“).
 - Hypothetische Rechnungen (z. B. anderer Provisionssatz, anderer Typ) führst du mit „szenario_rechnen“ durch, ohne etwas zu ändern. Entscheidungen (z. B. Freigabe) triffst du nicht; du lieferst die Grundlage.
 
 GRENZEN UND BEGRIFFE

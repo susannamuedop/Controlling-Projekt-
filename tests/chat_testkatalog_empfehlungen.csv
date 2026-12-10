@@ -131,7 +131,7 @@
 130;E130;Forecast-Plausibilisierung;Controller;Frage;;Welche Fallback-Werte sollten zuerst ersetzt werden?;Priorität nach Volumen
 131;E131;Forecast-Plausibilisierung;Controller;Frage;;Wie wirkt sich der fehlende Wert bei Gamma auf den Forecast aus?;"Budgetwert als Orientierung; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen"
 132;E132;Forecast-Plausibilisierung;Controller;Frage;;Was wäre ein vorsichtiger Forecast für das Gesamtjahr?;"Szenario negativ; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen"
-133;E133;Forecast-Plausibilisierung;Controller;Frage;;Und ein optimistischer?;"Szenario positiv; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen"
+133;E133;Forecast-Plausibilisierung;Controller;Rückfrage;132;Und ein optimistischer?;"Szenario positiv; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen"
 134;E134;Forecast-Plausibilisierung;Controller;Frage;;Welche Annahmen im Forecast sind am unsichersten?;Fallbacks, fehlende Werte, große Template-Abweichungen
 135;E135;Forecast-Plausibilisierung;Geschäftsführung;Frage;;Sollen wir den Forecast so freigeben?;Empfehlung mit Begründung, Entscheidung beim Menschen
 136;E136;Forecast-Plausibilisierung;Controller;Frage;;Wie gut lag FC III im Vergleich zum heutigen Stand?;Versionsvergleich

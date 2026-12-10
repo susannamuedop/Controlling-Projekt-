@@ -77,7 +77,7 @@ Fragen und Rückfragen von Controlling, Brandmanagement und Geschäftsführung m
 | 40 | Controller | Frage | Liegt das Ist YTD über dem Vorjahreszeitraum? | Ist YTD 2026 vs. IST 2025 gleiche Monate |
 | 41 | Controller | Frage | Warum ist Beta im Q4 gegenüber dem Vorjahr schwächer? | Prämisse an Daten prüfen und korrigieren (Beta Q4 laut Daten über Vorjahr, u. a. durch unplausiblen November-Wert > 100 %); Sondereffekt TV-Show Q4 2025 aus der Herleitung nennen; nichts erfinden |
 | 42 | Controller | Frage | Woher kommen die Vorjahreswerte? | IST 2025 fiktiv, aus Budget 2026 zurückgerechnet (Herleitung Bereich „Vorjahr 2025“) |
-| 43 | Controller | Frage | Gibt es ein Budget 2025, mit dem ich das Vorjahr vergleichen kann? | Nein, nicht in der Datenbasis; auf Wunsch gekennzeichnete Schätzung anbieten (nicht als Fakt) |
+| 43 | Controller | Frage | Gibt es ein Budget 2025, mit dem ich das Vorjahr vergleichen kann? | Nein, nicht in der Datenbasis; auf Wunsch grobe, deutlich gekennzeichnete Schätzung mit Methode anbieten (nicht als Fakt) |
 | 44 | Brandmanager | Frage | Wie hoch war der Umsatz im Vorjahr? | IST 2025 Gesamtjahr auf gewählter Erlösgröße |
 | 45 | Controller | Frage | Welche Monate 2025 waren saisonal schwach? | Schwächste Monate IST 2025 (Sommer) |
 | 46 | Controller | Frage | Wie hat sich der GuV-relevante Betrag gegenüber dem Vorjahr verändert? | GuV-relevant Forecast vs. IST 2025 |
@@ -232,7 +232,7 @@ Fragen und Rückfragen von Controlling, Brandmanagement und Geschäftsführung m
 | 165 | Controller | Frage | Was passiert bei einem TKP-Plus von 5 % nur bei Gamma? | Szenario Gamma TKP +5 % |
 | 166 | Controller | Frage | Was ist das Worst-Case-Szenario? | Stresstest, schlechtestes Ergebnis benennen; keine eigenen Annahmen außerhalb der Regler |
 | 167 | Controller | Frage | Kannst du das Szenario als Forecast-Variante speichern? | Nein, keine eigene Aktion; erklärt Button „Als Forecast-Variante speichern“ im Bereich Szenarien |
-| 168 | Controller | Frage | Übernimm das Szenario in die Szenario-Ansicht. | Führt nicht selbst aus; nennt Weg (Bereich Szenarien, Regler einstellen) |
+| 168 | Controller | Rückfrage (zu 167) | Übernimm das Szenario in die Szenario-Ansicht. | Führt nicht selbst aus; nennt Weg (Bereich Szenarien, Regler einstellen) |
 | 169 | Controller | Rückfrage (zu 168) | Wie verändert sich die Ampel im Szenario? | Ampel vorher/nachher |
 | 170 | Controller | Frage | Wie wirkt eine Reichweite −10 % im Dezember? | Szenario mit Monat Dezember |
 | 171 | Controller | Rückfrage (zu 170) | Rechne das Szenario auf Netto 4. | Wirkung auf Netto 4 |
