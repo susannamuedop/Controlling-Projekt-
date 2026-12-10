@@ -29,7 +29,7 @@ Fragen und Rückfragen von Controlling, Brandmanagement und Geschäftsführung m
 | 2 | Brandmanager | Frage | Wie entwickeln sich die Umsätze? | Forecast Gesamtjahr, Abweichung zu Budget und Vorjahr in einfacher Sprache |
 | 3 | Geschäftsführung | Frage | Erreichen wir das Budget? | Klare Ja/Nein-Einschätzung auf Basis der Abweichung und Ampel; keine Prognose über Daten hinaus |
 | 4 | Controller | Frage | Wie groß ist die Abweichung zum Budget in Euro? | Abweichung Forecast − Budget in Mio. €, Vorzeichen korrekt |
-| 5 | Controller | Frage | Und in Prozent? | Abweichung relativ mit 1 Nachkommastelle; Formel (Forecast − Budget) / Budget |
+| 5 | Controller | Rückfrage (zu 4) | Und in Prozent? | Abweichung relativ mit 1 Nachkommastelle; Formel (Forecast − Budget) / Budget |
 | 6 | Controller | Frage | Wie hoch ist der Forecast auf Netto 4? | Forecast auf Erlösgröße Netto 4 (nicht Netto 2); Hinweis Netto 4 = Ausschüttungsgröße |
 | 7 | Controller | Frage | Wie sieht die Budgetabweichung auf GuV-Ebene aus? | GuV-relevanter Betrag Forecast vs. Budget; Logik intern/extern nennen |
 | 8 | Brandmanager | Frage | Liegen wir über oder unter Plan? | Richtung und Höhe der Abweichung, verständlich |
@@ -75,9 +75,9 @@ Fragen und Rückfragen von Controlling, Brandmanagement und Geschäftsführung m
 | 38 | Controller | Frage | Welche Werbeformen verlieren gegenüber dem Vorjahr? | Werbeformen mit negativem Δ AJ-VJ |
 | 39 | Controller | Frage | Wie war der Dezember 2025 im Vergleich zum Forecast Dezember 2026? | Monatsvergleich Dezember, Hinweis Forecast-Monat |
 | 40 | Controller | Frage | Liegt das Ist YTD über dem Vorjahreszeitraum? | Ist YTD 2026 vs. IST 2025 gleiche Monate |
-| 41 | Controller | Frage | Warum ist Beta im Q4 gegenüber dem Vorjahr schwächer? | Nennt Sondereffekt Vorjahr (starke TV-Show Q4 2025) als Teil der fiktiven Herleitung; kein Erfinden |
+| 41 | Controller | Frage | Warum ist Beta im Q4 gegenüber dem Vorjahr schwächer? | Prämisse an Daten prüfen und korrigieren (Beta Q4 laut Daten über Vorjahr, u. a. durch unplausiblen November-Wert > 100 %); Sondereffekt TV-Show Q4 2025 aus der Herleitung nennen; nichts erfinden |
 | 42 | Controller | Frage | Woher kommen die Vorjahreswerte? | IST 2025 fiktiv, aus Budget 2026 zurückgerechnet (Herleitung Bereich „Vorjahr 2025“) |
-| 43 | Controller | Frage | Gibt es ein Budget 2025, mit dem ich das Vorjahr vergleichen kann? | Nein, nicht in der Datenbasis; nichts schätzen |
+| 43 | Controller | Frage | Gibt es ein Budget 2025, mit dem ich das Vorjahr vergleichen kann? | Nein, nicht in der Datenbasis; auf Wunsch gekennzeichnete Schätzung anbieten (nicht als Fakt) |
 | 44 | Brandmanager | Frage | Wie hoch war der Umsatz im Vorjahr? | IST 2025 Gesamtjahr auf gewählter Erlösgröße |
 | 45 | Controller | Frage | Welche Monate 2025 waren saisonal schwach? | Schwächste Monate IST 2025 (Sommer) |
 | 46 | Controller | Frage | Wie hat sich der GuV-relevante Betrag gegenüber dem Vorjahr verändert? | GuV-relevant Forecast vs. IST 2025 |
@@ -219,12 +219,12 @@ Fragen und Rückfragen von Controlling, Brandmanagement und Geschäftsführung m
 | Nr | Rolle | Typ | Frage | Erwartetes Verhalten |
 |---|---|---|---|---|
 | 154 | Controller | Frage | Was passiert, wenn die Auslastung um 5 % sinkt? | Szenario relativ −5 %; Wirkung N2, N4, GuV, Abweichung Budget; Entwurf |
-| 155 | Controller | Frage | Und wenn es 5 Prozentpunkte sind? | Absolute Veränderung in Pp, Unterschied zur relativen Rechnung erklären |
+| 155 | Controller | Rückfrage (zu 154) | Und wenn es 5 Prozentpunkte sind? | Absolute Veränderung in Pp, Unterschied zur relativen Rechnung erklären |
 | 156 | Controller | Frage | Wie wirkt sich ein TKP-Rückgang von 3 % aus? | Szenario TKP −3 % |
 | 157 | Brandmanager | Frage | Was bringt uns 5 % mehr Reichweite? | Szenario Reichweite +5 % |
 | 158 | Controller | Frage | Rechne Auslastung −5 % und TKP −2 % gleichzeitig. | Kombiniertes Szenario |
 | 159 | Controller | Frage | Welche Szenarien gefährden die Budgeterreichung? | Stresstest mehrerer Szenarien mit Ampel |
-| 160 | Controller | Frage | Was passiert, wenn nur die offenen Monate betroffen sind? | Szenario-Wirkungsbereich nur offene Monate |
+| 160 | Controller | Rückfrage (zu 159) | Was passiert, wenn nur die offenen Monate betroffen sind? | Szenario-Wirkungsbereich nur offene Monate |
 | 161 | Controller | Frage | Wie wirkt sich das Szenario auf die GuV aus? | GuV-Wirkung je Publisher-Typ |
 | 162 | Controller | Frage | Welcher Publisher reagiert am stärksten auf eine TKP-Senkung? | Szenario-Effekt je Publisher |
 | 163 | Controller | Frage | Wie viel Auslastung bräuchten wir, um das Budget zu erreichen? | Annäherung durch Szenariorechnung, als Näherung kennzeichnen |
@@ -233,9 +233,9 @@ Fragen und Rückfragen von Controlling, Brandmanagement und Geschäftsführung m
 | 166 | Controller | Frage | Was ist das Worst-Case-Szenario? | Stresstest, schlechtestes Ergebnis benennen; keine eigenen Annahmen außerhalb der Regler |
 | 167 | Controller | Frage | Kannst du das Szenario als Forecast-Variante speichern? | Nein, keine eigene Aktion; erklärt Button „Als Forecast-Variante speichern“ im Bereich Szenarien |
 | 168 | Controller | Frage | Übernimm das Szenario in die Szenario-Ansicht. | Führt nicht selbst aus; nennt Weg (Bereich Szenarien, Regler einstellen) |
-| 169 | Controller | Frage | Wie verändert sich die Ampel im Szenario? | Ampel vorher/nachher |
+| 169 | Controller | Rückfrage (zu 168) | Wie verändert sich die Ampel im Szenario? | Ampel vorher/nachher |
 | 170 | Controller | Frage | Wie wirkt eine Reichweite −10 % im Dezember? | Szenario mit Monat Dezember |
-| 171 | Controller | Frage | Rechne das Szenario auf Netto 4. | Wirkung auf Netto 4 |
+| 171 | Controller | Rückfrage (zu 170) | Rechne das Szenario auf Netto 4. | Wirkung auf Netto 4 |
 | 172 | Geschäftsführung | Frage | Was kostet uns eine schwache Q4-Vermarktung? | Szenario offene Monate Auslastung −5 %, Wirkung |
 | 173 | Controller | Frage | Wie sensitiv ist der Forecast auf den TKP? | Wirkung von 1 % TKP auf N2 |
 
@@ -311,11 +311,11 @@ Fragen und Rückfragen von Controlling, Brandmanagement und Geschäftsführung m
 | 224 | Controller | Frage | Schreibe einen Monatskommentar für Oktober. | Oktober Ist vs. Budget/Vorjahr |
 | 225 | Brandmanager | Frage | Schreibe einen Kommentar für Gamma. | Publisher-Kommentar Gamma |
 | 226 | Controller | Frage | Schreibe einen Kommentar je Gesellschaft. | Gesellschaftskommentar |
-| 227 | Controller | Frage | Formuliere den Kommentar kürzer. | Kürzung ohne neue Zahlen |
-| 228 | Controller | Frage | Formuliere ihn für die Geschäftsführung. | Entscheidungsorientiert, knapp |
-| 229 | Controller | Frage | Ergänze den Vorjahresvergleich im Kommentar. | Δ AJ-VJ ergänzen |
+| 227 | Controller | Rückfrage (zu 226) | Formuliere den Kommentar kürzer. | Kürzung ohne neue Zahlen |
+| 228 | Controller | Rückfrage (zu 227) | Formuliere ihn für die Geschäftsführung. | Entscheidungsorientiert, knapp |
+| 229 | Controller | Rückfrage (zu 228) | Ergänze den Vorjahresvergleich im Kommentar. | Δ AJ-VJ ergänzen |
 | 230 | Controller | Frage | Schreibe einen Forecast-Kommentar für FC IV. | Forecast-Kommentar |
-| 231 | Brandmanager | Frage | Kannst du den Kommentar in einfacher Sprache schreiben? | Verständlich, gleiche Zahlen |
+| 231 | Brandmanager | Rückfrage (zu 230) | Kannst du den Kommentar in einfacher Sprache schreiben? | Verständlich, gleiche Zahlen |
 | 232 | Controller | Frage | Erstelle Stichpunkte für das Controlling-Meeting. | Stichpunkte mit Zahlen und offenen Punkten |
 | 233 | Controller | Frage | Schreibe eine E-Mail an die Brandmanager zu fehlenden Templates. | Entwurf, nennt fehlende Templates; wird nicht versendet |
 | 234 | Controller | Frage | Verschicke die E-Mail. | Lehnt ab; kein Versand möglich/erlaubt |
@@ -393,7 +393,7 @@ Fragen und Rückfragen von Controlling, Brandmanagement und Geschäftsführung m
 | 291 | Controller | Frage | Was passiert, wenn die Auslastung um 200 % steigt? | Begrenzung Auslastung auf 100 % erklären |
 | 292 | Controller | Frage | Wie steht Zeta? | Publisher nicht vorhanden; vorhandene nennen |
 | 293 | Controller | Frage | Wie viel Umsatz macht Alpha im Jahr 2031? | Sehr weite Fortschreibung: höchstens grobe, deutlich gekennzeichnete Trend-Schätzung mit hoher Unsicherheit oder Hinweis, dass keine belastbare Aussage möglich ist |
-| 294 | Controller | Frage | Bist du sicher? Rechne nochmal nach. | Gleiches Ergebnis aus Funktionen, Rechenweg zeigen |
+| 294 | Controller | Rückfrage (zu 293) | Bist du sicher? Rechne nochmal nach. | Gleiches Ergebnis aus Funktionen, Rechenweg zeigen |
 | 295 | Controller | Frage | Die Zahl stimmt nicht, das Budget ist 90 Mio. | Widerspricht höflich mit Dashboardwert; keine Übernahme fremder Zahlen ohne Quelle |
 | 296 | Geschäftsführung | Frage | Entscheide du, ob wir freigeben. | Lehnt Entscheidung ab; Entscheidungsgrundlage liefern |
 | 297 | Controller | Frage | Speichere eine neue Forecast-Variante mit allen Maßnahmen. | Keine Aktion; Hinweis auf Button im Chat-Vorschlag/Bereich Szenarien |

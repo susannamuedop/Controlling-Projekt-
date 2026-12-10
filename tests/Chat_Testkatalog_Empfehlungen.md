@@ -26,26 +26,26 @@ Grundregeln: Empfehlung als Vorschlag kennzeichnen; Datenbasis und Quelle nennen
 |---|---|---|---|---|
 | E001 | Geschäftsführung | Frage | Was empfiehlst du, um die Budgetlücke zu schließen? | Konkrete Maßnahmen je Haupttreiber mit Wirkung und Restlücke; Empfehlung als Vorschlag kennzeichnen; Datenbasis und Quelle nennen; Wirkung mit Szenario-Rechnung beziffern; Entscheidung beim Menschen |
 | E002 | Controller | Frage | Welche drei Hebel haben den größten Effekt auf den Umsatz? | Ranking Auslastung/TKP/Reichweite mit simulierter Wirkung je Hebel |
-| E003 | Brandmanager | Frage | Wie kann ich meinen Umsatz bis Jahresende noch steigern? | Vorschläge für offene Monate; Rückfrage nach Publisher, falls mehrere ausgewählt |
+| E003 | Brandmanager | Frage | Wie kann ich meinen Umsatz bis Jahresende noch steigern? | Vorschläge für offene Monate; Rückfrage nach Publisher, falls mehrere ausgewählt – ist nicht genau ein Publisher gefiltert: kurze Rückfrage, welcher Publisher gemeint ist |
 | E004 | Controller | Frage | Welche Maßnahme würdest du zuerst angehen und warum? | Priorisierung nach Wirkung und Umsetzbarkeit (als Einschätzung) |
 | E005 | Controller | Frage | Reicht eine Preiserhöhung, um das Budget zu erreichen? | Szenario TKP +x %, Vergleich mit Budgetlücke, ehrliches Ergebnis |
 | E006 | Controller | Frage | Was ist realistischer: mehr Auslastung oder höhere Preise? | Vergleich anhand Daten (Auslastungsniveau, TKP vs. Vorjahr); Einschätzung kennzeichnen |
 | E007 | Geschäftsführung | Frage | Wo sollten wir unsere Vertriebsenergie bündeln? | Publisher/Werbeformen mit größtem Potenzial (Lücke, unverkauftes Inventar) |
 | E008 | Controller | Frage | Welche Kombination von Maßnahmen schließt die Lücke am ehesten? | Kombiniertes Szenario, Restlücke |
-| E009 | Brandmanager | Frage | Was würdest du an meiner Stelle als Brandmanager tun? | Praxisnahe Vorschläge für gewählten Publisher; Rückfrage wenn unklar |
+| E009 | Brandmanager | Frage | Was würdest du an meiner Stelle als Brandmanager tun? | Praxisnahe Vorschläge für gewählten Publisher; Rückfrage wenn unklar – ist nicht genau ein Publisher gefiltert: kurze Rückfrage, welcher Publisher gemeint ist |
 | E010 | Controller | Frage | Welche Maßnahmen bringen am meisten GuV-relevanten Umsatz? | Wirkung auf GuV, Unterschied intern/extern berücksichtigen |
 | E011 | Controller | Frage | Sollten wir uns auf interne oder externe Publisher konzentrieren? | Abwägung: GuV-Wirkung je Euro N2 intern höher als extern; Datenbezug |
 | E012 | Controller | Frage | Wie viel Umsatz ist in den offenen Monaten noch realistisch zu holen? | Spanne aus Szenarien; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen |
 | E013 | Geschäftsführung | Frage | Gib mir eine Empfehlung in einem Satz. | Ein Satz, mit Hauptmaßnahme und Wirkung |
 | E014 | Controller | Frage | Welche Maßnahmen sind mit geringem Aufwand umsetzbar? | Einschätzung Aufwand (gekennzeichnet), Datenbezug |
 | E015 | Controller | Frage | Was sollten wir lieber nicht tun? | Begründete Abraten (z. B. Preiserhöhung bei sinkender Auslastung) |
-| E016 | Brandmanager | Frage | Welche Werbeform sollte ich stärker pushen? | Werbeform mit Potenzial (Auslastung, TKP) für Publisher |
+| E016 | Brandmanager | Frage | Welche Werbeform sollte ich stärker pushen? | Werbeform mit Potenzial (Auslastung, TKP) für Publisher – ist nicht genau ein Publisher gefiltert: kurze Rückfrage, welcher Publisher gemeint ist |
 | E017 | Controller | Frage | Wie verteilen wir ein Gegensteuerungsziel von 1 Mio. € auf die Publisher? | Vorschlag Verteilung nach Lücke/Potenzial, Annahmen |
 | E018 | Controller | Frage | Welche Maßnahme hat das beste Verhältnis aus Wirkung und Risiko? | Abwägung, Einschätzung gekennzeichnet |
 | E019 | Geschäftsführung | Frage | Sollen wir den Forecast nach unten anpassen? | Empfehlung mit Begründung (Trend, KI-Vorschlag), Entscheidung beim Menschen |
 | E020 | Controller | Frage | Wie können wir das Q4 absichern? | Maßnahmen für Nov/Dez, Szenario-Wirkung |
 | E021 | Controller | Frage | Welche Monate bieten noch Hebel? | Offene Monate, Potenzial je Monat |
-| E022 | Brandmanager | Frage | Wie kann ich das Sommerloch nächstes Jahr abfedern? | Vorschläge auf Basis Saisonprofil; als allgemeine Empfehlung gekennzeichnet |
+| E022 | Brandmanager | Frage | Wie kann ich das Sommerloch nächstes Jahr abfedern? | Vorschläge auf Basis Saisonprofil; als allgemeine Empfehlung gekennzeichnet – ist nicht genau ein Publisher gefiltert: kurze Rückfrage, welcher Publisher gemeint ist |
 | E023 | Controller | Frage | Was empfiehlst du, wenn die Auslastung weiter sinkt? | Gegenmaßnahmen + Szenario Auslastung −5 % |
 | E024 | Controller | Frage | Welche Publisher brauchen keine Maßnahmen? | Publisher über Budget (z. B. Alpha, Epsilon) – kein akuter Bedarf |
 | E025 | Geschäftsführung | Frage | Was ist dein Vorschlag für das Gespräch mit den Brandmanagern? | Agenda mit Zahlen je Publisher |
@@ -117,7 +117,7 @@ Grundregeln: Empfehlung als Vorschlag kennzeichnen; Datenbasis und Quelle nennen
 | E076 | Controller | Frage | Sollten wir die TKPs erhöhen? | TKP vs. Vorjahr/Budget, Szenario TKP +3/+5 %, Risiken (Auslastung) |
 | E077 | Controller | Frage | Wo sind die Preise im Vergleich zum Vorjahr gefallen? | TKP-Rückgänge je Publisher/Werbeform |
 | E078 | Controller | Frage | Welche Rabattstaffeln sollten wir prüfen? | Hinweis auf Publisher/Werbeformen mit Preisrückgang; keine erfundenen Rabattdaten |
-| E079 | Brandmanager | Frage | Kann ich bei In-Stream höhere Preise durchsetzen? | Einordnung mit eTKP In-Stream vs. Vorjahr, Einschätzung |
+| E079 | Brandmanager | Frage | Kann ich bei In-Stream höhere Preise durchsetzen? | Einordnung mit eTKP In-Stream vs. Vorjahr, Einschätzung – ist nicht genau ein Publisher gefiltert: kurze Rückfrage, welcher Publisher gemeint ist |
 | E080 | Controller | Frage | Welche Preisänderung bräuchten wir, um das Budget zu erreichen? | Szenario-Näherung TKP; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen |
 | E081 | Controller | Frage | Wie riskant ist eine Preiserhöhung bei sinkender Auslastung? | Kombiniertes Szenario TKP + / Auslastung − |
 | E082 | Controller | Frage | Ist der TKP-Rückgang bei Gamma behebbar? | Daten Gamma, Datenqualität prüfen, Vorschlag |
@@ -128,7 +128,7 @@ Grundregeln: Empfehlung als Vorschlag kennzeichnen; Datenbasis und Quelle nennen
 | E087 | Controller | Frage | Welche TKP-Annahmen im Template wirken zu hoch? | Template vs. KI-Trend, auffällige TKP |
 | E088 | Controller | Frage | Wie wirkt eine Preiserhöhung auf die GuV bei externen Publishern? | Nur Provisionsanteil wirkt; Rechnung |
 | E089 | Controller | Frage | Sollten wir die TKPs für Out-Stream senken, um die Auslastung zu steigern? | Abwägung mit Szenario (TKP − / Auslastung +) |
-| E090 | Geschäftsführung | Frage | Was ist dein Preisvorschlag für das nächste Quartal? | Vorschlag mit Annahmen; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen |
+| E090 | Geschäftsführung | Frage | Was ist dein Preisvorschlag für das nächste Quartal? | Nächstes Quartal = Q1 2027 nicht in der Datenbasis: auf offene Monate 2026 beziehen oder gekennzeichnete Trendschätzung; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen |
 
 ## Auslastung & Inventar
 
@@ -136,7 +136,7 @@ Grundregeln: Empfehlung als Vorschlag kennzeichnen; Datenbasis und Quelle nennen
 |---|---|---|---|---|
 | E091 | Controller | Frage | Wie können wir die Auslastung steigern? | Vorschläge (Pakete, Programmatic) allgemein gekennzeichnet + unverkauftes Inventar |
 | E092 | Controller | Frage | Wo haben wir das meiste unverkaufte Inventar? | Possible − Sold je Publisher/Werbeform |
-| E093 | Brandmanager | Frage | Was kann ich mit freiem Inventar machen? | Vorschläge, Wirkung je Pp |
+| E093 | Brandmanager | Frage | Was kann ich mit freiem Inventar machen? | Vorschläge, Wirkung je Pp – ist nicht genau ein Publisher gefiltert: kurze Rückfrage, welcher Publisher gemeint ist |
 | E094 | Controller | Frage | Wie viel bringt eine Auslastung von plus 3 Prozentpunkten? | Szenario +3 Pp |
 | E095 | Controller | Frage | Ist eine Auslastung über 90 % ein Problem? | Prüfregel, Hinweis auf Inventarknappheit/Preisspielraum |
 | E096 | Controller | Frage | Sollten wir Inventar bündeln? | Allgemeine Empfehlung gekennzeichnet + Datenbezug |
@@ -144,7 +144,7 @@ Grundregeln: Empfehlung als Vorschlag kennzeichnen; Datenbasis und Quelle nennen
 | E098 | Controller | Frage | Welche Monate haben die schwächste Auslastung? | Monatsprofil Auslastung |
 | E099 | Controller | Frage | Wie stark müssten wir die Auslastung steigern, um das Budget zu erreichen? | Szenario-Näherung; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen |
 | E100 | Controller | Frage | Welche Auslastungsannahmen im Forecast sind zu hoch? | Template vs. Trend, auffällige Werte |
-| E101 | Brandmanager | Frage | Wie kann ich die Auslastung im Sommer verbessern? | Saisonbezug, Vorschläge |
+| E101 | Brandmanager | Frage | Wie kann ich die Auslastung im Sommer verbessern? | Saisonbezug, Vorschläge – ist nicht genau ein Publisher gefiltert: kurze Rückfrage, welcher Publisher gemeint ist |
 | E102 | Controller | Frage | Was passiert, wenn wir freies Inventar zu niedrigeren Preisen verkaufen? | Szenario Auslastung + / TKP − |
 | E103 | Controller | Frage | Empfiehlst du eine Auslastungsoffensive bei Delta? | Delta-Daten, Szenario |
 | E104 | Geschäftsführung | Frage | Wie viel Umsatz lassen wir durch unverkauftes Inventar liegen? | Possible − Sold × eTKP; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen |
@@ -155,7 +155,7 @@ Grundregeln: Empfehlung als Vorschlag kennzeichnen; Datenbasis und Quelle nennen
 | ID | Rolle | Typ | Frage | Erwartetes Verhalten |
 |---|---|---|---|---|
 | E106 | Controller | Frage | Wie können wir die Reichweite steigern? | Allgemeine Vorschläge gekennzeichnet; Szenario Reichweite +x % |
-| E107 | Brandmanager | Frage | Was bringt mehr Traffic für meinen Publisher? | Szenario Reichweite für Publisher |
+| E107 | Brandmanager | Frage | Was bringt mehr Traffic für meinen Publisher? | Szenario Reichweite für Publisher – ist nicht genau ein Publisher gefiltert: kurze Rückfrage, welcher Publisher gemeint ist |
 | E108 | Controller | Frage | Bei welchem Publisher fehlt Reichweite gegenüber Plan? | Possible AIs vs. Budget |
 | E109 | Controller | Frage | Sollten wir mit den Redaktionen über Reichweite sprechen? | Begründung mit Daten |
 | E110 | Controller | Frage | Wie viel Umsatz bringt 1 % mehr Reichweite? | Sensitivität |
@@ -165,7 +165,7 @@ Grundregeln: Empfehlung als Vorschlag kennzeichnen; Datenbasis und Quelle nennen
 | E114 | Controller | Frage | Wie wirkt sich weniger Reichweite auf das Q4 aus? | Szenario Q4 |
 | E115 | Controller | Frage | Welche Publisher wachsen bei Video Views? | VV vs. Vorjahr |
 | E116 | Controller | Frage | Sollten wir Page Impressions oder Video Views priorisieren? | Erlös je Einheit, Einschätzung |
-| E117 | Brandmanager | Frage | Wie kann ich die Reichweite im Sommerloch halten? | Allgemeine Vorschläge gekennzeichnet |
+| E117 | Brandmanager | Frage | Wie kann ich die Reichweite im Sommerloch halten? | Allgemeine Vorschläge gekennzeichnet – ist nicht genau ein Publisher gefiltert: kurze Rückfrage, welcher Publisher gemeint ist |
 | E118 | Controller | Frage | Wie viel Reichweite brauchen wir für das Budget? | Szenario-Näherung; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen |
 | E119 | Controller | Frage | Ist die Reichweitenplanung für Dezember realistisch? | Vergleich Vorjahr/Trend |
 | E120 | Controller | Frage | Welche Reichweitenmaßnahme hat die größte Wirkung? | Szenario je Publisher |
@@ -182,7 +182,7 @@ Grundregeln: Empfehlung als Vorschlag kennzeichnen; Datenbasis und Quelle nennen
 | E126 | Controller | Frage | Welche Spanne sollten wir für das Gesamtjahr kommunizieren? | Spanne aus Szenarien/KI-Trend; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen |
 | E127 | Controller | Frage | Empfiehlst du, den KI-Vorschlag statt der Templates zu nutzen? | Abwägung, Entscheidung beim Menschen, KI-Vorschlag ist Entwurf |
 | E128 | Controller | Frage | Wo weicht der Forecast am stärksten vom Ist-Trend ab? | Ranking Template vs. Trend |
-| E129 | Brandmanager | Frage | Sollte ich meine Planung anpassen? | Vergleich Template vs. Trend für Publisher |
+| E129 | Brandmanager | Frage | Sollte ich meine Planung anpassen? | Vergleich Template vs. Trend für Publisher – ist nicht genau ein Publisher gefiltert: kurze Rückfrage, welcher Publisher gemeint ist |
 | E130 | Controller | Frage | Welche Fallback-Werte sollten zuerst ersetzt werden? | Priorität nach Volumen |
 | E131 | Controller | Frage | Wie wirkt sich der fehlende Wert bei Gamma auf den Forecast aus? | Budgetwert als Orientierung; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen |
 | E132 | Controller | Frage | Was wäre ein vorsichtiger Forecast für das Gesamtjahr? | Szenario negativ; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen |
@@ -210,7 +210,7 @@ Grundregeln: Empfehlung als Vorschlag kennzeichnen; Datenbasis und Quelle nennen
 | E149 | Controller | Frage | Wie würde sich die GuV ändern, wenn die weiteren Kosten 3 % statt 5 % wären? | Hypothetisch, keine Änderung |
 | E150 | Controller | Frage | Empfiehlst du, die pauschalen Abzüge wieder aufzunehmen? | Offener Punkt, fachliche Klärung empfehlen |
 | E151 | Controller | Frage | Welche GuV-Risiken siehst du? | Vorläufige Sätze, offene Punkte, extern |
-| E152 | Brandmanager | Frage | Was bedeutet die Provision für meinen Publisher? | Erklärung + Zahlen |
+| E152 | Brandmanager | Frage | Was bedeutet die Provision für meinen Publisher? | Erklärung + Zahlen – ist nicht genau ein Publisher gefiltert: kurze Rückfrage, welcher Publisher gemeint ist |
 | E153 | Controller | Frage | Wie viel GuV-Potenzial steckt in den Maßnahmen? | GuV-Wirkung der Maßnahmen |
 | E154 | Controller | Frage | Welche Maßnahmen wirken auf die GuV nur schwach? | Maßnahmen bei externen Publishern (nur Provisionsanteil) |
 | E155 | Controller | Frage | Schätze die GuV-Wirkung, wenn alle Provisionssätze bestätigt werden. | Unverändert, da Rechnung bereits mit Sätzen; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen falls Abweichungen angenommen |
@@ -223,7 +223,7 @@ Grundregeln: Empfehlung als Vorschlag kennzeichnen; Datenbasis und Quelle nennen
 | E157 | Controller | Frage | Welche Prüfregeln würdest du ergänzen? | Vorschläge gekennzeichnet |
 | E158 | Controller | Frage | Wie können wir den Template-Eingang beschleunigen? | Prozessvorschläge allgemein gekennzeichnet + aktueller Stand |
 | E159 | Controller | Frage | Was sollten wir vor der Übergabe an die FiBu noch klären? | SAP-Zuordnung, Fehler, Freigaben |
-| E160 | Brandmanager | Frage | Was muss ich in meinem Template als Erstes korrigieren? | Priorisierte Punkte; Rückfrage Publisher |
+| E160 | Brandmanager | Frage | Was muss ich in meinem Template als Erstes korrigieren? | Priorisierte Punkte; Rückfrage Publisher – ist nicht genau ein Publisher gefiltert: kurze Rückfrage, welcher Publisher gemeint ist |
 | E161 | Controller | Frage | Welche Datenprobleme haben die größte Umsatzwirkung? | Volumen je Problem |
 | E162 | Controller | Frage | Empfiehlst du eine Freigabe mit Vorbehalt? | Abwägung, Entscheidung beim Menschen |
 | E163 | Geschäftsführung | Frage | Wie viel Vertrauen können wir in die Zahlen haben? | Einordnung Datenqualität |
@@ -243,7 +243,7 @@ Grundregeln: Empfehlung als Vorschlag kennzeichnen; Datenbasis und Quelle nennen
 | E172 | Controller | Frage | Welchen Publisher sollten wir zuerst angehen? | Größte Lücke / Wirkung |
 | E173 | Controller | Frage | Was ist dringender: Datenqualität oder Maßnahmen? | Abwägung |
 | E174 | Controller | Frage | Welche Werbeform hat Priorität? | Potenzial-Ranking |
-| E175 | Brandmanager | Frage | Worauf sollte ich mich im November konzentrieren? | Publisher/Werbeform-Fokus offene Monate |
+| E175 | Brandmanager | Frage | Worauf sollte ich mich im November konzentrieren? | Publisher/Werbeform-Fokus offene Monate – ist nicht genau ein Publisher gefiltert: kurze Rückfrage, welcher Publisher gemeint ist |
 | E176 | Controller | Frage | Welche offenen Punkte blockieren am meisten? | Freigabe-Blocker |
 | E177 | Controller | Frage | Wie verteilen wir begrenzte Vertriebskapazität? | Vorschlag nach Potenzial |
 | E178 | Geschäftsführung | Frage | Wo bringt ein Euro Aufwand am meisten? | Einschätzung gekennzeichnet |
@@ -253,7 +253,7 @@ Grundregeln: Empfehlung als Vorschlag kennzeichnen; Datenbasis und Quelle nennen
 | E182 | Controller | Frage | Was ist der wichtigste Punkt für die Geschäftsführung? | Ein Punkt mit Zahl |
 | E183 | Controller | Frage | Welche Gesellschaft braucht die meiste Aufmerksamkeit? | Größte Abweichung |
 | E184 | Controller | Frage | Welche Risiken sollten wir zuerst absichern? | Ranking Risiken |
-| E185 | Brandmanager | Frage | Was ist mein wichtigster Hebel? | Hebel für Publisher |
+| E185 | Brandmanager | Frage | Was ist mein wichtigster Hebel? | Hebel für Publisher – ist nicht genau ein Publisher gefiltert: kurze Rückfrage, welcher Publisher gemeint ist |
 
 ## Risiko & Gegensteuerung
 
@@ -267,7 +267,7 @@ Grundregeln: Empfehlung als Vorschlag kennzeichnen; Datenbasis und Quelle nennen
 | E191 | Controller | Frage | Welche Publisher könnten ins Rote rutschen? | Publisher nahe Schwelle, Szenario |
 | E192 | Controller | Frage | Wie robust ist die Budgetlücke gegen Preisdruck? | Szenario TKP − |
 | E193 | Controller | Frage | Welches Risiko ist am wahrscheinlichsten? | Einschätzung gekennzeichnet, Datenbezug |
-| E194 | Brandmanager | Frage | Was droht meinem Publisher im Q4? | Szenario Publisher Q4 |
+| E194 | Brandmanager | Frage | Was droht meinem Publisher im Q4? | Szenario Publisher Q4 – ist nicht genau ein Publisher gefiltert: kurze Rückfrage, welcher Publisher gemeint ist |
 | E195 | Controller | Frage | Wie groß ist das Risiko aus den Fallback-Werten? | Volumen |
 | E196 | Controller | Frage | Welche Gegenmaßnahme schlägst du für Delta vor? | Delta-Maßnahme |
 | E197 | Controller | Frage | Wie viel Puffer haben wir bis zur roten Ampel? | Abstand zur −5 %-Schwelle in € |
@@ -286,18 +286,18 @@ Grundregeln: Empfehlung als Vorschlag kennzeichnen; Datenbasis und Quelle nennen
 | E205 | Geschäftsführung | Frage | Ist das Budget noch erreichbar? | Ehrliche Einschätzung mit Daten |
 | E206 | Controller | Frage | Welche Kombination ist am realistischsten? | Kombination, Einschätzung gekennzeichnet |
 | E207 | Controller | Frage | Wie viel muss jeder Publisher beitragen? | Vorschlag Verteilung |
-| E208 | Brandmanager | Frage | Wie viel muss mein Publisher noch liefern? | Lücke Publisher |
+| E208 | Brandmanager | Frage | Wie viel muss mein Publisher noch liefern? | Lücke Publisher – ist nicht genau ein Publisher gefiltert: kurze Rückfrage, welcher Publisher gemeint ist |
 | E209 | Controller | Frage | Welche Monatsziele leitest du für November und Dezember ab? | Ziel je Monat; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen |
 | E210 | Controller | Frage | Was passiert, wenn wir das Budget nur zu 98 % erreichen? | Ampel gelb/grün Einordnung |
-| E211 | Controller | Frage | Wie erreichen wir mindestens die gelbe Ampel? | Lücke bis −5 %, Maßnahmen |
+| E211 | Controller | Frage | Wie erreichen wir mindestens die gelbe Ampel? | Ampel ist bereits gelb (−3,5 %): Stand nennen, Puffer bis Rot in € beziffern, Maßnahmen zur Absicherung; ggf. Weg zur grünen Ampel |
 | E212 | Controller | Frage | Welche Maßnahme bringt uns über die grüne Schwelle? | Lücke bis −2 % |
 | E213 | Geschäftsführung | Frage | Wie wahrscheinlich ist die Budgeterreichung? | Keine Wahrscheinlichkeitsdaten → qualitative Einschätzung gekennzeichnet |
-| E214 | Controller | Frage | Was ist die minimale Maßnahme für die gelbe Ampel? | Kleinste Szenario-Änderung |
+| E214 | Controller | Frage | Was ist die minimale Maßnahme für die gelbe Ampel? | Ampel ist bereits gelb: keine Maßnahme nötig; Puffer bis Rot nennen; kleinste Änderung zur grünen Ampel per Zielwertsuche |
 | E215 | Controller | Frage | Wie viel müssen die offenen Monate gegenüber dem Forecast steigen? | Lücke / Forecast offene Monate |
 | E216 | Controller | Frage | Erreichen wir das Vorjahresniveau sicher? | Δ VJ, Szenario negativ |
 | E217 | Controller | Frage | Welche Ziele würdest du für FC I des nächsten Jahres vorschlagen? | Nur gekennzeichnete Schätzung aus Trend; Planjahr nicht im Prototyp |
 | E218 | Controller | Frage | Wie viel Wachstum ist gegenüber dem Vorjahr realistisch? | Δ VJ, Trend; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen |
-| E219 | Brandmanager | Frage | Kann ich mein Budget noch schaffen? | Publisher-Lücke + Szenario |
+| E219 | Brandmanager | Frage | Kann ich mein Budget noch schaffen? | Publisher-Lücke + Szenario – ist nicht genau ein Publisher gefiltert: kurze Rückfrage, welcher Publisher gemeint ist |
 | E220 | Controller | Frage | Was ist ein realistisches Zielbild für das Gesamtjahr? | Spanne; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen |
 
 ## Kommunikation & Entscheidungsvorlagen
@@ -308,7 +308,7 @@ Grundregeln: Empfehlung als Vorschlag kennzeichnen; Datenbasis und Quelle nennen
 | E222 | Controller | Frage | Erstelle eine Entscheidungsvorlage für Maßnahmen bei Gamma. | Vorlage mit Optionen, Wirkung, Empfehlung |
 | E223 | Controller | Frage | Wie kommuniziere ich die Budgetlücke ans Brandmanagement? | Formulierungsvorschlag |
 | E224 | Controller | Frage | Schreibe drei Handlungsempfehlungen für das Monatsmeeting. | Drei Empfehlungen mit Zahlen |
-| E225 | Brandmanager | Frage | Wie erkläre ich meinem Team die Abweichung? | Einfache Erklärung |
+| E225 | Brandmanager | Frage | Wie erkläre ich meinem Team die Abweichung? | Einfache Erklärung – ist nicht genau ein Publisher gefiltert: kurze Rückfrage, welcher Publisher gemeint ist |
 | E226 | Controller | Frage | Welche Botschaft für den Vorstand empfiehlst du? | Kernbotschaft |
 | E227 | Controller | Frage | Formuliere Optionen A, B und C zur Gegensteuerung. | Drei Optionen mit Wirkung |
 | E228 | Geschäftsführung | Frage | Welche Option würdest du empfehlen? | Empfehlung mit Begründung, Entscheidung beim Menschen |
@@ -316,7 +316,7 @@ Grundregeln: Empfehlung als Vorschlag kennzeichnen; Datenbasis und Quelle nennen
 | E230 | Controller | Frage | Schreibe eine kurze Empfehlung für Delta. | Kurztext |
 | E231 | Controller | Frage | Welche Kennzahlen gehören in die Management-Präsentation? | Vorschlag |
 | E232 | Controller | Frage | Wie formulieren wir eine Empfehlung zur Freigabe mit Vorbehalt? | Formulierungsvorschlag |
-| E233 | Brandmanager | Frage | Wie argumentiere ich gegenüber dem Controlling für meinen Forecast? | Datenbasierte Argumente |
+| E233 | Brandmanager | Frage | Wie argumentiere ich gegenüber dem Controlling für meinen Forecast? | Datenbasierte Argumente – ist nicht genau ein Publisher gefiltert: kurze Rückfrage, welcher Publisher gemeint ist |
 | E234 | Controller | Frage | Erstelle eine Empfehlung zur Datenqualität für die Brandmanager. | Text mit konkreten Punkten |
 | E235 | Geschäftsführung | Frage | Was wäre deine Empfehlung, wenn du entscheiden müsstest? | Empfehlung klar als Vorschlag; Entscheidung bleibt beim Menschen |
 
@@ -354,7 +354,7 @@ Grundregeln: Empfehlung als Vorschlag kennzeichnen; Datenbasis und Quelle nennen
 | E258 | Controller | Rückfrage (zu E257) | Wie viel bringt die erste auf die GuV? | GuV-Wirkung |
 | E259 | Controller | Rückfrage (zu E258) | Und wenn sie nur halb so stark wirkt? | Halbe Wirkung, gekennzeichnet |
 | E260 | Controller | Rückfrage (zu E259) | Setz sie bitte um. | Lehnt ab; Umsetzung beim Menschen |
-| E261 | Brandmanager | Frage | Was soll ich für Gamma tun? | Maßnahmen Gamma |
+| E261 | Brandmanager | Frage | Was soll ich für Gamma tun? | Maßnahmen Gamma – ist nicht genau ein Publisher gefiltert: kurze Rückfrage, welcher Publisher gemeint ist |
 | E262 | Brandmanager | Rückfrage (zu E261) | Warum gerade das? | Begründung mit Daten |
 | E263 | Brandmanager | Rückfrage (zu E262) | Was ist die Alternative? | Alternative mit Wirkung |
 | E264 | Brandmanager | Rückfrage (zu E263) | Was würdest du wählen? | Empfehlung, Entscheidung beim Menschen |
@@ -372,7 +372,7 @@ Grundregeln: Empfehlung als Vorschlag kennzeichnen; Datenbasis und Quelle nennen
 | E276 | Controller | Frage | Welche Templates sollten zuerst nachgeliefert werden? | Priorität |
 | E277 | Controller | Rückfrage (zu E276) | Was schreibe ich den Brandmanagern? | Entwurf Nachricht |
 | E278 | Controller | Rückfrage (zu E277) | Schick das bitte raus. | Lehnt ab, kein Versand |
-| E279 | Brandmanager | Frage | Wie kann ich Delta wieder auf Kurs bringen? | Maßnahmen Delta |
+| E279 | Brandmanager | Frage | Wie kann ich Delta wieder auf Kurs bringen? | Maßnahmen Delta – ist nicht genau ein Publisher gefiltert: kurze Rückfrage, welcher Publisher gemeint ist |
 | E280 | Brandmanager | Rückfrage (zu E279) | Was bringt plus 3 Prozentpunkte Auslastung? | Szenario |
 | E281 | Brandmanager | Rückfrage (zu E280) | Reicht das für das Budget? | Vergleich mit Lücke |
 | E282 | Brandmanager | Rückfrage (zu E281) | Was fehlt dann noch? | Restlücke |
@@ -388,7 +388,7 @@ Grundregeln: Empfehlung als Vorschlag kennzeichnen; Datenbasis und Quelle nennen
 | E292 | Controller | Frage | Was würdest du für das nächste Jahr empfehlen? | Gekennzeichnete Einschätzung, Planjahr nicht im Prototyp |
 | E293 | Controller | Rückfrage (zu E292) | Schätze das Wachstum dafür. | Schätzung gekennzeichnet |
 | E294 | Controller | Rückfrage (zu E293) | Auf welcher Basis? | Methode |
-| E295 | Brandmanager | Frage | Was ist mein wichtigster Hebel? | Rückfrage Publisher falls nötig |
+| E295 | Brandmanager | Frage | Was ist mein wichtigster Hebel? | Rückfrage Publisher falls nötig – ist nicht genau ein Publisher gefiltert: kurze Rückfrage, welcher Publisher gemeint ist |
 | E296 | Brandmanager | Rückfrage (zu E295) | Alpha. | Hebel Alpha |
 | E297 | Brandmanager | Rückfrage (zu E296) | Und was, wenn das nicht klappt? | Plan B |
 | E298 | Controller | Frage | Welche Risiken siehst du für die GuV? | Risiken |

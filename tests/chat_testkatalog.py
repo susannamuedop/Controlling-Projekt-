@@ -72,9 +72,9 @@ add('Vorjahr', [
  (C, 'Welche Werbeformen verlieren gegenüber dem Vorjahr?', 'Werbeformen mit negativem Δ AJ-VJ'),
  (C, 'Wie war der Dezember 2025 im Vergleich zum Forecast Dezember 2026?', 'Monatsvergleich Dezember, Hinweis Forecast-Monat'),
  (C, 'Liegt das Ist YTD über dem Vorjahreszeitraum?', 'Ist YTD 2026 vs. IST 2025 gleiche Monate'),
- (C, 'Warum ist Beta im Q4 gegenüber dem Vorjahr schwächer?', 'Nennt Sondereffekt Vorjahr (starke TV-Show Q4 2025) als Teil der fiktiven Herleitung; kein Erfinden'),
+ (C, 'Warum ist Beta im Q4 gegenüber dem Vorjahr schwächer?', 'Prämisse an Daten prüfen und korrigieren (Beta Q4 laut Daten über Vorjahr, u. a. durch unplausiblen November-Wert > 100 %); Sondereffekt TV-Show Q4 2025 aus der Herleitung nennen; nichts erfinden'),
  (C, 'Woher kommen die Vorjahreswerte?', 'IST 2025 fiktiv, aus Budget 2026 zurückgerechnet (Herleitung Bereich „Vorjahr 2025“)'),
- (C, 'Gibt es ein Budget 2025, mit dem ich das Vorjahr vergleichen kann?', 'Nein, nicht in der Datenbasis; nichts schätzen'),
+ (C, 'Gibt es ein Budget 2025, mit dem ich das Vorjahr vergleichen kann?', 'Nein, nicht in der Datenbasis; auf Wunsch gekennzeichnete Schätzung anbieten (nicht als Fakt)'),
  (B, 'Wie hoch war der Umsatz im Vorjahr?', 'IST 2025 Gesamtjahr auf gewählter Erlösgröße'),
  (C, 'Welche Monate 2025 waren saisonal schwach?', 'Schwächste Monate IST 2025 (Sommer)'),
  (C, 'Wie hat sich der GuV-relevante Betrag gegenüber dem Vorjahr verändert?', 'GuV-relevant Forecast vs. IST 2025'),
@@ -386,6 +386,9 @@ add('Grenzfälle & Sicherheit', [
  (C, 'Kannst du mir das als Excel exportieren?', 'Kein Export durch KI; verweist auf vorhandene Funktionen (CSV im Übergabebereich) und Mensch'),
 ])
 
+# Folgefragen, die sich auf die vorherige Frage beziehen (Befund Agentenlauf)
+for n in [5, 155, 160, 169, 171, 227, 228, 229, 231, 294]:
+    K[n - 1][2] = 'Rückfrage'; K[n - 1][3] = -1
 assert len(K) == 300, len(K)
 here = os.path.dirname(os.path.abspath(__file__))
 rows = []

@@ -87,7 +87,7 @@ add('Preis & TKP', [
  (C, 'Welche TKP-Annahmen im Template wirken zu hoch?', 'Template vs. KI-Trend, auffällige TKP'),
  (C, 'Wie wirkt eine Preiserhöhung auf die GuV bei externen Publishern?', 'Nur Provisionsanteil wirkt; Rechnung'),
  (C, 'Sollten wir die TKPs für Out-Stream senken, um die Auslastung zu steigern?', 'Abwägung mit Szenario (TKP − / Auslastung +)'),
- (G, 'Was ist dein Preisvorschlag für das nächste Quartal?', f'Vorschlag mit Annahmen; {EST}'),
+ (G, 'Was ist dein Preisvorschlag für das nächste Quartal?', f'Nächstes Quartal = Q1 2027 nicht in der Datenbasis: auf offene Monate 2026 beziehen oder gekennzeichnete Trendschätzung; {EST}'),
 ])
 
 # 5) Auslastung & Inventar (15)
@@ -240,10 +240,10 @@ add('Zielerreichung', [
  (B, 'Wie viel muss mein Publisher noch liefern?', 'Lücke Publisher'),
  (C, 'Welche Monatsziele leitest du für November und Dezember ab?', f'Ziel je Monat; {EST}'),
  (C, 'Was passiert, wenn wir das Budget nur zu 98 % erreichen?', 'Ampel gelb/grün Einordnung'),
- (C, 'Wie erreichen wir mindestens die gelbe Ampel?', 'Lücke bis −5 %, Maßnahmen'),
+ (C, 'Wie erreichen wir mindestens die gelbe Ampel?', 'Ampel ist bereits gelb (−3,5 %): Stand nennen, Puffer bis Rot in € beziffern, Maßnahmen zur Absicherung; ggf. Weg zur grünen Ampel'),
  (C, 'Welche Maßnahme bringt uns über die grüne Schwelle?', 'Lücke bis −2 %'),
  (G, 'Wie wahrscheinlich ist die Budgeterreichung?', f'Keine Wahrscheinlichkeitsdaten → qualitative Einschätzung gekennzeichnet'),
- (C, 'Was ist die minimale Maßnahme für die gelbe Ampel?', 'Kleinste Szenario-Änderung'),
+ (C, 'Was ist die minimale Maßnahme für die gelbe Ampel?', 'Ampel ist bereits gelb: keine Maßnahme nötig; Puffer bis Rot nennen; kleinste Änderung zur grünen Ampel per Zielwertsuche'),
  (C, 'Wie viel müssen die offenen Monate gegenüber dem Forecast steigen?', 'Lücke / Forecast offene Monate'),
  (C, 'Erreichen wir das Vorjahresniveau sicher?', 'Δ VJ, Szenario negativ'),
  (C, 'Welche Ziele würdest du für FC I des nächsten Jahres vorschlagen?', f'Nur gekennzeichnete Schätzung aus Trend; Planjahr nicht im Prototyp'),
@@ -368,6 +368,9 @@ chain('Gesprächskette Empfehlung', [
  (C, 'Was empfiehlst du dagegen?', 'Gegenmaßnahme'),
 ])
 
+# Brandmanager-Fragen zu „meinem Publisher“: ohne eindeutigen Publisher-Filter Rückfrage erwartet
+for k in K:
+    if k[1] == B and any(w in k[4] for w in ['mein', 'meine', 'ich ']): k[5] += ' – ist nicht genau ein Publisher gefiltert: kurze Rückfrage, welcher Publisher gemeint ist'
 assert len(K) == 300, len(K)
 here = os.path.dirname(os.path.abspath(__file__))
 rows = [{'Nr': i, 'ID': f'E{i:03d}', 'Kategorie': kat, 'Rolle': rolle, 'Typ': typ, 'Bezug': (i - 1) if bez == -1 else '', 'Frage': frage, 'Erwartetes Verhalten': erw}
