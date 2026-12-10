@@ -105,15 +105,21 @@ GuV-rel. extern  = Provision − weitere Kosten</pre>
     <p>Das Feedback eines Controllers zur Statusübersicht wurde analysiert, die Alternativen wurden gegenübergestellt und einzeln abgestimmt. Berechnungslogik und Kennzahlen bleiben unverändert; es wurden keine Werte oder Kostenarten ergänzt.</p>
     <div class="tbl"><table>
       <tr><th>Punkt</th><th>Entscheidung</th><th>Umsetzung</th></tr>
-      <tr><td>1 Kennzahlen-Kästen</td><td>1B</td><td>5 statt 6 Kästen. Abweichung in € und % in einem Kasten „Abweichung Forecast zu Budget“ (Prozent mit Ampel, Betrag darunter). Ist-Kasten zusätzlich mit Abweichungsbetrag zum Budget desselben Zeitraums.</td></tr>
+      <tr><td>1 Kennzahlen-Kästen</td><td>1B, mit Punkt 7 weiterentwickelt</td><td>4 statt 6 Kästen: Ist · Forecast Gesamtjahr · Budget · GuV-relevant. Ist-Kasten mit Abweichungsbetrag zum Budget desselben Zeitraums.</td></tr>
       <tr><td>2 Beschriftung der Abweichungen</td><td>2B</td><td>Zweizeilige Spaltenüberschriften „Abw. Ist zu Budget“, „Abw. Forecast zu Budget“, „Abw. Forecast zu Vorjahr“, darunter „Mio. € | %“.</td></tr>
       <tr><td>3 Ist vs. Budget</td><td>3B</td><td>Spaltenblock „Year-to-Date (YTD)“ (Ist, Budget YTD, Abweichung) und Block „Gesamtjahr“ (Forecast, Budget, Abweichung). Der YTD-Zeitraum läuft mit der Version mit (FC IV: Jan–Okt). Ist YTD gegen das Gesamtjahresbudget wäre nur ein Erreichungsgrad (75,3 %), keine Abweichung.</td></tr>
       <tr><td>4 Zeiträume</td><td>Variante A</td><td>Übergeordneter Hinweis „Zeiträume“ über den Kästen: Forecast, Budget und Vorjahr = Gesamtjahr, Ist = YTD.</td></tr>
       <tr><td>5 Weitere Kosten</td><td>5B</td><td>GuV-Überleitung mit eigenen Zeilen „Provision extern“, „− weitere Kosten extern“ und „= GuV extern“. Satz je externem Publisher laut Konfiguration (vorläufig 5 % von Netto 2). Offen: tatsächliche Kostenarten, Bezugsbasis (Netto 2 oder Provision), Quelle.</td></tr>
       <tr><td>6 Position Vorjahr</td><td>6A</td><td>Spalte „IST 2025“ (Gesamtjahr) ganz links vor dem Ist. Der Vorjahreswert im Budget-Kasten bleibt.</td></tr>
-      <tr><td>7 Vorjahresabweichung</td><td>7B (Farbe grün/rot)</td><td>Noch nicht umgesetzt: Abstimmung offen, ob die Budgetabweichung zusätzlich im Forecast-Kasten erscheinen soll, obwohl es den Abweichungskasten (1B) gibt.</td></tr>
+      <tr><td>7 Vorjahresabweichung</td><td>7B (Controller-Vorschlag, Farbe grün/rot)</td><td>Der Forecast-Kasten zeigt beide Vergleiche: „zu Budget“ mit Ampel und „zu Vorjahr“. Der separate Abweichungskasten entfällt, damit nichts doppelt steht.</td></tr>
       <tr><td>8 Zahlenformat</td><td>8B</td><td>Beträge einheitlich in Mio. € mit 2 Nachkommastellen, kaufmännisch gerundet; Einheit im Tabellenkopf; Prozente mit 1 Nachkommastelle; Hinweis „Rundungsdifferenzen möglich“. Detailtabellen (Datensatzebene, Import-Prüfung, Übergabedaten) zeigen genaue Euro-Beträge.</td></tr>
     </table></div>
+    <h3>Design und Vorjahr</h3>
+    <ul>
+      <li><b>Design</b> nach Vorlage: minimalistisch, abgerundete Kästen, „KI-Prototyp“ als Badge und Fußzeile, zweizeilige Kopfzeile, Menü in Analyse · Arbeiten · Hintergrund, einklappbare Templates und Prozess-Info, „Menü einklappen“, Sprungleiste „Auf dieser Seite“, Quellen als ⓘ-Hinweis, Budget-Balken weiß mit Rand.</li>
+      <li><b>Vorjahr IST 2025 (fiktiv)</b>: als Version „IST 2025 (Vorjahr)“ im Versions-Filter (ohne Budget-/Vorjahresvergleich, da Budget 2025 und IST 2024 nicht vorliegen) und als Bereich „Vorjahr 2025“ mit Δ AJ-VJ und Δ in % je Monat, Publisher und Werbeform – wie im Planungstemplate.</li>
+      <li><b>Abgleich mit dem Planungstemplate</b>: Perioden IST 2025, FC IV 2026, BUD 2027, Trend 2028–2030 und sechs Werbeformen. Der Prototyp bleibt abgestimmt bei vier Werbeformen und ohne Planjahre 2027 ff.; alle Werte fiktiv und anonymisiert.</li>
+    </ul>
   </section>
 
   <section id="analyse">
