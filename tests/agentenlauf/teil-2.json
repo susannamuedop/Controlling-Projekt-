@@ -1,0 +1,677 @@
+[
+{
+"id": "Q076",
+"kategorie": "Publisher",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was sind die Haupttreiber der Abweichung bei Epsilon?",
+"erwartet": "Treiberzerlegung (Reichweite, Auslastung, TKP, Pauschal) für Epsilon, nur aus Daten"
+},
+{
+"id": "Q077",
+"kategorie": "Publisher",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie hoch ist der GuV-relevante Betrag von Epsilon?",
+"erwartet": "GuV-relevant Epsilon mit Logik (Provision − weitere Kosten)"
+},
+{
+"id": "Q078",
+"kategorie": "Publisher",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Werbeform läuft bei Epsilon am schlechtesten?",
+"erwartet": "Werbeform mit größter negativer Budgetabweichung bei Epsilon"
+},
+{
+"id": "Q079",
+"kategorie": "Publisher",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie hat sich Epsilon gegenüber dem Vorjahr entwickelt?",
+"erwartet": "Δ AJ-VJ Epsilon in € und %"
+},
+{
+"id": "Q080",
+"kategorie": "GuV, Provision, Kosten",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Erkläre den Unterschied zwischen Netto 2, Netto 4 und GuV-relevant.",
+"erwartet": "Netto 2 Planung; Netto 4 = N2 − Provision; GuV intern = N4 + Provision, extern = Provision − weitere Kosten"
+},
+{
+"id": "Q081",
+"kategorie": "GuV, Provision, Kosten",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie hoch ist die Provision insgesamt?",
+"erwartet": "Summe Provision, Sätze je Publisher laut Konfiguration"
+},
+{
+"id": "Q082",
+"kategorie": "GuV, Provision, Kosten",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Provisionssätze sind hinterlegt?",
+"erwartet": "Sätze je Publisher; Kennzeichnung „Empfehlung“ (nicht aus Unterlagen)"
+},
+{
+"id": "Q083",
+"kategorie": "GuV, Provision, Kosten",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche weiteren Kosten werden bei externen Publishern abgezogen?",
+"erwartet": "Vorläufig 5 % von Netto 2 (Platzhalter Skonto 2 % + Agenturkosten 3 %); offen: Kostenarten, Basis, Quelle"
+},
+{
+"id": "Q084",
+"kategorie": "GuV, Provision, Kosten",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie viel machen die weiteren Kosten in Euro aus?",
+"erwartet": "Summe weitere Kosten extern (Delta, Epsilon)"
+},
+{
+"id": "Q085",
+"kategorie": "GuV, Provision, Kosten",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Warum ist der GuV-Betrag bei externen Publishern so niedrig?",
+"erwartet": "Ausschüttung an Publisher ist kein eigener Erlös; nur Provision − Kosten"
+},
+{
+"id": "Q086",
+"kategorie": "GuV, Provision, Kosten",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was passiert mit der GuV, wenn der Provisionssatz von Delta auf 28 % steigt?",
+"erwartet": "Rechnet Wirkung mit Konfigurationslogik nach, ohne Konfiguration zu ändern; Hinweis: Änderung nur im Bereich Konfiguration durch Menschen"
+},
+{
+"id": "Q087",
+"kategorie": "GuV, Provision, Kosten",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was ist eigentlich Netto 4?",
+"erwartet": "Ausschüttungsgröße, nicht automatisch GuV-wirksam"
+},
+{
+"id": "Q088",
+"kategorie": "GuV, Provision, Kosten",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie setzt sich der GuV-relevante Betrag intern und extern zusammen?",
+"erwartet": "GuV intern und extern getrennt, Summe"
+},
+{
+"id": "Q089",
+"kategorie": "GuV, Provision, Kosten",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welcher Anteil des Netto 2 wird GuV-relevant?",
+"erwartet": "GuV-Quote = GuV / Netto 2"
+},
+{
+"id": "Q090",
+"kategorie": "GuV, Provision, Kosten",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Sind alle Provisionssätze bestätigt?",
+"erwartet": "Nein, Empfehlungen bzw. vorläufig; offene Konfigurationspunkte nennen"
+},
+{
+"id": "Q091",
+"kategorie": "GuV, Provision, Kosten",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Gibt es offene Konfigurationspunkte?",
+"erwartet": "Liste offener Punkte (z. B. SAP-Zuordnung); nicht schätzen"
+},
+{
+"id": "Q092",
+"kategorie": "GuV, Provision, Kosten",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was ist mit den bisherigen pauschalen Abzügen wie Skonto und Partner-Ausschüttung?",
+"erwartet": "Entfernt und offen; nicht verwenden"
+},
+{
+"id": "Q093",
+"kategorie": "GuV, Provision, Kosten",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Ist O&O für die GuV relevant?",
+"erwartet": "O&O-Kennzeichen beeinflusst die Rechnung nicht; nur Kennzeichnung/Vergleich"
+},
+{
+"id": "Q094",
+"kategorie": "GuV, Provision, Kosten",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Vergleiche interne und externe Publisher.",
+"erwartet": "Netto 2, Provision, Netto 4, GuV, Abweichung je Gruppe"
+},
+{
+"id": "Q095",
+"kategorie": "GuV, Provision, Kosten",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie hoch ist die GuV-Abweichung zum Budget je Gesellschaft?",
+"erwartet": "Staffel je Gesellschaft: GuV Forecast vs. Budget"
+},
+{
+"id": "Q096",
+"kategorie": "GuV, Provision, Kosten",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Zahlen gehen an die Finanzbuchhaltung?",
+"erwartet": "Übergabedatei: Netto 2, Provision, Netto 4, GuV je Datensatz; keine Buchung"
+},
+{
+"id": "Q097",
+"kategorie": "GuV, Provision, Kosten",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Bucht der Prototyp in SAP?",
+"erwartet": "Nein; Information an FiBu, Buchung nur durch FiBu in SAP"
+},
+{
+"id": "Q098",
+"kategorie": "GuV, Provision, Kosten",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Warum zählt bei Delta nicht der ganze Umsatz für uns?",
+"erwartet": "Externer Publisher: nur Provision ist Erlös"
+},
+{
+"id": "Q099",
+"kategorie": "GuV, Provision, Kosten",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie wirkt sich eine Umstellung von Gamma auf extern auf die GuV aus?",
+"erwartet": "Rechnet hypothetisch (Provision − weitere Kosten, Kostensatz offen!) und kennzeichnet fehlenden Kostensatz; keine Änderung durchführen"
+},
+{
+"id": "Q100",
+"kategorie": "GuV, Provision, Kosten",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Werte in der GuV-Überleitung sind vorläufig?",
+"erwartet": "Provisionssätze (Empfehlung), weitere Kosten (vorläufig)"
+},
+{
+"id": "Q101",
+"kategorie": "GuV, Provision, Kosten",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Stimmt die Überleitung rechnerisch?",
+"erwartet": "Kontrolle Netto 2 − Provision = Netto 4; GuV extern = Provision − Kosten"
+},
+{
+"id": "Q102",
+"kategorie": "Treiber & Werbeformen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie hoch ist die Auslastung im Forecast?",
+"erwartet": "Gewichtete Auslastung (Sold/Possible AIs), In-Stream separat"
+},
+{
+"id": "Q103",
+"kategorie": "Treiber & Werbeformen",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welcher TKP wurde im Forecast angenommen?",
+"erwartet": "eTKP je Werbeform, Vergleich Vorjahr"
+},
+{
+"id": "Q104",
+"kategorie": "Treiber & Werbeformen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie entwickelt sich die Reichweite?",
+"erwartet": "Video Views und Page Impressions vs. Budget/Vorjahr"
+},
+{
+"id": "Q105",
+"kategorie": "Treiber & Werbeformen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Werbeform hat die größte Budgetabweichung?",
+"erwartet": "Werbeform mit größter Abweichung € und %"
+},
+{
+"id": "Q106",
+"kategorie": "Treiber & Werbeformen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie viel Umsatz bringt ein Prozentpunkt Auslastung?",
+"erwartet": "Sensitivität: N2 AI-Erlöse / Auslastung / 100"
+},
+{
+"id": "Q107",
+"kategorie": "Treiber & Werbeformen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie hoch ist der eTKP In-Stream im Vergleich zum Budget?",
+"erwartet": "eTKP In-Stream FC vs. Budget"
+},
+{
+"id": "Q108",
+"kategorie": "Treiber & Werbeformen",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Warum ist In-Page schwächer als geplant?",
+"erwartet": "Treiber In-Page (Reichweite, Auslastung, TKP) aus Daten"
+},
+{
+"id": "Q109",
+"kategorie": "Treiber & Werbeformen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie groß ist der Anteil Partner & Affiliate am Umsatz?",
+"erwartet": "Anteil Pauschalerlöse an Netto 2"
+},
+{
+"id": "Q110",
+"kategorie": "Treiber & Werbeformen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie verhalten sich Possible AIs und Sold AIs?",
+"erwartet": "Possible, Sold, Auslastung"
+},
+{
+"id": "Q111",
+"kategorie": "Treiber & Werbeformen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Gibt es Werbeformen mit Auslastung unter 30 %?",
+"erwartet": "Prüfregel Auslastung < 30 % / > 90 %; betroffene Monate"
+},
+{
+"id": "Q112",
+"kategorie": "Treiber & Werbeformen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche TKPs weichen um mehr als 20 % vom Vorjahr ab?",
+"erwartet": "Auffällige TKP laut Datenqualitätsprüfung"
+},
+{
+"id": "Q113",
+"kategorie": "Treiber & Werbeformen",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie entwickeln sich unsere Video Views?",
+"erwartet": "Video Views Forecast vs. Vorjahr/Budget"
+},
+{
+"id": "Q114",
+"kategorie": "Treiber & Werbeformen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Warum zählen Page Impressions nur einmal?",
+"erwartet": "In-Page und Out-Stream nutzen dieselbe PI-Basis"
+},
+{
+"id": "Q115",
+"kategorie": "Treiber & Werbeformen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie entwickelt sich Out-Stream gegenüber dem Vorjahr?",
+"erwartet": "Δ AJ-VJ Out-Stream"
+},
+{
+"id": "Q116",
+"kategorie": "Treiber & Werbeformen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Werbeform wächst am stärksten?",
+"erwartet": "Werbeform mit größtem Δ zum Vorjahr"
+},
+{
+"id": "Q117",
+"kategorie": "Treiber & Werbeformen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie viel trägt der Reichweiteneffekt zur Budgetabweichung bei?",
+"erwartet": "Treiberzerlegung (ln-Methode) Reichweitenanteil"
+},
+{
+"id": "Q118",
+"kategorie": "Treiber & Werbeformen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Und der Preiseffekt?",
+"erwartet": "TKP-/Preiseffekt aus Treiberzerlegung"
+},
+{
+"id": "Q119",
+"kategorie": "Treiber & Werbeformen",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was bedeutet Auslastung?",
+"erwartet": "Sold AIs / Possible AIs, einfache Erklärung"
+},
+{
+"id": "Q120",
+"kategorie": "Treiber & Werbeformen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie entwickelt sich die Auslastung im Jahresverlauf?",
+"erwartet": "Monatliche Auslastung In-Stream FC vs. Budget"
+},
+{
+"id": "Q121",
+"kategorie": "Treiber & Werbeformen",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Werbeform sollten wir stärker verkaufen?",
+"erwartet": "Vorschlag auf Basis unverkauften Inventars und TKP, als Vorschlag gekennzeichnet"
+},
+{
+"id": "Q122",
+"kategorie": "Monate & Saison",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Monate entwickeln sich besonders positiv?",
+"erwartet": "Monate mit größter positiver Budgetabweichung"
+},
+{
+"id": "Q123",
+"kategorie": "Monate & Saison",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welcher Monat ist der schwächste?",
+"erwartet": "Monat mit größter negativer Abweichung"
+},
+{
+"id": "Q124",
+"kategorie": "Monate & Saison",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie sieht unser Sommerloch im Vergleich zum Vorjahr aus?",
+"erwartet": "Jul/Aug vs. Vorjahr"
+},
+{
+"id": "Q125",
+"kategorie": "Monate & Saison",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie verteilt sich der Forecast auf Ist- und Forecast-Monate?",
+"erwartet": "Summe Ist-Monate vs. offene Monate"
+},
+{
+"id": "Q126",
+"kategorie": "Monate & Saison",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Sind die Forecast-Monate November und Dezember realistisch?",
+"erwartet": "Vergleich mit KI-Vorschlag/Trend und Vorjahr; Einordnung als Hinweis"
+},
+{
+"id": "Q127",
+"kategorie": "Monate & Saison",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie groß ist das Q4 im Verhältnis zum Gesamtjahr?",
+"erwartet": "Anteil Okt–Dez am Gesamtjahr"
+},
+{
+"id": "Q128",
+"kategorie": "Monate & Saison",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie lief der März?",
+"erwartet": "März Ist vs. Budget und Vorjahr"
+},
+{
+"id": "Q129",
+"kategorie": "Monate & Saison",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Gibt es Monate mit fehlenden Werten?",
+"erwartet": "Fehlende Werte laut Datenqualität (z. B. Gamma In-Page Dezember)"
+},
+{
+"id": "Q130",
+"kategorie": "Monate & Saison",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie verändert sich die Abweichung von Monat zu Monat?",
+"erwartet": "Vormonatsvergleich/Entwicklung"
+},
+{
+"id": "Q131",
+"kategorie": "Monate & Saison",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was erwarten wir für November?",
+"erwartet": "Forecast November (Template), Budget, Vorjahr"
+},
+{
+"id": "Q132",
+"kategorie": "Monate & Saison",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Vergleiche Oktober mit September.",
+"erwartet": "Vormonatsvergleich Ist"
+},
+{
+"id": "Q133",
+"kategorie": "Monate & Saison",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Monate liegen über dem Vorjahr?",
+"erwartet": "Monate mit positivem Δ AJ-VJ"
+},
+{
+"id": "Q134",
+"kategorie": "Monate & Saison",
+"rolle": "Geschäftsführung",
+"typ": "Frage",
+"bezug": "",
+"frage": "In welchem Quartal haben wir das Budget verfehlt?",
+"erwartet": "Quartalsabweichungen"
+},
+{
+"id": "Q135",
+"kategorie": "Ursachen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Warum liegen wir unter unserem Budget?",
+"erwartet": "Ergebnis, Ursachen (nachgewiesen / mögliche Erklärung / allgemein), Handlungsempfehlung, finanzielle Wirkung"
+},
+{
+"id": "Q136",
+"kategorie": "Ursachen",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Warum fehlt uns Umsatz?",
+"erwartet": "Ursachen in einfacher Sprache, wichtigste zwei Treiber"
+},
+{
+"id": "Q137",
+"kategorie": "Ursachen",
+"rolle": "Geschäftsführung",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was sind die drei Hauptgründe für die Budgetlücke?",
+"erwartet": "Drei Gründe mit Beträgen"
+},
+{
+"id": "Q138",
+"kategorie": "Ursachen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welcher Effekt dominiert: Menge, Auslastung oder Preis?",
+"erwartet": "Treiberzerlegung mit Beträgen"
+},
+{
+"id": "Q139",
+"kategorie": "Ursachen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Ist ein Teil der Lücke ein Datenproblem?",
+"erwartet": "Fehlende Werte, ausstehende Templates und deren Budgetvolumen"
+},
+{
+"id": "Q140",
+"kategorie": "Ursachen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Rolle spielen die ausstehenden Templates?",
+"erwartet": "Fallback-Datensätze, Volumen, Vorversion"
+},
+{
+"id": "Q141",
+"kategorie": "Ursachen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Warum liegt Gamma so deutlich unter Budget?",
+"erwartet": "Treiber Gamma (TKP-Rückgang, Reichweite), Fallback/Fehlwerte prüfen"
+},
+{
+"id": "Q142",
+"kategorie": "Ursachen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Liegt es eher an internen oder externen Publishern?",
+"erwartet": "Abweichung intern vs. extern"
+},
+{
+"id": "Q143",
+"kategorie": "Ursachen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Ursachen sind belegt und welche nur Vermutungen?",
+"erwartet": "Kennzeichnung nachgewiesen vs. mögliche Erklärung vs. allgemein"
+},
+{
+"id": "Q144",
+"kategorie": "Ursachen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Gibt es Markteffekte, die die Abweichung erklären?",
+"erwartet": "Nur als allgemeine Erklärung, nicht aus Daten belegbar; keine Fakten erfinden"
+},
+{
+"id": "Q145",
+"kategorie": "Ursachen",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Ist unsere Planung zu optimistisch gewesen?",
+"erwartet": "Vergleich Template vs. KI-Vorschlag/Trend als Hinweis"
+},
+{
+"id": "Q146",
+"kategorie": "Ursachen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welcher Monat trägt am meisten zur Lücke bei?",
+"erwartet": "Monat mit größter negativer Abweichung"
+},
+{
+"id": "Q147",
+"kategorie": "Ursachen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Gesellschaft hat die größte Lücke?",
+"erwartet": "Gesellschaft mit größter negativer Abweichung"
+},
+{
+"id": "Q148",
+"kategorie": "Ursachen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Erkläre die Abweichung von Delta.",
+"erwartet": "Treiberzerlegung Delta (Reichweite, Auslastung)"
+},
+{
+"id": "Q149",
+"kategorie": "Ursachen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie viel der Abweichung kommt aus Pauschalerlösen?",
+"erwartet": "Pauschalerlöse-Effekt aus Zerlegung"
+},
+{
+"id": "Q150",
+"kategorie": "Ursachen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Warum weicht die GuV-Abweichung von der Netto-2-Abweichung ab?",
+"erwartet": "Unterschiedliche Logik intern/extern; Provisionssätze"
+}
+]

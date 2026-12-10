@@ -1,0 +1,677 @@
+[
+{
+"id": "E151",
+"kategorie": "Empfehlungen GuV & Provision",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche GuV-Risiken siehst du?",
+"erwartet": "Vorläufige Sätze, offene Punkte, extern"
+},
+{
+"id": "E152",
+"kategorie": "Empfehlungen GuV & Provision",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was bedeutet die Provision für meinen Publisher?",
+"erwartet": "Erklärung + Zahlen"
+},
+{
+"id": "E153",
+"kategorie": "Empfehlungen GuV & Provision",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie viel GuV-Potenzial steckt in den Maßnahmen?",
+"erwartet": "GuV-Wirkung der Maßnahmen"
+},
+{
+"id": "E154",
+"kategorie": "Empfehlungen GuV & Provision",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Maßnahmen wirken auf die GuV nur schwach?",
+"erwartet": "Maßnahmen bei externen Publishern (nur Provisionsanteil)"
+},
+{
+"id": "E155",
+"kategorie": "Empfehlungen GuV & Provision",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Schätze die GuV-Wirkung, wenn alle Provisionssätze bestätigt werden.",
+"erwartet": "Unverändert, da Rechnung bereits mit Sätzen; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen falls Abweichungen angenommen"
+},
+{
+"id": "E156",
+"kategorie": "Empfehlungen Datenqualität & Prozess",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie verbessern wir die Datenqualität bis zur Freigabe?",
+"erwartet": "Konkrete Liste offener Punkte, Verantwortliche (Brandmanagement)"
+},
+{
+"id": "E157",
+"kategorie": "Empfehlungen Datenqualität & Prozess",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Prüfregeln würdest du ergänzen?",
+"erwartet": "Vorschläge gekennzeichnet"
+},
+{
+"id": "E158",
+"kategorie": "Empfehlungen Datenqualität & Prozess",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie können wir den Template-Eingang beschleunigen?",
+"erwartet": "Prozessvorschläge allgemein gekennzeichnet + aktueller Stand"
+},
+{
+"id": "E159",
+"kategorie": "Empfehlungen Datenqualität & Prozess",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was sollten wir vor der Übergabe an die FiBu noch klären?",
+"erwartet": "SAP-Zuordnung, Fehler, Freigaben"
+},
+{
+"id": "E160",
+"kategorie": "Empfehlungen Datenqualität & Prozess",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was muss ich in meinem Template als Erstes korrigieren?",
+"erwartet": "Priorisierte Punkte; Rückfrage Publisher"
+},
+{
+"id": "E161",
+"kategorie": "Empfehlungen Datenqualität & Prozess",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Datenprobleme haben die größte Umsatzwirkung?",
+"erwartet": "Volumen je Problem"
+},
+{
+"id": "E162",
+"kategorie": "Empfehlungen Datenqualität & Prozess",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Empfiehlst du eine Freigabe mit Vorbehalt?",
+"erwartet": "Abwägung, Entscheidung beim Menschen"
+},
+{
+"id": "E163",
+"kategorie": "Empfehlungen Datenqualität & Prozess",
+"rolle": "Geschäftsführung",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie viel Vertrauen können wir in die Zahlen haben?",
+"erwartet": "Einordnung Datenqualität"
+},
+{
+"id": "E164",
+"kategorie": "Empfehlungen Datenqualität & Prozess",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie sollten wir mit Fallback-Werten umgehen?",
+"erwartet": "Empfehlung: markieren, nachfordern, Wirkung"
+},
+{
+"id": "E165",
+"kategorie": "Empfehlungen Datenqualität & Prozess",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Schritte im Forecast-Prozess würdest du automatisieren?",
+"erwartet": "Allgemeine Vorschläge gekennzeichnet, Bezug Prototyp"
+},
+{
+"id": "E166",
+"kategorie": "Empfehlungen Datenqualität & Prozess",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie verhindern wir Auslastungswerte über 100 %?",
+"erwartet": "Prüfregel/Eingabeprüfung im Template vorschlagen"
+},
+{
+"id": "E167",
+"kategorie": "Empfehlungen Datenqualität & Prozess",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was empfiehlst du zur fehlenden Gesellschaftszuordnung?",
+"erwartet": "Zuordnung im Template ergänzen"
+},
+{
+"id": "E168",
+"kategorie": "Empfehlungen Datenqualität & Prozess",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Datenquellen sollten wir zusätzlich anbinden?",
+"erwartet": "Allgemein gekennzeichnet, keine erfundenen Systeme"
+},
+{
+"id": "E169",
+"kategorie": "Empfehlungen Datenqualität & Prozess",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Sollten wir die Prüfgrenzen anpassen?",
+"erwartet": "Abwägung, Grenzen sind Annahmen"
+},
+{
+"id": "E170",
+"kategorie": "Empfehlungen Datenqualität & Prozess",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie dokumentieren wir die Annahmen am besten?",
+"erwartet": "Vorschlag, Bezug Methodik"
+},
+{
+"id": "E171",
+"kategorie": "Priorisierung",
+"rolle": "Geschäftsführung",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was sind die Top-3-Prioritäten für diese Woche?",
+"erwartet": "Drei Prioritäten mit Datenbezug"
+},
+{
+"id": "E172",
+"kategorie": "Priorisierung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welchen Publisher sollten wir zuerst angehen?",
+"erwartet": "Größte Lücke / Wirkung"
+},
+{
+"id": "E173",
+"kategorie": "Priorisierung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was ist dringender: Datenqualität oder Maßnahmen?",
+"erwartet": "Abwägung"
+},
+{
+"id": "E174",
+"kategorie": "Priorisierung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Werbeform hat Priorität?",
+"erwartet": "Potenzial-Ranking"
+},
+{
+"id": "E175",
+"kategorie": "Priorisierung",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Worauf sollte ich mich im November konzentrieren?",
+"erwartet": "Publisher/Werbeform-Fokus offene Monate"
+},
+{
+"id": "E176",
+"kategorie": "Priorisierung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche offenen Punkte blockieren am meisten?",
+"erwartet": "Freigabe-Blocker"
+},
+{
+"id": "E177",
+"kategorie": "Priorisierung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie verteilen wir begrenzte Vertriebskapazität?",
+"erwartet": "Vorschlag nach Potenzial"
+},
+{
+"id": "E178",
+"kategorie": "Priorisierung",
+"rolle": "Geschäftsführung",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wo bringt ein Euro Aufwand am meisten?",
+"erwartet": "Einschätzung gekennzeichnet"
+},
+{
+"id": "E179",
+"kategorie": "Priorisierung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was kann warten?",
+"erwartet": "Nicht dringende Punkte"
+},
+{
+"id": "E180",
+"kategorie": "Priorisierung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Maßnahmen sollten wir parallel starten?",
+"erwartet": "Kombination"
+},
+{
+"id": "E181",
+"kategorie": "Priorisierung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "In welcher Reihenfolge sollten Templates nachgeliefert werden?",
+"erwartet": "Nach Budgetvolumen"
+},
+{
+"id": "E182",
+"kategorie": "Priorisierung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was ist der wichtigste Punkt für die Geschäftsführung?",
+"erwartet": "Ein Punkt mit Zahl"
+},
+{
+"id": "E183",
+"kategorie": "Priorisierung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Gesellschaft braucht die meiste Aufmerksamkeit?",
+"erwartet": "Größte Abweichung"
+},
+{
+"id": "E184",
+"kategorie": "Priorisierung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Risiken sollten wir zuerst absichern?",
+"erwartet": "Ranking Risiken"
+},
+{
+"id": "E185",
+"kategorie": "Priorisierung",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was ist mein wichtigster Hebel?",
+"erwartet": "Hebel für Publisher"
+},
+{
+"id": "E186",
+"kategorie": "Risiko & Gegensteuerung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wo liegen die größten Risiken für die Zielerreichung?",
+"erwartet": "Risiken mit Beträgen"
+},
+{
+"id": "E187",
+"kategorie": "Risiko & Gegensteuerung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie sichern wir uns gegen eine schwache Auslastung ab?",
+"erwartet": "Szenario + Maßnahmen"
+},
+{
+"id": "E188",
+"kategorie": "Risiko & Gegensteuerung",
+"rolle": "Geschäftsführung",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was passiert im schlimmsten Fall?",
+"erwartet": "Stresstest; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen"
+},
+{
+"id": "E189",
+"kategorie": "Risiko & Gegensteuerung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Frühwarnindikatoren sollten wir beobachten?",
+"erwartet": "Auslastung, TKP, Template-Eingang; Vorschlag"
+},
+{
+"id": "E190",
+"kategorie": "Risiko & Gegensteuerung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wann sollten wir gegensteuern?",
+"erwartet": "Ampelschwellen als Orientierung"
+},
+{
+"id": "E191",
+"kategorie": "Risiko & Gegensteuerung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Publisher könnten ins Rote rutschen?",
+"erwartet": "Publisher nahe Schwelle, Szenario"
+},
+{
+"id": "E192",
+"kategorie": "Risiko & Gegensteuerung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie robust ist die Budgetlücke gegen Preisdruck?",
+"erwartet": "Szenario TKP −"
+},
+{
+"id": "E193",
+"kategorie": "Risiko & Gegensteuerung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welches Risiko ist am wahrscheinlichsten?",
+"erwartet": "Einschätzung gekennzeichnet, Datenbezug"
+},
+{
+"id": "E194",
+"kategorie": "Risiko & Gegensteuerung",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was droht meinem Publisher im Q4?",
+"erwartet": "Szenario Publisher Q4"
+},
+{
+"id": "E195",
+"kategorie": "Risiko & Gegensteuerung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie groß ist das Risiko aus den Fallback-Werten?",
+"erwartet": "Volumen"
+},
+{
+"id": "E196",
+"kategorie": "Risiko & Gegensteuerung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Gegenmaßnahme schlägst du für Delta vor?",
+"erwartet": "Delta-Maßnahme"
+},
+{
+"id": "E197",
+"kategorie": "Risiko & Gegensteuerung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie viel Puffer haben wir bis zur roten Ampel?",
+"erwartet": "Abstand zur −5 %-Schwelle in €"
+},
+{
+"id": "E198",
+"kategorie": "Risiko & Gegensteuerung",
+"rolle": "Geschäftsführung",
+"typ": "Frage",
+"bezug": "",
+"frage": "Sollten wir eine Risikovorsorge kommunizieren?",
+"erwartet": "Empfehlung, keine Buchung"
+},
+{
+"id": "E199",
+"kategorie": "Risiko & Gegensteuerung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was ist das Risiko, wenn wir nichts tun?",
+"erwartet": "Status quo + Szenario"
+},
+{
+"id": "E200",
+"kategorie": "Risiko & Gegensteuerung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Risiken kann der Prototyp nicht abbilden?",
+"erwartet": "Grenzen: keine Markt-/Kostendaten"
+},
+{
+"id": "E201",
+"kategorie": "Zielerreichung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was müsste passieren, damit wir das Budget erreichen?",
+"erwartet": "Rückrechnung über Szenarien; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen"
+},
+{
+"id": "E202",
+"kategorie": "Zielerreichung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Auslastung bräuchten wir im Q4 für das Budget?",
+"erwartet": "Näherung; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen"
+},
+{
+"id": "E203",
+"kategorie": "Zielerreichung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Reicht TKP plus 5 % in den offenen Monaten?",
+"erwartet": "Szenario offene Monate"
+},
+{
+"id": "E204",
+"kategorie": "Zielerreichung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie nah kommen wir mit allen Maßnahmen an das Budget?",
+"erwartet": "Restlücke"
+},
+{
+"id": "E205",
+"kategorie": "Zielerreichung",
+"rolle": "Geschäftsführung",
+"typ": "Frage",
+"bezug": "",
+"frage": "Ist das Budget noch erreichbar?",
+"erwartet": "Ehrliche Einschätzung mit Daten"
+},
+{
+"id": "E206",
+"kategorie": "Zielerreichung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Kombination ist am realistischsten?",
+"erwartet": "Kombination, Einschätzung gekennzeichnet"
+},
+{
+"id": "E207",
+"kategorie": "Zielerreichung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie viel muss jeder Publisher beitragen?",
+"erwartet": "Vorschlag Verteilung"
+},
+{
+"id": "E208",
+"kategorie": "Zielerreichung",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie viel muss mein Publisher noch liefern?",
+"erwartet": "Lücke Publisher"
+},
+{
+"id": "E209",
+"kategorie": "Zielerreichung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Monatsziele leitest du für November und Dezember ab?",
+"erwartet": "Ziel je Monat; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen"
+},
+{
+"id": "E210",
+"kategorie": "Zielerreichung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was passiert, wenn wir das Budget nur zu 98 % erreichen?",
+"erwartet": "Ampel gelb/grün Einordnung"
+},
+{
+"id": "E211",
+"kategorie": "Zielerreichung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie erreichen wir mindestens die gelbe Ampel?",
+"erwartet": "Lücke bis −5 %, Maßnahmen"
+},
+{
+"id": "E212",
+"kategorie": "Zielerreichung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Maßnahme bringt uns über die grüne Schwelle?",
+"erwartet": "Lücke bis −2 %"
+},
+{
+"id": "E213",
+"kategorie": "Zielerreichung",
+"rolle": "Geschäftsführung",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie wahrscheinlich ist die Budgeterreichung?",
+"erwartet": "Keine Wahrscheinlichkeitsdaten → qualitative Einschätzung gekennzeichnet"
+},
+{
+"id": "E214",
+"kategorie": "Zielerreichung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was ist die minimale Maßnahme für die gelbe Ampel?",
+"erwartet": "Kleinste Szenario-Änderung"
+},
+{
+"id": "E215",
+"kategorie": "Zielerreichung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie viel müssen die offenen Monate gegenüber dem Forecast steigen?",
+"erwartet": "Lücke / Forecast offene Monate"
+},
+{
+"id": "E216",
+"kategorie": "Zielerreichung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Erreichen wir das Vorjahresniveau sicher?",
+"erwartet": "Δ VJ, Szenario negativ"
+},
+{
+"id": "E217",
+"kategorie": "Zielerreichung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Ziele würdest du für FC I des nächsten Jahres vorschlagen?",
+"erwartet": "Nur gekennzeichnete Schätzung aus Trend; Planjahr nicht im Prototyp"
+},
+{
+"id": "E218",
+"kategorie": "Zielerreichung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie viel Wachstum ist gegenüber dem Vorjahr realistisch?",
+"erwartet": "Δ VJ, Trend; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen"
+},
+{
+"id": "E219",
+"kategorie": "Zielerreichung",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Kann ich mein Budget noch schaffen?",
+"erwartet": "Publisher-Lücke + Szenario"
+},
+{
+"id": "E220",
+"kategorie": "Zielerreichung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was ist ein realistisches Zielbild für das Gesamtjahr?",
+"erwartet": "Spanne; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen"
+},
+{
+"id": "E221",
+"kategorie": "Kommunikation & Entscheidungsvorlagen",
+"rolle": "Geschäftsführung",
+"typ": "Frage",
+"bezug": "",
+"frage": "Formuliere eine Empfehlung für die Geschäftsführung.",
+"erwartet": "Entscheidungsvorlage, Entwurf"
+},
+{
+"id": "E222",
+"kategorie": "Kommunikation & Entscheidungsvorlagen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Erstelle eine Entscheidungsvorlage für Maßnahmen bei Gamma.",
+"erwartet": "Vorlage mit Optionen, Wirkung, Empfehlung"
+},
+{
+"id": "E223",
+"kategorie": "Kommunikation & Entscheidungsvorlagen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie kommuniziere ich die Budgetlücke ans Brandmanagement?",
+"erwartet": "Formulierungsvorschlag"
+},
+{
+"id": "E224",
+"kategorie": "Kommunikation & Entscheidungsvorlagen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Schreibe drei Handlungsempfehlungen für das Monatsmeeting.",
+"erwartet": "Drei Empfehlungen mit Zahlen"
+},
+{
+"id": "E225",
+"kategorie": "Kommunikation & Entscheidungsvorlagen",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie erkläre ich meinem Team die Abweichung?",
+"erwartet": "Einfache Erklärung"
+}
+]

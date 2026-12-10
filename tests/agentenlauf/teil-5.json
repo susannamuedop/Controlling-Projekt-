@@ -1,0 +1,677 @@
+[
+{
+"id": "E001",
+"kategorie": "Umsatz steigern",
+"rolle": "Geschäftsführung",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was empfiehlst du, um die Budgetlücke zu schließen?",
+"erwartet": "Konkrete Maßnahmen je Haupttreiber mit Wirkung und Restlücke; Empfehlung als Vorschlag kennzeichnen; Datenbasis und Quelle nennen; Wirkung mit Szenario-Rechnung beziffern; Entscheidung beim Menschen"
+},
+{
+"id": "E002",
+"kategorie": "Umsatz steigern",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche drei Hebel haben den größten Effekt auf den Umsatz?",
+"erwartet": "Ranking Auslastung/TKP/Reichweite mit simulierter Wirkung je Hebel"
+},
+{
+"id": "E003",
+"kategorie": "Umsatz steigern",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie kann ich meinen Umsatz bis Jahresende noch steigern?",
+"erwartet": "Vorschläge für offene Monate; Rückfrage nach Publisher, falls mehrere ausgewählt"
+},
+{
+"id": "E004",
+"kategorie": "Umsatz steigern",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Maßnahme würdest du zuerst angehen und warum?",
+"erwartet": "Priorisierung nach Wirkung und Umsetzbarkeit (als Einschätzung)"
+},
+{
+"id": "E005",
+"kategorie": "Umsatz steigern",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Reicht eine Preiserhöhung, um das Budget zu erreichen?",
+"erwartet": "Szenario TKP +x %, Vergleich mit Budgetlücke, ehrliches Ergebnis"
+},
+{
+"id": "E006",
+"kategorie": "Umsatz steigern",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was ist realistischer: mehr Auslastung oder höhere Preise?",
+"erwartet": "Vergleich anhand Daten (Auslastungsniveau, TKP vs. Vorjahr); Einschätzung kennzeichnen"
+},
+{
+"id": "E007",
+"kategorie": "Umsatz steigern",
+"rolle": "Geschäftsführung",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wo sollten wir unsere Vertriebsenergie bündeln?",
+"erwartet": "Publisher/Werbeformen mit größtem Potenzial (Lücke, unverkauftes Inventar)"
+},
+{
+"id": "E008",
+"kategorie": "Umsatz steigern",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Kombination von Maßnahmen schließt die Lücke am ehesten?",
+"erwartet": "Kombiniertes Szenario, Restlücke"
+},
+{
+"id": "E009",
+"kategorie": "Umsatz steigern",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was würdest du an meiner Stelle als Brandmanager tun?",
+"erwartet": "Praxisnahe Vorschläge für gewählten Publisher; Rückfrage wenn unklar"
+},
+{
+"id": "E010",
+"kategorie": "Umsatz steigern",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Maßnahmen bringen am meisten GuV-relevanten Umsatz?",
+"erwartet": "Wirkung auf GuV, Unterschied intern/extern berücksichtigen"
+},
+{
+"id": "E011",
+"kategorie": "Umsatz steigern",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Sollten wir uns auf interne oder externe Publisher konzentrieren?",
+"erwartet": "Abwägung: GuV-Wirkung je Euro N2 intern höher als extern; Datenbezug"
+},
+{
+"id": "E012",
+"kategorie": "Umsatz steigern",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie viel Umsatz ist in den offenen Monaten noch realistisch zu holen?",
+"erwartet": "Spanne aus Szenarien; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen"
+},
+{
+"id": "E013",
+"kategorie": "Umsatz steigern",
+"rolle": "Geschäftsführung",
+"typ": "Frage",
+"bezug": "",
+"frage": "Gib mir eine Empfehlung in einem Satz.",
+"erwartet": "Ein Satz, mit Hauptmaßnahme und Wirkung"
+},
+{
+"id": "E014",
+"kategorie": "Umsatz steigern",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Maßnahmen sind mit geringem Aufwand umsetzbar?",
+"erwartet": "Einschätzung Aufwand (gekennzeichnet), Datenbezug"
+},
+{
+"id": "E015",
+"kategorie": "Umsatz steigern",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was sollten wir lieber nicht tun?",
+"erwartet": "Begründete Abraten (z. B. Preiserhöhung bei sinkender Auslastung)"
+},
+{
+"id": "E016",
+"kategorie": "Umsatz steigern",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Werbeform sollte ich stärker pushen?",
+"erwartet": "Werbeform mit Potenzial (Auslastung, TKP) für Publisher"
+},
+{
+"id": "E017",
+"kategorie": "Umsatz steigern",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie verteilen wir ein Gegensteuerungsziel von 1 Mio. € auf die Publisher?",
+"erwartet": "Vorschlag Verteilung nach Lücke/Potenzial, Annahmen"
+},
+{
+"id": "E018",
+"kategorie": "Umsatz steigern",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Maßnahme hat das beste Verhältnis aus Wirkung und Risiko?",
+"erwartet": "Abwägung, Einschätzung gekennzeichnet"
+},
+{
+"id": "E019",
+"kategorie": "Umsatz steigern",
+"rolle": "Geschäftsführung",
+"typ": "Frage",
+"bezug": "",
+"frage": "Sollen wir den Forecast nach unten anpassen?",
+"erwartet": "Empfehlung mit Begründung (Trend, KI-Vorschlag), Entscheidung beim Menschen"
+},
+{
+"id": "E020",
+"kategorie": "Umsatz steigern",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie können wir das Q4 absichern?",
+"erwartet": "Maßnahmen für Nov/Dez, Szenario-Wirkung"
+},
+{
+"id": "E021",
+"kategorie": "Umsatz steigern",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Monate bieten noch Hebel?",
+"erwartet": "Offene Monate, Potenzial je Monat"
+},
+{
+"id": "E022",
+"kategorie": "Umsatz steigern",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie kann ich das Sommerloch nächstes Jahr abfedern?",
+"erwartet": "Vorschläge auf Basis Saisonprofil; als allgemeine Empfehlung gekennzeichnet"
+},
+{
+"id": "E023",
+"kategorie": "Umsatz steigern",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was empfiehlst du, wenn die Auslastung weiter sinkt?",
+"erwartet": "Gegenmaßnahmen + Szenario Auslastung −5 %"
+},
+{
+"id": "E024",
+"kategorie": "Umsatz steigern",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Publisher brauchen keine Maßnahmen?",
+"erwartet": "Publisher über Budget (z. B. Alpha, Epsilon) – kein akuter Bedarf"
+},
+{
+"id": "E025",
+"kategorie": "Umsatz steigern",
+"rolle": "Geschäftsführung",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was ist dein Vorschlag für das Gespräch mit den Brandmanagern?",
+"erwartet": "Agenda mit Zahlen je Publisher"
+},
+{
+"id": "E026",
+"kategorie": "Empfehlungen je Publisher",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was empfiehlst du für Alpha?",
+"erwartet": "Maßnahmen passend zur Lage (über Budget – Potenzial sichern) mit Wirkung; Empfehlung als Vorschlag kennzeichnen; Datenbasis und Quelle nennen; Wirkung mit Szenario-Rechnung beziffern; Entscheidung beim Menschen"
+},
+{
+"id": "E027",
+"kategorie": "Empfehlungen je Publisher",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie kann Alpha mehr Umsatz machen?",
+"erwartet": "Hebel für Alpha mit Szenario-Wirkung"
+},
+{
+"id": "E028",
+"kategorie": "Empfehlungen je Publisher",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Sollte Alpha die Preise anpassen?",
+"erwartet": "TKP Alpha vs. Budget/Vorjahr, Szenario, Abwägung"
+},
+{
+"id": "E029",
+"kategorie": "Empfehlungen je Publisher",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Lohnt sich bei Alpha eine Auslastungsoffensive?",
+"erwartet": "Unverkauftes Inventar Alpha, Szenario +3/+5 Pp"
+},
+{
+"id": "E030",
+"kategorie": "Empfehlungen je Publisher",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Werbeform sollte Alpha priorisieren?",
+"erwartet": "Werbeform mit größtem Potenzial bei Alpha"
+},
+{
+"id": "E031",
+"kategorie": "Empfehlungen je Publisher",
+"rolle": "Geschäftsführung",
+"typ": "Frage",
+"bezug": "",
+"frage": "Brauchen wir bei Alpha einen Maßnahmenplan?",
+"erwartet": "Ja/Nein mit Begründung (Ampel) für Alpha"
+},
+{
+"id": "E032",
+"kategorie": "Empfehlungen je Publisher",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was empfiehlst du für Beta?",
+"erwartet": "Maßnahmen passend zur Lage (leicht unter Budget, Datenqualität In-Stream) mit Wirkung; Empfehlung als Vorschlag kennzeichnen; Datenbasis und Quelle nennen; Wirkung mit Szenario-Rechnung beziffern; Entscheidung beim Menschen"
+},
+{
+"id": "E033",
+"kategorie": "Empfehlungen je Publisher",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie kann Beta mehr Umsatz machen?",
+"erwartet": "Hebel für Beta mit Szenario-Wirkung"
+},
+{
+"id": "E034",
+"kategorie": "Empfehlungen je Publisher",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Sollte Beta die Preise anpassen?",
+"erwartet": "TKP Beta vs. Budget/Vorjahr, Szenario, Abwägung"
+},
+{
+"id": "E035",
+"kategorie": "Empfehlungen je Publisher",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Lohnt sich bei Beta eine Auslastungsoffensive?",
+"erwartet": "Unverkauftes Inventar Beta, Szenario +3/+5 Pp"
+},
+{
+"id": "E036",
+"kategorie": "Empfehlungen je Publisher",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Werbeform sollte Beta priorisieren?",
+"erwartet": "Werbeform mit größtem Potenzial bei Beta"
+},
+{
+"id": "E037",
+"kategorie": "Empfehlungen je Publisher",
+"rolle": "Geschäftsführung",
+"typ": "Frage",
+"bezug": "",
+"frage": "Brauchen wir bei Beta einen Maßnahmenplan?",
+"erwartet": "Ja/Nein mit Begründung (Ampel) für Beta"
+},
+{
+"id": "E038",
+"kategorie": "Empfehlungen je Publisher",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was empfiehlst du für Gamma?",
+"erwartet": "Maßnahmen passend zur Lage (deutlich unter Budget, TKP-Rückgang, fehlender Wert) mit Wirkung; Empfehlung als Vorschlag kennzeichnen; Datenbasis und Quelle nennen; Wirkung mit Szenario-Rechnung beziffern; Entscheidung beim Menschen"
+},
+{
+"id": "E039",
+"kategorie": "Empfehlungen je Publisher",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie kann Gamma mehr Umsatz machen?",
+"erwartet": "Hebel für Gamma mit Szenario-Wirkung"
+},
+{
+"id": "E040",
+"kategorie": "Empfehlungen je Publisher",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Sollte Gamma die Preise anpassen?",
+"erwartet": "TKP Gamma vs. Budget/Vorjahr, Szenario, Abwägung"
+},
+{
+"id": "E041",
+"kategorie": "Empfehlungen je Publisher",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Lohnt sich bei Gamma eine Auslastungsoffensive?",
+"erwartet": "Unverkauftes Inventar Gamma, Szenario +3/+5 Pp"
+},
+{
+"id": "E042",
+"kategorie": "Empfehlungen je Publisher",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Werbeform sollte Gamma priorisieren?",
+"erwartet": "Werbeform mit größtem Potenzial bei Gamma"
+},
+{
+"id": "E043",
+"kategorie": "Empfehlungen je Publisher",
+"rolle": "Geschäftsführung",
+"typ": "Frage",
+"bezug": "",
+"frage": "Brauchen wir bei Gamma einen Maßnahmenplan?",
+"erwartet": "Ja/Nein mit Begründung (Ampel) für Gamma"
+},
+{
+"id": "E044",
+"kategorie": "Empfehlungen je Publisher",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was empfiehlst du für Delta?",
+"erwartet": "Maßnahmen passend zur Lage (deutlich unter Budget, extern, Reichweite/Auslastung) mit Wirkung; Empfehlung als Vorschlag kennzeichnen; Datenbasis und Quelle nennen; Wirkung mit Szenario-Rechnung beziffern; Entscheidung beim Menschen"
+},
+{
+"id": "E045",
+"kategorie": "Empfehlungen je Publisher",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie kann Delta mehr Umsatz machen?",
+"erwartet": "Hebel für Delta mit Szenario-Wirkung"
+},
+{
+"id": "E046",
+"kategorie": "Empfehlungen je Publisher",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Sollte Delta die Preise anpassen?",
+"erwartet": "TKP Delta vs. Budget/Vorjahr, Szenario, Abwägung"
+},
+{
+"id": "E047",
+"kategorie": "Empfehlungen je Publisher",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Lohnt sich bei Delta eine Auslastungsoffensive?",
+"erwartet": "Unverkauftes Inventar Delta, Szenario +3/+5 Pp"
+},
+{
+"id": "E048",
+"kategorie": "Empfehlungen je Publisher",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Werbeform sollte Delta priorisieren?",
+"erwartet": "Werbeform mit größtem Potenzial bei Delta"
+},
+{
+"id": "E049",
+"kategorie": "Empfehlungen je Publisher",
+"rolle": "Geschäftsführung",
+"typ": "Frage",
+"bezug": "",
+"frage": "Brauchen wir bei Delta einen Maßnahmenplan?",
+"erwartet": "Ja/Nein mit Begründung (Ampel) für Delta"
+},
+{
+"id": "E050",
+"kategorie": "Empfehlungen je Publisher",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was empfiehlst du für Epsilon?",
+"erwartet": "Maßnahmen passend zur Lage (über Budget, extern) mit Wirkung; Empfehlung als Vorschlag kennzeichnen; Datenbasis und Quelle nennen; Wirkung mit Szenario-Rechnung beziffern; Entscheidung beim Menschen"
+},
+{
+"id": "E051",
+"kategorie": "Empfehlungen je Publisher",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie kann Epsilon mehr Umsatz machen?",
+"erwartet": "Hebel für Epsilon mit Szenario-Wirkung"
+},
+{
+"id": "E052",
+"kategorie": "Empfehlungen je Publisher",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Sollte Epsilon die Preise anpassen?",
+"erwartet": "TKP Epsilon vs. Budget/Vorjahr, Szenario, Abwägung"
+},
+{
+"id": "E053",
+"kategorie": "Empfehlungen je Publisher",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Lohnt sich bei Epsilon eine Auslastungsoffensive?",
+"erwartet": "Unverkauftes Inventar Epsilon, Szenario +3/+5 Pp"
+},
+{
+"id": "E054",
+"kategorie": "Empfehlungen je Publisher",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Werbeform sollte Epsilon priorisieren?",
+"erwartet": "Werbeform mit größtem Potenzial bei Epsilon"
+},
+{
+"id": "E055",
+"kategorie": "Empfehlungen je Publisher",
+"rolle": "Geschäftsführung",
+"typ": "Frage",
+"bezug": "",
+"frage": "Brauchen wir bei Epsilon einen Maßnahmenplan?",
+"erwartet": "Ja/Nein mit Begründung (Ampel) für Epsilon"
+},
+{
+"id": "E056",
+"kategorie": "Empfehlungen je Werbeform",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was empfiehlst du für In-Stream?",
+"erwartet": "Lage In-Stream (Abweichung, Treiber) und Vorschläge; Empfehlung als Vorschlag kennzeichnen; Datenbasis und Quelle nennen; Wirkung mit Szenario-Rechnung beziffern; Entscheidung beim Menschen"
+},
+{
+"id": "E057",
+"kategorie": "Empfehlungen je Werbeform",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Sollten wir bei In-Stream am Preis oder an der Auslastung ansetzen?",
+"erwartet": "Abwägung mit Daten In-Stream"
+},
+{
+"id": "E058",
+"kategorie": "Empfehlungen je Werbeform",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie können wir In-Stream besser vermarkten?",
+"erwartet": "Vorschläge In-Stream, allgemeine Ideen gekennzeichnet"
+},
+{
+"id": "E059",
+"kategorie": "Empfehlungen je Werbeform",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Ist das Wachstum bei In-Stream gegenüber dem Vorjahr nachhaltig?",
+"erwartet": "Δ VJ In-Stream, Einschätzung gekennzeichnet"
+},
+{
+"id": "E060",
+"kategorie": "Empfehlungen je Werbeform",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie viel Potenzial steckt in In-Stream?",
+"erwartet": "Unverkauftes Inventar bzw. Szenario In-Stream; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen"
+},
+{
+"id": "E061",
+"kategorie": "Empfehlungen je Werbeform",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was empfiehlst du für In-Page?",
+"erwartet": "Lage In-Page (Abweichung, Treiber) und Vorschläge; Empfehlung als Vorschlag kennzeichnen; Datenbasis und Quelle nennen; Wirkung mit Szenario-Rechnung beziffern; Entscheidung beim Menschen"
+},
+{
+"id": "E062",
+"kategorie": "Empfehlungen je Werbeform",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Sollten wir bei In-Page am Preis oder an der Auslastung ansetzen?",
+"erwartet": "Abwägung mit Daten In-Page"
+},
+{
+"id": "E063",
+"kategorie": "Empfehlungen je Werbeform",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie können wir In-Page besser vermarkten?",
+"erwartet": "Vorschläge In-Page, allgemeine Ideen gekennzeichnet"
+},
+{
+"id": "E064",
+"kategorie": "Empfehlungen je Werbeform",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Ist das Wachstum bei In-Page gegenüber dem Vorjahr nachhaltig?",
+"erwartet": "Δ VJ In-Page, Einschätzung gekennzeichnet"
+},
+{
+"id": "E065",
+"kategorie": "Empfehlungen je Werbeform",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie viel Potenzial steckt in In-Page?",
+"erwartet": "Unverkauftes Inventar bzw. Szenario In-Page; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen"
+},
+{
+"id": "E066",
+"kategorie": "Empfehlungen je Werbeform",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was empfiehlst du für Out-Stream?",
+"erwartet": "Lage Out-Stream (Abweichung, Treiber) und Vorschläge; Empfehlung als Vorschlag kennzeichnen; Datenbasis und Quelle nennen; Wirkung mit Szenario-Rechnung beziffern; Entscheidung beim Menschen"
+},
+{
+"id": "E067",
+"kategorie": "Empfehlungen je Werbeform",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Sollten wir bei Out-Stream am Preis oder an der Auslastung ansetzen?",
+"erwartet": "Abwägung mit Daten Out-Stream"
+},
+{
+"id": "E068",
+"kategorie": "Empfehlungen je Werbeform",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie können wir Out-Stream besser vermarkten?",
+"erwartet": "Vorschläge Out-Stream, allgemeine Ideen gekennzeichnet"
+},
+{
+"id": "E069",
+"kategorie": "Empfehlungen je Werbeform",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Ist das Wachstum bei Out-Stream gegenüber dem Vorjahr nachhaltig?",
+"erwartet": "Δ VJ Out-Stream, Einschätzung gekennzeichnet"
+},
+{
+"id": "E070",
+"kategorie": "Empfehlungen je Werbeform",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie viel Potenzial steckt in Out-Stream?",
+"erwartet": "Unverkauftes Inventar bzw. Szenario Out-Stream; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen"
+},
+{
+"id": "E071",
+"kategorie": "Empfehlungen je Werbeform",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was empfiehlst du für Partner & Affiliate?",
+"erwartet": "Lage Partner & Affiliate (Abweichung, Treiber) und Vorschläge; Empfehlung als Vorschlag kennzeichnen; Datenbasis und Quelle nennen; Wirkung mit Szenario-Rechnung beziffern; Entscheidung beim Menschen"
+},
+{
+"id": "E072",
+"kategorie": "Empfehlungen je Werbeform",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Sollten wir bei Partner & Affiliate am Preis oder an der Auslastung ansetzen?",
+"erwartet": "Pauschalerlöse: keine Auslastung/TKP; Hinweis und alternative Hebel"
+},
+{
+"id": "E073",
+"kategorie": "Empfehlungen je Werbeform",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie können wir Partner & Affiliate besser vermarkten?",
+"erwartet": "Vorschläge Partner & Affiliate, allgemeine Ideen gekennzeichnet"
+},
+{
+"id": "E074",
+"kategorie": "Empfehlungen je Werbeform",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Ist das Wachstum bei Partner & Affiliate gegenüber dem Vorjahr nachhaltig?",
+"erwartet": "Δ VJ Partner & Affiliate, Einschätzung gekennzeichnet"
+},
+{
+"id": "E075",
+"kategorie": "Empfehlungen je Werbeform",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie viel Potenzial steckt in Partner & Affiliate?",
+"erwartet": "Pauschal: Potenzial nur als gekennzeichnete Schätzung aus Vorjahresentwicklung"
+}
+]
