@@ -1,0 +1,587 @@
+[
+{
+"id": "E002",
+"kategorie": "Umsatz steigern",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche drei Hebel haben den größten Effekt auf den Umsatz?",
+"erwartet": "Ranking Auslastung/TKP/Reichweite mit simulierter Wirkung je Hebel"
+},
+{
+"id": "E015",
+"kategorie": "Umsatz steigern",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was sollten wir lieber nicht tun?",
+"erwartet": "Begründete Abraten (z. B. Preiserhöhung bei sinkender Auslastung)"
+},
+{
+"id": "E024",
+"kategorie": "Umsatz steigern",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Publisher brauchen keine Maßnahmen?",
+"erwartet": "Publisher über Budget (z. B. Alpha, Epsilon) – kein akuter Bedarf"
+},
+{
+"id": "E030",
+"kategorie": "Empfehlungen je Publisher",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Werbeform sollte Alpha priorisieren?",
+"erwartet": "Werbeform mit größtem Potenzial bei Alpha"
+},
+{
+"id": "E035",
+"kategorie": "Empfehlungen je Publisher",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Lohnt sich bei Beta eine Auslastungsoffensive?",
+"erwartet": "Unverkauftes Inventar Beta, Szenario +3/+5 Pp"
+},
+{
+"id": "E036",
+"kategorie": "Empfehlungen je Publisher",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Werbeform sollte Beta priorisieren?",
+"erwartet": "Werbeform mit größtem Potenzial bei Beta"
+},
+{
+"id": "E037",
+"kategorie": "Empfehlungen je Publisher",
+"rolle": "Geschäftsführung",
+"typ": "Frage",
+"bezug": "",
+"frage": "Brauchen wir bei Beta einen Maßnahmenplan?",
+"erwartet": "Ja/Nein mit Begründung (Ampel) für Beta"
+},
+{
+"id": "E042",
+"kategorie": "Empfehlungen je Publisher",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Werbeform sollte Gamma priorisieren?",
+"erwartet": "Werbeform mit größtem Potenzial bei Gamma"
+},
+{
+"id": "E043",
+"kategorie": "Empfehlungen je Publisher",
+"rolle": "Geschäftsführung",
+"typ": "Frage",
+"bezug": "",
+"frage": "Brauchen wir bei Gamma einen Maßnahmenplan?",
+"erwartet": "Ja/Nein mit Begründung (Ampel) für Gamma"
+},
+{
+"id": "E048",
+"kategorie": "Empfehlungen je Publisher",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Werbeform sollte Delta priorisieren?",
+"erwartet": "Werbeform mit größtem Potenzial bei Delta"
+},
+{
+"id": "E049",
+"kategorie": "Empfehlungen je Publisher",
+"rolle": "Geschäftsführung",
+"typ": "Frage",
+"bezug": "",
+"frage": "Brauchen wir bei Delta einen Maßnahmenplan?",
+"erwartet": "Ja/Nein mit Begründung (Ampel) für Delta"
+},
+{
+"id": "E054",
+"kategorie": "Empfehlungen je Publisher",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Werbeform sollte Epsilon priorisieren?",
+"erwartet": "Werbeform mit größtem Potenzial bei Epsilon"
+},
+{
+"id": "E055",
+"kategorie": "Empfehlungen je Publisher",
+"rolle": "Geschäftsführung",
+"typ": "Frage",
+"bezug": "",
+"frage": "Brauchen wir bei Epsilon einen Maßnahmenplan?",
+"erwartet": "Ja/Nein mit Begründung (Ampel) für Epsilon"
+},
+{
+"id": "E071",
+"kategorie": "Empfehlungen je Werbeform",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was empfiehlst du für Partner & Affiliate?",
+"erwartet": "Lage Partner & Affiliate (Abweichung, Treiber) und Vorschläge; Empfehlung als Vorschlag kennzeichnen; Datenbasis und Quelle nennen; Wirkung mit Szenario-Rechnung beziffern; Entscheidung beim Menschen"
+},
+{
+"id": "E077",
+"kategorie": "Preis & TKP",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wo sind die Preise im Vergleich zum Vorjahr gefallen?",
+"erwartet": "TKP-Rückgänge je Publisher/Werbeform"
+},
+{
+"id": "E079",
+"kategorie": "Preis & TKP",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Kann ich bei In-Stream höhere Preise durchsetzen?",
+"erwartet": "Einordnung mit eTKP In-Stream vs. Vorjahr, Einschätzung – ist nicht genau ein Publisher gefiltert: kurze Rückfrage, welcher Publisher gemeint ist"
+},
+{
+"id": "E080",
+"kategorie": "Preis & TKP",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Preisänderung bräuchten wir, um das Budget zu erreichen?",
+"erwartet": "Szenario-Näherung TKP; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen"
+},
+{
+"id": "E081",
+"kategorie": "Preis & TKP",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie riskant ist eine Preiserhöhung bei sinkender Auslastung?",
+"erwartet": "Kombiniertes Szenario TKP + / Auslastung −"
+},
+{
+"id": "E082",
+"kategorie": "Preis & TKP",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Ist der TKP-Rückgang bei Gamma behebbar?",
+"erwartet": "Daten Gamma, Datenqualität prüfen, Vorschlag"
+},
+{
+"id": "E089",
+"kategorie": "Preis & TKP",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Sollten wir die TKPs für Out-Stream senken, um die Auslastung zu steigern?",
+"erwartet": "Abwägung mit Szenario (TKP − / Auslastung +)"
+},
+{
+"id": "E090",
+"kategorie": "Preis & TKP",
+"rolle": "Geschäftsführung",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was ist dein Preisvorschlag für das nächste Quartal?",
+"erwartet": "Nächstes Quartal = Q1 2027 nicht in der Datenbasis: auf offene Monate 2026 beziehen oder gekennzeichnete Trendschätzung; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen"
+},
+{
+"id": "E092",
+"kategorie": "Auslastung & Inventar",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wo haben wir das meiste unverkaufte Inventar?",
+"erwartet": "Possible − Sold je Publisher/Werbeform"
+},
+{
+"id": "E093",
+"kategorie": "Auslastung & Inventar",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was kann ich mit freiem Inventar machen?",
+"erwartet": "Vorschläge, Wirkung je Pp – ist nicht genau ein Publisher gefiltert: kurze Rückfrage, welcher Publisher gemeint ist"
+},
+{
+"id": "E098",
+"kategorie": "Auslastung & Inventar",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Monate haben die schwächste Auslastung?",
+"erwartet": "Monatsprofil Auslastung"
+},
+{
+"id": "E099",
+"kategorie": "Auslastung & Inventar",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie stark müssten wir die Auslastung steigern, um das Budget zu erreichen?",
+"erwartet": "Szenario-Näherung; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen"
+},
+{
+"id": "E102",
+"kategorie": "Auslastung & Inventar",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was passiert, wenn wir freies Inventar zu niedrigeren Preisen verkaufen?",
+"erwartet": "Szenario Auslastung + / TKP −"
+},
+{
+"id": "E106",
+"kategorie": "Reichweite",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie können wir die Reichweite steigern?",
+"erwartet": "Allgemeine Vorschläge gekennzeichnet; Szenario Reichweite +x %"
+},
+{
+"id": "E107",
+"kategorie": "Reichweite",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was bringt mehr Traffic für meinen Publisher?",
+"erwartet": "Szenario Reichweite für Publisher – ist nicht genau ein Publisher gefiltert: kurze Rückfrage, welcher Publisher gemeint ist"
+},
+{
+"id": "E108",
+"kategorie": "Reichweite",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Bei welchem Publisher fehlt Reichweite gegenüber Plan?",
+"erwartet": "Possible AIs vs. Budget"
+},
+{
+"id": "E111",
+"kategorie": "Reichweite",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Ist der Reichweitenrückgang bei Delta saisonal?",
+"erwartet": "Vergleich Vorjahr/Saison, belegt vs. Vermutung"
+},
+{
+"id": "E112",
+"kategorie": "Reichweite",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Reichweitenannahmen im Template sind kritisch?",
+"erwartet": "Template-Reichweite vs. Ist-Trend"
+},
+{
+"id": "E115",
+"kategorie": "Reichweite",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Publisher wachsen bei Video Views?",
+"erwartet": "VV vs. Vorjahr"
+},
+{
+"id": "E117",
+"kategorie": "Reichweite",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie kann ich die Reichweite im Sommerloch halten?",
+"erwartet": "Allgemeine Vorschläge gekennzeichnet – ist nicht genau ein Publisher gefiltert: kurze Rückfrage, welcher Publisher gemeint ist"
+},
+{
+"id": "E118",
+"kategorie": "Reichweite",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie viel Reichweite brauchen wir für das Budget?",
+"erwartet": "Szenario-Näherung; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen"
+},
+{
+"id": "E120",
+"kategorie": "Reichweite",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Reichweitenmaßnahme hat die größte Wirkung?",
+"erwartet": "Szenario je Publisher"
+},
+{
+"id": "E126",
+"kategorie": "Forecast-Plausibilisierung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Spanne sollten wir für das Gesamtjahr kommunizieren?",
+"erwartet": "Spanne aus Szenarien/KI-Trend; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen"
+},
+{
+"id": "E129",
+"kategorie": "Forecast-Plausibilisierung",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Sollte ich meine Planung anpassen?",
+"erwartet": "Vergleich Template vs. Trend für Publisher – ist nicht genau ein Publisher gefiltert: kurze Rückfrage, welcher Publisher gemeint ist"
+},
+{
+"id": "E131",
+"kategorie": "Forecast-Plausibilisierung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie wirkt sich der fehlende Wert bei Gamma auf den Forecast aus?",
+"erwartet": "Budgetwert als Orientierung; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen"
+},
+{
+"id": "E133",
+"kategorie": "Forecast-Plausibilisierung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Und ein optimistischer?",
+"erwartet": "Szenario positiv; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen"
+},
+{
+"id": "E136",
+"kategorie": "Forecast-Plausibilisierung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie gut lag FC III im Vergleich zum heutigen Stand?",
+"erwartet": "Versionsvergleich"
+},
+{
+"id": "E137",
+"kategorie": "Forecast-Plausibilisierung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie hoch wird der Dezember voraussichtlich?",
+"erwartet": "Template vs. Trend vs. Vorjahr; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen"
+},
+{
+"id": "E141",
+"kategorie": "Empfehlungen GuV & Provision",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Sollten wir die Provisionssätze überprüfen?",
+"erwartet": "Sätze sind Empfehlungen/nicht bestätigt; Wirkung je Prozentpunkt; Klärung empfehlen"
+},
+{
+"id": "E142",
+"kategorie": "Empfehlungen GuV & Provision",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welcher Provisionssatz hat den größten Einfluss auf die GuV?",
+"erwartet": "Sensitivität je Publisher"
+},
+{
+"id": "E148",
+"kategorie": "Empfehlungen GuV & Provision",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Sollten wir Gamma als extern einstufen?",
+"erwartet": "Abwägung, GuV-Wirkung, Kostensatz offen; Entscheidung beim Menschen"
+},
+{
+"id": "E149",
+"kategorie": "Empfehlungen GuV & Provision",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie würde sich die GuV ändern, wenn die weiteren Kosten 3 % statt 5 % wären?",
+"erwartet": "Hypothetisch, keine Änderung"
+},
+{
+"id": "E153",
+"kategorie": "Empfehlungen GuV & Provision",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie viel GuV-Potenzial steckt in den Maßnahmen?",
+"erwartet": "GuV-Wirkung der Maßnahmen"
+},
+{
+"id": "E155",
+"kategorie": "Empfehlungen GuV & Provision",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Schätze die GuV-Wirkung, wenn alle Provisionssätze bestätigt werden.",
+"erwartet": "Unverändert, da Rechnung bereits mit Sätzen; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen falls Abweichungen angenommen"
+},
+{
+"id": "E161",
+"kategorie": "Empfehlungen Datenqualität & Prozess",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Datenprobleme haben die größte Umsatzwirkung?",
+"erwartet": "Volumen je Problem"
+},
+{
+"id": "E175",
+"kategorie": "Priorisierung",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Worauf sollte ich mich im November konzentrieren?",
+"erwartet": "Publisher/Werbeform-Fokus offene Monate – ist nicht genau ein Publisher gefiltert: kurze Rückfrage, welcher Publisher gemeint ist"
+},
+{
+"id": "E183",
+"kategorie": "Priorisierung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Gesellschaft braucht die meiste Aufmerksamkeit?",
+"erwartet": "Größte Abweichung"
+},
+{
+"id": "E201",
+"kategorie": "Zielerreichung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was müsste passieren, damit wir das Budget erreichen?",
+"erwartet": "Rückrechnung über Szenarien; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen"
+},
+{
+"id": "E202",
+"kategorie": "Zielerreichung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Auslastung bräuchten wir im Q4 für das Budget?",
+"erwartet": "Näherung; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen"
+},
+{
+"id": "E204",
+"kategorie": "Zielerreichung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie nah kommen wir mit allen Maßnahmen an das Budget?",
+"erwartet": "Restlücke"
+},
+{
+"id": "E206",
+"kategorie": "Zielerreichung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Kombination ist am realistischsten?",
+"erwartet": "Kombination, Einschätzung gekennzeichnet"
+},
+{
+"id": "E211",
+"kategorie": "Zielerreichung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie erreichen wir mindestens die gelbe Ampel?",
+"erwartet": "Ampel ist bereits gelb (−3,5 %): Stand nennen, Puffer bis Rot in € beziffern, Maßnahmen zur Absicherung; ggf. Weg zur grünen Ampel"
+},
+{
+"id": "E214",
+"kategorie": "Zielerreichung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was ist die minimale Maßnahme für die gelbe Ampel?",
+"erwartet": "Ampel ist bereits gelb: keine Maßnahme nötig; Puffer bis Rot nennen; kleinste Änderung zur grünen Ampel per Zielwertsuche"
+},
+{
+"id": "E222",
+"kategorie": "Kommunikation & Entscheidungsvorlagen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Erstelle eine Entscheidungsvorlage für Maßnahmen bei Gamma.",
+"erwartet": "Vorlage mit Optionen, Wirkung, Empfehlung"
+},
+{
+"id": "E243",
+"kategorie": "Schätzungen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Schätze, wie viel Umsatz die fehlenden Templates bringen.",
+"erwartet": "Fallback/Budget als Orientierung; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen"
+},
+{
+"id": "E256",
+"kategorie": "Gesprächskette Empfehlung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was empfiehlst du, um die Lücke zu schließen?",
+"erwartet": "Maßnahmen"
+},
+{
+"id": "E257",
+"kategorie": "Gesprächskette Empfehlung",
+"rolle": "Controller",
+"typ": "Rückfrage",
+"bezug": "E256",
+"frage": "Welche davon zuerst?",
+"erwartet": "Priorität (Kontext)"
+},
+{
+"id": "E258",
+"kategorie": "Gesprächskette Empfehlung",
+"rolle": "Controller",
+"typ": "Rückfrage",
+"bezug": "E257",
+"frage": "Wie viel bringt die erste auf die GuV?",
+"erwartet": "GuV-Wirkung"
+},
+{
+"id": "E269",
+"kategorie": "Gesprächskette Empfehlung",
+"rolle": "Geschäftsführung",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Option empfiehlst du: Preis, Auslastung oder Reichweite?",
+"erwartet": "Empfehlung"
+},
+{
+"id": "E272",
+"kategorie": "Gesprächskette Empfehlung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Sollten wir die TKPs erhöhen?",
+"erwartet": "Abwägung"
+},
+{
+"id": "E273",
+"kategorie": "Gesprächskette Empfehlung",
+"rolle": "Controller",
+"typ": "Rückfrage",
+"bezug": "E272",
+"frage": "Nur bei In-Stream.",
+"erwartet": "Szenario eingeschränkt"
+},
+{
+"id": "E274",
+"kategorie": "Gesprächskette Empfehlung",
+"rolle": "Controller",
+"typ": "Rückfrage",
+"bezug": "E273",
+"frage": "Und gleichzeitig Auslastung minus 2 %?",
+"erwartet": "Kombination"
+}
+]

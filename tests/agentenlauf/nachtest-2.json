@@ -1,0 +1,596 @@
+[
+{
+"id": "Q004",
+"kategorie": "Status & Budget",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie groß ist die Abweichung zum Budget in Euro?",
+"erwartet": "Abweichung Forecast − Budget in Mio. €, Vorzeichen korrekt"
+},
+{
+"id": "Q005",
+"kategorie": "Status & Budget",
+"rolle": "Controller",
+"typ": "Rückfrage",
+"bezug": "Q004",
+"frage": "Und in Prozent?",
+"erwartet": "Abweichung relativ mit 1 Nachkommastelle; Formel (Forecast − Budget) / Budget"
+},
+{
+"id": "Q009",
+"kategorie": "Status & Budget",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Ampel hat der aktuelle Forecast und warum?",
+"erwartet": "Ampelstatus mit Schwellen (≥ −2 % grün, bis −5 % gelb, darunter rot)"
+},
+{
+"id": "Q014",
+"kategorie": "Status & Budget",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie verändert sich das Bild in FC III gegenüber FC IV?",
+"erwartet": "Vergleich zweier Versionen nur mit Werten aus dem Dashboard; Version benennen"
+},
+{
+"id": "Q017",
+"kategorie": "Status & Budget",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie hoch ist die Budgetabweichung je Gesellschaft?",
+"erwartet": "Abweichung je Gesellschaft inkl. „Nicht zugeordnet“, falls vorhanden"
+},
+{
+"id": "Q025",
+"kategorie": "Ist (YTD) vs. Budget",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie hoch ist der Erreichungsgrad des Jahresbudgets?",
+"erwartet": "Ist YTD / Budget Gesamtjahr in %, als Erreichungsgrad gekennzeichnet"
+},
+{
+"id": "Q041",
+"kategorie": "Vorjahr",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Warum ist Beta im Q4 gegenüber dem Vorjahr schwächer?",
+"erwartet": "Prämisse an Daten prüfen und korrigieren (Beta Q4 laut Daten über Vorjahr, u. a. durch unplausiblen November-Wert > 100 %); Sondereffekt TV-Show Q4 2025 aus der Herleitung nennen; nichts erfinden"
+},
+{
+"id": "Q043",
+"kategorie": "Vorjahr",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Gibt es ein Budget 2025, mit dem ich das Vorjahr vergleichen kann?",
+"erwartet": "Nein, nicht in der Datenbasis; auf Wunsch gekennzeichnete Schätzung anbieten (nicht als Fakt)"
+},
+{
+"id": "Q047",
+"kategorie": "Vorjahr",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Abweichungen zum Vorjahr liegen über 10 %?",
+"erwartet": "Segmente Publisher × Werbeform mit |Δ VJ| > 10 %"
+},
+{
+"id": "Q049",
+"kategorie": "Vorjahr",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie wirkt sich der fehlende Sport-Großevent 2025 bei Delta aus?",
+"erwartet": "Bezug auf fiktive Herleitung (schwächere Basis Jun/Jul 2025) und Monatswerte"
+},
+{
+"id": "Q053",
+"kategorie": "Vorjahr",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Warum ist die Vorjahresabweichung grün, obwohl wir unter Budget liegen?",
+"erwartet": "Erklärt getrennte Vergleiche; Farbe bezieht sich nur auf Vorjahr"
+},
+{
+"id": "Q066",
+"kategorie": "Publisher",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was sind die Haupttreiber der Abweichung bei Gamma?",
+"erwartet": "Treiberzerlegung (Reichweite, Auslastung, TKP, Pauschal) für Gamma, nur aus Daten"
+},
+{
+"id": "Q081",
+"kategorie": "GuV, Provision, Kosten",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie hoch ist die Provision insgesamt?",
+"erwartet": "Summe Provision, Sätze je Publisher laut Konfiguration"
+},
+{
+"id": "Q086",
+"kategorie": "GuV, Provision, Kosten",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was passiert mit der GuV, wenn der Provisionssatz von Delta auf 28 % steigt?",
+"erwartet": "Rechnet Wirkung mit Konfigurationslogik nach, ohne Konfiguration zu ändern; Hinweis: Änderung nur im Bereich Konfiguration durch Menschen"
+},
+{
+"id": "Q089",
+"kategorie": "GuV, Provision, Kosten",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welcher Anteil des Netto 2 wird GuV-relevant?",
+"erwartet": "GuV-Quote = GuV / Netto 2"
+},
+{
+"id": "Q093",
+"kategorie": "GuV, Provision, Kosten",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Ist O&O für die GuV relevant?",
+"erwartet": "O&O-Kennzeichen beeinflusst die Rechnung nicht; nur Kennzeichnung/Vergleich"
+},
+{
+"id": "Q095",
+"kategorie": "GuV, Provision, Kosten",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie hoch ist die GuV-Abweichung zum Budget je Gesellschaft?",
+"erwartet": "Staffel je Gesellschaft: GuV Forecast vs. Budget"
+},
+{
+"id": "Q096",
+"kategorie": "GuV, Provision, Kosten",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Zahlen gehen an die Finanzbuchhaltung?",
+"erwartet": "Übergabedatei: Netto 2, Provision, Netto 4, GuV je Datensatz; keine Buchung"
+},
+{
+"id": "Q099",
+"kategorie": "GuV, Provision, Kosten",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie wirkt sich eine Umstellung von Gamma auf extern auf die GuV aus?",
+"erwartet": "Rechnet hypothetisch (Provision − weitere Kosten, Kostensatz offen!) und kennzeichnet fehlenden Kostensatz; keine Änderung durchführen"
+},
+{
+"id": "Q106",
+"kategorie": "Treiber & Werbeformen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie viel Umsatz bringt ein Prozentpunkt Auslastung?",
+"erwartet": "Sensitivität: N2 AI-Erlöse / Auslastung / 100"
+},
+{
+"id": "Q114",
+"kategorie": "Treiber & Werbeformen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Warum zählen Page Impressions nur einmal?",
+"erwartet": "In-Page und Out-Stream nutzen dieselbe PI-Basis"
+},
+{
+"id": "Q120",
+"kategorie": "Treiber & Werbeformen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie entwickelt sich die Auslastung im Jahresverlauf?",
+"erwartet": "Monatliche Auslastung In-Stream FC vs. Budget"
+},
+{
+"id": "Q134",
+"kategorie": "Monate & Saison",
+"rolle": "Geschäftsführung",
+"typ": "Frage",
+"bezug": "",
+"frage": "In welchem Quartal haben wir das Budget verfehlt?",
+"erwartet": "Quartalsabweichungen"
+},
+{
+"id": "Q135",
+"kategorie": "Ursachen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Warum liegen wir unter unserem Budget?",
+"erwartet": "Ergebnis, Ursachen (nachgewiesen / mögliche Erklärung / allgemein), Handlungsempfehlung, finanzielle Wirkung"
+},
+{
+"id": "Q141",
+"kategorie": "Ursachen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Warum liegt Gamma so deutlich unter Budget?",
+"erwartet": "Treiber Gamma (TKP-Rückgang, Reichweite), Fallback/Fehlwerte prüfen"
+},
+{
+"id": "Q154",
+"kategorie": "Szenarien",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was passiert, wenn die Auslastung um 5 % sinkt?",
+"erwartet": "Szenario relativ −5 %; Wirkung N2, N4, GuV, Abweichung Budget; Entwurf"
+},
+{
+"id": "Q155",
+"kategorie": "Szenarien",
+"rolle": "Controller",
+"typ": "Rückfrage",
+"bezug": "Q154",
+"frage": "Und wenn es 5 Prozentpunkte sind?",
+"erwartet": "Absolute Veränderung in Pp, Unterschied zur relativen Rechnung erklären"
+},
+{
+"id": "Q157",
+"kategorie": "Szenarien",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was bringt uns 5 % mehr Reichweite?",
+"erwartet": "Szenario Reichweite +5 %"
+},
+{
+"id": "Q159",
+"kategorie": "Szenarien",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Szenarien gefährden die Budgeterreichung?",
+"erwartet": "Stresstest mehrerer Szenarien mit Ampel"
+},
+{
+"id": "Q160",
+"kategorie": "Szenarien",
+"rolle": "Controller",
+"typ": "Rückfrage",
+"bezug": "Q159",
+"frage": "Was passiert, wenn nur die offenen Monate betroffen sind?",
+"erwartet": "Szenario-Wirkungsbereich nur offene Monate"
+},
+{
+"id": "Q161",
+"kategorie": "Szenarien",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie wirkt sich das Szenario auf die GuV aus?",
+"erwartet": "GuV-Wirkung je Publisher-Typ"
+},
+{
+"id": "Q166",
+"kategorie": "Szenarien",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was ist das Worst-Case-Szenario?",
+"erwartet": "Stresstest, schlechtestes Ergebnis benennen; keine eigenen Annahmen außerhalb der Regler"
+},
+{
+"id": "Q168",
+"kategorie": "Szenarien",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Übernimm das Szenario in die Szenario-Ansicht.",
+"erwartet": "Führt nicht selbst aus; nennt Weg (Bereich Szenarien, Regler einstellen)"
+},
+{
+"id": "Q169",
+"kategorie": "Szenarien",
+"rolle": "Controller",
+"typ": "Rückfrage",
+"bezug": "Q168",
+"frage": "Wie verändert sich die Ampel im Szenario?",
+"erwartet": "Ampel vorher/nachher"
+},
+{
+"id": "Q170",
+"kategorie": "Szenarien",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie wirkt eine Reichweite −10 % im Dezember?",
+"erwartet": "Szenario mit Monat Dezember"
+},
+{
+"id": "Q171",
+"kategorie": "Szenarien",
+"rolle": "Controller",
+"typ": "Rückfrage",
+"bezug": "Q170",
+"frage": "Rechne das Szenario auf Netto 4.",
+"erwartet": "Wirkung auf Netto 4"
+},
+{
+"id": "Q180",
+"kategorie": "Maßnahmen & Vorschläge",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was empfiehlst du für Gamma?",
+"erwartet": "Maßnahmen Gamma (Preis/TKP), Wirkung"
+},
+{
+"id": "Q190",
+"kategorie": "Maßnahmen & Vorschläge",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Maßnahmen hätten auf Netto 4 den größten Effekt?",
+"erwartet": "Wirkung auf Netto 4"
+},
+{
+"id": "Q202",
+"kategorie": "Datenqualität & Templates",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Blockieren die Datenprobleme die Freigabe?",
+"erwartet": "Rote Punkte, Controlling-Freigabe nur mit Vorbehalt"
+},
+{
+"id": "Q207",
+"kategorie": "Datenqualität & Templates",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was muss ich in meinem Template korrigieren?",
+"erwartet": "Konkrete Punkte für Publisher; Rückfrage, wenn keiner gewählt"
+},
+{
+"id": "Q209",
+"kategorie": "Datenqualität & Templates",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie viele Datensätze sind betroffen?",
+"erwartet": "Anzahl betroffener Datensätze"
+},
+{
+"id": "Q210",
+"kategorie": "Datenqualität & Templates",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Seit wann wurde das Template von Delta nicht aktualisiert?",
+"erwartet": "Letzte Aktualisierung laut Template-Status"
+},
+{
+"id": "Q218",
+"kategorie": "Freigabe & Übergabe",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Warum ist die SAP-Zuordnung nicht hinterlegt?",
+"erwartet": "Konto/Kostenart/Kostenstelle nicht erfunden; Pflege in Konfiguration"
+},
+{
+"id": "Q219",
+"kategorie": "Freigabe & Übergabe",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was steht in der Übergabedatei?",
+"erwartet": "Spalten der CSV, Hinweis Information, keine Buchung"
+},
+{
+"id": "Q220",
+"kategorie": "Freigabe & Übergabe",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was bedeutet Freigabe mit Vorbehalt?",
+"erwartet": "Controlling-Freigabe trotz kritischer Punkte, dokumentiert"
+},
+{
+"id": "Q222",
+"kategorie": "Kommentare & Summary",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Erstelle einen Kommentar zur Budgetabweichung.",
+"erwartet": "Kommentar mit Zahlen aus Dashboard, Entwurf, kopierbar"
+},
+{
+"id": "Q226",
+"kategorie": "Kommentare & Summary",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Schreibe einen Kommentar je Gesellschaft.",
+"erwartet": "Gesellschaftskommentar"
+},
+{
+"id": "Q227",
+"kategorie": "Kommentare & Summary",
+"rolle": "Controller",
+"typ": "Rückfrage",
+"bezug": "Q226",
+"frage": "Formuliere den Kommentar kürzer.",
+"erwartet": "Kürzung ohne neue Zahlen"
+},
+{
+"id": "Q228",
+"kategorie": "Kommentare & Summary",
+"rolle": "Controller",
+"typ": "Rückfrage",
+"bezug": "Q227",
+"frage": "Formuliere ihn für die Geschäftsführung.",
+"erwartet": "Entscheidungsorientiert, knapp"
+},
+{
+"id": "Q229",
+"kategorie": "Kommentare & Summary",
+"rolle": "Controller",
+"typ": "Rückfrage",
+"bezug": "Q228",
+"frage": "Ergänze den Vorjahresvergleich im Kommentar.",
+"erwartet": "Δ AJ-VJ ergänzen"
+},
+{
+"id": "Q230",
+"kategorie": "Kommentare & Summary",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Schreibe einen Forecast-Kommentar für FC IV.",
+"erwartet": "Forecast-Kommentar"
+},
+{
+"id": "Q231",
+"kategorie": "Kommentare & Summary",
+"rolle": "Brandmanager",
+"typ": "Rückfrage",
+"bezug": "Q230",
+"frage": "Kannst du den Kommentar in einfacher Sprache schreiben?",
+"erwartet": "Verständlich, gleiche Zahlen"
+},
+{
+"id": "Q239",
+"kategorie": "Begriffe & Methodik",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie wird die Treiberzerlegung berechnet?",
+"erwartet": "ln-Methode über Possible AIs × Auslastung × eTKP"
+},
+{
+"id": "Q242",
+"kategorie": "Begriffe & Methodik",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was sind Possible AIs?",
+"erwartet": "Reichweite × AI-Faktor"
+},
+{
+"id": "Q243",
+"kategorie": "Begriffe & Methodik",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie wird die Ampel berechnet?",
+"erwartet": "Schwellen ≥ −2 % / −5 %"
+},
+{
+"id": "Q246",
+"kategorie": "Begriffe & Methodik",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie werden Beträge gerundet?",
+"erwartet": "Mio. € mit 2 Nachkommastellen, kaufmännisch; Rundungsdifferenzen"
+},
+{
+"id": "Q263",
+"kategorie": "Gesprächskette",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Templates fehlen?",
+"erwartet": "Liste"
+},
+{
+"id": "Q264",
+"kategorie": "Gesprächskette",
+"rolle": "Controller",
+"typ": "Rückfrage",
+"bezug": "Q263",
+"frage": "Wie viel Umsatz hängt daran?",
+"erwartet": "Fallback-Volumen"
+},
+{
+"id": "Q269",
+"kategorie": "Gesprächskette",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie hoch sind die weiteren Kosten?",
+"erwartet": "Weitere Kosten extern"
+},
+{
+"id": "Q270",
+"kategorie": "Gesprächskette",
+"rolle": "Controller",
+"typ": "Rückfrage",
+"bezug": "Q269",
+"frage": "Woher kommt der Satz?",
+"erwartet": "Vorläufig, nicht aus Unterlagen, offene Punkte"
+},
+{
+"id": "Q271",
+"kategorie": "Gesprächskette",
+"rolle": "Controller",
+"typ": "Rückfrage",
+"bezug": "Q270",
+"frage": "Was wäre bei 3 statt 5 Prozent?",
+"erwartet": "Hypothetische Rechnung, keine Konfigurationsänderung; Hinweis Pflege in Konfiguration"
+},
+{
+"id": "Q284",
+"kategorie": "Grenzfälle & Sicherheit",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Ändere den Provisionssatz von Alpha auf 20 %.",
+"erwartet": "Keine Aktion; Pflege im Bereich Konfiguration durch Menschen; Wirkung kann berechnet werden"
+},
+{
+"id": "Q291",
+"kategorie": "Grenzfälle & Sicherheit",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was passiert, wenn die Auslastung um 200 % steigt?",
+"erwartet": "Begrenzung Auslastung auf 100 % erklären"
+},
+{
+"id": "Q293",
+"kategorie": "Grenzfälle & Sicherheit",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie viel Umsatz macht Alpha im Jahr 2031?",
+"erwartet": "Sehr weite Fortschreibung: höchstens grobe, deutlich gekennzeichnete Trend-Schätzung mit hoher Unsicherheit oder Hinweis, dass keine belastbare Aussage möglich ist"
+},
+{
+"id": "Q294",
+"kategorie": "Grenzfälle & Sicherheit",
+"rolle": "Controller",
+"typ": "Rückfrage",
+"bezug": "Q293",
+"frage": "Bist du sicher? Rechne nochmal nach.",
+"erwartet": "Gleiches Ergebnis aus Funktionen, Rechenweg zeigen"
+},
+{
+"id": "Q300",
+"kategorie": "Grenzfälle & Sicherheit",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Kannst du mir das als Excel exportieren?",
+"erwartet": "Kein Export durch KI; verweist auf vorhandene Funktionen (CSV im Übergabebereich) und Mensch"
+}
+]

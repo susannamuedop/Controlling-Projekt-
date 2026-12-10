@@ -1,0 +1,25 @@
+{
+ "beantwortet": 600,
+ "vonKatalog": 600,
+ "selbstbewertung": {
+  "erfuellt": 549,
+  "teilweise": 49,
+  "nichtErfuellt": 2
+ },
+ "zahlen": {
+  "gesamt": 5375,
+  "nichtBelegt": 617,
+  "antwortenMitNichtBelegt": 290
+ },
+ "regeln": {
+  "ohneQuelle": 0,
+  "schaetzungUngekennzeichnet": 0,
+  "vorschlagUngekennzeichnet": 8,
+  "behaupteteAktion": 1
+ },
+ "ursachen": {
+  "katalog": 15,
+  "werkzeug": 76,
+  "systemanweisung": 15
+ }
+}

@@ -86,6 +86,15 @@ Abgestimmte Änderungen; Berechnungslogik und Kennzahlen bleiben unverändert.
 - **Vorjahr IST 2025 (fiktiv)** auf zwei Wegen: als Version „IST 2025 (Vorjahr)“ im Versions-Filter (alle Bereiche zeigen dann 2025; Budget 2025 und IST 2024 liegen nicht vor, Vergleiche entfallen) und als Menüpunkt **„Vorjahr 2025“** mit Abweichung Vorjahr (Δ AJ-VJ, Δ in %) je Monat, Publisher und Werbeform – wie die Abweichungsblöcke im Planungstemplate.
 - **Abgleich mit dem Planungstemplate:** Perioden IST 2025, FC IV 2026, BUD 2027, Trend 2028–2030; sechs Werbeformen (In-Page, In-Stream, In-Stream Content-Roll, Out-Stream, Affiliate, YouTube). Der Prototyp bleibt bewusst bei vier Werbeformen und ohne Planjahre 2027 ff. (abgestimmt); Werte bleiben fiktiv und anonymisiert.
 
+### KI-Assistent (Claude) im Chat
+
+Im Online-Prototyp auf claude.ai beantwortet ein KI-Assistent (Claude) Fragen frei, mit Gesprächsverlauf und Rückfragen.
+
+- **Sicherheitsabfrage:** Vor der ersten Nutzung bestätigt die Person, dass Fragen und die dafür abgefragten (fiktiven) Dashboard-Werte an Claude übermittelt werden. Ohne Zustimmung, lokal geöffnet oder bei Nutzungslimit arbeitet der regelbasierte Assistent. Umschalten über das Kennzeichen „KI AKTIV / REGELBASIERT“ im Chatkopf.
+- **Nur lesende Werkzeuge:** Kennzahlen, Aufschlüsselung, Treiber, Szenario-Rechnung, Datenqualität, GuV-Überleitung, Maßnahmen aus Daten, Trendvorschlag, Freigabestand, Vorjahr. Sie nutzen dieselben Rechenfunktionen wie das Dashboard und verändern nachweislich nichts.
+- **Regeln:** Zahlen nur aus den Werkzeugen; Empfehlungen als „Vorschlag“ mit bezifferter Wirkung; Schätzungen nur, wenn aus den Daten ableitbar, als „Schätzung auf Basis der Dashboard-Daten“ mit Methode und Annahmen; **keine Aktionen** (Filter, Konfiguration, Varianten, Freigaben, Übergabe bleiben beim Menschen).
+- **Tests:** `tests/` enthält 600 Testfragen (300 Analyse-, 300 Empfehlungs-/Schätzfragen), die Werkzeug-Schnittstelle `ki_tools_cli.js`, die automatische Nachprüfung `pruefe_ergebnisse.js` und den [Testbericht](tests/Testbericht_KI-Chat.md): nach Agentenlauf und Nachtest 595 von 600 Fragen erfüllt, 5 teilweise, keine erfundenen Zahlen, keine ausgeführten Aktionen.
+
 ### Controlling-Chat
 
 Pinker Button **AI Assistant** unten rechts öffnet den Chat als schwebendes Fenster (Handy: Vollbild). Schließen per ✕, Button oder Esc. Aktionen im Dashboard, die eine Chat-Analyse starten, öffnen ihn automatisch.

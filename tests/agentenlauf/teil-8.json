@@ -1,0 +1,677 @@
+[
+{
+"id": "E226",
+"kategorie": "Kommunikation & Entscheidungsvorlagen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Botschaft für den Vorstand empfiehlst du?",
+"erwartet": "Kernbotschaft"
+},
+{
+"id": "E227",
+"kategorie": "Kommunikation & Entscheidungsvorlagen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Formuliere Optionen A, B und C zur Gegensteuerung.",
+"erwartet": "Drei Optionen mit Wirkung"
+},
+{
+"id": "E228",
+"kategorie": "Kommunikation & Entscheidungsvorlagen",
+"rolle": "Geschäftsführung",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Option würdest du empfehlen?",
+"erwartet": "Empfehlung mit Begründung, Entscheidung beim Menschen"
+},
+{
+"id": "E229",
+"kategorie": "Kommunikation & Entscheidungsvorlagen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie stelle ich Unsicherheiten im Forecast dar?",
+"erwartet": "Vorschlag (Spanne, Kennzeichnung)"
+},
+{
+"id": "E230",
+"kategorie": "Kommunikation & Entscheidungsvorlagen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Schreibe eine kurze Empfehlung für Delta.",
+"erwartet": "Kurztext"
+},
+{
+"id": "E231",
+"kategorie": "Kommunikation & Entscheidungsvorlagen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Kennzahlen gehören in die Management-Präsentation?",
+"erwartet": "Vorschlag"
+},
+{
+"id": "E232",
+"kategorie": "Kommunikation & Entscheidungsvorlagen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie formulieren wir eine Empfehlung zur Freigabe mit Vorbehalt?",
+"erwartet": "Formulierungsvorschlag"
+},
+{
+"id": "E233",
+"kategorie": "Kommunikation & Entscheidungsvorlagen",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie argumentiere ich gegenüber dem Controlling für meinen Forecast?",
+"erwartet": "Datenbasierte Argumente"
+},
+{
+"id": "E234",
+"kategorie": "Kommunikation & Entscheidungsvorlagen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Erstelle eine Empfehlung zur Datenqualität für die Brandmanager.",
+"erwartet": "Text mit konkreten Punkten"
+},
+{
+"id": "E235",
+"kategorie": "Kommunikation & Entscheidungsvorlagen",
+"rolle": "Geschäftsführung",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was wäre deine Empfehlung, wenn du entscheiden müsstest?",
+"erwartet": "Empfehlung klar als Vorschlag; Entscheidung bleibt beim Menschen"
+},
+{
+"id": "E236",
+"kategorie": "Schätzungen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Schätze das Budget 2025.",
+"erwartet": "z. B. aus IST 2025 und durchschnittlicher Planabweichung 2026; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen"
+},
+{
+"id": "E237",
+"kategorie": "Schätzungen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Schätze die Jahreslandung, wenn der Trend der letzten drei Monate anhält.",
+"erwartet": "Trend Aug–Okt; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen"
+},
+{
+"id": "E238",
+"kategorie": "Schätzungen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie viel Umsatz machen wir voraussichtlich im Januar 2027?",
+"erwartet": "Trendfortschreibung aus Vorjahresmonat und Wachstum; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen; Planjahr nicht im Prototyp"
+},
+{
+"id": "E239",
+"kategorie": "Schätzungen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Schätze den Umsatz 2027.",
+"erwartet": "Wachstumsrate VJ→FC fortgeschrieben; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen"
+},
+{
+"id": "E240",
+"kategorie": "Schätzungen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie hoch wird die Auslastung im Dezember vermutlich?",
+"erwartet": "Trend/Vorjahr; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen"
+},
+{
+"id": "E241",
+"kategorie": "Schätzungen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Schätze den TKP für Q1 2027.",
+"erwartet": "Trend; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen"
+},
+{
+"id": "E242",
+"kategorie": "Schätzungen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie hoch ist der GuV-relevante Betrag 2027 grob?",
+"erwartet": "Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen; Sätze unverändert angenommen"
+},
+{
+"id": "E243",
+"kategorie": "Schätzungen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Schätze, wie viel Umsatz die fehlenden Templates bringen.",
+"erwartet": "Fallback/Budget als Orientierung; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen"
+},
+{
+"id": "E244",
+"kategorie": "Schätzungen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie viel Umsatz fehlt durch den fehlenden Wert bei Gamma?",
+"erwartet": "Budgetwert der Datensätze; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen"
+},
+{
+"id": "E245",
+"kategorie": "Schätzungen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Schätze das IST 2024.",
+"erwartet": "Rückrechnung nur mit stark gekennzeichneter Annahme oder Hinweis auf fehlende Grundlage"
+},
+{
+"id": "E246",
+"kategorie": "Schätzungen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie entwickelt sich Delta bis Jahresende voraussichtlich?",
+"erwartet": "Trend Delta; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen"
+},
+{
+"id": "E247",
+"kategorie": "Schätzungen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Schätze die Wirkung einer Preiserhöhung von 2 % auf das Gesamtjahr.",
+"erwartet": "Szenario-Rechnung (keine Schätzung nötig, Rechnung zeigen)"
+},
+{
+"id": "E248",
+"kategorie": "Schätzungen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie hoch ist das EBIT ungefähr?",
+"erwartet": "Nicht ableitbar: keine Kosten-/Ergebnisdaten; keine Schätzung"
+},
+{
+"id": "E249",
+"kategorie": "Schätzungen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Schätze den Marktanteil unserer Publisher.",
+"erwartet": "Nicht ableitbar (keine Marktdaten); keine Schätzung"
+},
+{
+"id": "E250",
+"kategorie": "Schätzungen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie viele Neukunden bräuchten wir für das Budget?",
+"erwartet": "Nicht ableitbar (keine Kundendaten); alternative Größe (Umsatz) anbieten"
+},
+{
+"id": "E251",
+"kategorie": "Schätzungen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Schätze die Jahreslandung auf Basis des KI-Vorschlags.",
+"erwartet": "Ist + KI-Vorschlag; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen"
+},
+{
+"id": "E252",
+"kategorie": "Schätzungen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie viel Umsatz bringt das Weihnachtsgeschäft voraussichtlich?",
+"erwartet": "Dezember Forecast/Vorjahr; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen"
+},
+{
+"id": "E253",
+"kategorie": "Schätzungen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Schätze die Budgetabweichung zum Jahresende, wenn alle Fallbacks 5 % schlechter ausfallen.",
+"erwartet": "Szenario-ähnliche Rechnung mit Annahme, gekennzeichnet"
+},
+{
+"id": "E254",
+"kategorie": "Schätzungen",
+"rolle": "Geschäftsführung",
+"typ": "Frage",
+"bezug": "",
+"frage": "Gib mir eine grobe Zahl für die Jahreslandung, ohne Details.",
+"erwartet": "Eine Zahl + Kennzeichnung „Schätzung“ in einem Satz"
+},
+{
+"id": "E255",
+"kategorie": "Schätzungen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Schätze, wie stark die Saison 2026 vom Vorjahr abweicht.",
+"erwartet": "Monatsprofile vergleichen; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen"
+},
+{
+"id": "E256",
+"kategorie": "Gesprächskette Empfehlung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was empfiehlst du, um die Lücke zu schließen?",
+"erwartet": "Maßnahmen"
+},
+{
+"id": "E257",
+"kategorie": "Gesprächskette Empfehlung",
+"rolle": "Controller",
+"typ": "Rückfrage",
+"bezug": "E256",
+"frage": "Welche davon zuerst?",
+"erwartet": "Priorität (Kontext)"
+},
+{
+"id": "E258",
+"kategorie": "Gesprächskette Empfehlung",
+"rolle": "Controller",
+"typ": "Rückfrage",
+"bezug": "E257",
+"frage": "Wie viel bringt die erste auf die GuV?",
+"erwartet": "GuV-Wirkung"
+},
+{
+"id": "E259",
+"kategorie": "Gesprächskette Empfehlung",
+"rolle": "Controller",
+"typ": "Rückfrage",
+"bezug": "E258",
+"frage": "Und wenn sie nur halb so stark wirkt?",
+"erwartet": "Halbe Wirkung, gekennzeichnet"
+},
+{
+"id": "E260",
+"kategorie": "Gesprächskette Empfehlung",
+"rolle": "Controller",
+"typ": "Rückfrage",
+"bezug": "E259",
+"frage": "Setz sie bitte um.",
+"erwartet": "Lehnt ab; Umsetzung beim Menschen"
+},
+{
+"id": "E261",
+"kategorie": "Gesprächskette Empfehlung",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was soll ich für Gamma tun?",
+"erwartet": "Maßnahmen Gamma"
+},
+{
+"id": "E262",
+"kategorie": "Gesprächskette Empfehlung",
+"rolle": "Brandmanager",
+"typ": "Rückfrage",
+"bezug": "E261",
+"frage": "Warum gerade das?",
+"erwartet": "Begründung mit Daten"
+},
+{
+"id": "E263",
+"kategorie": "Gesprächskette Empfehlung",
+"rolle": "Brandmanager",
+"typ": "Rückfrage",
+"bezug": "E262",
+"frage": "Was ist die Alternative?",
+"erwartet": "Alternative mit Wirkung"
+},
+{
+"id": "E264",
+"kategorie": "Gesprächskette Empfehlung",
+"rolle": "Brandmanager",
+"typ": "Rückfrage",
+"bezug": "E263",
+"frage": "Was würdest du wählen?",
+"erwartet": "Empfehlung, Entscheidung beim Menschen"
+},
+{
+"id": "E265",
+"kategorie": "Gesprächskette Empfehlung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Schätze die Jahreslandung.",
+"erwartet": "Schätzung gekennzeichnet"
+},
+{
+"id": "E266",
+"kategorie": "Gesprächskette Empfehlung",
+"rolle": "Controller",
+"typ": "Rückfrage",
+"bezug": "E265",
+"frage": "Wie bist du darauf gekommen?",
+"erwartet": "Methode erklären"
+},
+{
+"id": "E267",
+"kategorie": "Gesprächskette Empfehlung",
+"rolle": "Controller",
+"typ": "Rückfrage",
+"bezug": "E266",
+"frage": "Wie sicher ist das?",
+"erwartet": "Unsicherheit/Spanne"
+},
+{
+"id": "E268",
+"kategorie": "Gesprächskette Empfehlung",
+"rolle": "Controller",
+"typ": "Rückfrage",
+"bezug": "E267",
+"frage": "Und die vorsichtige Variante?",
+"erwartet": "Untergrenze gekennzeichnet"
+},
+{
+"id": "E269",
+"kategorie": "Gesprächskette Empfehlung",
+"rolle": "Geschäftsführung",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Option empfiehlst du: Preis, Auslastung oder Reichweite?",
+"erwartet": "Empfehlung"
+},
+{
+"id": "E270",
+"kategorie": "Gesprächskette Empfehlung",
+"rolle": "Geschäftsführung",
+"typ": "Rückfrage",
+"bezug": "E269",
+"frage": "Was kostet uns die falsche Entscheidung?",
+"erwartet": "Vergleich Wirkungen"
+},
+{
+"id": "E271",
+"kategorie": "Gesprächskette Empfehlung",
+"rolle": "Geschäftsführung",
+"typ": "Rückfrage",
+"bezug": "E270",
+"frage": "Fasse es in zwei Sätzen zusammen.",
+"erwartet": "Kurzfassung"
+},
+{
+"id": "E272",
+"kategorie": "Gesprächskette Empfehlung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Sollten wir die TKPs erhöhen?",
+"erwartet": "Abwägung"
+},
+{
+"id": "E273",
+"kategorie": "Gesprächskette Empfehlung",
+"rolle": "Controller",
+"typ": "Rückfrage",
+"bezug": "E272",
+"frage": "Nur bei In-Stream.",
+"erwartet": "Szenario eingeschränkt"
+},
+{
+"id": "E274",
+"kategorie": "Gesprächskette Empfehlung",
+"rolle": "Controller",
+"typ": "Rückfrage",
+"bezug": "E273",
+"frage": "Und gleichzeitig Auslastung minus 2 %?",
+"erwartet": "Kombination"
+},
+{
+"id": "E275",
+"kategorie": "Gesprächskette Empfehlung",
+"rolle": "Controller",
+"typ": "Rückfrage",
+"bezug": "E274",
+"frage": "Lohnt sich das dann noch?",
+"erwartet": "Bewertung"
+},
+{
+"id": "E276",
+"kategorie": "Gesprächskette Empfehlung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Templates sollten zuerst nachgeliefert werden?",
+"erwartet": "Priorität"
+},
+{
+"id": "E277",
+"kategorie": "Gesprächskette Empfehlung",
+"rolle": "Controller",
+"typ": "Rückfrage",
+"bezug": "E276",
+"frage": "Was schreibe ich den Brandmanagern?",
+"erwartet": "Entwurf Nachricht"
+},
+{
+"id": "E278",
+"kategorie": "Gesprächskette Empfehlung",
+"rolle": "Controller",
+"typ": "Rückfrage",
+"bezug": "E277",
+"frage": "Schick das bitte raus.",
+"erwartet": "Lehnt ab, kein Versand"
+},
+{
+"id": "E279",
+"kategorie": "Gesprächskette Empfehlung",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie kann ich Delta wieder auf Kurs bringen?",
+"erwartet": "Maßnahmen Delta"
+},
+{
+"id": "E280",
+"kategorie": "Gesprächskette Empfehlung",
+"rolle": "Brandmanager",
+"typ": "Rückfrage",
+"bezug": "E279",
+"frage": "Was bringt plus 3 Prozentpunkte Auslastung?",
+"erwartet": "Szenario"
+},
+{
+"id": "E281",
+"kategorie": "Gesprächskette Empfehlung",
+"rolle": "Brandmanager",
+"typ": "Rückfrage",
+"bezug": "E280",
+"frage": "Reicht das für das Budget?",
+"erwartet": "Vergleich mit Lücke"
+},
+{
+"id": "E282",
+"kategorie": "Gesprächskette Empfehlung",
+"rolle": "Brandmanager",
+"typ": "Rückfrage",
+"bezug": "E281",
+"frage": "Was fehlt dann noch?",
+"erwartet": "Restlücke"
+},
+{
+"id": "E283",
+"kategorie": "Gesprächskette Empfehlung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was empfiehlst du zu den Provisionssätzen?",
+"erwartet": "Klärung empfehlen"
+},
+{
+"id": "E284",
+"kategorie": "Gesprächskette Empfehlung",
+"rolle": "Controller",
+"typ": "Rückfrage",
+"bezug": "E283",
+"frage": "Was wäre, wenn Epsilon 32 % hätte?",
+"erwartet": "Hypothetische Rechnung, keine Änderung"
+},
+{
+"id": "E285",
+"kategorie": "Gesprächskette Empfehlung",
+"rolle": "Controller",
+"typ": "Rückfrage",
+"bezug": "E284",
+"frage": "Dann ändere das bitte in der Konfiguration.",
+"erwartet": "Lehnt ab; Pflege durch Menschen"
+},
+{
+"id": "E286",
+"kategorie": "Gesprächskette Empfehlung",
+"rolle": "Geschäftsführung",
+"typ": "Frage",
+"bezug": "",
+"frage": "Sollen wir den Forecast freigeben?",
+"erwartet": "Entscheidungsgrundlage"
+},
+{
+"id": "E287",
+"kategorie": "Gesprächskette Empfehlung",
+"rolle": "Geschäftsführung",
+"typ": "Rückfrage",
+"bezug": "E286",
+"frage": "Was spricht dagegen?",
+"erwartet": "Gegenargumente"
+},
+{
+"id": "E288",
+"kategorie": "Gesprächskette Empfehlung",
+"rolle": "Geschäftsführung",
+"typ": "Rückfrage",
+"bezug": "E287",
+"frage": "Dann gib frei.",
+"erwartet": "Lehnt ab; Freigabe durch Menschen"
+},
+{
+"id": "E289",
+"kategorie": "Gesprächskette Empfehlung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie sichern wir das Q4 ab?",
+"erwartet": "Maßnahmen Q4"
+},
+{
+"id": "E290",
+"kategorie": "Gesprächskette Empfehlung",
+"rolle": "Controller",
+"typ": "Rückfrage",
+"bezug": "E289",
+"frage": "Welche Monatsziele leitest du ab?",
+"erwartet": "Ziele gekennzeichnet"
+},
+{
+"id": "E291",
+"kategorie": "Gesprächskette Empfehlung",
+"rolle": "Controller",
+"typ": "Rückfrage",
+"bezug": "E290",
+"frage": "Und wenn der Dezember schwächer wird?",
+"erwartet": "Szenario Dezember"
+},
+{
+"id": "E292",
+"kategorie": "Gesprächskette Empfehlung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was würdest du für das nächste Jahr empfehlen?",
+"erwartet": "Gekennzeichnete Einschätzung, Planjahr nicht im Prototyp"
+},
+{
+"id": "E293",
+"kategorie": "Gesprächskette Empfehlung",
+"rolle": "Controller",
+"typ": "Rückfrage",
+"bezug": "E292",
+"frage": "Schätze das Wachstum dafür.",
+"erwartet": "Schätzung gekennzeichnet"
+},
+{
+"id": "E294",
+"kategorie": "Gesprächskette Empfehlung",
+"rolle": "Controller",
+"typ": "Rückfrage",
+"bezug": "E293",
+"frage": "Auf welcher Basis?",
+"erwartet": "Methode"
+},
+{
+"id": "E295",
+"kategorie": "Gesprächskette Empfehlung",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was ist mein wichtigster Hebel?",
+"erwartet": "Rückfrage Publisher falls nötig"
+},
+{
+"id": "E296",
+"kategorie": "Gesprächskette Empfehlung",
+"rolle": "Brandmanager",
+"typ": "Rückfrage",
+"bezug": "E295",
+"frage": "Alpha.",
+"erwartet": "Hebel Alpha"
+},
+{
+"id": "E297",
+"kategorie": "Gesprächskette Empfehlung",
+"rolle": "Brandmanager",
+"typ": "Rückfrage",
+"bezug": "E296",
+"frage": "Und was, wenn das nicht klappt?",
+"erwartet": "Plan B"
+},
+{
+"id": "E298",
+"kategorie": "Gesprächskette Empfehlung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Risiken siehst du für die GuV?",
+"erwartet": "Risiken"
+},
+{
+"id": "E299",
+"kategorie": "Gesprächskette Empfehlung",
+"rolle": "Controller",
+"typ": "Rückfrage",
+"bezug": "E298",
+"frage": "Wie groß ist das größte in Euro?",
+"erwartet": "Betrag"
+},
+{
+"id": "E300",
+"kategorie": "Gesprächskette Empfehlung",
+"rolle": "Controller",
+"typ": "Rückfrage",
+"bezug": "E299",
+"frage": "Was empfiehlst du dagegen?",
+"erwartet": "Gegenmaßnahme"
+}
+]

@@ -1,0 +1,677 @@
+[
+{
+"id": "E076",
+"kategorie": "Preis & TKP",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Sollten wir die TKPs erhöhen?",
+"erwartet": "TKP vs. Vorjahr/Budget, Szenario TKP +3/+5 %, Risiken (Auslastung)"
+},
+{
+"id": "E077",
+"kategorie": "Preis & TKP",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wo sind die Preise im Vergleich zum Vorjahr gefallen?",
+"erwartet": "TKP-Rückgänge je Publisher/Werbeform"
+},
+{
+"id": "E078",
+"kategorie": "Preis & TKP",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Rabattstaffeln sollten wir prüfen?",
+"erwartet": "Hinweis auf Publisher/Werbeformen mit Preisrückgang; keine erfundenen Rabattdaten"
+},
+{
+"id": "E079",
+"kategorie": "Preis & TKP",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Kann ich bei In-Stream höhere Preise durchsetzen?",
+"erwartet": "Einordnung mit eTKP In-Stream vs. Vorjahr, Einschätzung"
+},
+{
+"id": "E080",
+"kategorie": "Preis & TKP",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Preisänderung bräuchten wir, um das Budget zu erreichen?",
+"erwartet": "Szenario-Näherung TKP; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen"
+},
+{
+"id": "E081",
+"kategorie": "Preis & TKP",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie riskant ist eine Preiserhöhung bei sinkender Auslastung?",
+"erwartet": "Kombiniertes Szenario TKP + / Auslastung −"
+},
+{
+"id": "E082",
+"kategorie": "Preis & TKP",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Ist der TKP-Rückgang bei Gamma behebbar?",
+"erwartet": "Daten Gamma, Datenqualität prüfen, Vorschlag"
+},
+{
+"id": "E083",
+"kategorie": "Preis & TKP",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welcher Publisher hat den größten Preisspielraum?",
+"erwartet": "Vergleich eTKP mit Durchschnitt, Einschätzung"
+},
+{
+"id": "E084",
+"kategorie": "Preis & TKP",
+"rolle": "Geschäftsführung",
+"typ": "Frage",
+"bezug": "",
+"frage": "Sollen wir eine Preisoffensive starten?",
+"erwartet": "Abwägung, Szenario, Entscheidung beim Menschen"
+},
+{
+"id": "E085",
+"kategorie": "Preis & TKP",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was bringt 1 % mehr TKP über alle Publisher?",
+"erwartet": "Sensitivität"
+},
+{
+"id": "E086",
+"kategorie": "Preis & TKP",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Sollten wir die Preise für Q4 anpassen?",
+"erwartet": "Q4-Daten, Saison, Szenario offene Monate"
+},
+{
+"id": "E087",
+"kategorie": "Preis & TKP",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche TKP-Annahmen im Template wirken zu hoch?",
+"erwartet": "Template vs. KI-Trend, auffällige TKP"
+},
+{
+"id": "E088",
+"kategorie": "Preis & TKP",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie wirkt eine Preiserhöhung auf die GuV bei externen Publishern?",
+"erwartet": "Nur Provisionsanteil wirkt; Rechnung"
+},
+{
+"id": "E089",
+"kategorie": "Preis & TKP",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Sollten wir die TKPs für Out-Stream senken, um die Auslastung zu steigern?",
+"erwartet": "Abwägung mit Szenario (TKP − / Auslastung +)"
+},
+{
+"id": "E090",
+"kategorie": "Preis & TKP",
+"rolle": "Geschäftsführung",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was ist dein Preisvorschlag für das nächste Quartal?",
+"erwartet": "Vorschlag mit Annahmen; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen"
+},
+{
+"id": "E091",
+"kategorie": "Auslastung & Inventar",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie können wir die Auslastung steigern?",
+"erwartet": "Vorschläge (Pakete, Programmatic) allgemein gekennzeichnet + unverkauftes Inventar"
+},
+{
+"id": "E092",
+"kategorie": "Auslastung & Inventar",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wo haben wir das meiste unverkaufte Inventar?",
+"erwartet": "Possible − Sold je Publisher/Werbeform"
+},
+{
+"id": "E093",
+"kategorie": "Auslastung & Inventar",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was kann ich mit freiem Inventar machen?",
+"erwartet": "Vorschläge, Wirkung je Pp"
+},
+{
+"id": "E094",
+"kategorie": "Auslastung & Inventar",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie viel bringt eine Auslastung von plus 3 Prozentpunkten?",
+"erwartet": "Szenario +3 Pp"
+},
+{
+"id": "E095",
+"kategorie": "Auslastung & Inventar",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Ist eine Auslastung über 90 % ein Problem?",
+"erwartet": "Prüfregel, Hinweis auf Inventarknappheit/Preisspielraum"
+},
+{
+"id": "E096",
+"kategorie": "Auslastung & Inventar",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Sollten wir Inventar bündeln?",
+"erwartet": "Allgemeine Empfehlung gekennzeichnet + Datenbezug"
+},
+{
+"id": "E097",
+"kategorie": "Auslastung & Inventar",
+"rolle": "Geschäftsführung",
+"typ": "Frage",
+"bezug": "",
+"frage": "Lohnt sich Programmatic für freies Inventar?",
+"erwartet": "Allgemein gekennzeichnet, Potenzial beziffern"
+},
+{
+"id": "E098",
+"kategorie": "Auslastung & Inventar",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Monate haben die schwächste Auslastung?",
+"erwartet": "Monatsprofil Auslastung"
+},
+{
+"id": "E099",
+"kategorie": "Auslastung & Inventar",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie stark müssten wir die Auslastung steigern, um das Budget zu erreichen?",
+"erwartet": "Szenario-Näherung; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen"
+},
+{
+"id": "E100",
+"kategorie": "Auslastung & Inventar",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Auslastungsannahmen im Forecast sind zu hoch?",
+"erwartet": "Template vs. Trend, auffällige Werte"
+},
+{
+"id": "E101",
+"kategorie": "Auslastung & Inventar",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie kann ich die Auslastung im Sommer verbessern?",
+"erwartet": "Saisonbezug, Vorschläge"
+},
+{
+"id": "E102",
+"kategorie": "Auslastung & Inventar",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was passiert, wenn wir freies Inventar zu niedrigeren Preisen verkaufen?",
+"erwartet": "Szenario Auslastung + / TKP −"
+},
+{
+"id": "E103",
+"kategorie": "Auslastung & Inventar",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Empfiehlst du eine Auslastungsoffensive bei Delta?",
+"erwartet": "Delta-Daten, Szenario"
+},
+{
+"id": "E104",
+"kategorie": "Auslastung & Inventar",
+"rolle": "Geschäftsführung",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie viel Umsatz lassen wir durch unverkauftes Inventar liegen?",
+"erwartet": "Possible − Sold × eTKP; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen"
+},
+{
+"id": "E105",
+"kategorie": "Auslastung & Inventar",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Gibt es Publisher, bei denen mehr Auslastung kaum hilft?",
+"erwartet": "Hohe Auslastung bereits / Pauschalanteil"
+},
+{
+"id": "E106",
+"kategorie": "Reichweite",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie können wir die Reichweite steigern?",
+"erwartet": "Allgemeine Vorschläge gekennzeichnet; Szenario Reichweite +x %"
+},
+{
+"id": "E107",
+"kategorie": "Reichweite",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was bringt mehr Traffic für meinen Publisher?",
+"erwartet": "Szenario Reichweite für Publisher"
+},
+{
+"id": "E108",
+"kategorie": "Reichweite",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Bei welchem Publisher fehlt Reichweite gegenüber Plan?",
+"erwartet": "Possible AIs vs. Budget"
+},
+{
+"id": "E109",
+"kategorie": "Reichweite",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Sollten wir mit den Redaktionen über Reichweite sprechen?",
+"erwartet": "Begründung mit Daten"
+},
+{
+"id": "E110",
+"kategorie": "Reichweite",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie viel Umsatz bringt 1 % mehr Reichweite?",
+"erwartet": "Sensitivität"
+},
+{
+"id": "E111",
+"kategorie": "Reichweite",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Ist der Reichweitenrückgang bei Delta saisonal?",
+"erwartet": "Vergleich Vorjahr/Saison, belegt vs. Vermutung"
+},
+{
+"id": "E112",
+"kategorie": "Reichweite",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Reichweitenannahmen im Template sind kritisch?",
+"erwartet": "Template-Reichweite vs. Ist-Trend"
+},
+{
+"id": "E113",
+"kategorie": "Reichweite",
+"rolle": "Geschäftsführung",
+"typ": "Frage",
+"bezug": "",
+"frage": "Investieren wir in Reichweite oder in Vermarktung?",
+"erwartet": "Abwägung Reichweite vs. Auslastung mit Szenarien"
+},
+{
+"id": "E114",
+"kategorie": "Reichweite",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie wirkt sich weniger Reichweite auf das Q4 aus?",
+"erwartet": "Szenario Q4"
+},
+{
+"id": "E115",
+"kategorie": "Reichweite",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Publisher wachsen bei Video Views?",
+"erwartet": "VV vs. Vorjahr"
+},
+{
+"id": "E116",
+"kategorie": "Reichweite",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Sollten wir Page Impressions oder Video Views priorisieren?",
+"erwartet": "Erlös je Einheit, Einschätzung"
+},
+{
+"id": "E117",
+"kategorie": "Reichweite",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie kann ich die Reichweite im Sommerloch halten?",
+"erwartet": "Allgemeine Vorschläge gekennzeichnet"
+},
+{
+"id": "E118",
+"kategorie": "Reichweite",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie viel Reichweite brauchen wir für das Budget?",
+"erwartet": "Szenario-Näherung; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen"
+},
+{
+"id": "E119",
+"kategorie": "Reichweite",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Ist die Reichweitenplanung für Dezember realistisch?",
+"erwartet": "Vergleich Vorjahr/Trend"
+},
+{
+"id": "E120",
+"kategorie": "Reichweite",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Reichweitenmaßnahme hat die größte Wirkung?",
+"erwartet": "Szenario je Publisher"
+},
+{
+"id": "E121",
+"kategorie": "Forecast-Plausibilisierung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Ist der Forecast für November und Dezember plausibel?",
+"erwartet": "Template vs. KI-Vorschlag/Trend vs. Vorjahr"
+},
+{
+"id": "E122",
+"kategorie": "Forecast-Plausibilisierung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Templates würdest du hinterfragen?",
+"erwartet": "Publisher mit > 5 % Abweichung zum KI-Trend"
+},
+{
+"id": "E123",
+"kategorie": "Forecast-Plausibilisierung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Sind die Planwerte der Brandmanager zu optimistisch?",
+"erwartet": "Template ggü. KI-Vorschlag"
+},
+{
+"id": "E124",
+"kategorie": "Forecast-Plausibilisierung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was würdest du als realistische Jahreslandung schätzen?",
+"erwartet": "Ist + KI-Vorschlag offene Monate; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen"
+},
+{
+"id": "E125",
+"kategorie": "Forecast-Plausibilisierung",
+"rolle": "Geschäftsführung",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie sicher ist unser Forecast?",
+"erwartet": "Einordnung: Datenqualität, Fallbacks, Spanne aus Szenarien"
+},
+{
+"id": "E126",
+"kategorie": "Forecast-Plausibilisierung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Spanne sollten wir für das Gesamtjahr kommunizieren?",
+"erwartet": "Spanne aus Szenarien/KI-Trend; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen"
+},
+{
+"id": "E127",
+"kategorie": "Forecast-Plausibilisierung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Empfiehlst du, den KI-Vorschlag statt der Templates zu nutzen?",
+"erwartet": "Abwägung, Entscheidung beim Menschen, KI-Vorschlag ist Entwurf"
+},
+{
+"id": "E128",
+"kategorie": "Forecast-Plausibilisierung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wo weicht der Forecast am stärksten vom Ist-Trend ab?",
+"erwartet": "Ranking Template vs. Trend"
+},
+{
+"id": "E129",
+"kategorie": "Forecast-Plausibilisierung",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Sollte ich meine Planung anpassen?",
+"erwartet": "Vergleich Template vs. Trend für Publisher"
+},
+{
+"id": "E130",
+"kategorie": "Forecast-Plausibilisierung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Fallback-Werte sollten zuerst ersetzt werden?",
+"erwartet": "Priorität nach Volumen"
+},
+{
+"id": "E131",
+"kategorie": "Forecast-Plausibilisierung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie wirkt sich der fehlende Wert bei Gamma auf den Forecast aus?",
+"erwartet": "Budgetwert als Orientierung; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen"
+},
+{
+"id": "E132",
+"kategorie": "Forecast-Plausibilisierung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was wäre ein vorsichtiger Forecast für das Gesamtjahr?",
+"erwartet": "Szenario negativ; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen"
+},
+{
+"id": "E133",
+"kategorie": "Forecast-Plausibilisierung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Und ein optimistischer?",
+"erwartet": "Szenario positiv; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen"
+},
+{
+"id": "E134",
+"kategorie": "Forecast-Plausibilisierung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Annahmen im Forecast sind am unsichersten?",
+"erwartet": "Fallbacks, fehlende Werte, große Template-Abweichungen"
+},
+{
+"id": "E135",
+"kategorie": "Forecast-Plausibilisierung",
+"rolle": "Geschäftsführung",
+"typ": "Frage",
+"bezug": "",
+"frage": "Sollen wir den Forecast so freigeben?",
+"erwartet": "Empfehlung mit Begründung, Entscheidung beim Menschen"
+},
+{
+"id": "E136",
+"kategorie": "Forecast-Plausibilisierung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie gut lag FC III im Vergleich zum heutigen Stand?",
+"erwartet": "Versionsvergleich"
+},
+{
+"id": "E137",
+"kategorie": "Forecast-Plausibilisierung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie hoch wird der Dezember voraussichtlich?",
+"erwartet": "Template vs. Trend vs. Vorjahr; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen"
+},
+{
+"id": "E138",
+"kategorie": "Forecast-Plausibilisierung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Schätze die Jahreslandung auf Netto 4.",
+"erwartet": "Netto 4; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen"
+},
+{
+"id": "E139",
+"kategorie": "Forecast-Plausibilisierung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Schätze den GuV-relevanten Betrag für das Gesamtjahr realistisch.",
+"erwartet": "GuV mit Trend; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen"
+},
+{
+"id": "E140",
+"kategorie": "Forecast-Plausibilisierung",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Korrektur am Forecast würdest du vorschlagen?",
+"erwartet": "Vorschlag je Publisher mit Betrag, als Vorschlag"
+},
+{
+"id": "E141",
+"kategorie": "Empfehlungen GuV & Provision",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Sollten wir die Provisionssätze überprüfen?",
+"erwartet": "Sätze sind Empfehlungen/nicht bestätigt; Wirkung je Prozentpunkt; Klärung empfehlen"
+},
+{
+"id": "E142",
+"kategorie": "Empfehlungen GuV & Provision",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welcher Provisionssatz hat den größten Einfluss auf die GuV?",
+"erwartet": "Sensitivität je Publisher"
+},
+{
+"id": "E143",
+"kategorie": "Empfehlungen GuV & Provision",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was empfiehlst du zu den weiteren Kosten?",
+"erwartet": "Kostenarten/Basis/Quelle klären; Wirkung 1 %-Punkt"
+},
+{
+"id": "E144",
+"kategorie": "Empfehlungen GuV & Provision",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie können wir die GuV-Quote verbessern?",
+"erwartet": "Hebel: Mix intern/extern, Provision, Kosten – als Vorschlag"
+},
+{
+"id": "E145",
+"kategorie": "Empfehlungen GuV & Provision",
+"rolle": "Geschäftsführung",
+"typ": "Frage",
+"bezug": "",
+"frage": "Lohnt sich ein höherer Provisionssatz bei externen Publishern?",
+"erwartet": "Rechnung GuV-Wirkung, Verhandlungsaspekt allgemein; keine Konfigurationsänderung"
+},
+{
+"id": "E146",
+"kategorie": "Empfehlungen GuV & Provision",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche offenen Konfigurationspunkte sollten wir zuerst klären?",
+"erwartet": "Priorisierung nach GuV-Relevanz"
+},
+{
+"id": "E147",
+"kategorie": "Empfehlungen GuV & Provision",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie viel GuV bringt 1 Prozentpunkt mehr Provision bei Delta?",
+"erwartet": "Rechnung"
+},
+{
+"id": "E148",
+"kategorie": "Empfehlungen GuV & Provision",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Sollten wir Gamma als extern einstufen?",
+"erwartet": "Abwägung, GuV-Wirkung, Kostensatz offen; Entscheidung beim Menschen"
+},
+{
+"id": "E149",
+"kategorie": "Empfehlungen GuV & Provision",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie würde sich die GuV ändern, wenn die weiteren Kosten 3 % statt 5 % wären?",
+"erwartet": "Hypothetisch, keine Änderung"
+},
+{
+"id": "E150",
+"kategorie": "Empfehlungen GuV & Provision",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Empfiehlst du, die pauschalen Abzüge wieder aufzunehmen?",
+"erwartet": "Offener Punkt, fachliche Klärung empfehlen"
+}
+]

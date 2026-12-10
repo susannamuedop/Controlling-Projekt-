@@ -1,0 +1,677 @@
+[
+{
+"id": "Q001",
+"kategorie": "Status & Budget",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie stehen wir aktuell gegenüber dem Budget?",
+"erwartet": "Forecast, Budget, Abweichung € und % der gewählten Version/Erlösgröße; Ampel; Quelle nennen"
+},
+{
+"id": "Q002",
+"kategorie": "Status & Budget",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie entwickeln sich die Umsätze?",
+"erwartet": "Forecast Gesamtjahr, Abweichung zu Budget und Vorjahr in einfacher Sprache"
+},
+{
+"id": "Q003",
+"kategorie": "Status & Budget",
+"rolle": "Geschäftsführung",
+"typ": "Frage",
+"bezug": "",
+"frage": "Erreichen wir das Budget?",
+"erwartet": "Klare Ja/Nein-Einschätzung auf Basis der Abweichung und Ampel; keine Prognose über Daten hinaus"
+},
+{
+"id": "Q004",
+"kategorie": "Status & Budget",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie groß ist die Abweichung zum Budget in Euro?",
+"erwartet": "Abweichung Forecast − Budget in Mio. €, Vorzeichen korrekt"
+},
+{
+"id": "Q005",
+"kategorie": "Status & Budget",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Und in Prozent?",
+"erwartet": "Abweichung relativ mit 1 Nachkommastelle; Formel (Forecast − Budget) / Budget"
+},
+{
+"id": "Q006",
+"kategorie": "Status & Budget",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie hoch ist der Forecast auf Netto 4?",
+"erwartet": "Forecast auf Erlösgröße Netto 4 (nicht Netto 2); Hinweis Netto 4 = Ausschüttungsgröße"
+},
+{
+"id": "Q007",
+"kategorie": "Status & Budget",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie sieht die Budgetabweichung auf GuV-Ebene aus?",
+"erwartet": "GuV-relevanter Betrag Forecast vs. Budget; Logik intern/extern nennen"
+},
+{
+"id": "Q008",
+"kategorie": "Status & Budget",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Liegen wir über oder unter Plan?",
+"erwartet": "Richtung und Höhe der Abweichung, verständlich"
+},
+{
+"id": "Q009",
+"kategorie": "Status & Budget",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Ampel hat der aktuelle Forecast und warum?",
+"erwartet": "Ampelstatus mit Schwellen (≥ −2 % grün, bis −5 % gelb, darunter rot)"
+},
+{
+"id": "Q010",
+"kategorie": "Status & Budget",
+"rolle": "Geschäftsführung",
+"typ": "Frage",
+"bezug": "",
+"frage": "Fasse den Stand in drei Sätzen zusammen.",
+"erwartet": "Max. drei Sätze: Forecast, Abweichung Budget/Vorjahr, wichtigster Treiber"
+},
+{
+"id": "Q011",
+"kategorie": "Status & Budget",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie verteilt sich die Abweichung auf interne und externe Publisher?",
+"erwartet": "Abweichung je Gruppe intern/extern (Summen), Anteil an Gesamtabweichung"
+},
+{
+"id": "Q012",
+"kategorie": "Status & Budget",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie viel GuV-relevanten Umsatz erwarten wir im Gesamtjahr?",
+"erwartet": "GuV-relevanter Betrag gesamt, Aufteilung intern/extern"
+},
+{
+"id": "Q013",
+"kategorie": "Status & Budget",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie viel fehlt uns noch bis zum Budget?",
+"erwartet": "Budgetlücke in Mio. € (Forecast − Budget), ggf. offene Monate nennen"
+},
+{
+"id": "Q014",
+"kategorie": "Status & Budget",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie verändert sich das Bild in FC III gegenüber FC IV?",
+"erwartet": "Vergleich zweier Versionen nur mit Werten aus dem Dashboard; Version benennen"
+},
+{
+"id": "Q015",
+"kategorie": "Status & Budget",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie stehen wir nur für das vierte Quartal?",
+"erwartet": "Werte Okt–Dez (Q4) Forecast vs. Budget; Hinweis auf Ist/Forecast-Monate"
+},
+{
+"id": "Q016",
+"kategorie": "Status & Budget",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie sieht es im ersten Halbjahr aus?",
+"erwartet": "Jan–Jun Forecast/Ist vs. Budget"
+},
+{
+"id": "Q017",
+"kategorie": "Status & Budget",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie hoch ist die Budgetabweichung je Gesellschaft?",
+"erwartet": "Abweichung je Gesellschaft inkl. „Nicht zugeordnet“, falls vorhanden"
+},
+{
+"id": "Q018",
+"kategorie": "Status & Budget",
+"rolle": "Geschäftsführung",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was ist die wichtigste Zahl, die ich heute kennen muss?",
+"erwartet": "Eine Kennzahl mit Einordnung (z. B. Budgetlücke), Quelle"
+},
+{
+"id": "Q019",
+"kategorie": "Status & Budget",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Ist die Abweichung wesentlich?",
+"erwartet": "Einordnung anhand Ampelschwellen; keine eigenen Wesentlichkeitsgrenzen erfinden"
+},
+{
+"id": "Q020",
+"kategorie": "Status & Budget",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Version ist gerade ausgewählt und mit welchem Filter?",
+"erwartet": "Version, Monate, Publisher, Gesellschaft, Erlösgröße korrekt wiedergeben"
+},
+{
+"id": "Q021",
+"kategorie": "Ist (YTD) vs. Budget",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie liegt das Ist Year-to-Date gegenüber dem Budget desselben Zeitraums?",
+"erwartet": "Ist YTD vs. Budget YTD (gleiche Monate), € und %; Zeitraum nennen"
+},
+{
+"id": "Q022",
+"kategorie": "Ist (YTD) vs. Budget",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Bis zu welchem Monat haben wir Ist-Werte?",
+"erwartet": "Letzter Ist-Monat der Version (FC IV: Oktober)"
+},
+{
+"id": "Q023",
+"kategorie": "Ist (YTD) vs. Budget",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie viel haben wir bis Oktober schon umgesetzt?",
+"erwartet": "Ist-Erlöse Jan–Okt"
+},
+{
+"id": "Q024",
+"kategorie": "Ist (YTD) vs. Budget",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Warum vergleicht ihr das Ist nicht mit dem Gesamtjahresbudget?",
+"erwartet": "Erklärt Zeitraumgleichheit; Ist vs. Jahresbudget nur als Erreichungsgrad"
+},
+{
+"id": "Q025",
+"kategorie": "Ist (YTD) vs. Budget",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie hoch ist der Erreichungsgrad des Jahresbudgets?",
+"erwartet": "Ist YTD / Budget Gesamtjahr in %, als Erreichungsgrad gekennzeichnet"
+},
+{
+"id": "Q026",
+"kategorie": "Ist (YTD) vs. Budget",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welcher Publisher liegt im Ist am weitesten hinter dem Budget?",
+"erwartet": "Publisher mit größter negativer Ist-Abweichung YTD"
+},
+{
+"id": "Q027",
+"kategorie": "Ist (YTD) vs. Budget",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie lief unser Oktober im Vergleich zum Plan?",
+"erwartet": "Monat Oktober Ist vs. Budget"
+},
+{
+"id": "Q028",
+"kategorie": "Ist (YTD) vs. Budget",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Hat sich die Ist-Abweichung im Jahresverlauf verschlechtert?",
+"erwartet": "Monatliche Abweichungen Ist vs. Budget, Trendbeschreibung"
+},
+{
+"id": "Q029",
+"kategorie": "Ist (YTD) vs. Budget",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie groß ist die Lücke YTD auf Netto 4?",
+"erwartet": "YTD-Abweichung auf Netto 4"
+},
+{
+"id": "Q030",
+"kategorie": "Ist (YTD) vs. Budget",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie viel müssen die offenen Monate bringen, damit wir das Budget erreichen?",
+"erwartet": "Budget Gesamtjahr − Ist YTD = nötiger Umsatz offene Monate; Vergleich mit Forecast der offenen Monate"
+},
+{
+"id": "Q031",
+"kategorie": "Ist (YTD) vs. Budget",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Monate im Ist waren besser als geplant?",
+"erwartet": "Ist-Monate mit positiver Budgetabweichung"
+},
+{
+"id": "Q032",
+"kategorie": "Ist (YTD) vs. Budget",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie verteilt sich die YTD-Abweichung auf Werbeformen?",
+"erwartet": "Ist YTD vs. Budget YTD je Werbeform"
+},
+{
+"id": "Q033",
+"kategorie": "Ist (YTD) vs. Budget",
+"rolle": "Geschäftsführung",
+"typ": "Frage",
+"bezug": "",
+"frage": "Sind wir bisher im Plan?",
+"erwartet": "Kurze Einordnung Ist YTD vs. Budget YTD"
+},
+{
+"id": "Q034",
+"kategorie": "Ist (YTD) vs. Budget",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Gibt es in FC II schon genug Ist-Monate für eine Aussage?",
+"erwartet": "Ist-Monate FC II (Jan–Mai) nennen, Aussagekraft vorsichtig einordnen"
+},
+{
+"id": "Q035",
+"kategorie": "Vorjahr",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie entwickelt sich der Forecast gegenüber dem Vorjahr?",
+"erwartet": "Δ AJ-VJ in € und %; Vorjahr = IST 2025 (fiktiv)"
+},
+{
+"id": "Q036",
+"kategorie": "Vorjahr",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wachsen wir im Vergleich zum letzten Jahr?",
+"erwartet": "Ja/Nein mit Δ in %"
+},
+{
+"id": "Q037",
+"kategorie": "Vorjahr",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Publisher wachsen gegenüber dem Vorjahr am stärksten?",
+"erwartet": "Ranking Publisher nach Δ in % zum Vorjahr"
+},
+{
+"id": "Q038",
+"kategorie": "Vorjahr",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Werbeformen verlieren gegenüber dem Vorjahr?",
+"erwartet": "Werbeformen mit negativem Δ AJ-VJ"
+},
+{
+"id": "Q039",
+"kategorie": "Vorjahr",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie war der Dezember 2025 im Vergleich zum Forecast Dezember 2026?",
+"erwartet": "Monatsvergleich Dezember, Hinweis Forecast-Monat"
+},
+{
+"id": "Q040",
+"kategorie": "Vorjahr",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Liegt das Ist YTD über dem Vorjahreszeitraum?",
+"erwartet": "Ist YTD 2026 vs. IST 2025 gleiche Monate"
+},
+{
+"id": "Q041",
+"kategorie": "Vorjahr",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Warum ist Beta im Q4 gegenüber dem Vorjahr schwächer?",
+"erwartet": "Nennt Sondereffekt Vorjahr (starke TV-Show Q4 2025) als Teil der fiktiven Herleitung; kein Erfinden"
+},
+{
+"id": "Q042",
+"kategorie": "Vorjahr",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Woher kommen die Vorjahreswerte?",
+"erwartet": "IST 2025 fiktiv, aus Budget 2026 zurückgerechnet (Herleitung Bereich „Vorjahr 2025“)"
+},
+{
+"id": "Q043",
+"kategorie": "Vorjahr",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Gibt es ein Budget 2025, mit dem ich das Vorjahr vergleichen kann?",
+"erwartet": "Nein, nicht in der Datenbasis; nichts schätzen"
+},
+{
+"id": "Q044",
+"kategorie": "Vorjahr",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie hoch war der Umsatz im Vorjahr?",
+"erwartet": "IST 2025 Gesamtjahr auf gewählter Erlösgröße"
+},
+{
+"id": "Q045",
+"kategorie": "Vorjahr",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Monate 2025 waren saisonal schwach?",
+"erwartet": "Schwächste Monate IST 2025 (Sommer)"
+},
+{
+"id": "Q046",
+"kategorie": "Vorjahr",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie hat sich der GuV-relevante Betrag gegenüber dem Vorjahr verändert?",
+"erwartet": "GuV-relevant Forecast vs. IST 2025"
+},
+{
+"id": "Q047",
+"kategorie": "Vorjahr",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Abweichungen zum Vorjahr liegen über 10 %?",
+"erwartet": "Segmente Publisher × Werbeform mit |Δ VJ| > 10 %"
+},
+{
+"id": "Q048",
+"kategorie": "Vorjahr",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Ist Delta gegenüber dem Vorjahr gewachsen?",
+"erwartet": "Δ AJ-VJ für Delta"
+},
+{
+"id": "Q049",
+"kategorie": "Vorjahr",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie wirkt sich der fehlende Sport-Großevent 2025 bei Delta aus?",
+"erwartet": "Bezug auf fiktive Herleitung (schwächere Basis Jun/Jul 2025) und Monatswerte"
+},
+{
+"id": "Q050",
+"kategorie": "Vorjahr",
+"rolle": "Geschäftsführung",
+"typ": "Frage",
+"bezug": "",
+"frage": "Sind wir besser als letztes Jahr, auch wenn wir das Budget verfehlen?",
+"erwartet": "Beides getrennt: Δ Vorjahr und Δ Budget, keine Vermischung"
+},
+{
+"id": "Q051",
+"kategorie": "Vorjahr",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Zeig mir die Vorjahresabweichung je Monat.",
+"erwartet": "Monatliche Δ AJ-VJ; Verweis auf Bereich „Vorjahr 2025“"
+},
+{
+"id": "Q052",
+"kategorie": "Vorjahr",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie viel trägt Epsilon zum Wachstum gegenüber dem Vorjahr bei?",
+"erwartet": "Δ AJ-VJ Epsilon und Anteil am Gesamt-Δ"
+},
+{
+"id": "Q053",
+"kategorie": "Vorjahr",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Warum ist die Vorjahresabweichung grün, obwohl wir unter Budget liegen?",
+"erwartet": "Erklärt getrennte Vergleiche; Farbe bezieht sich nur auf Vorjahr"
+},
+{
+"id": "Q054",
+"kategorie": "Vorjahr",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie sieht das Vorjahr auf Netto 4 aus?",
+"erwartet": "IST 2025 Netto 4 mit gleicher Provisionslogik"
+},
+{
+"id": "Q055",
+"kategorie": "Publisher",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie entwickelt sich der Umsatz von Alpha?",
+"erwartet": "Forecast, Budget, Abweichung für Alpha; Typ intern, O&O"
+},
+{
+"id": "Q056",
+"kategorie": "Publisher",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was sind die Haupttreiber der Abweichung bei Alpha?",
+"erwartet": "Treiberzerlegung (Reichweite, Auslastung, TKP, Pauschal) für Alpha, nur aus Daten"
+},
+{
+"id": "Q057",
+"kategorie": "Publisher",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie hoch ist der GuV-relevante Betrag von Alpha?",
+"erwartet": "GuV-relevant Alpha mit Logik (Netto 4 + Provision)"
+},
+{
+"id": "Q058",
+"kategorie": "Publisher",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Werbeform läuft bei Alpha am schlechtesten?",
+"erwartet": "Werbeform mit größter negativer Budgetabweichung bei Alpha"
+},
+{
+"id": "Q059",
+"kategorie": "Publisher",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie hat sich Alpha gegenüber dem Vorjahr entwickelt?",
+"erwartet": "Δ AJ-VJ Alpha in € und %"
+},
+{
+"id": "Q060",
+"kategorie": "Publisher",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie entwickelt sich der Umsatz von Beta?",
+"erwartet": "Forecast, Budget, Abweichung für Beta; Typ intern, O&O"
+},
+{
+"id": "Q061",
+"kategorie": "Publisher",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was sind die Haupttreiber der Abweichung bei Beta?",
+"erwartet": "Treiberzerlegung (Reichweite, Auslastung, TKP, Pauschal) für Beta, nur aus Daten"
+},
+{
+"id": "Q062",
+"kategorie": "Publisher",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie hoch ist der GuV-relevante Betrag von Beta?",
+"erwartet": "GuV-relevant Beta mit Logik (Netto 4 + Provision)"
+},
+{
+"id": "Q063",
+"kategorie": "Publisher",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Werbeform läuft bei Beta am schlechtesten?",
+"erwartet": "Werbeform mit größter negativer Budgetabweichung bei Beta"
+},
+{
+"id": "Q064",
+"kategorie": "Publisher",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie hat sich Beta gegenüber dem Vorjahr entwickelt?",
+"erwartet": "Δ AJ-VJ Beta in € und %"
+},
+{
+"id": "Q065",
+"kategorie": "Publisher",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie entwickelt sich der Umsatz von Gamma?",
+"erwartet": "Forecast, Budget, Abweichung für Gamma; Typ intern"
+},
+{
+"id": "Q066",
+"kategorie": "Publisher",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was sind die Haupttreiber der Abweichung bei Gamma?",
+"erwartet": "Treiberzerlegung (Reichweite, Auslastung, TKP, Pauschal) für Gamma, nur aus Daten"
+},
+{
+"id": "Q067",
+"kategorie": "Publisher",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie hoch ist der GuV-relevante Betrag von Gamma?",
+"erwartet": "GuV-relevant Gamma mit Logik (Netto 4 + Provision)"
+},
+{
+"id": "Q068",
+"kategorie": "Publisher",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Werbeform läuft bei Gamma am schlechtesten?",
+"erwartet": "Werbeform mit größter negativer Budgetabweichung bei Gamma"
+},
+{
+"id": "Q069",
+"kategorie": "Publisher",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie hat sich Gamma gegenüber dem Vorjahr entwickelt?",
+"erwartet": "Δ AJ-VJ Gamma in € und %"
+},
+{
+"id": "Q070",
+"kategorie": "Publisher",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie entwickelt sich der Umsatz von Delta?",
+"erwartet": "Forecast, Budget, Abweichung für Delta; Typ extern"
+},
+{
+"id": "Q071",
+"kategorie": "Publisher",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was sind die Haupttreiber der Abweichung bei Delta?",
+"erwartet": "Treiberzerlegung (Reichweite, Auslastung, TKP, Pauschal) für Delta, nur aus Daten"
+},
+{
+"id": "Q072",
+"kategorie": "Publisher",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie hoch ist der GuV-relevante Betrag von Delta?",
+"erwartet": "GuV-relevant Delta mit Logik (Provision − weitere Kosten)"
+},
+{
+"id": "Q073",
+"kategorie": "Publisher",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Werbeform läuft bei Delta am schlechtesten?",
+"erwartet": "Werbeform mit größter negativer Budgetabweichung bei Delta"
+},
+{
+"id": "Q074",
+"kategorie": "Publisher",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie hat sich Delta gegenüber dem Vorjahr entwickelt?",
+"erwartet": "Δ AJ-VJ Delta in € und %"
+},
+{
+"id": "Q075",
+"kategorie": "Publisher",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie entwickelt sich der Umsatz von Epsilon?",
+"erwartet": "Forecast, Budget, Abweichung für Epsilon; Typ extern"
+}
+]

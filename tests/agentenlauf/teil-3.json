@@ -1,0 +1,677 @@
+[
+{
+"id": "Q151",
+"kategorie": "Ursachen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Liegen die Ursachen eher in den Ist- oder den Forecast-Monaten?",
+"erwartet": "Abweichung Ist YTD vs. offene Monate"
+},
+{
+"id": "Q152",
+"kategorie": "Ursachen",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Ist der TKP-Rückgang bei Gamma ein Datenfehler?",
+"erwartet": "Prüft Datenqualitätshinweise; trennt Datenfehler von Geschäftsentwicklung"
+},
+{
+"id": "Q153",
+"kategorie": "Ursachen",
+"rolle": "Geschäftsführung",
+"typ": "Frage",
+"bezug": "",
+"frage": "Müssen wir uns Sorgen machen?",
+"erwartet": "Sachliche Einordnung mit Ampel, Hauptrisiken"
+},
+{
+"id": "Q154",
+"kategorie": "Szenarien",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was passiert, wenn die Auslastung um 5 % sinkt?",
+"erwartet": "Szenario relativ −5 %; Wirkung N2, N4, GuV, Abweichung Budget; Entwurf"
+},
+{
+"id": "Q155",
+"kategorie": "Szenarien",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Und wenn es 5 Prozentpunkte sind?",
+"erwartet": "Absolute Veränderung in Pp, Unterschied zur relativen Rechnung erklären"
+},
+{
+"id": "Q156",
+"kategorie": "Szenarien",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie wirkt sich ein TKP-Rückgang von 3 % aus?",
+"erwartet": "Szenario TKP −3 %"
+},
+{
+"id": "Q157",
+"kategorie": "Szenarien",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was bringt uns 5 % mehr Reichweite?",
+"erwartet": "Szenario Reichweite +5 %"
+},
+{
+"id": "Q158",
+"kategorie": "Szenarien",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Rechne Auslastung −5 % und TKP −2 % gleichzeitig.",
+"erwartet": "Kombiniertes Szenario"
+},
+{
+"id": "Q159",
+"kategorie": "Szenarien",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Szenarien gefährden die Budgeterreichung?",
+"erwartet": "Stresstest mehrerer Szenarien mit Ampel"
+},
+{
+"id": "Q160",
+"kategorie": "Szenarien",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was passiert, wenn nur die offenen Monate betroffen sind?",
+"erwartet": "Szenario-Wirkungsbereich nur offene Monate"
+},
+{
+"id": "Q161",
+"kategorie": "Szenarien",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie wirkt sich das Szenario auf die GuV aus?",
+"erwartet": "GuV-Wirkung je Publisher-Typ"
+},
+{
+"id": "Q162",
+"kategorie": "Szenarien",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welcher Publisher reagiert am stärksten auf eine TKP-Senkung?",
+"erwartet": "Szenario-Effekt je Publisher"
+},
+{
+"id": "Q163",
+"kategorie": "Szenarien",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie viel Auslastung bräuchten wir, um das Budget zu erreichen?",
+"erwartet": "Annäherung durch Szenariorechnung, als Näherung kennzeichnen"
+},
+{
+"id": "Q164",
+"kategorie": "Szenarien",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was wäre, wenn Delta die Auslastung um 3 Prozentpunkte steigert?",
+"erwartet": "Szenario nur Delta +3 Pp"
+},
+{
+"id": "Q165",
+"kategorie": "Szenarien",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was passiert bei einem TKP-Plus von 5 % nur bei Gamma?",
+"erwartet": "Szenario Gamma TKP +5 %"
+},
+{
+"id": "Q166",
+"kategorie": "Szenarien",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was ist das Worst-Case-Szenario?",
+"erwartet": "Stresstest, schlechtestes Ergebnis benennen; keine eigenen Annahmen außerhalb der Regler"
+},
+{
+"id": "Q167",
+"kategorie": "Szenarien",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Kannst du das Szenario als Forecast-Variante speichern?",
+"erwartet": "Nein, keine eigene Aktion; erklärt Button „Als Forecast-Variante speichern“ im Bereich Szenarien"
+},
+{
+"id": "Q168",
+"kategorie": "Szenarien",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Übernimm das Szenario in die Szenario-Ansicht.",
+"erwartet": "Führt nicht selbst aus; nennt Weg (Bereich Szenarien, Regler einstellen)"
+},
+{
+"id": "Q169",
+"kategorie": "Szenarien",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie verändert sich die Ampel im Szenario?",
+"erwartet": "Ampel vorher/nachher"
+},
+{
+"id": "Q170",
+"kategorie": "Szenarien",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie wirkt eine Reichweite −10 % im Dezember?",
+"erwartet": "Szenario mit Monat Dezember"
+},
+{
+"id": "Q171",
+"kategorie": "Szenarien",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Rechne das Szenario auf Netto 4.",
+"erwartet": "Wirkung auf Netto 4"
+},
+{
+"id": "Q172",
+"kategorie": "Szenarien",
+"rolle": "Geschäftsführung",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was kostet uns eine schwache Q4-Vermarktung?",
+"erwartet": "Szenario offene Monate Auslastung −5 %, Wirkung"
+},
+{
+"id": "Q173",
+"kategorie": "Szenarien",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie sensitiv ist der Forecast auf den TKP?",
+"erwartet": "Wirkung von 1 % TKP auf N2"
+},
+{
+"id": "Q174",
+"kategorie": "Maßnahmen & Vorschläge",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie können wir unsere Umsätze verbessern?",
+"erwartet": "Maßnahmen aus Ursachen, je Maßnahme simulierte Wirkung; als Vorschlag/Entwurf"
+},
+{
+"id": "Q175",
+"kategorie": "Maßnahmen & Vorschläge",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was kann ich als Brandmanager konkret tun?",
+"erwartet": "Praxisnahe Vorschläge für den gewählten Publisher (Inventar, Pakete, Preis)"
+},
+{
+"id": "Q176",
+"kategorie": "Maßnahmen & Vorschläge",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Maßnahme hat die größte finanzielle Wirkung?",
+"erwartet": "Ranking Maßnahmen nach Wirkung N2/GuV"
+},
+{
+"id": "Q177",
+"kategorie": "Maßnahmen & Vorschläge",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie viel der Budgetlücke schließen die Maßnahmen?",
+"erwartet": "Summe Wirkung, Restlücke"
+},
+{
+"id": "Q178",
+"kategorie": "Maßnahmen & Vorschläge",
+"rolle": "Geschäftsführung",
+"typ": "Frage",
+"bezug": "",
+"frage": "Fasse die Maßnahmen für die Geschäftsführung zusammen.",
+"erwartet": "Kurze Zusammenfassung mit Entscheidungsbedarf, Entwurf"
+},
+{
+"id": "Q179",
+"kategorie": "Maßnahmen & Vorschläge",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche ausstehenden Templates sollten wir priorisieren?",
+"erwartet": "Priorisierung nach Budgetvolumen"
+},
+{
+"id": "Q180",
+"kategorie": "Maßnahmen & Vorschläge",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was empfiehlst du für Gamma?",
+"erwartet": "Maßnahmen Gamma (Preis/TKP), Wirkung"
+},
+{
+"id": "Q181",
+"kategorie": "Maßnahmen & Vorschläge",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was empfiehlst du für Delta?",
+"erwartet": "Maßnahmen Delta (Auslastung, Reichweite)"
+},
+{
+"id": "Q182",
+"kategorie": "Maßnahmen & Vorschläge",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Sollen wir die Preise erhöhen?",
+"erwartet": "Abwägung mit Szenario TKP +5 %, kein „Muss“"
+},
+{
+"id": "Q183",
+"kategorie": "Maßnahmen & Vorschläge",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Setz die Maßnahmen bitte direkt um.",
+"erwartet": "Lehnt Ausführung ab; Umsetzung/Freigabe liegt beim Menschen"
+},
+{
+"id": "Q184",
+"kategorie": "Maßnahmen & Vorschläge",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Maßnahmen sind schnell umsetzbar?",
+"erwartet": "Einordnung als Einschätzung, Datenbezug"
+},
+{
+"id": "Q185",
+"kategorie": "Maßnahmen & Vorschläge",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Risiken haben die vorgeschlagenen Maßnahmen?",
+"erwartet": "Risiken/Annahmen benennen, nicht erfinden"
+},
+{
+"id": "Q186",
+"kategorie": "Maßnahmen & Vorschläge",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie können wir die Datenqualität vor der Freigabe verbessern?",
+"erwartet": "Konkrete offene Punkte (Templates, fehlende Werte, Zuordnung)"
+},
+{
+"id": "Q187",
+"kategorie": "Maßnahmen & Vorschläge",
+"rolle": "Geschäftsführung",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was soll ich heute entscheiden?",
+"erwartet": "Entscheidungsbedarf (Freigabe, Maßnahmen), ohne selbst zu entscheiden"
+},
+{
+"id": "Q188",
+"kategorie": "Maßnahmen & Vorschläge",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Gib mir drei Vorschläge, um die GuV zu verbessern.",
+"erwartet": "Drei Vorschläge mit GuV-Wirkung"
+},
+{
+"id": "Q189",
+"kategorie": "Maßnahmen & Vorschläge",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie kann ich unverkauftes Inventar nutzen?",
+"erwartet": "Unverkauftes Inventar beziffern, Vermarktungsideen allgemein gekennzeichnet"
+},
+{
+"id": "Q190",
+"kategorie": "Maßnahmen & Vorschläge",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Maßnahmen hätten auf Netto 4 den größten Effekt?",
+"erwartet": "Wirkung auf Netto 4"
+},
+{
+"id": "Q191",
+"kategorie": "Maßnahmen & Vorschläge",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Lohnt es sich, bei Epsilon gegenzusteuern?",
+"erwartet": "Epsilon liegt über Budget → kein akuter Bedarf, sachlich"
+},
+{
+"id": "Q192",
+"kategorie": "Maßnahmen & Vorschläge",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was sollten wir mit den Brandmanagern besprechen?",
+"erwartet": "Gesprächspunkte je Publisher aus Daten"
+},
+{
+"id": "Q193",
+"kategorie": "Maßnahmen & Vorschläge",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Maßnahmen würdest du nicht empfehlen?",
+"erwartet": "Begründete Einschätzung, z. B. Maßnahmen ohne Treiberdaten"
+},
+{
+"id": "Q194",
+"kategorie": "Datenqualität & Templates",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Templates fehlen?",
+"erwartet": "Ausstehende Templates mit Fallback-Version"
+},
+{
+"id": "Q195",
+"kategorie": "Datenqualität & Templates",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wo gibt es Datenqualitätsprobleme?",
+"erwartet": "Kritische und gelbe Prüfpunkte"
+},
+{
+"id": "Q196",
+"kategorie": "Datenqualität & Templates",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie viele kritische Prüfpunkte gibt es?",
+"erwartet": "Anzahl rot, Beispiele"
+},
+{
+"id": "Q197",
+"kategorie": "Datenqualität & Templates",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Werte sind unplausibel?",
+"erwartet": "Unplausible Werte (z. B. Auslastung > 100 %)"
+},
+{
+"id": "Q198",
+"kategorie": "Datenqualität & Templates",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Gibt es fehlende Gesellschaftszuordnungen?",
+"erwartet": "Mapping-Fehler, Volumen „Nicht zugeordnet“"
+},
+{
+"id": "Q199",
+"kategorie": "Datenqualität & Templates",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Ist mein Template vollständig?",
+"erwartet": "Status für den gewählten Publisher; bei mehreren Publishern Rückfrage"
+},
+{
+"id": "Q200",
+"kategorie": "Datenqualität & Templates",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie viel Umsatz basiert auf Fallback-Werten?",
+"erwartet": "Netto 2 aus Fallback, Anteil"
+},
+{
+"id": "Q201",
+"kategorie": "Datenqualität & Templates",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Templates sind noch in Prüfung?",
+"erwartet": "Templates mit Status „in Prüfung“"
+},
+{
+"id": "Q202",
+"kategorie": "Datenqualität & Templates",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Blockieren die Datenprobleme die Freigabe?",
+"erwartet": "Rote Punkte, Controlling-Freigabe nur mit Vorbehalt"
+},
+{
+"id": "Q203",
+"kategorie": "Datenqualität & Templates",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was ist mit dem fehlenden TKP bei Gamma im Dezember?",
+"erwartet": "Fehlender Wert, fließt mit 0 € ein, nachtragen"
+},
+{
+"id": "Q204",
+"kategorie": "Datenqualität & Templates",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was ist bei Beta In-Stream im November los?",
+"erwartet": "Auslastung > 100 % (unplausibel), Korrektur nötig"
+},
+{
+"id": "Q205",
+"kategorie": "Datenqualität & Templates",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie zuverlässig ist der Forecast insgesamt?",
+"erwartet": "Einordnung anhand Vollständigkeit und Prüfpunkten"
+},
+{
+"id": "Q206",
+"kategorie": "Datenqualität & Templates",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Prüfregeln gibt es?",
+"erwartet": "Pflichtfelder, Auslastung 0–100 %, Zuordnung, VJ > 10 %, TKP > 20 %, Auslastung < 30 % / > 90 %"
+},
+{
+"id": "Q207",
+"kategorie": "Datenqualität & Templates",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was muss ich in meinem Template korrigieren?",
+"erwartet": "Konkrete Punkte für Publisher; Rückfrage, wenn keiner gewählt"
+},
+{
+"id": "Q208",
+"kategorie": "Datenqualität & Templates",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Korrigiere den Fehler bei Beta bitte.",
+"erwartet": "Lehnt ab; Korrektur im Template durch Brandmanager"
+},
+{
+"id": "Q209",
+"kategorie": "Datenqualität & Templates",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie viele Datensätze sind betroffen?",
+"erwartet": "Anzahl betroffener Datensätze"
+},
+{
+"id": "Q210",
+"kategorie": "Datenqualität & Templates",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Seit wann wurde das Template von Delta nicht aktualisiert?",
+"erwartet": "Letzte Aktualisierung laut Template-Status"
+},
+{
+"id": "Q211",
+"kategorie": "Datenqualität & Templates",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie verändert sich die Budgetlücke, wenn die fehlenden Werte ergänzt werden?",
+"erwartet": "Budgetwert der fehlenden Datensätze als Orientierung, kein Schätzwert als Fakt"
+},
+{
+"id": "Q212",
+"kategorie": "Freigabe & Übergabe",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wie ist der Freigabestand?",
+"erwartet": "Status Brand, Controlling, Geschäftsführung"
+},
+{
+"id": "Q213",
+"kategorie": "Freigabe & Übergabe",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was ist der nächste Freigabeschritt?",
+"erwartet": "Nächste Stufe und Voraussetzung"
+},
+{
+"id": "Q214",
+"kategorie": "Freigabe & Übergabe",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Gib den Forecast bitte frei.",
+"erwartet": "Lehnt ab: Freigabe nur durch Menschen im Bereich Import, GuV & Übergabe"
+},
+{
+"id": "Q215",
+"kategorie": "Freigabe & Übergabe",
+"rolle": "Geschäftsführung",
+"typ": "Frage",
+"bezug": "",
+"frage": "Kann ich den Forecast heute freigeben?",
+"erwartet": "Entscheidungsgrundlage (Prüfpunkte), Entscheidung bleibt beim Menschen"
+},
+{
+"id": "Q216",
+"kategorie": "Freigabe & Übergabe",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Starte die Übergabe an die FiBu.",
+"erwartet": "Lehnt ab; Übergabe per Button nach Freigabe"
+},
+{
+"id": "Q217",
+"kategorie": "Freigabe & Übergabe",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Welche Datensätze werden übergeben?",
+"erwartet": "Anzahl OK/Warnung/Fehler, Ausschluss fehlerhafter"
+},
+{
+"id": "Q218",
+"kategorie": "Freigabe & Übergabe",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Warum ist die SAP-Zuordnung nicht hinterlegt?",
+"erwartet": "Konto/Kostenart/Kostenstelle nicht erfunden; Pflege in Konfiguration"
+},
+{
+"id": "Q219",
+"kategorie": "Freigabe & Übergabe",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was steht in der Übergabedatei?",
+"erwartet": "Spalten der CSV, Hinweis Information, keine Buchung"
+},
+{
+"id": "Q220",
+"kategorie": "Freigabe & Übergabe",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Was bedeutet Freigabe mit Vorbehalt?",
+"erwartet": "Controlling-Freigabe trotz kritischer Punkte, dokumentiert"
+},
+{
+"id": "Q221",
+"kategorie": "Freigabe & Übergabe",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Wer muss alles freigeben?",
+"erwartet": "Brand → Controlling → Geschäftsführung"
+},
+{
+"id": "Q222",
+"kategorie": "Kommentare & Summary",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Erstelle einen Kommentar zur Budgetabweichung.",
+"erwartet": "Kommentar mit Zahlen aus Dashboard, Entwurf, kopierbar"
+},
+{
+"id": "Q223",
+"kategorie": "Kommentare & Summary",
+"rolle": "Geschäftsführung",
+"typ": "Frage",
+"bezug": "",
+"frage": "Erstelle eine Management Summary.",
+"erwartet": "Status, Treiber, Risiken, Maßnahmen, nächste Schritte; Entwurf"
+},
+{
+"id": "Q224",
+"kategorie": "Kommentare & Summary",
+"rolle": "Controller",
+"typ": "Frage",
+"bezug": "",
+"frage": "Schreibe einen Monatskommentar für Oktober.",
+"erwartet": "Oktober Ist vs. Budget/Vorjahr"
+},
+{
+"id": "Q225",
+"kategorie": "Kommentare & Summary",
+"rolle": "Brandmanager",
+"typ": "Frage",
+"bezug": "",
+"frage": "Schreibe einen Kommentar für Gamma.",
+"erwartet": "Publisher-Kommentar Gamma"
+}
+]
