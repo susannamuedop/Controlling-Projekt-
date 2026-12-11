@@ -2730,6 +2730,7 @@ function renderVj() {
 function renderOverview() {
   const el = $('#page-overview'), V = VER[S.version], L = levelLabel(), fcName = fcLabel(), k = kpis(), isBud = S.version === 'BUD';
   const istM = istMonthsSet(), hasIst = istM.size > 0, istFc = agg(rowsFor(S.version, { months: istM })), istBud = agg(rowsFor(BUDV(), { months: istM })), dIst = dev(lv(istFc), lv(istBud));
+  const istVj = agg(rowsFor(VJV(), { months: istM })), dIstVj = dev(lv(istFc), lv(istVj));
   const all = agg(rowsFor(S.version)), budAll = agg(rowsFor(BUDV())), dGuv = dev(all.guv, budAll.guv);
   const openList = [...all.openPubs].map(id => PUB[id].name);
   const istLabel = hasIst ? monthRangeLabel(istM) : '';
@@ -2738,13 +2739,13 @@ function renderOverview() {
   // Zeiträume als übergeordneter Hinweis (Controller-Feedback, Variante A)
   const fyItems = [fcName, ...(isBud || noCmp ? [] : ['Budget', 'Vorjahr'])], fyList = fyItems.length > 1 ? fyItems.slice(0, -1).join(', ') + ' und ' + fyItems[fyItems.length - 1] : fyItems[0];
   const periodNote = noCmp ? `<b>Zeiträume:</b> IST ${yr} Jan–Dez (abgeschlossenes Vorjahr). Für ${yr} liegen kein Budget und kein Vorjahr in der Datenbasis – Vergleiche zu ${DATA.meta.jahr} im Bereich „Vorjahr 2025“.`
-    : `<b>Zeiträume:</b> ${fyList} ${fyItems.length > 1 ? 'beziehen' : 'bezieht'} sich auf das ${esc(fyLabel)}. Abweichend davon: <b>Ist = Year-to-Date (YTD) ${hasIst ? esc(istLabel) + ' ' + yr : '– keine abgeschlossenen Monate'}</b>${hasIst ? ', verglichen mit dem Budget desselben Zeitraums' : ''}.`;
+    : `<b>Zeiträume:</b> ${fyList} ${fyItems.length > 1 ? 'beziehen' : 'bezieht'} sich auf das ${esc(fyLabel)}. Abweichend davon: <b>Ist = Year-to-Date (YTD) ${hasIst ? esc(istLabel) + ' ' + yr : '– keine abgeschlossenen Monate'}</b>${hasIst ? ', verglichen mit Budget und Vorjahr desselben Zeitraums' : ''}.`;
   const line = (k2, html) => `<div class="kpi-line"><span class="k">${k2}</span>${html}</div>`;
   // Punkt 7 (Controller): beim Forecast Gesamtjahr stehen beide Vergleiche – zu Budget (mit Ampel) und zu Vorjahr; kein separater Abweichungskasten
   const fcCmp = isBud ? '<span class="muted">Budget = Referenz</span>' : noCmp ? '<span class="muted">kein Budget 2025 / IST 2024 in der Datenbasis</span>'
     : `<div class="kpi-lines">${line('zu Budget', chipDev(k.dBud.rel, k.dBud.abs) + `<span class="ampel" style="margin-left:4px"${tipAttr(`<b>Ampel Budgetabweichung</b><br>≥ −${fmtPct(DATA.thresholds.ampelBudgetY, 0)} grün · bis −${fmtPct(DATA.thresholds.ampelBudgetR, 0)} gelb · darunter rot`)}><span class="dot ${ampelOf(k.dBud.rel)}"></span>${ampelText[ampelOf(k.dBud.rel)]}</span>`)}${line('zu Vorjahr', chipDev(k.dVj.rel, k.dVj.abs))}</div>`;
   const istCmp = !hasIst ? 'keine Ist-Monate in Auswahl/Version' : noCmp ? `<span class="muted">${esc(istLabel)} · kein Budgetvergleich</span>`
-    : `<div class="kpi-lines">${line('zu Budget', chipDev(dIst.rel, dIst.abs))}<span class="muted" style="font-size:11px">Budget desselben Zeitraums (${esc(istLabel)})</span></div>`;
+    : `<div class="kpi-lines">${line('zu Budget', chipDev(dIst.rel, dIst.abs))}${line('zu Vorjahr', chipDev(dIstVj.rel, dIstVj.abs))}<span class="muted" style="font-size:11px">Budget und Vorjahr desselben Zeitraums (${esc(istLabel)})</span></div>`;
   el.innerHTML = `<div class="page-head"><div><h2>Statusübersicht Controlling</h2><p>Wie entwickeln sich die Erlöse, welcher Betrag ist tatsächlich GuV-relevant und wo entstehen Abweichungen zum Budget?</p></div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${vjToggleBtn()}<button class="btn" data-go="more">Weitere Kennzahlen →</button></div></div>
     <div class="ov-info">
