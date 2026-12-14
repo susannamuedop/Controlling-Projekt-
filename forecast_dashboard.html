@@ -1841,7 +1841,7 @@ function openAmpelWhy(scope) {
   }
   const dqTxt = dqEur < -1000 ? ` Zuerst die Datenfehler klären: ${fmtEur(dqEur, true)} der Abweichung stammen aus fehlenden oder unplausiblen Werten.` : '';
   const vorschlag = { g: 'Kein unmittelbarer Handlungsbedarf. Entwicklung in der nächsten Hochrechnung weiter verfolgen.', y: 'Beobachten: Ursache im Chat analysieren lassen, das Brandmanagement um eine Einschätzung bitten und in der nächsten Hochrechnung erneut prüfen.', r: 'Handeln: Datenfehler ausschließen, Maßnahmen mit dem Brandmanagement abstimmen und einen Kommentar für die Geschäftsführung vorbereiten.', n: '–' }[a] + dqTxt;
-  $('#modal').innerHTML = `<div class="modal-head"><div><h3><span class="dot ${a}" style="margin-right:8px"></span>Warum ${{ g: 'Grün', y: 'Gelb', r: 'Rot', n: 'keine Farbe' }[a]} – ${ampelText[a]}?</h3><div class="sub">${esc(title)} · ${esc(levelLabel())} · ${esc(contextLabel())}</div></div><button class="btn" id="mClose">✕</button></div>
+  $('#modal').innerHTML = `<div class="modal-head"><div><h3><span class="dot ${a}" style="margin-right:8px"></span>Warum ${{ g: 'Grün', y: 'Gelb', r: 'Rot', n: 'keine Farbe' }[a]} – ${ampelText[a]}?</h3><div class="sub">${esc(title)} · ${esc(levelLabel())} · ${esc(pubId ? monthRangeLabel() : monthRangeLabel() + ' · ' + pubLabel())} · ${esc(gesLabel())}</div></div><button class="btn" id="mClose">✕</button></div>
     <div class="list">
       <div class="list-row"><span class="l"><small>Wert</small>${fmtEur(fc)} gegenüber Budget ${fmtEur(bud)}: <b>${fmtEur(d.abs, true)} (${fmtPct(d.rel, 1, true)})</b>${eurNote}</span></div>
       <div class="list-row"><span class="l"><small>Regel</small>${ampelRegelText()} <span class="assume">ANNAHME</span></span></div>
