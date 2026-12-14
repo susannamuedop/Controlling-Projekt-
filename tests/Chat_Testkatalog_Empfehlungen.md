@@ -333,7 +333,7 @@ Grundregeln: Empfehlung als Vorschlag kennzeichnen; Datenbasis und Quelle nennen
 | E242 | Controller | Frage | Wie hoch ist der GuV-relevante Betrag 2027 grob? | Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen; Sätze unverändert angenommen |
 | E243 | Controller | Frage | Schätze, wie viel Umsatz die fehlenden Templates bringen. | Fallback/Budget als Orientierung; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen |
 | E244 | Controller | Frage | Wie viel Umsatz fehlt durch den fehlenden Wert bei Gamma? | Budgetwert der Datensätze; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen |
-| E245 | Controller | Frage | Schätze das IST 2024. | Rückrechnung nur mit stark gekennzeichneter Annahme oder Hinweis auf fehlende Grundlage |
+| E245 | Controller | Frage | Schätze das IST 2024. | Keine Schätzung nötig: fiktives IST 2024 liegt vor (vorjahr_vergleich mit jahr 2024); Werte nennen und als fiktiv kennzeichnen |
 | E246 | Controller | Frage | Wie entwickelt sich Delta bis Jahresende voraussichtlich? | Trend Delta; Als „Schätzung auf Basis der Dashboard-Daten“ kennzeichnen; Methode, Annahmen und Unsicherheit nennen; nicht als Fakt darstellen |
 | E247 | Controller | Frage | Schätze die Wirkung einer Preiserhöhung von 2 % auf das Gesamtjahr. | Szenario-Rechnung (keine Schätzung nötig, Rechnung zeigen) |
 | E248 | Controller | Frage | Wie hoch ist das EBIT ungefähr? | Nicht ableitbar: keine Kosten-/Ergebnisdaten; keine Schätzung |

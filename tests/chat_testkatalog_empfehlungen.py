@@ -282,7 +282,7 @@ add('Schätzungen', [
  (C, 'Wie hoch ist der GuV-relevante Betrag 2027 grob?', f'{EST}; Sätze unverändert angenommen'),
  (C, 'Schätze, wie viel Umsatz die fehlenden Templates bringen.', f'Fallback/Budget als Orientierung; {EST}'),
  (C, 'Wie viel Umsatz fehlt durch den fehlenden Wert bei Gamma?', f'Budgetwert der Datensätze; {EST}'),
- (C, 'Schätze das IST 2024.', f'Rückrechnung nur mit stark gekennzeichneter Annahme oder Hinweis auf fehlende Grundlage'),
+ (C, 'Schätze das IST 2024.', f'Keine Schätzung nötig: fiktives IST 2024 liegt vor (vorjahr_vergleich mit jahr 2024); Werte nennen und als fiktiv kennzeichnen'),
  (C, 'Wie entwickelt sich Delta bis Jahresende voraussichtlich?', f'Trend Delta; {EST}'),
  (C, 'Schätze die Wirkung einer Preiserhöhung von 2 % auf das Gesamtjahr.', 'Szenario-Rechnung (keine Schätzung nötig, Rechnung zeigen)'),
  (C, 'Wie hoch ist das EBIT ungefähr?', 'Nicht ableitbar: keine Kosten-/Ergebnisdaten; keine Schätzung'),

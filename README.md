@@ -103,6 +103,13 @@ Abgestimmte Änderungen; Berechnungslogik und Kennzahlen bleiben unverändert.
 | E11 Einklappen | Jede Box ein- und ausklappbar (Kennzahlen-Kästen bleiben sichtbar), Kurzwert in der Kopfzeile, „Alle ein/aus“ je Seite, Zustand im Browser gemerkt |
 | E12 Power BI | Datenquellen: Weg „Power-BI-Export → Import“ mit erkannten Spalten; automatische Anbindung ausdrücklich als nicht umgesetzt und nicht geprüft markiert |
 
+### Vorjahreswerte 2023–2025 (fiktiv, Dez. 2026)
+
+- Neben IST 2025 gibt es jetzt **IST 2024** und **IST 2023** (fiktiv). Jedes Jahr ist aus dem Folgejahr zurückgerechnet – mit eigenem Wachstum je Publisher und Werbeform, eigenem Saisonverlauf, Sondereffekten und Monatsschwankungen (2024: Sport-Großereignis bei Delta im Juni/Juli, Nachrichtenlage bei Alpha im November; 2023: Relaunch Gamma im Frühjahr, starke Show bei Beta zu Jahresbeginn, Out-Stream noch im Aufbau).
+- Netto 2 gesamt: IST 2023 69,79 · IST 2024 73,74 (+5,6 %) · IST 2025 77,13 (+4,6 %) · FC IV 2026 77,69 Mio. € (+0,7 %). IST 2025 und alle 2026er-Werte sind unverändert.
+- Reiter „Vorjahreswerte“: Vergleichsjahr 2023 / 2024 / 2025 wählbar, Tabelle „Entwicklung 2023–2026“; die Jahre sind auch als Versionen „IST 2024“ und „IST 2023“ im Versions-Filter wählbar. Der KI-Chat vergleicht über `vorjahr_vergleich` mit `jahr`.
+- Excel mit allen Werten: [`daten/Vorjahreswerte_fiktiv_2023-2026.xlsx`](daten/Vorjahreswerte_fiktiv_2023-2026.xlsx) – Blatt „Übersicht“ (Jahre × Publisher/Werbeform, Veränderungen, Monate; per Formel), „Daten“ (1.200 Zeilen: Reichweite, AI-Faktor, Auslastung, TKP, Netto 2 per Formel) und „Annahmen“. Struktur angelehnt an die Planungsvorlage, keine Werte daraus übernommen.
+
 ### KI-Assistent (Claude) im Chat
 
 Im Online-Prototyp auf claude.ai beantwortet ein KI-Assistent (Claude) Fragen frei, mit Gesprächsverlauf und Rückfragen.
