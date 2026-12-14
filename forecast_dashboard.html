@@ -55,6 +55,18 @@ select.sel:focus,.ms-btn:focus{outline:2px solid var(--blue-2);outline-offset:1p
 .status-pills{display:flex;gap:6px;flex-wrap:wrap}
 .pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:500;padding:4px 9px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);white-space:nowrap}
 .dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.yr-seg button[disabled]{opacity:.45;cursor:not-allowed}
+.cl-btn{border:0;background:none;cursor:pointer;color:var(--text-3);font-size:12px;width:20px;height:20px;padding:0;margin:0 4px 0 -4px;border-radius:4px;vertical-align:1px}
+.cl-btn:hover{background:var(--surface-2);color:var(--text)}
+.card.collapsed{padding-bottom:12px}
+.card.collapsed>:not(.cl-head){display:none!important}
+.card.collapsed .cl-head{margin-bottom:0}
+.card.collapsed .cl-head .sub,.card.collapsed .card-head.cl-head>:not(:first-child){display:none}
+.cl-sum{display:none;font-size:12px;font-weight:500;color:var(--text-2);margin-left:10px}
+.card.collapsed .cl-sum{display:inline}
+.cl-sum .dot{margin-left:4px}
+.pbi-steps{margin:4px 0 0;padding-left:20px;font-size:12.5px}.pbi-steps li{margin:2px 0}
+.card.collapsed{align-self:start}
 .amp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
 .amp-grid label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-2)}
 .amp-grid label span{display:flex;align-items:center;gap:6px;color:var(--text);font-size:12px;flex-wrap:wrap}
@@ -556,7 +568,7 @@ select.sel,.ms-btn,.btn,.seg{height:34px;border-radius:var(--radius)}
     <button data-page="compare"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 20V10M12 20V4M18 20v-7"/></svg>Publisher-Vergleich</button>
     <button data-page="forecast"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/></svg>Forecast-Analyse</button>
     <button data-page="scenario"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Szenarien</button>
-    <button data-page="vj"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/><path d="M12 7v5l3 2"/></svg>Vorjahr 2025</button>
+    <button data-page="vj"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/><path d="M12 7v5l3 2"/></svg>Vorjahreswerte</button>
     <button data-page="more"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h10M7 17h6"/></svg>Weitere Kennzahlen</button>
     <div class="nav-title">Arbeiten</div>
     <button data-page="quality"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Datenqualität<span class="badge" id="dqBadge"></span></button>
@@ -1482,7 +1494,7 @@ function validateImport() {
 }
 
 /* ---------- Übernahme in die zentrale Datenbasis ---------- */
-const IMPORT_PALETTE = ['#6e0ced', '#000000', '#0c39ed', '#ff5c01', '#009699', '#edc00c', '#d4000d', '#c5a4f8', '#00af2c', '#7f7f7f'];
+const IMPORT_PALETTE = ['#6e0ced', '#000000', '#0c39ed', '#e6007e', '#009699', '#edc00c', '#d4000d', '#c5a4f8', '#00af2c', '#7f7f7f'];
 function removeImportData() {
   ROWS = ROWS.filter(r => !String(r.v).startsWith('IMP') && !(VER[r.v] && VER[r.v].base && String(VER[r.v].base).startsWith('IMP')));
   DATA.versions = DATA.versions.filter(v => !(v.kind === 'import' || v.kind === 'importref' || (v.base && String(v.base).startsWith('IMP'))));
@@ -1575,8 +1587,8 @@ function buildSampleWorkbook() {
 /* =====================================================================
    4) DIAGRAMMFUNKTIONEN (eigene SVG-Charts, keine externe Abhängigkeit)
    ===================================================================== */
-const C = { blue: '#6e0ced', blue2: '#c5a4f8', grey: '#c4c4c4', grey2: '#7f7f7f', navy: '#000000', green: '#00a02a', red: '#d4000d', orange: '#ff5c01', teal: '#009699', violet: '#0c39ed' };
-const PUB_COLORS = { ALP: '#6e0ced', BET: '#000000', GAM: '#0c39ed', DEL: '#ff5c01', EPS: '#009699' };
+const C = { blue: '#6e0ced', blue2: '#c5a4f8', grey: '#c4c4c4', grey2: '#7f7f7f', navy: '#000000', green: '#00a02a', red: '#d4000d', orange: '#ff5c01', pink: '#e6007e', teal: '#009699', violet: '#0c39ed' };
+const PUB_COLORS = { ALP: '#6e0ced', BET: '#000000', GAM: '#0c39ed', DEL: '#e6007e', EPS: '#009699' };
 const GES_COLORS = { GA: '#6e0ced', GB: '#000000', GC: '#0c39ed', NA: '#d4000d' };
 
 function niceTicks(min, max, n = 4) {
@@ -2025,7 +2037,7 @@ function renderForecast() {
   el.innerHTML = pageHead('Forecast-Analyse', `Detailanalyse ${V.label}: Monatsverlauf, Netto-Überleitung, Reichweiten, TKP und Auslastung.`, true) +
     `<div class="grid kpis">
       ${kpiTile({ label: `${fcName} (${L})`, value: mio(lv(k.fc)), unit: 'Mio. €', cmp: `ggü. Budget ${chipDev(k.dBud.rel, k.dBud.abs)}${S.showVj ? `<br>ggü. Vorjahr ${chipDev(k.dVj.rel, k.dVj.abs)}` : ''}`, src: 'Quelle: ' + esc(versionSourceLabel()) })}
-      ${kpiTile({ label: 'Video Views / Page Impressions', value: fmtCount(k.fc.vv).replace(' Mio.', '').replace(' Mrd.', ''), unit: k.fc.vv >= 1e9 ? 'Mrd. VV' : 'Mio. VV', cmp: `PIs ${fmtCount(k.fc.pi)}${S.showVj ? ` · VV ggü. VJ ${fmtPct(dev(k.fc.vv, k.vj.vv).rel, 1, true)}` : ''}`, src: 'Quelle: Reichweiten aus Templates/Reporting' })}
+      ${kpiTile({ tip: REACH_TIP, label: 'Video Views / Page Impressions', value: fmtCount(k.fc.vv).replace(' Mio.', '').replace(' Mrd.', ''), unit: k.fc.vv >= 1e9 ? 'Mrd. VV' : 'Mio. VV', cmp: `PIs ${fmtCount(k.fc.pi)}${S.showVj ? ` · VV ggü. VJ ${fmtPct(dev(k.fc.vv, k.vj.vv).rel, 1, true)}` : ''}`, src: 'Quelle: Reichweiten aus Templates/Reporting' })}
       ${kpiTile({ label: `${term('Sold AIs')} / ${term('Possible AIs')}`, value: fmtCount(k.fc.sold).replace(' Mio.', '').replace(' Mrd.', ''), unit: k.fc.sold >= 1e9 ? 'Mrd.' : 'Mio.', cmp: `von ${fmtCount(k.fc.poss)} possible · <span style="white-space:nowrap">Auslastung ${fmtPct(k.fc.util, 1)}</span>`, src: 'Possible AIs = Reichweite × AI-Faktor' })}
       ${kpiTile({ label: `${term('eTKP')} (alle AI-Formate)`, value: fmtNum(k.fc.etkp, 2), unit: '€', cmp: `In-Stream ${fmtNum(k.fc.etkpIS, 2)} €${S.showVj ? ` · VJ ${fmtNum(k.vj.etkp, 2)} €` : ''}`, src: 'Berechnung: Σ AI-Erlöse / Σ Sold AIs × 1.000' })}
     </div>
@@ -2779,6 +2791,11 @@ function bindOnPage(el) {
 }
 
 /* ---------- Vorjahr 2025 (IST, fiktiv) – Aufbau wie im Planungstemplate: Abweichung Vorjahr Δ AJ-VJ und Δ in % ---------- */
+// E9: Vergleichsjahre – verfügbar sind nur Jahre mit Daten (Version kind 'vj'); zwei frühere Jahre werden gesperrt angezeigt, nichts wird erfunden
+function vjYears() {
+  const ok = DATA.versions.filter(v => v.kind === 'vj' && v.year).map(v => v.year), lo = Math.min(...ok) - 2, hi = Math.max(...ok);
+  return [...Array(hi - lo + 1).keys()].map(i => ({ year: lo + i, ok: ok.includes(lo + i) }));
+}
 function renderVj() {
   const el = $('#page-vj'), L = levelLabel(), vjYear = DATA.meta.vorjahr;
   const cmpV = isVjVersion() ? 'FC4' : S.version, cV = VER[cmpV], vjV = isImportVersion(cmpV) ? 'IMP_VJ' : 'VJ';
@@ -2793,9 +2810,9 @@ function renderVj() {
     return `<tr><td${w}>${lab}</td>${extra}<td class="n"${w}>${fmtMioN(lv(y))}</td><td class="n"${w}>${fmtMioN(lv(x))}</td><td class="n ${cls(dd.abs)}"${w}>${fmtMioN(dd.abs, true)}</td><td class="n ${cls(dd.rel)}"${w}>${fmtPct(dd.rel, 1, true)}</td></tr>`; };
   const basis = m => cV.kind === 'budget' ? '<span class="chip grey">Plan</span>' : m < nIst ? '<span class="chip info">Ist</span>' : '<span class="chip warn">Forecast</span>';
   const note = '<p class="tbl-note">Beträge in Mio. €, kaufmännisch gerundet (Rundungsdifferenzen möglich) · Δ AJ-VJ = aktuelles Jahr − Vorjahr · Δ in % = (aktuelles Jahr − Vorjahr) / Vorjahr</p>';
-  el.innerHTML = pageHead('Vorjahr 2025 (IST)', `Fiktive Ist-Werte ${vjYear} als Vergleichsbasis, aufgebaut wie die Abweichungsblöcke im Planungstemplate (Δ AJ-VJ, Δ in %). Vergleich mit: ${esc(cName)}.`) +
+  el.innerHTML = pageHead('Vorjahreswerte', `Fiktive Ist-Werte ${vjYear} als Vergleichsbasis, aufgebaut wie die Abweichungsblöcke im Planungstemplate (Δ AJ-VJ, Δ in %). Vergleich mit: ${esc(cName)}.`) +
     `<div class="ov-info"><span><span class="muted">Vergleich:</span> <b>${esc(cName)}</b> gegen <b>IST ${vjYear}</b>${isVjVersion() ? ' <span class="muted">(Version „IST 2025“ gewählt – Vergleich daher mit FC IV 2026)</span>' : ''}</span>
-      <span><span class="muted">Erlösgröße:</span> <b>${L}</b></span>
+      <span><span class="muted">Vergleichsjahr:</span> <span class="seg yr-seg">${vjYears().map(y => y.ok ? `<button type="button" class="on" aria-pressed="true">${y.year}</button>` : `<button type="button" disabled aria-disabled="true"${tipAttr(`Für ${y.year} liegen keine Ist-Daten vor. Das Jahr wird wählbar, sobald echte Daten importiert sind.`)}>${y.year}</button>`).join('')}</span> <span class="muted">${vjYears().filter(y => !y.ok).map(y => y.year).join(' und ')}: keine Daten vorhanden</span></span>
       <span style="flex-basis:100%;margin-top:4px"><button class="btn" id="vjAsVersion">${isVjVersion() ? '↩ Zurück zu FC IV 2026' : `IST ${vjYear} im ganzen Dashboard anzeigen`}</button></span></div>
     ${onPageNav([['sec-vj-month', 'Monate'], ['sec-vj-pub', 'Publisher'], ['sec-vj-fmt', 'Werbeformen'], ['sec-vj-method', 'Herleitung']])}
     <div class="grid kpis k4">
@@ -2843,7 +2860,7 @@ function renderOverview() {
   const fyLabel = S.months.size === 12 ? `Gesamtjahr ${yr}` : `Auswahl ${monthRangeLabel()}`;
   // Zeiträume als übergeordneter Hinweis (Controller-Feedback, Variante A)
   const fyItems = [fcName, ...(isBud || noCmp ? [] : ['Budget', 'Vorjahr'])], fyList = fyItems.length > 1 ? fyItems.slice(0, -1).join(', ') + ' und ' + fyItems[fyItems.length - 1] : fyItems[0];
-  const periodNote = noCmp ? `<b>Zeiträume:</b> IST ${yr} Jan–Dez (abgeschlossenes Vorjahr). Für ${yr} liegen kein Budget und kein Vorjahr in der Datenbasis – Vergleiche zu ${DATA.meta.jahr} im Bereich „Vorjahr 2025“.`
+  const periodNote = noCmp ? `<b>Zeiträume:</b> IST ${yr} Jan–Dez (abgeschlossenes Vorjahr). Für ${yr} liegen kein Budget und kein Vorjahr in der Datenbasis – Vergleiche zu ${DATA.meta.jahr} im Bereich „Vorjahreswerte“.`
     : `<b>Zeiträume:</b> ${fyList} ${fyItems.length > 1 ? 'beziehen' : 'bezieht'} sich auf das ${esc(fyLabel)}. Abweichend davon: <b>Ist = Year-to-Date (YTD) ${hasIst ? esc(istLabel) + ' ' + yr : '– keine abgeschlossenen Monate'}</b>${hasIst ? ', verglichen mit dem Budget desselben Zeitraums' : ''}.`;
   const line = (k2, html) => `<div class="kpi-line"><span class="k">${k2}</span>${html}</div>`;
   // Punkt 7 (Controller): beim Forecast Gesamtjahr stehen beide Vergleiche – zu Budget (mit Ampel) und zu Vorjahr; kein separater Abweichungskasten
@@ -2897,7 +2914,7 @@ function renderOverview() {
     const g = row4(new Set(ps.map(p => p.id)));
     body += `<tr style="background:var(--surface-2)"><td><b>${lab}</b></td>${cols.map(c => cell(c, g).replace('<td', '<td style="font-weight:700"')).join('')}</tr>`;
     ps.forEach(p => { const x = row4(new Set([p.id])), c = pubCfg(p.id);
-      body += `<tr><td style="padding-left:20px"><button class="link" data-pub="${p.id}">${esc(p.name)}</button>${c.oo ? ' <span class="chip info" title="Owned &amp; Operated">O&amp;O</span>' : ''}${x.fc.openPubs.size ? ' <span class="chip warn" title="Provisionssatz bzw. weitere Kosten fehlen">offen</span>' : ''}<div class="muted" style="font-size:10.5px">Provision ${isNum(c.prov) ? fmtPct(c.prov, 1) : 'offen'}</div></td>${cols.map(cc => cell(cc, x)).join('')}</tr>`; });
+      body += `<tr><td style="padding-left:20px"><button class="link" data-pub="${p.id}">${esc(p.name)}</button>${c.oo ? ' <span class="chip info"${tipAttr(OO_TIP)}>O&amp;O</span>' : ''}${x.fc.openPubs.size ? ' <span class="chip warn" title="Provisionssatz bzw. weitere Kosten fehlen">offen</span>' : ''}<div class="muted" style="font-size:10.5px">Provision ${isNum(c.prov) ? fmtPct(c.prov, 1) : 'offen'}</div></td>${cols.map(cc => cell(cc, x)).join('')}</tr>`; });
   });
   const tot = row4(new Set(pubsVis.map(p => p.id)));
   $('#ovMatrix').innerHTML = `<div class="tbl-wrap" style="max-height:none"><table class="tbl"><thead><tr class="grp"><th rowspan="3" style="vertical-align:bottom">Publisher</th>${grpRow}</tr><tr>${row2}</tr><tr>${row3}</tr></thead><tbody>${body}</tbody>
@@ -2912,6 +2929,9 @@ function renderOverview() {
     onClick: i => setMonthFilter(ms[i]) });
   const q = runQualityChecks(), risks = overviewRisks(k, q, publisherTable());
   if (openList.length) risks.unshift({ sev: 'y', title: `GuV-Betrag unvollständig (${openList.length} Publisher)`, text: 'Provisionssatz bzw. weitere Kosten in der Konfiguration hinterlegen', go: () => goPage('config') });
+  const sumOf = (rel, abs) => `<span class="dot ${ampelOf(rel, abs)}"></span>${fmtEur(abs, true)} · ${fmtPct(rel, 1, true)}`;
+  if (S.version !== 'BUD' && !isVjVersion()) { $('#sec-status').dataset.sum = sumOf(k.dBud.rel, k.dBud.abs); $('#sec-month').dataset.sum = sumOf(k.dBud.rel, k.dBud.abs); }
+  $('#sec-risk').dataset.sum = risks.length ? `<span class="dot ${risks[0].sev}"></span>${esc(risks[0].title)}${risks.length > 1 ? ` · +${Math.min(risks.length, 5) - 1} weitere` : ''}` : '';
   $('#ovRisk').innerHTML = risks.slice(0, 5).map((r, i) => `<div class="risk issue" data-r="${i}"><span class="bar" style="background:${r.sev === 'r' ? C.red : r.sev === 'y' ? C.orange : C.green}"></span><span><b>${r.title}</b><small>${r.text}</small></span></div>`).join('');
   $$('#ovRisk [data-r]').forEach(e => e.onclick = () => risks[+e.dataset.r].go());
   $$('[data-go]', el).forEach(b => b.onclick = () => goPage(b.dataset.go));
@@ -2948,7 +2968,7 @@ function renderCompare() {
         ${metrics.map(m => `<tr><td>${m[0]}</td>${data.map(d => `<td class="n" style="white-space:normal">${m[1](d)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>
       <div class="card"><h3>Monatsverlauf ${L}</h3><div class="sub">${fcName} je Gruppe</div><div id="cmpChart" class="mt"></div></div>
     </div>`;
-  const ms = [...S.months].sort((a, b) => a - b), colors = [C.blue, C.orange];
+  const ms = [...S.months].sort((a, b) => a - b), colors = [C.blue, C.pink];
   barChart($('#cmpChart'), { height: 230, labels: ms.map(m => MONTHS[m]), series: data.map((d, i) => { const mm = monthly(rowsFor(S.version, { pubs: d.set })); return { name: d.n, color: colors[i], values: ms.map(m => lv(mm[m])) }; }) });
   $$('#cmpMode button').forEach(b => b.onclick = () => { c.mode = b.dataset.m; renderCompare(); });
   if ($('#cmpA')) { $('#cmpA').onchange = e => { c.a = e.target.value; renderCompare(); }; $('#cmpB').onchange = e => { c.b = e.target.value; renderCompare(); }; }
@@ -2984,6 +3004,14 @@ function renderSources() {
         ${momRows.length ? `<div class="tbl-wrap" style="max-height:none"><table class="tbl"><thead><tr><th>Publisher</th><th class="n">${thU(MONTHS[prev])}</th><th class="n">${thU(MONTHS[last])}</th><th class="n">Veränderung</th></tr></thead><tbody>
           ${momRows.map(x => `<tr><td>${esc(x.p.name)}</td><td class="n">${fmtMioN(lv(x.b))}</td><td class="n">${fmtMioN(lv(x.a))}</td><td class="n ${cls(x.d.rel)}">${fmtPct(x.d.rel, 1, true)}</td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">Keine zwei Ist-Monate vorhanden.</div>'}</div>
     </div>
+    <div class="card mt" id="sec-pbi"><div class="card-head"><div><h3>Power-BI-Daten heute übernehmen: Export und Import</h3><div class="sub">Funktioniert schon jetzt ohne Schnittstelle · Daten bleiben im Browser</div></div><button class="btn primary" id="pbiGo">Zum Import →</button></div>
+      <ol class="pbi-steps">
+        <li>In Power BI den Bericht mit den Ist-Erlösen je Publisher, Werbeform und Monat als Excel- oder CSV-Datei exportieren.</li>
+        <li>Die Datei im Bereich „Import, GuV &amp; Übergabe“ hochladen. Der Prototyp erkennt die Spalten automatisch und prüft jede Zeile.</li>
+        <li>Die Kontrollsummen je Monat mit dem Power-BI-Bericht vergleichen. Abgelehnte Zeilen stehen in der Prüfung.</li>
+      </ol>
+      <p style="font-size:12px;margin:8px 0 4px"><b>Erkannte Spalten</b> (Pflicht fett): ${IMPORT_FIELDS.filter(x => !x.wideOnly).map(x => x.req ? `<b>${esc(x.label)}</b>` : esc(x.label)).join(' · ')}</p>
+      <p class="muted" style="font-size:12px;margin:0">Eine automatische Anbindung (geplanter Dateiexport oder Abfrage über die Power-BI-Schnittstelle) ist <b>nicht umgesetzt und nicht geprüft</b>. Voraussetzungen wären eine IT-Freigabe, passende Lizenzen und ein Betrieb außerhalb von claude.ai, weil der Online-Prototyp keine Verbindungen zu fremden Servern aufbauen darf.</p></div>
     <div class="card mt"><h3>Zusammengeführte Datenbereiche</h3><div class="sub">Grundlage der Umsatzprognose · ${esc(V.label)}</div>
       <div class="tbl-wrap mt" style="max-height:none"><table class="tbl"><thead><tr><th>Quelle</th><th>Inhalt</th><th>Umfang</th><th>Anbindung</th></tr></thead><tbody>
         ${src.map(x => `<tr><td><span class="ampel"><span class="dot ${x[4]}"></span><b>${x[0]}</b></span></td><td style="white-space:normal">${x[1]}</td><td>${x[2]}</td><td>${x[3]}</td></tr>`).join('')}</tbody></table></div></div>
@@ -3002,7 +3030,7 @@ function renderSources() {
     DS.lastRefresh = new Date(); recalcAll(); clearPubCache();
     DS.log.unshift(`<div class="ok">[${DS.lastRefresh.toLocaleTimeString('de-DE')}] Power BI abgefragt (Simulation): ${istRows.length} Ist-Datensätze, keine Änderungen in den Demo-Daten – Berechnungen aktualisiert</div>`);
     renderAll(); toast('Ist-Daten aktualisiert (Simulation)');
-  };
+  };  $('#pbiGo').onclick = () => { S.page = 'sap'; renderAll(); $('#main').scrollTop = 0; };
 }
 
 /* ---------- Konfiguration: Publisher-Typ, Provisionssätze, Ausnahmen, SAP-Zuordnung ---------- */
@@ -3020,7 +3048,7 @@ GuV-relevant intern  = Netto 4 + Provision
 GuV-relevant extern  = Provision − weitere Kosten           (Ausschüttung an den Publisher ist kein eigener Erlös)</div>
       <p style="font-size:12px;margin:8px 0 0">Provisionssätze und weitere Kosten sind in den Projektunterlagen nicht genannt. Vorbelegt sind daher <b>Empfehlungen</b> (fiktiv): Provision intern 15–18 %, extern 25–30 %; weitere Kosten extern <b>vorläufig</b> 5 % (Skonto 2 % + Agenturkosten 3 %). Markierte Werte bitte bestätigen oder anpassen – ein geänderter Wert gilt als „manuell“. Die bisherigen pauschalen Abzüge sind entfernt und bleiben offen. Leere Felder sind offene Konfigurationspunkte. Die Zuordnung intern/extern und O&amp;O ist eine fiktive Beispiel-Zuordnung.</p></div>
     <div class="card mt"><div class="card-head"><div><h3>Publisher</h3><div class="sub">Sätze in % (z. B. 15 oder 12,5) · Speicherung nur in diesem Browser</div></div><button class="btn" id="cfgReset">↺ Beispiel-Zuordnung wiederherstellen</button></div>
-      <div class="tbl-wrap" style="max-height:none"><table class="tbl"><thead><tr><th>Publisher</th><th>Typ</th><th>O&amp;O</th><th>Provisionssatz %</th><th>Weitere Kosten %<br><span class="muted" style="font-weight:400">extern</span></th><th>Ausnahme / Notiz</th><th>Konto</th><th>Kostenart</th><th>Kostenstelle</th><th>Status</th></tr></thead><tbody>
+      <div class="tbl-wrap" style="max-height:none"><table class="tbl"><thead><tr><th>Publisher</th><th>Typ</th><th${tipAttr(OO_TIP)}>O&amp;O <i class="info-i">i</i></th><th>Provisionssatz %</th><th>Weitere Kosten %<br><span class="muted" style="font-weight:400">extern</span></th><th>Ausnahme / Notiz</th><th>Konto</th><th>Kostenart</th><th>Kostenstelle</th><th>Status</th></tr></thead><tbody>
       ${pubs.map(p => { const c = pubCfg(p.id), o = open.filter(x => x.pub === p.id), crit = o.some(x => x.crit || /Provision/.test(x.what));
         return `<tr><td><b>${esc(p.name)}</b><div class="muted" style="font-size:11px">${p.ges && GES[p.ges] ? esc(GES[p.ges].name) : 'Gesellschaft offen'}</div></td>
           <td><select class="sel cfg-in" data-id="${p.id}" data-f="typ" style="min-width:110px"><option value="" ${!c.typ ? 'selected' : ''}>– offen –</option><option value="intern" ${c.typ === 'intern' ? 'selected' : ''}>intern</option><option value="extern" ${c.typ === 'extern' ? 'selected' : ''}>extern</option></select></td>
@@ -3192,8 +3220,22 @@ const GLOSSARY = [
   { re: /etkp/, name: 'eTKP',
     brand: 'Der eTKP ist der durchschnittlich tatsächlich erzielte Preis je 1.000 verkaufter Einblendungen.',
     gf: 'Der eTKP ist der effektiv erzielte Durchschnittspreis.',
-    controlling: 'eTKP = Σ AI-Erlöse / Σ Sold AIs × 1.000 (mengengewichtet).' }
+    controlling: 'eTKP = Σ AI-Erlöse / Σ Sold AIs × 1.000 (mengengewichtet).' },
+  { re: /page impression|seitenaufruf|\bpis?\b|in-?page|out-?stream/, name: 'Page Impressions und Werbeformen auf der Seite',
+    brand: 'Page Impressions (PI) zählen Seitenaufrufe. Im Prototyp hängen In-Page (Display) und auch Out-Stream (Video in der Seite, außerhalb des Players) an den Page Impressions – so ist es auch in der Excel-Planungsvorlage.',
+    gf: 'Page Impressions sind die Reichweite für Werbung auf der Seite: In-Page und Out-Stream.',
+    controlling: 'In-Page und Out-Stream: Possible AIs = PI × AI/PI (Vorlage: „AI/PI“ bzw. „Poss. AIs/PI“). Die genaue PI-Definition des Projekts (z. B. Zählweise) ist noch zu bestätigen.' },
+  { re: /video view|\bvvs?\b|in-?stream|stream/, name: 'Video Views und In-Stream',
+    brand: 'Video Views (VV) zählen Videoabrufe im Player. Nur In-Stream (Werbung im Videoplayer) rechnet mit Video Views. Out-Stream heißt zwar „Stream“, zählt aber auf Page Impressions.',
+    gf: 'Video Views sind die Reichweite für Werbung im Videoplayer (In-Stream).',
+    controlling: 'In-Stream: Possible AIs = VV × AI/VV (Vorlage: „AI/VV“). Ob VV Videostarts oder vollständige Abrufe meint, ist im Projekt noch zu bestätigen.' },
+  { re: /owned|o&o|\boo\b/, name: 'Owned & Operated (O&O)',
+    brand: 'O&O meint üblicherweise eigene Angebote, die das Unternehmen selbst besitzt und betreibt – im Gegensatz zu Drittangeboten, die nur vermarktet werden. Das ist ein allgemeines Begriffsverständnis, nicht aus den Projektunterlagen.',
+    gf: 'O&O = eigene, selbst betriebene Angebote (allgemeines Begriffsverständnis, nicht aus den Projektunterlagen).',
+    controlling: 'O&O ist im Prototyp nur ein Kennzeichen ohne Wirkung auf Berechnungen. Die Zuordnung (Alpha, Beta O&O; Gamma intern ohne O&O) ist fiktiv und nicht fachlich begründet – Definition und Zuordnung sind mit dem Controlling zu klären.' }
 ];
+const OO_TIP = '<b>Owned &amp; Operated (O&amp;O)</b><br>Allgemeines Begriffsverständnis (nicht aus den Projektunterlagen): eigene Angebote, die das Unternehmen selbst besitzt und betreibt – im Gegensatz zu Drittangeboten, die nur vermarktet werden.<br><i>Zuordnung im Prototyp fiktiv und nicht bestätigt; ohne Wirkung auf Berechnungen.</i>';
+const REACH_TIP = '<b>Welche Werbeform zählt auf welche Reichweite?</b><br>In-Stream (Video im Player) → Video Views (VV)<br>In-Page (Display) → Page Impressions (PI)<br>Out-Stream (Video in der Seite) → Page Impressions (PI)<br>Partner &amp; Affiliate → pauschal, ohne Reichweite<br><i>Wie in der Excel-Planungsvorlage. Out-Stream heißt „Stream“, rechnet aber mit PI.</i>';
 
 /* ---------- Antwortbausteine ---------- */
 function ansScenarioCurrent(q) {
@@ -3694,8 +3736,8 @@ function noDriverData(q) {
 /* Version „IST 2025“: kein Budget und kein Vorjahr als Vergleichsbasis → Vergleich mit dem aktuellen Forecast */
 function ansVjInfo(q) {
   const sc = chatScope(q), v = agg(rowsFor('VJ', sc.opt)), f = agg(rowsFor('FC4', sc.opt)), d = dev(lv(f), lv(v)), L = levelLabel();
-  return { html: `<p>Gewählt ist die Version <b>IST 2025 (Vorjahr)</b>. Für 2025 gibt es in der Datenbasis kein Budget und kein IST 2024 – Budget- und Vorjahresabweichungen lassen sich daher nicht berechnen.</p>${kvHtml([[`IST 2025 (${L})`, fmtEur(lv(v))], [`FC IV 2026 (${L})`, fmtEur(lv(f))], ['Δ AJ-VJ', `<span class="${cls(d.abs)}">${fmtEur(d.abs, true)} (${fmtPct(d.rel, 1, true)})</span>`]])}<p class="muted" style="font-size:11.5px">Details je Monat, Publisher und Werbeform im Bereich „Vorjahr 2025“. Für Budgetanalysen bitte eine Forecast-Version wählen.</p>` + filterNote(sc) + srcHtml(['Quelle: IST 2025 (Power BI, simuliert – fiktive Vorjahreswerte)', 'Quelle: ' + versionSourceLabel('FC4')]),
-    actions: [{ label: 'Bereich „Vorjahr 2025“ öffnen', run: () => { S.page = 'vj'; renderAll(); return null; } }] };
+  return { html: `<p>Gewählt ist die Version <b>IST 2025 (Vorjahr)</b>. Für 2025 gibt es in der Datenbasis kein Budget und kein IST 2024 – Budget- und Vorjahresabweichungen lassen sich daher nicht berechnen.</p>${kvHtml([[`IST 2025 (${L})`, fmtEur(lv(v))], [`FC IV 2026 (${L})`, fmtEur(lv(f))], ['Δ AJ-VJ', `<span class="${cls(d.abs)}">${fmtEur(d.abs, true)} (${fmtPct(d.rel, 1, true)})</span>`]])}<p class="muted" style="font-size:11.5px">Details je Monat, Publisher und Werbeform im Bereich „Vorjahreswerte“. Für Budgetanalysen bitte eine Forecast-Version wählen.</p>` + filterNote(sc) + srcHtml(['Quelle: IST 2025 (Power BI, simuliert – fiktive Vorjahreswerte)', 'Quelle: ' + versionSourceLabel('FC4')]),
+    actions: [{ label: 'Bereich „Vorjahreswerte“ öffnen', run: () => { S.page = 'vj'; renderAll(); return null; } }] };
 }
 /* ---------- Intent-Erkennung ---------- */
 function answer(text) {
@@ -4253,6 +4295,50 @@ function renderTplNav() {
   $$('#tplNav [data-key]').forEach(b => b.onclick = () => { const s2 = new Set(sel); s2.has(b.dataset.key) ? s2.delete(b.dataset.key) : s2.add(b.dataset.key); setTplFilter(s2); });
   if ($('#tplClear')) $('#tplClear').onclick = () => setTplFilter(new Set());
 }
+/* ---------- E11: Ein- und Ausklappen aller Boxen (Kennzahlen-Kästen bleiben immer sichtbar) ---------- */
+const CL_KEY = 'fc-cockpit-collapse-v1';
+let CLSTATE = {};
+try { CLSTATE = JSON.parse(localStorage.getItem(CL_KEY) || '{}'); } catch (e) { CLSTATE = {}; }
+const saveCl = () => { try { localStorage.setItem(CL_KEY, JSON.stringify(CLSTATE)); } catch (e) { /* ohne Speicher */ } };
+function clHead(card) {
+  const ch = [...card.children].find(c => c.classList.contains('card-head'));
+  if (ch) { const h = ch.querySelector('h3,h4'); return h ? { box: ch, h } : null; }
+  const first = card.firstElementChild;
+  return first && /^H[34]$/.test(first.tagName) ? { box: first, h: first } : null;
+}
+function setCollapsed(card, on, store) {
+  card.classList.toggle('collapsed', on);
+  const b = card.querySelector(':scope .cl-btn'); if (b) { b.setAttribute('aria-expanded', String(!on)); b.textContent = on ? '▸' : '▾'; b.title = on ? 'Ausklappen' : 'Einklappen'; }
+  if (store) { if (on) CLSTATE[card.dataset.clKey] = 1; else delete CLSTATE[card.dataset.clKey]; saveCl(); }
+}
+function enhanceCollapsible(page) {
+  if (!page) return;
+  const cards = [...page.querySelectorAll('.card')].filter(c => !c.classList.contains('kpi') && c.tagName !== 'DETAILS' && !c.closest('details'));
+  let n = 0;
+  cards.forEach(card => {
+    const hd = clHead(card); if (!hd || card.querySelector(':scope .cl-btn')) return;
+    const key = page.id + ':' + hd.h.textContent.trim().slice(0, 60);
+    card.dataset.clKey = key; card.classList.add('cl-card'); hd.box.classList.add('cl-head'); n++;
+    const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'cl-btn';
+    btn.onclick = e => { e.stopPropagation(); setCollapsed(card, !card.classList.contains('collapsed'), true); syncClAll(page); };
+    hd.h.prepend(btn);
+    if (card.dataset.sum) { const sm = document.createElement('span'); sm.className = 'cl-sum'; sm.innerHTML = card.dataset.sum; hd.h.append(sm); }
+    setCollapsed(card, !!CLSTATE[key], false);
+  });
+  const ph = page.querySelector('.page-head');
+  if (n > 1 && ph && !ph.querySelector('.cl-all')) {
+    const host = ph.querySelector('.ph-right') || ph.lastElementChild;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'btn cl-all';
+    b.onclick = () => { const all = [...page.querySelectorAll('.cl-card')], close = all.some(c => !c.classList.contains('collapsed')); all.forEach(c => setCollapsed(c, close, true)); syncClAll(page); };
+    host.appendChild(b);
+  }
+  syncClAll(page);
+}
+function syncClAll(page) { const b = page.querySelector('.cl-all'); if (!b) return; const open = [...page.querySelectorAll('.cl-card')].some(c => !c.classList.contains('collapsed')); b.textContent = open ? '▴ Alle einklappen' : '▾ Alle ausklappen'; }
+function initCollapsible() {
+  const mo = new MutationObserver(list => { const pages = new Set(list.map(m => m.target)); pages.forEach(p => enhanceCollapsible(p)); });
+  document.querySelectorAll('[id^="page-"]').forEach(p => { mo.observe(p, { childList: true }); enhanceCollapsible(p); });
+}
 function renderAll() {
   try { renderHeader(); } catch (e) { console.error(e); }
   try { renderTplNav(); } catch (e) { console.error(e); }
@@ -4272,7 +4358,7 @@ function initNav() {
   $$('#nav button[data-page]').forEach(b => b.onclick = () => { S.page = b.dataset.page; renderAll(); $('#main').scrollTop = 0; });
 }
 let _rz; window.addEventListener('resize', () => { clearTimeout(_rz); _rz = setTimeout(() => { if (S.page === 'scenario') renderScenarioResults(); else PAGES[S.page](); }, 180); });
-initHeader(); initNav(); initChat(); renderAll();
+initHeader(); initNav(); initChat(); renderAll(); initCollapsible();
 </script>
 
 </body></html>
