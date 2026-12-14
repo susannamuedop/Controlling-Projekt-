@@ -83,16 +83,35 @@ Abgestimmte Änderungen; Berechnungslogik und Kennzahlen bleiben unverändert.
 ### Design und Vorjahr (Dez. 2026)
 
 - **Design** nach Vorlage: minimalistisch, abgerundete Kästen, Hinweis „KI-Prototyp“ als Badge im Kopf und als Fußzeile; Kopfzeile zweizeilig (Version und Wertebene oben, Monat/Publisher/Gesellschaft darunter); Menü gegliedert in Analyse · Arbeiten · Hintergrund, Templates und „Prozess & Info“ einklappbar, „Menü einklappen“ für schmale Symbolleiste; „Auf dieser Seite“-Sprungleiste; Quellen als ⓘ-Hinweis an den Kennzahlen; Budget-Balken weiß mit schwarzem Rand.
-- **Vorjahr IST 2025 (fiktiv)** auf zwei Wegen: als Version „IST 2025 (Vorjahr)“ im Versions-Filter (alle Bereiche zeigen dann 2025; Budget 2025 und IST 2024 liegen nicht vor, Vergleiche entfallen) und als Menüpunkt **„Vorjahr 2025“** mit Abweichung Vorjahr (Δ AJ-VJ, Δ in %) je Monat, Publisher und Werbeform – wie die Abweichungsblöcke im Planungstemplate.
+- **Vorjahr IST 2025 (fiktiv)** auf zwei Wegen: als Version „IST 2025 (Vorjahr)“ im Versions-Filter (alle Bereiche zeigen dann 2025; Budget 2025 und IST 2024 liegen nicht vor, Vergleiche entfallen) und als Menüpunkt **„Vorjahreswerte“** (bis Dez. 2026: „Vorjahr 2025“) mit Abweichung Vorjahr (Δ AJ-VJ, Δ in %) je Monat, Publisher und Werbeform – wie die Abweichungsblöcke im Planungstemplate.
 - **Abgleich mit dem Planungstemplate:** Perioden IST 2025, FC IV 2026, BUD 2027, Trend 2028–2030; sechs Werbeformen (In-Page, In-Stream, In-Stream Content-Roll, Out-Stream, Affiliate, YouTube). Der Prototyp bleibt bewusst bei vier Werbeformen und ohne Planjahre 2027 ff. (abgestimmt); Werte bleiben fiktiv und anonymisiert.
+
+### Verbesserungen Dez. 2026 (Verbesserungsprompt, Entscheidungen E1–E12)
+
+| Punkt | Umsetzung |
+|---|---|
+| E1 Frühwarnung | Hinweise „Verschlechterung“ (Forecast mehrmals in Folge gesunken, FC I → FC IV) und „Anhaltend“ (Ist-Monate in Folge unter Budget), nötige Aufholung der offenen Monate. Optionale Wesentlichkeitsgrenze in €: prozentual rote Abweichungen darunter werden gelb. Alle Grenzen sind **Annahmen** und in der Konfiguration („Ampel- und Frühwarn-Kriterien“) anpassbar; die Vorlesungsunterlagen enthalten keine Toleranzgrenzen für Umsatzabweichungen |
+| E2 Ampel-Begründung | Jede Budget-Ampel (Kopfzeile, Ist-, Forecast-Kasten, Ampelübersicht) ist anklickbar: „Warum?“-Fenster mit Wert, Regel, Abstand zur nächsten Farbe, Treibern, Frühwarnung und Vorschlag |
+| E3 Ein Wortschema | Grün = unauffällig, Gelb = beobachten, Rot = handeln – für Budget-Ampel, Datenqualität und Prüfung vor Übergabe. Widersprüche behoben (fehlendes Template überall rot, Zählung kritischer Punkte, Grenzfall −5 %), Ampel auch beim Ist YTD |
+| E4 Vorlesungsunterlagen | Wissensbasis laden (nur Browser), Werkzeug `wissen_suchen`, Quellenangabe und Trennung von eigenen Schlussfolgerungen |
+| E5 Owned & Operated | Erklärung am Etikett und in der Konfiguration: allgemeines Begriffsverständnis, Zuordnung fiktiv und nicht begründet, ohne Wirkung auf Berechnungen |
+| E6 Layout | Leere Boxen auf „Weitere Kennzahlen“ (doppelte IDs), Ampel-Etikett außerhalb des Kastens, abgeschnittene Spalten (Vorjahr, Konfiguration), Handy-Überlauf (Szenarien, Template-Matrix) behoben; einheitliche Kontextleiste auf allen Seiten |
+| E7 Farben | Intern Lila, extern Pink (auch Delta und Importpalette); Orange bleibt der Ampel „beobachten“ vorbehalten |
+| E8 Stream/Page | Glossar und Hinweis: In-Stream → Video Views, In-Page und Out-Stream → Page Impressions (wie in der Planungsvorlage) |
+| E9 Vorjahreswerte | Reiter umbenannt, Jahresauswahl; nur Jahre mit Daten (derzeit 2025, fiktiv) sind wählbar, 2023/2024 gesperrt („keine Daten“) |
+| E10 Chat-Analysen | Feste Antwortgliederung, neue Werkzeuge `auffaelligkeiten_suchen`, `versionsverlauf`, `rechenweg_prototyp` |
+| E11 Einklappen | Jede Box ein- und ausklappbar (Kennzahlen-Kästen bleiben sichtbar), Kurzwert in der Kopfzeile, „Alle ein/aus“ je Seite, Zustand im Browser gemerkt |
+| E12 Power BI | Datenquellen: Weg „Power-BI-Export → Import“ mit erkannten Spalten; automatische Anbindung ausdrücklich als nicht umgesetzt und nicht geprüft markiert |
 
 ### KI-Assistent (Claude) im Chat
 
 Im Online-Prototyp auf claude.ai beantwortet ein KI-Assistent (Claude) Fragen frei, mit Gesprächsverlauf und Rückfragen.
 
 - **Sicherheitsabfrage:** Vor der ersten Nutzung bestätigt die Person, dass Fragen und die dafür abgefragten (fiktiven) Dashboard-Werte an Claude übermittelt werden. Ohne Zustimmung, lokal geöffnet oder bei Nutzungslimit arbeitet der regelbasierte Assistent. Umschalten über das Kennzeichen „KI AKTIV / REGELBASIERT“ im Chatkopf.
-- **Nur lesende Werkzeuge:** Kennzahlen, Aufschlüsselung, Treiber, Szenario-Rechnung, Datenqualität, GuV-Überleitung, Maßnahmen aus Daten, Trendvorschlag, Freigabestand, Vorjahr. Sie nutzen dieselben Rechenfunktionen wie das Dashboard und verändern nachweislich nichts.
+- **Nur lesende Werkzeuge (16):** Kennzahlen, Aufschlüsselung, Treiber, Szenario-Rechnung, Zielwertsuche, Datenqualität, GuV-Überleitung, Maßnahmen aus Daten, Trendvorschlag, Freigabestand, Vorjahr, **Auffälligkeiten** (alle Publisher × Werbeformen mit Treibern und Art der Abweichung), **Verlauf FC I–IV**, **Rechenweg des Prototyps** und **Suche in der Wissensbasis**. Sie nutzen dieselben Rechenfunktionen wie das Dashboard und verändern nachweislich nichts.
 - **Regeln:** Zahlen nur aus den Werkzeugen; Empfehlungen als „Vorschlag“ mit bezifferter Wirkung; Schätzungen nur, wenn aus den Daten ableitbar, als „Schätzung auf Basis der Dashboard-Daten“ mit Methode und Annahmen; **keine Aktionen** (Filter, Konfiguration, Varianten, Freigaben, Übergabe bleiben beim Menschen).
+- **Analysen:** feste Gliederung – Kernaussage, Befund (belegt), Treiber und Zusammenhänge, mögliche Ursachen getrennt nach „durch Daten gestützt“ und „Vermutung – zu prüfen bei …“, Handlungsoptionen (Vorschlag) mit Wirkung, Datenbasis und Grenzen.
+- **Fachfragen und Vorlesungsunterlagen:** Antwort in drei Teilen – Rechenweg im Prototyp, „Laut Vorlesungsunterlagen (Teil, Folie)“, eigene Schlussfolgerung. Die Wissensbasis wird im Bereich „Methodik & Annahmen“ als JSON-Datei **nur im eigenen Browser** geladen. Vorlesungsunterlagen sind urheberrechtlich geschützt und gehören nicht ins Repository (`.gitignore`) oder in geteilte Fassungen. Ohne Wissensbasis sagt der Chat das offen.
 - **Tests:** `tests/` enthält 600 Testfragen (300 Analyse-, 300 Empfehlungs-/Schätzfragen), die Werkzeug-Schnittstelle `ki_tools_cli.js`, die automatische Nachprüfung `pruefe_ergebnisse.js` und den [Testbericht](tests/Testbericht_KI-Chat.md): nach Agentenlauf und Nachtest 595 von 600 Fragen erfüllt, 5 teilweise, keine erfundenen Zahlen, keine ausgeführten Aktionen.
 
 ### Controlling-Chat
