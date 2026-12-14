@@ -127,18 +127,21 @@ select.sel:focus,.ms-btn:focus{outline:2px solid var(--blue-2);outline-offset:1p
 .ph-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:right}
 @media (max-width:760px){.ph-right{align-items:flex-start;text-align:left}}
 .grid{display:grid;gap:12px}
+.grid>*{min-width:0}
 .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
 .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .g21{grid-template-columns:2fr 1fr}
+.g2w{grid-template-columns:repeat(auto-fit,minmax(min(100%,620px),1fr))}
 .g12{grid-template-columns:1fr 2fr}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;min-width:0}
 .card h3{margin:0;font-size:13.5px;font-weight:700;letter-spacing:-.005em}
 .card .sub{color:var(--text-3);font-size:11.5px;margin-top:2px}
-.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.card-head>*{min-width:0}
 .mt{margin-top:12px}
 .kpi{padding:12px 14px;cursor:default;position:relative}
-.kpi .kpi-label{font-size:11.5px;color:var(--text-2);font-weight:500;display:flex;justify-content:space-between;gap:6px}
+.kpi .kpi-label{font-size:11.5px;color:var(--text-2);font-weight:500;display:flex;justify-content:space-between;gap:4px 6px;flex-wrap:wrap}
 .kpi .kpi-value{font-size:24px;font-weight:800;margin-top:4px;letter-spacing:-.02em;white-space:nowrap}
 .kpi .kpi-value .u{font-size:13px;font-weight:600;color:var(--text-2);margin-left:3px}
 .kpi .kpi-cmp{font-size:11.5px;margin-top:4px;color:var(--text-3);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
@@ -308,7 +311,10 @@ body.chat-open .chat{display:flex;animation:chatIn .18s ease-out}
   .tpl-items{margin-left:30px}
   .g2{grid-template-columns:1fr}
   .kmap{grid-template-columns:1fr 1fr}
-  .tmatrix{grid-template-columns:90px repeat(4,minmax(0,1fr))}
+  .tmatrix{grid-template-columns:64px repeat(4,minmax(0,1fr));gap:4px}
+  .tmatrix>*{min-width:0;overflow-wrap:anywhere}
+  .tmatrix .h{font-size:9.5px;letter-spacing:0}
+  .tcell{font-size:10px;padding:4px 5px;gap:4px}
   .filters{margin-left:0}
   .period{white-space:normal}
   .disclaimer{flex-wrap:wrap;padding:7px 12px}
@@ -447,8 +453,8 @@ select.sel,.ms-btn,.btn,.seg{height:34px;border-radius:var(--radius)}
 .main>.page{flex:none}
 .page-head h2{font-size:26px}
 .page-head p{font-size:13px}
-.ov-info{display:flex;gap:4px 22px;flex-wrap:wrap;font-size:12.5px;color:var(--text-2);margin:-4px 0 4px}
-.ov-info .period-note{flex-basis:100%;border-top:0;padding-top:2px}
+.ov-info{display:flex;gap:4px 22px;flex-wrap:wrap;font-size:12.5px;color:var(--text-2);margin:-2px 0 12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:8px 12px}
+.ov-info .period-note{flex-basis:100%;border-top:1px solid var(--line);padding-top:5px}
 .list-row,.risk,.slider-box,.step,.flow-step,.tcell,.kmap div,.formula,.drop{border-radius:12px}
 .modal{border-radius:var(--radius-lg)}
 /* Navigation */
@@ -1680,7 +1686,7 @@ function donutChart(el, o) {
   });
   if (o.center) s += `<text x="${cx}" y="${cy - 1}" text-anchor="middle" style="font-size:${o.centerSize || 17}px;font-weight:800;fill:#000000">${esc(o.center.v)}</text><text x="${cx}" y="${cy + 14}" text-anchor="middle" style="font-size:10px">${esc(o.center.l)}</text>`;
   s += '</svg>';
-  const leg = `<div class="list" style="flex:1;min-width:150px">${o.items.map((it, k) => `<div class="list-row ${o.onClick ? 'issue' : ''}" data-k="${k}" style="padding:5px 8px"><span class="l"><span class="dot" style="background:${it.color};margin-right:6px"></span>${esc(it.label)}</span><span class="num"><b>${(o.fmt || fmtEur)(it.value)}</b> <span class="muted">${total ? fmtPct(it.value / total, 0) : ''}</span></span></div>`).join('')}</div>`;
+  const leg = `<div class="list" style="flex:1;min-width:200px">${o.items.map((it, k) => `<div class="list-row ${o.onClick ? 'issue' : ''}" data-k="${k}" style="padding:5px 8px"><span class="l" style="white-space:nowrap"><span class="dot" style="background:${it.color};margin-right:6px"></span>${esc(it.label)}</span><span class="num" style="white-space:nowrap"><b>${(o.fmt || fmtEur)(it.value)}</b> <span class="muted">${total ? fmtPct(it.value / total, 0) : ''}</span></span></div>`).join('')}</div>`;
   el.innerHTML = `<div class="chart" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">${s}${leg}</div>`;
   if (o.onClick) el.querySelectorAll('[data-k]').forEach(r => r.addEventListener('click', () => o.onClick(+r.dataset.k)));
 }
@@ -1813,7 +1819,16 @@ function renderHeader() {
   const oc = openConfigPoints().filter(o => o.crit || /Provision/.test(o.what)).length; $('#cfgBadge').textContent = oc || ''; $('#cfgBadge').style.display = oc ? '' : 'none';
 }
 function pageHead(title, desc, vj) {
-  return `<div class="page-head"><div><h2>${title}</h2><p>${desc}</p></div><div class="ph-right">${vj ? vjToggleBtn() : ''}<div class="ctx">Filter: ${esc(contextLabel())}</div></div></div>`;
+  return `<div class="page-head"><div><h2>${title}</h2><p>${desc}</p></div><div class="ph-right">${vj ? vjToggleBtn() : ''}</div></div>` + ctxBar();
+}
+// Einheitliche Kontextleiste (E6): Version, Erlösgröße, Filter – auf allen Seiten an derselben Stelle
+function ctxBar(note) {
+  const V = VER[S.version];
+  return `<div class="ov-info ctx-bar">
+      <span><span class="muted">Dargestellt:</span> <b>${esc(V.label)}</b>${V.stand ? ` · Stand ${V.stand}` : ''}${V.kind === 'fc' && V.istMonths ? ` · Ist Jan–${MONTHS[V.istMonths - 1]}, Forecast ${MONTHS[V.istMonths] || ''}–Dez` : ''}</span>
+      <span><span class="muted">Erlösgröße:</span> <b>${levelLabel()}</b> <span class="muted">(${esc(levelExplain())})</span></span>
+      <span><span class="muted">Filter:</span> ${esc(monthRangeLabel())} · ${esc(pubLabel())} · ${esc(gesLabel())}${S.tplFilter.size ? ' · ' + esc(tplLabel()) : ''} · Gattung Digital</span>
+      ${note ? `<span class="period-note">${note}</span>` : ''}</div>`;
 }
 // Kennzahlen-Kachel: Quelle/Berechnung als ⓘ-Hinweis (minimalistisch); Warnungen bleiben sichtbar
 function kpiTile(o) {
@@ -1839,51 +1854,51 @@ function renderMoreKpis() {
             ${kpiTile({ label: isImportVersion() ? 'Datensätze im Import' : 'Template-Vollständigkeit', value: `${q.received}/${q.total}`, unit: '', cls: q.pending ? 'warn' : 'pos', cmp: `<span class="chip ${q.pending ? 'warn' : 'pos'}">${fmtPct(q.completeness, 0)}</span> ${q.pending ? q.pending + ' ausstehend' : 'vollständig'}`, src: `Quelle: Template-Eingang ${esc(VER[S.version].label)}` })}
     </div>
     <div class="grid g21 mt">
-      <div class="card"><div class="card-head"><div><h3>${fcName} vs. Budget je Monat${S.showVj ? ' und Vorjahr' : ''}</h3><div class="sub">${L}, gruppierte Balken · Klick auf Monat setzt Monatsfilter</div></div></div><div id="ovMonth"></div></div>
-      <div class="card"><div class="card-head"><div><h3>Wesentliche Risiken &amp; Auffälligkeiten</h3><div class="sub">automatisch aus den Daten abgeleitet · Klick öffnet die Analyse</div></div></div><div id="ovRisk" class="list"></div></div>
+      <div class="card"><div class="card-head"><div><h3>${fcName} vs. Budget je Monat${S.showVj ? ' und Vorjahr' : ''}</h3><div class="sub">${L}, gruppierte Balken · Klick auf Monat setzt Monatsfilter</div></div></div><div id="mrMonth"></div></div>
+      <div class="card"><div class="card-head"><div><h3>Wesentliche Risiken &amp; Auffälligkeiten</h3><div class="sub">automatisch aus den Daten abgeleitet · Klick öffnet die Analyse</div></div></div><div id="mrRisk" class="list"></div></div>
     </div>
     <div class="grid g2 mt">
-      <div class="card"><div class="card-head"><div><h3>Umsatzentwicklung im Jahresverlauf</h3><div class="sub">${fcName} vs. ${S.showVj ? 'Vorjahr' : 'Budget'} je Monat (${L})</div></div><div id="ovYoyChip"></div></div><div id="ovYoy"></div></div>
-      <div class="card"><div class="card-head"><div><h3>Größte Abweichungen zum Budget</h3><div class="sub">Publisher × Werbeform, ${L}</div></div></div><div id="ovTop"></div></div>
+      <div class="card"><div class="card-head"><div><h3>Umsatzentwicklung im Jahresverlauf</h3><div class="sub">${fcName} vs. ${S.showVj ? 'Vorjahr' : 'Budget'} je Monat (${L})</div></div><div id="mrYoyChip"></div></div><div id="mrYoy"></div></div>
+      <div class="card"><div class="card-head"><div><h3>Größte Abweichungen zum Budget</h3><div class="sub">Publisher × Werbeform, ${L}</div></div></div><div id="mrTop"></div></div>
     </div>
     <div class="grid g21 mt">
-      <div class="card"><div class="card-head"><div><h3>Umsatz nach Publisher</h3><div class="sub">Balken: ${fcName} · Strich: Budget · Klick öffnet Detailansicht</div></div></div><div id="ovPub"></div></div>
-      <div class="card"><div class="card-head"><div><h3>Umsatz nach Gesellschaft</h3><div class="sub">${fcName} ${L} · Anteil am Gesamtumsatz</div></div></div><div id="ovGes"></div></div>
+      <div class="card"><div class="card-head"><div><h3>Umsatz nach Publisher</h3><div class="sub">Balken: ${fcName} · Strich: Budget · Klick öffnet Detailansicht</div></div></div><div id="mrPub"></div></div>
+      <div class="card"><div class="card-head"><div><h3>Umsatz nach Gesellschaft</h3><div class="sub">${fcName} ${L} · Anteil am Gesamtumsatz</div></div></div><div id="mrGes"></div></div>
     </div>
-    <details class="card mt"><summary>Details: Ampelübersicht je Publisher (Budget, Vorjahr, Datenqualität)</summary><div id="ovAmpel" class="mt"></div></details>`;
+    <details class="card mt"><summary>Details: Ampelübersicht je Publisher (Budget, Vorjahr, Datenqualität)</summary><div id="mrAmpel" class="mt"></div></details>`;
   const ms = [...S.months].sort((a, b) => a - b), fcM = monthly(rowsFor(S.version)), budM = monthly(rowsFor(BUDV())), vjM = monthly(rowsFor(VJV()));
   const ist = VER[S.version].istMonths;
-  barChart($('#ovMonth'), { labels: ms.map(m => MONTHS[m]), sublabels: ms.map(m => m < ist ? 'Ist' : 'FC'),
+  barChart($('#mrMonth'), { labels: ms.map(m => MONTHS[m]), sublabels: ms.map(m => m < ist ? 'Ist' : 'FC'),
     series: [...(S.showVj ? [{ name: 'Vorjahr', color: C.blue2, values: ms.map(m => lv(vjM[m])) }] : []), { name: 'Budget', color: C.grey, outline: true, values: ms.map(m => lv(budM[m])) }, { name: fcName, color: C.blue, values: ms.map(m => lv(fcM[m])) }],
     tipExtra: i => { const m = ms[i], d = dev(lv(fcM[m]), lv(budM[m])), dv = dev(lv(fcM[m]), lv(vjM[m])); return `<br>Abweichung Budget: ${fmtEur(d.abs, true)} (${fmtPct(d.rel, 1, true)})${S.showVj ? `<br>ggü. Vorjahr: ${fmtEur(dv.abs, true)} (${fmtPct(dv.rel, 1, true)})` : ''}`; },
     onClick: i => setMonthFilter(ms[i]) });
   const gm = aggBy(rowsFor(S.version), r => r.ges || NA_GES);
   const gItems = [...DATA.gesellschaften.map(g => g.id), NA_GES].filter(id => gm.has(id)).map(id => ({ id, label: id === NA_GES ? 'Nicht zugeordnet' : GES[id].name, value: lv(gm.get(id)), color: GES_COLORS[id] }));
-  donutChart($('#ovGes'), { items: gItems, center: { v: mio(lv(k.fc)), l: 'Mio. € gesamt' }, onClick: k2 => { const id = gItems[k2].id; S.ges = new Set([id]); MS.ges.render(); renderAll(); toast('Filter gesetzt: ' + gItems[k2].label); } });
-  $('#ovYoyChip').innerHTML = S.showVj ? chipDev(k.dVj.rel, k.dVj.abs) : chipDev(k.dBud.rel, k.dBud.abs);
-  lineChart($('#ovYoy'), { labels: ms.map(m => MONTHS[m]), markX: ist > 0 && ist < 12 ? ms.indexOf(ms.find(m => m >= ist)) : null,
+  donutChart($('#mrGes'), { items: gItems, center: { v: mio(lv(k.fc)), l: 'Mio. € gesamt' }, onClick: k2 => { const id = gItems[k2].id; S.ges = new Set([id]); MS.ges.render(); renderAll(); toast('Filter gesetzt: ' + gItems[k2].label); } });
+  $('#mrYoyChip').innerHTML = S.showVj ? chipDev(k.dVj.rel, k.dVj.abs) : chipDev(k.dBud.rel, k.dBud.abs);
+  lineChart($('#mrYoy'), { labels: ms.map(m => MONTHS[m]), markX: ist > 0 && ist < 12 ? ms.indexOf(ms.find(m => m >= ist)) : null,
     series: [{ name: `${fcName} 2026`, color: C.blue, values: ms.map(m => lv(fcM[m])), area: true }, S.showVj ? { name: 'IST 2025 (Vorjahr)', color: C.grey2, dash: true, values: ms.map(m => lv(vjM[m])) } : { name: 'Budget', color: C.grey2, dash: true, values: ms.map(m => lv(budM[m])) }] });
   const pt = publisherTable();
-  hbarChart($('#ovPub'), { items: pt.map(x => ({ label: x.p.name, value: lv(x.fc), marker: lv(x.bud), color: PUB_COLORS[x.p.id], note: fmtPct(x.dBud.rel, 1, true), noteColor: x.dBud.rel >= 0 ? C.green : C.red })),
+  hbarChart($('#mrPub'), { items: pt.map(x => ({ label: x.p.name, value: lv(x.fc), marker: lv(x.bud), color: PUB_COLORS[x.p.id], note: fmtPct(x.dBud.rel, 1, true), noteColor: x.dBud.rel >= 0 ? C.green : C.red })),
     onClick: i => openPublisher(pt[i].p.id), legend: [{ name: fcName, color: C.blue }, { name: 'Budget (Marker)', color: C.navy, line: true }] });
   const qs = q.pubStatus;
-  $('#ovAmpel').innerHTML = `<div class="tbl-wrap" style="max-height:none"><table class="tbl"><thead><tr><th>Publisher</th><th class="n">${thU(fcName)}</th><th class="n">Abw. Budget</th><th>Budget-Ampel</th>${S.showVj ? `<th class="n">${thU('Vorjahr')}</th><th class="n">ggü. VJ</th>` : ''}<th>Datenqualität</th></tr></thead><tbody>
+  $('#mrAmpel').innerHTML = `<div class="tbl-wrap" style="max-height:none"><table class="tbl"><thead><tr><th>Publisher</th><th class="n">${thU(fcName)}</th><th class="n">Abw. Budget</th><th>Budget-Ampel</th>${S.showVj ? `<th class="n">${thU('Vorjahr')}</th><th class="n">ggü. VJ</th>` : ''}<th>Datenqualität</th></tr></thead><tbody>
     ${pt.map(x => { const s = qs.find(y => y.p.id === x.p.id) || { sev: 'g', issues: [] }, a = ampelOf(x.dBud.rel); return `<tr><td><button class="link" data-pub="${x.p.id}">${x.p.name}</button><div class="muted" style="font-size:11px">${x.p.ges && GES[x.p.ges] ? GES[x.p.ges].name : '—'}</div></td>
       <td class="n">${fmtMioN(lv(x.fc))}</td><td class="n ${cls(x.dBud.rel)}">${fmtPct(x.dBud.rel, 1, true)}</td><td><span class="ampel"><span class="dot ${S.version === 'BUD' ? 'n' : a}"></span>${S.version === 'BUD' ? '–' : ampelText[a]}</span></td>
       ${S.showVj ? `<td class="n">${fmtMioN(lv(x.vj))}</td><td class="n ${cls(x.dVj.rel)}">${fmtPct(x.dVj.rel, 1, true)}</td>` : ''}<td>${s.issues.length ? `<button type="button" class="hint-btn tip-hover-only" data-hints="${x.p.id}"${tipAttr(hintsTip(s.issues))}><span class="dot ${s.sev}"></span>${s.issues.length} Hinweis(e) <i class="i">ⓘ</i></button>` : '<span class="ampel"><span class="dot g"></span>ok</span>'}</td></tr>`; }).join('')}
     </tbody></table></div>`;
-  $$('#ovAmpel [data-pub]').forEach(b => b.onclick = () => openPublisher(b.dataset.pub));
-  $$('#ovAmpel [data-hints]').forEach(b => b.onclick = () => openHints(b.dataset.hints));
+  $$('#mrAmpel [data-pub]').forEach(b => b.onclick = () => openPublisher(b.dataset.pub));
+  $$('#mrAmpel [data-hints]').forEach(b => b.onclick = () => openHints(b.dataset.hints));
   const seg = segmentDeviations().filter(x => isNum(x.dBud.abs) && Math.abs(x.dBud.abs) > 1);
   const pos = seg.filter(x => x.dBud.abs > 0).sort((a, b) => b.dBud.abs - a.dBud.abs).slice(0, 3), neg = seg.filter(x => x.dBud.abs < 0).sort((a, b) => a.dBud.abs - b.dBud.abs).slice(0, 3);
   const row = x => `<div class="list-row issue" data-pub="${x.p.id}"><span class="l"><b>${x.p.name}</b> · ${x.f.name}<small>${fcName} ${fmtEur(lv(x.fc))} · Budget ${fmtEur(lv(x.bud))}</small></span><span class="num ${cls(x.dBud.abs)}" style="white-space:nowrap;text-align:right"><b>${fmtEur(x.dBud.abs, true)}</b> <small>(${fmtPct(x.dBud.rel, 1, true)})</small></span></div>`;
-  $('#ovTop').innerHTML = S.version === 'BUD' ? '<div class="empty">Bei Auswahl „Budget 2026“ gibt es keine Abweichung zum Budget. Bitte eine Forecast-Version wählen.</div>' :
+  $('#mrTop').innerHTML = S.version === 'BUD' ? '<div class="empty">Bei Auswahl „Budget 2026“ gibt es keine Abweichung zum Budget. Bitte eine Forecast-Version wählen.</div>' :
     `<div class="sub" style="margin-bottom:6px"><b class="pos">▲ Größte positive Abweichungen</b></div><div class="list">${pos.map(row).join('') || '<div class="empty">keine</div>'}</div>
      <div class="sub" style="margin:10px 0 6px"><b class="neg">▼ Größte negative Abweichungen</b></div><div class="list">${neg.map(row).join('') || '<div class="empty">keine</div>'}</div>`;
-  $$('#ovTop [data-pub]').forEach(b => b.onclick = () => openPublisher(b.dataset.pub));
+  $$('#mrTop [data-pub]').forEach(b => b.onclick = () => openPublisher(b.dataset.pub));
   const risks = overviewRisks(k, q, pt);
-  $('#ovRisk').innerHTML = risks.map((r, i) => `<div class="risk issue" data-r="${i}"><span class="bar" style="background:${r.sev === 'r' ? C.red : r.sev === 'y' ? C.orange : C.green}"></span><span><b>${r.title}</b><small>${r.text}</small></span></div>`).join('') || '<div class="empty">Keine wesentlichen Auffälligkeiten</div>';
-  $$('#ovRisk [data-r]').forEach(e => e.onclick = () => risks[+e.dataset.r].go());
+  $('#mrRisk').innerHTML = risks.map((r, i) => `<div class="risk issue" data-r="${i}"><span class="bar" style="background:${r.sev === 'r' ? C.red : r.sev === 'y' ? C.orange : C.green}"></span><span><b>${r.title}</b><small>${r.text}</small></span></div>`).join('') || '<div class="empty">Keine wesentlichen Auffälligkeiten</div>';
+  $$('#mrRisk [data-r]').forEach(e => e.onclick = () => risks[+e.dataset.r].go());
 }
 /* Risiken & Auffälligkeiten – nur aus vorhandenen Daten abgeleitet */
 function overviewRisks(k, q, pt) {
@@ -1920,7 +1935,7 @@ function renderForecast() {
     `<div class="grid kpis">
       ${kpiTile({ label: `${fcName} (${L})`, value: mio(lv(k.fc)), unit: 'Mio. €', cmp: `ggü. Budget ${chipDev(k.dBud.rel, k.dBud.abs)}${S.showVj ? `<br>ggü. Vorjahr ${chipDev(k.dVj.rel, k.dVj.abs)}` : ''}`, src: 'Quelle: ' + esc(versionSourceLabel()) })}
       ${kpiTile({ label: 'Video Views / Page Impressions', value: fmtCount(k.fc.vv).replace(' Mio.', '').replace(' Mrd.', ''), unit: k.fc.vv >= 1e9 ? 'Mrd. VV' : 'Mio. VV', cmp: `PIs ${fmtCount(k.fc.pi)}${S.showVj ? ` · VV ggü. VJ ${fmtPct(dev(k.fc.vv, k.vj.vv).rel, 1, true)}` : ''}`, src: 'Quelle: Reichweiten aus Templates/Reporting' })}
-      ${kpiTile({ label: `${term('Sold AIs')} / ${term('Possible AIs')}`, value: fmtCount(k.fc.sold).replace(' Mio.', '').replace(' Mrd.', ''), unit: k.fc.sold >= 1e9 ? 'Mrd.' : 'Mio.', cmp: `von ${fmtCount(k.fc.poss)} possible · Auslastung ${fmtPct(k.fc.util, 1)}`, src: 'Possible AIs = Reichweite × AI-Faktor' })}
+      ${kpiTile({ label: `${term('Sold AIs')} / ${term('Possible AIs')}`, value: fmtCount(k.fc.sold).replace(' Mio.', '').replace(' Mrd.', ''), unit: k.fc.sold >= 1e9 ? 'Mrd.' : 'Mio.', cmp: `von ${fmtCount(k.fc.poss)} possible · <span style="white-space:nowrap">Auslastung ${fmtPct(k.fc.util, 1)}</span>`, src: 'Possible AIs = Reichweite × AI-Faktor' })}
       ${kpiTile({ label: `${term('eTKP')} (alle AI-Formate)`, value: fmtNum(k.fc.etkp, 2), unit: '€', cmp: `In-Stream ${fmtNum(k.fc.etkpIS, 2)} €${S.showVj ? ` · VJ ${fmtNum(k.vj.etkp, 2)} €` : ''}`, src: 'Berechnung: Σ AI-Erlöse / Σ Sold AIs × 1.000' })}
     </div>
     <div class="grid g2 mt">
@@ -2699,7 +2714,7 @@ function renderVj() {
       ${kpiTile({ label: `GuV-relevant IST ${vjYear}`, value: mio(v.guv), unit: 'Mio. €', cmp: `<div class="kpi-lines"><div class="kpi-line"><span class="k">${esc(cName)}</span>${chipDev(dG.rel, dG.abs)}</div></div>`, src: 'Gleiche GuV-Logik wie im laufenden Jahr (Konfiguration)' })}
     </div>
     <div class="card mt" id="sec-vj-month"><div class="card-head"><div><h3>Monatsvergleich IST ${vjYear} vs. ${esc(cName)}</h3><div class="sub">${L} · Ist-/Forecast-Monate markiert</div></div></div><div id="vjChart"></div></div>
-    <div class="grid g2 mt">
+    <div class="grid g2w mt">
       <div class="card"><div class="card-head"><div><h3>Monate</h3><div class="sub">Abweichung Vorjahr je Monat</div></div></div>
         <div class="tbl-wrap" style="max-height:none"><table class="tbl">${head('Monat', '<th>Basis</th>')}<tbody>
         ${ms.map(m => row(MONTHS_LONG[m], cm[m] || agg([]), vm[m] || agg([]), `<td>${basis(m)}</td>`)).join('')}</tbody>
@@ -2747,11 +2762,7 @@ function renderOverview() {
     : `<div class="kpi-lines">${line('zu Budget', chipDev(dIst.rel, dIst.abs))}<span class="muted" style="font-size:11px">Budget desselben Zeitraums (${esc(istLabel)})</span></div>`;
   el.innerHTML = `<div class="page-head"><div><h2>Statusübersicht Controlling</h2><p>Wie entwickeln sich die Erlöse, welcher Betrag ist tatsächlich GuV-relevant und wo entstehen Abweichungen zum Budget?</p></div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${vjToggleBtn()}<button class="btn" data-go="more">Weitere Kennzahlen →</button></div></div>
-    <div class="ov-info">
-      <span><span class="muted">Dargestellt:</span> <b>${esc(V.label)}</b>${V.stand ? ` · Stand ${V.stand}` : ''}${V.kind === 'fc' && V.istMonths ? ` · Ist Jan–${MONTHS[V.istMonths - 1]}, Forecast ${MONTHS[V.istMonths] || ''}–Dez` : ''}</span>
-      <span><span class="muted">Erlösgröße:</span> <b>${L}</b> <span class="muted">(${esc(levelExplain())})</span></span>
-      <span><span class="muted">Filter:</span> ${esc(monthRangeLabel())} · ${esc(pubLabel())} · Gattung Digital</span>
-      <span class="period-note">${periodNote}</span></div>
+    ${ctxBar(periodNote)}
     ${onPageNav([['sec-status', 'Status je Publisher'], ['sec-month', `${fcName} vs. Budget je Monat`], ['sec-risk', 'Wo entstehen Abweichungen?']])}
     <div class="grid kpis k4">
       ${kpiTile({ label: `Ist-Erlöse (${L})`, value: hasIst ? mio(lv(istFc)) : '—', unit: hasIst ? 'Mio. €' : '', cmp: istCmp, src: 'Quelle: Power BI, tägliche Aktualisierung (simuliert)' })}
@@ -2924,7 +2935,7 @@ GuV-relevant extern  = Provision − weitere Kosten           (Ausschüttung an 
           <td><select class="sel cfg-in" data-id="${p.id}" data-f="typ" style="min-width:110px"><option value="" ${!c.typ ? 'selected' : ''}>– offen –</option><option value="intern" ${c.typ === 'intern' ? 'selected' : ''}>intern</option><option value="extern" ${c.typ === 'extern' ? 'selected' : ''}>extern</option></select></td>
           <td><input type="checkbox" class="cfg-in" data-id="${p.id}" data-f="oo" ${c.oo ? 'checked' : ''} aria-label="Owned and Operated"></td>
           <td style="white-space:nowrap">${inp(p.id, 'prov', pctVal(c.prov), 'offen', 70)}${rateChip(p.id, 'prov')}</td><td style="white-space:nowrap">${inp(p.id, 'kosten', pctVal(c.kosten), c.typ === 'extern' ? 'offen' : '–', 70)}${rateChip(p.id, 'kosten')}</td>
-          <td>${inp(p.id, 'ausnahme', c.ausnahme, 'z. B. Sonderkondition', 150)}</td><td>${inp(p.id, 'konto', c.konto, 'offen')}</td><td>${inp(p.id, 'kostenart', c.kostenart, 'offen')}</td><td>${inp(p.id, 'kostenstelle', c.kostenstelle, 'offen')}</td>
+          <td>${inp(p.id, 'ausnahme', c.ausnahme, 'z. B. Sonderkondition', 120)}</td><td>${inp(p.id, 'konto', c.konto, 'offen', 74)}</td><td>${inp(p.id, 'kostenart', c.kostenart, 'offen', 74)}</td><td>${inp(p.id, 'kostenstelle', c.kostenstelle, 'offen', 74)}</td>
           <td>${o.length ? `<span class="chip ${crit ? 'warn' : 'grey'}" title="${esc(o.map(x => x.what).join(' · '))}">${o.length} offen</span>` : '<span class="chip pos">vollständig</span>'}</td></tr>`; }).join('')}
       </tbody></table></div></div>
     <div class="grid g2 mt">
