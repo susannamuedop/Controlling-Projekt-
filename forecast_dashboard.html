@@ -680,6 +680,8 @@ const DATA = {
   // Forecast-Versionen: viermal jährlich, Ist-Monate werden mit jedem Forecast fortgeschrieben
   versions: [
     // IST 2025 (Vorjahr) als eigene, abgeschlossene Version – fiktive Werte; Vergleichsbasis (Budget 2025, IST 2024) nicht vorhanden
+    { id: 'VJ23', label: 'IST 2023', kind: 'vj', istMonths: 12, stand: '31.12.2023', year: 2023 },
+    { id: 'VJ24', label: 'IST 2024', kind: 'vj', istMonths: 12, stand: '31.12.2024', year: 2024 },
     { id: 'VJ', label: 'IST 2025 (Vorjahr)', kind: 'vj', istMonths: 12, stand: '31.12.2025', year: 2025 },
     { id: 'BUD', label: 'Budget 2026', kind: 'budget', istMonths: 0,  stand: '14.11.2025' },
     { id: 'FC1', label: 'FC I 2026',   kind: 'fc',     istMonths: 2,  stand: '13.03.2026' },
@@ -739,6 +741,22 @@ const DATA = {
   vjSeason: [0.985, 0.99, 1.005, 1.01, 1.005, 0.995, 0.98, 0.985, 1.005, 1.01, 1.00, 0.995],
   // Sondereffekte im Vorjahr (Monat → Faktor): Beta Q4 2025 mit großer TV-Show (Entertainment, starke Basis), Delta Juni/Juli 2025 ohne Sport-Großereignis (schwächere Basis)
   vjEvents: { BET: { 9: 1.04, 10: 1.07, 11: 1.05 }, DEL: { 5: 0.97, 6: 0.97 } },
+  // Weitere Vorjahre (IST 2024, IST 2023) – FIKTIV, jeweils aus dem Folgejahr zurückgerechnet (Dez. 2026 ergänzt):
+  // growth = Wachstum vom Jahr auf das Folgejahr je Publisher und Werbeform, season = eigener Saisonverlauf, events = Sondereffekte des Jahres
+  histYears: {
+    2024: { id: 'VJ24', from: 'VJ', seed: 11000,
+      growth: { ALP: { reach: 0.020, tkp: 0.015, util: 0.004, flat: 0.02 }, BET: { reach: 0.010, tkp: 0.020, util: 0.005, flat: 0.01 }, GAM: { reach: 0.030, tkp: 0.010, util: 0.003, flat: 0.04 }, DEL: { reach: -0.025, tkp: 0.010, util: -0.004, flat: 0.00 }, EPS: { reach: 0.040, tkp: 0.020, util: 0.008, flat: 0.04 } },
+      fmt: { IS: { reach: 0.030, tkp: 0.010, util: 0.005 }, IP: { reach: -0.015, tkp: 0.000, util: -0.002 }, OS: { reach: 0.070, tkp: 0.015, util: 0.010 }, PA: { flat: 0.010 } },
+      season: [0.98, 0.985, 1.00, 1.005, 1.01, 1.02, 1.015, 0.99, 1.00, 1.005, 0.995, 0.99],
+      events: { DEL: { 5: 1.13, 6: 1.16 }, ALP: { 10: 1.03 } },
+      text: 'Sport-Großereignis im Juni/Juli 2024 bei Delta (starke Basis), Nachrichtenlage im November 2024 bei Alpha; Video und Out-Stream wachsen 2024 → 2025 kräftig, Display stagniert' },
+    2023: { id: 'VJ23', from: 'VJ24', seed: 13000,
+      growth: { ALP: { reach: 0.010, tkp: 0.010, util: 0.003, flat: 0.02 }, BET: { reach: 0.015, tkp: 0.005, util: 0.002, flat: 0.015 }, GAM: { reach: 0.020, tkp: 0.010, util: 0.003, flat: 0.04 }, DEL: { reach: 0.005, tkp: 0.010, util: 0.002, flat: 0.01 }, EPS: { reach: 0.012, tkp: 0.005, util: 0.002, flat: 0.02 } },
+      fmt: { IS: { reach: 0.025, tkp: 0.005, util: 0.003 }, IP: { reach: -0.010, tkp: -0.005, util: -0.001 }, OS: { reach: 0.100, tkp: 0.015, util: 0.008 }, PA: { flat: 0.010 } },
+      season: [0.97, 0.975, 0.99, 1.00, 1.00, 1.01, 0.985, 0.975, 1.01, 1.02, 1.01, 1.00],
+      events: { GAM: { 2: 0.90, 3: 0.88, 4: 0.94 }, BET: { 0: 1.05, 1: 1.04 } },
+      text: 'Relaunch von Gamma im März–Mai 2023 (schwache Monate), starke Show bei Beta im Januar/Februar 2023; Out-Stream 2023 noch im Aufbau (deutlich kleiner), Video kleiner als heute' }
+  },
   // Tatsächliche Entwicklung 2026 ggü. Budget (wächst über das Jahr an, Dezember = voller Effekt)
   istDev: {
     ALP: { reach:  0.035, tkp:  0.020, util:  0.008, flat:  0.03 },
@@ -814,6 +832,16 @@ function vjDrivers(pub, base, m, rnd, fmt) {
   o.util = Math.min(0.95, Math.max(0.05, base.util - g.util - (fg.util || 0) + (rnd() - 0.5) * 0.02));
   return o;
 }
+// Weitere Vorjahre: Basis ist das Folgejahr ohne dessen Saison- und Sondereffekt, zurückgerechnet um das Wachstum,
+// mit eigenem Saisonverlauf, Sondereffekten und Monatsschwankungen (alle Werte fiktiv)
+function histDrivers(next, nextSeas, cfg, pub, fmt, m, rnd) {
+  const g = cfg.growth[pub], fg = cfg.fmt[fmt] || {}, o = { ...next }, seas = cfg.season[m] * ((cfg.events[pub] || {})[m] || 1);
+  if (FMT[fmt].type === 'flat') { o.flat = next.flat / nextSeas / (1 + g.flat + (fg.flat || 0)) * seas * (1 + (rnd() - 0.5) * 0.06); return o; }
+  o.reach = next.reach / nextSeas / (1 + g.reach + (fg.reach || 0)) * seas * (1 + (rnd() - 0.5) * 0.05);
+  o.tkp = next.tkp / (1 + g.tkp + (fg.tkp || 0)) * (1 + (rnd() - 0.5) * 0.03);
+  o.util = Math.min(0.95, Math.max(0.05, next.util - g.util - (fg.util || 0) + (rnd() - 0.5) * 0.02));
+  return o;
+}
 const ramp = m => 0.5 + 0.5 * m / 11;
 
 function buildDataset() {
@@ -833,7 +861,12 @@ function buildDataset() {
       else i.flat *= 1 + (r2() - 0.5) * 0.04;
       ist[m] = i;
       push('BUD', p.id, f.id, m, bud[m], { src: 'Budgetplanung 2026' });
-      push('VJ', p.id, f.id, m, vjDrivers(p.id, bud[m], m, seeded(9000 + pi * 41 + fi * 13 + m), f.id), { isIst: true, src: 'IST 2025 (Power BI, simuliert)', jahr: 2025 });
+      const v25 = vjDrivers(p.id, bud[m], m, seeded(9000 + pi * 41 + fi * 13 + m), f.id);
+      push('VJ', p.id, f.id, m, v25, { isIst: true, src: 'IST 2025 (Power BI, simuliert)', jahr: 2025 });
+      let nxt = v25, nxtSeas = DATA.vjSeason[m] * ((DATA.vjEvents[p.id] || {})[m] || 1);
+      [2024, 2023].forEach(y => { const cfg = DATA.histYears[y], d = histDrivers(nxt, nxtSeas, cfg, p.id, f.id, m, seeded(cfg.seed + pi * 43 + fi * 19 + m));
+        push(cfg.id, p.id, f.id, m, d, { isIst: true, src: `IST ${y} (fiktiv)`, jahr: y });
+        nxt = d; nxtSeas = cfg.season[m] * ((cfg.events[p.id] || {})[m] || 1); });
     }
     DATA.versions.filter(v => v.kind === 'fc').forEach(v => {
       const cut = v.istMonths, kNow = ramp(Math.max(0, cut - 1)) * DATA.fcAdoption;
@@ -1256,7 +1289,7 @@ function tplLabel(set = S.tplFilter) { if (!set.size) return ''; const l = [...s
 function contextLabel() { return `${VER[S.version].label} · ${monthRangeLabel()} · ${pubLabel()} · ${gesLabel()}${S.tplFilter.size ? ' · ' + tplLabel() : ''} · ${levelLabel()}`; }
 function versionSourceLabel(v = S.version) {
   const V = VER[v]; if (V.kind === 'budget') return 'Budgetplanung 2026';
-  if (V.kind === 'vj') return 'IST 2025 (Power BI, simuliert – fiktive Vorjahreswerte)';
+  if (V.kind === 'vj') return `IST ${V.year} (${V.year === 2025 ? 'Power BI, simuliert – ' : ''}fiktive Vorjahreswerte)`;
   if (V.kind === 'import') return `Excel-Import „${V.file}“, Blatt „${V.sheet}“ (${V.records} Datensätze übernommen)`;
   if (V.base) return `${V.label} – abgeleitet aus ${versionSourceLabel(V.base)} mit Szenario-Annahmen`;
   const t = templateList(v), miss = t.filter(x => x.status === 'ausstehend').length;
@@ -1857,7 +1890,7 @@ function openAmpelWhy(scope) {
   $('#mAsk').onclick = () => { closeModal(); setChatOpen(true); askChat(`Warum steht die Ampel ${scope === 'ist' ? 'beim Ist Year-to-Date' : pubId ? 'bei ' + PUB[pubId].name : 'gesamt'} auf ${{ g: 'Grün', y: 'Gelb', r: 'Rot', n: '–' }[a]}, was treibt die Abweichung und was sollten wir prüfen?`); };
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-why]'); if (b) { e.preventDefault(); e.stopPropagation(); openAmpelWhy(b.dataset.why); } });
-const fcLabel = () => S.version === 'BUD' ? 'Budget' : isVjVersion() ? 'IST 2025' : 'Forecast';
+const fcLabel = () => S.version === 'BUD' ? 'Budget' : isVjVersion() ? 'IST ' + VER[S.version].year : 'Forecast';
 
 /* ---------- Mehrfachauswahl ---------- */
 function multiSelect(id, o) {
@@ -1912,7 +1945,7 @@ function renderHeader() {
   const q = runQualityChecks(), k = kpis(), a = ampelOf(k.dBud.rel, k.dBud.abs), crit = q.issues.filter(i => i.sev === 'r').length;
   $('#statusPills').innerHTML = `${isImportVersion() ? `<span class="pill"><span class="dot b"></span>Import: ${VER.IMP ? VER.IMP.records : 0} Datensätze</span>` : `<span class="pill"${tipAttr(`<b>Template-Eingang</b><br>${q.received} von ${q.total} eingegangen${q.pending ? '<br>Ausstehend: ' + q.tpl.filter(t => t.status === 'ausstehend').map(t => esc(t.p.name + ' ' + t.f.name)).join(', ') : ''}`)}><span class="dot ${q.pending ? 'y' : 'g'}"></span>Templates ${q.received}/${q.total}</span>`}
     <span class="pill"${tipAttr(`<b>Kritische Prüfpunkte</b><br>${q.issues.filter(i => i.sev === 'r').slice(0, 6).map(i => '• ' + esc(i.title)).join('<br>') || 'keine'}`)}><span class="dot ${crit ? 'r' : 'g'}"></span>${crit} kritische Prüfpunkte</span>
-    ${S.version === 'BUD' || isVjVersion() ? `<span class="pill"><span class="dot n"></span>${S.version === 'BUD' ? 'Budget = Referenz' : 'IST 2025 – kein Budgetvergleich'}</span>` : `<button type="button" class="pill" data-why="gesamt" aria-label="Budget-Ampel ${ampelText[a]} – Begründung anzeigen"><span class="dot ${a}"></span>ggü. Budget ${fmtPct(k.dBud.rel, 1, true)} · ${ampelText[a]}</button>`}
+    ${S.version === 'BUD' || isVjVersion() ? `<span class="pill"><span class="dot n"></span>${S.version === 'BUD' ? 'Budget = Referenz' : esc(VER[S.version].label) + ' – kein Budgetvergleich'}</span>` : `<button type="button" class="pill" data-why="gesamt" aria-label="Budget-Ampel ${ampelText[a]} – Begründung anzeigen"><span class="dot ${a}"></span>ggü. Budget ${fmtPct(k.dBud.rel, 1, true)} · ${ampelText[a]}</button>`}
     ${S.tplFilter.size ? `<button type="button" class="pill pill-sel" id="pillTplSel"${tipAttr(`<b>Template-Auswahl aktiv</b><br>${esc(tplLabel())}<br><i>Klick: Auswahl aufheben</i>`)}>☑ ${S.tplFilter.size} Template${S.tplFilter.size > 1 ? 's' : ''} ausgewählt <b>✕</b></button>` : ''}
     ${(() => { const oc = openConfigPoints(visiblePubs().map(p => p.id)).filter(o => o.crit || /Provision/.test(o.what)).length; return `<span class="pill" title="Rechenrelevant offen: fehlende Provisionssätze, Kosten oder Zuordnungen – werden nicht geschätzt. Empfohlene bzw. vorläufige Sätze sind in der Konfiguration markiert."><span class="dot ${oc ? 'y' : 'g'}"></span>${oc ? oc + ' Sätze offen' : 'Sätze hinterlegt'}</span>`; })()}
     <span class="pill" title="Freigabe durch Brand, Controlling und Geschäftsführung"><span class="dot ${approvalDone() ? 'g' : approvalCount() ? 'y' : 'n'}"></span>Freigabe ${approvalCount()}/${APPROVAL_STEPS.length}</span>`;
@@ -2715,7 +2748,7 @@ function renderMethod() {
       <div><b>Erlöse (N2)</b>Erlöse AI (TKP) bzw. pauschal; Salescluster AdA / Partner</div>
       <div><b>Netto 4</b>= N2 − Provision (Ausschüttungsgröße)</div><div><b>GuV-relevant</b>intern: N4 + Provision · extern: Provision − weitere Kosten</div>
       <div><b>Dimensionen</b>Gesellschaft → Publisher → Werbeform → Monat</div>
-      <div><b>Perioden</b>IST 2025 (Vorjahr), Budget 2026, FC I–IV 2026</div>
+      <div><b>Perioden</b>IST 2023, IST 2024, IST 2025 (Vorjahr; alle fiktiv), Budget 2026, FC I–IV 2026</div>
       <div><b>Abweichungen</b>FC − Budget, FC − VJ (absolut und relativ)</div>
       <div><b>Datenqualität</b>Template-Status, Pflichtfelder, Plausibilität, Zuordnung</div>
     </div>
@@ -2793,12 +2826,13 @@ function bindOnPage(el) {
 /* ---------- Vorjahr 2025 (IST, fiktiv) – Aufbau wie im Planungstemplate: Abweichung Vorjahr Δ AJ-VJ und Δ in % ---------- */
 // E9: Vergleichsjahre – verfügbar sind nur Jahre mit Daten (Version kind 'vj'); zwei frühere Jahre werden gesperrt angezeigt, nichts wird erfunden
 function vjYears() {
-  const ok = DATA.versions.filter(v => v.kind === 'vj' && v.year).map(v => v.year), lo = Math.min(...ok) - 2, hi = Math.max(...ok);
+  const ok = DATA.versions.filter(v => v.kind === 'vj' && v.year).map(v => v.year), lo = Math.min(...ok), hi = Math.max(...ok);
   return [...Array(hi - lo + 1).keys()].map(i => ({ year: lo + i, ok: ok.includes(lo + i) }));
 }
+const vjIdOf = y => (DATA.versions.find(v => v.kind === 'vj' && v.year === y) || { id: 'VJ' }).id;
 function renderVj() {
-  const el = $('#page-vj'), L = levelLabel(), vjYear = DATA.meta.vorjahr;
-  const cmpV = isVjVersion() ? 'FC4' : S.version, cV = VER[cmpV], vjV = isImportVersion(cmpV) ? 'IMP_VJ' : 'VJ';
+  const el = $('#page-vj'), L = levelLabel(), imp = isImportVersion(isVjVersion() ? 'FC4' : S.version), vjYear = imp ? DATA.meta.vorjahr : (S.vjYear || DATA.meta.vorjahr);
+  const cmpV = isVjVersion() ? 'FC4' : S.version, cV = VER[cmpV], vjV = imp ? 'IMP_VJ' : vjIdOf(vjYear);
   const cName = cV.kind === 'budget' ? 'Budget 2026' : cV.label, nIst = cV.kind === 'fc' ? cV.istMonths || 0 : 0;
   const istSet = new Set([...S.months].filter(m => m < nIst)), istLab = istSet.size ? monthRangeLabel(istSet) : '';
   const a = agg(rowsFor(cmpV)), v = agg(rowsFor(vjV)), d = dev(lv(a), lv(v));
@@ -2811,16 +2845,21 @@ function renderVj() {
   const basis = m => cV.kind === 'budget' ? '<span class="chip grey">Plan</span>' : m < nIst ? '<span class="chip info">Ist</span>' : '<span class="chip warn">Forecast</span>';
   const note = '<p class="tbl-note">Beträge in Mio. €, kaufmännisch gerundet (Rundungsdifferenzen möglich) · Δ AJ-VJ = aktuelles Jahr − Vorjahr · Δ in % = (aktuelles Jahr − Vorjahr) / Vorjahr</p>';
   el.innerHTML = pageHead('Vorjahreswerte', `Fiktive Ist-Werte ${vjYear} als Vergleichsbasis, aufgebaut wie die Abweichungsblöcke im Planungstemplate (Δ AJ-VJ, Δ in %). Vergleich mit: ${esc(cName)}.`) +
-    `<div class="ov-info"><span><span class="muted">Vergleich:</span> <b>${esc(cName)}</b> gegen <b>IST ${vjYear}</b>${isVjVersion() ? ' <span class="muted">(Version „IST 2025“ gewählt – Vergleich daher mit FC IV 2026)</span>' : ''}</span>
-      <span><span class="muted">Vergleichsjahr:</span> <span class="seg yr-seg">${vjYears().map(y => y.ok ? `<button type="button" class="on" aria-pressed="true">${y.year}</button>` : `<button type="button" disabled aria-disabled="true"${tipAttr(`Für ${y.year} liegen keine Ist-Daten vor. Das Jahr wird wählbar, sobald echte Daten importiert sind.`)}>${y.year}</button>`).join('')}</span> <span class="muted">${vjYears().filter(y => !y.ok).map(y => y.year).join(' und ')}: keine Daten vorhanden</span></span>
+    `<div class="ov-info"><span><span class="muted">Vergleich:</span> <b>${esc(cName)}</b> gegen <b>IST ${vjYear}</b>${isVjVersion() ? ` <span class="muted">(Version „${esc(VER[S.version].label)}“ gewählt – Vergleich daher mit FC IV 2026)</span>` : ''}</span>
+      <span><span class="muted">Vergleichsjahr:</span> <span class="seg yr-seg">${vjYears().map(y => y.ok ? `<button type="button" data-yr="${y.year}" class="${y.year === vjYear ? 'on' : ''}" aria-pressed="${y.year === vjYear}"${imp ? ' disabled' : ''}>${y.year}</button>` : `<button type="button" disabled aria-disabled="true">${y.year}</button>`).join('')}</span>${imp ? ' <span class="muted">Import: Vorjahr aus der Datei</span>' : ' <span class="muted">alle Jahre fiktiv</span>'}</span>
       <span style="flex-basis:100%;margin-top:4px"><button class="btn" id="vjAsVersion">${isVjVersion() ? '↩ Zurück zu FC IV 2026' : `IST ${vjYear} im ganzen Dashboard anzeigen`}</button></span></div>
-    ${onPageNav([['sec-vj-month', 'Monate'], ['sec-vj-pub', 'Publisher'], ['sec-vj-fmt', 'Werbeformen'], ['sec-vj-method', 'Herleitung']])}
+    ${onPageNav([['sec-vj-years', 'Entwicklung'], ['sec-vj-month', 'Monate'], ['sec-vj-pub', 'Publisher'], ['sec-vj-fmt', 'Werbeformen'], ['sec-vj-method', 'Herleitung']])}
     <div class="grid kpis k4">
-      ${kpiTile({ label: `IST ${vjYear} Gesamtjahr (${L})`, value: mio(lv(v)), unit: 'Mio. €', cmp: `<span class="muted">${esc(monthRangeLabel())}</span>`, src: 'Quelle: IST 2025 (Power BI, simuliert – fiktive Werte)' })}
+      ${kpiTile({ label: `IST ${vjYear} Gesamtjahr (${L})`, value: mio(lv(v)), unit: 'Mio. €', cmp: `<span class="muted">${esc(monthRangeLabel())}</span>`, src: `Quelle: IST ${vjYear} (${vjYear === 2025 ? 'Power BI, simuliert – ' : ''}fiktive Werte)` })}
       ${kpiTile({ label: `${esc(cName)} (${L})`, value: mio(lv(a)), unit: 'Mio. €', cmp: `<div class="kpi-lines"><div class="kpi-line"><span class="k">Δ AJ-VJ</span>${chipDev(d.rel, d.abs)}</div></div>`, src: 'Quelle: ' + esc(versionSourceLabel(cmpV)) })}
       ${kpiTile({ label: `Ist YTD ${DATA.meta.jahr} zu Vorjahr`, value: istSet.size ? fmtPct(dY.rel, 1, true).replace(' %', '') : '—', unit: istSet.size ? '%' : '', cls: cls(dY.rel), cmp: istSet.size ? `<span class="muted">${esc(istLab)}: ${fmtEur(lv(aY))} vs. ${fmtEur(lv(vY))} (${fmtEur(dY.abs, true)})</span>` : '<span class="muted">keine Ist-Monate in Version/Auswahl</span>', src: 'Gleicher Zeitraum in beiden Jahren (Year-to-Date)' })}
       ${kpiTile({ label: `GuV-relevant IST ${vjYear}`, value: mio(v.guv), unit: 'Mio. €', cmp: `<div class="kpi-lines"><div class="kpi-line"><span class="k">${esc(cName)}</span>${chipDev(dG.rel, dG.abs)}</div></div>`, src: 'Gleiche GuV-Logik wie im laufenden Jahr (Konfiguration)' })}
     </div>
+    <div class="card mt" id="sec-vj-years"><div class="card-head"><div><h3>Entwicklung 2023–2026</h3><div class="sub">${L} · ${esc(monthRangeLabel())} · ${esc(pubLabel())} · IST-Jahre fiktiv</div></div></div>
+      <div class="tbl-wrap" style="max-height:none"><table class="tbl"><thead><tr><th>Jahr</th><th class="n">${thU('Wert')}</th><th class="n">${thU('Δ zum Vorjahr')}</th><th class="n">Δ in %</th></tr></thead><tbody>
+      ${(() => { const ys = imp ? [] : DATA.versions.filter(v => v.kind === 'vj').sort((x, y) => x.year - y.year); const rowsY = [...ys.map(v => ({ lab: 'IST ' + v.year, id: v.id, prev: (ys.find(w => w.year === v.year - 1) || {}).id })), { lab: esc(cName), id: cmpV, prev: vjIdOf(DATA.meta.vorjahr) }];
+        return rowsY.map(r => { const x = lv(agg(rowsFor(r.id))), p = r.prev ? lv(agg(rowsFor(r.prev))) : null, dd = dev(x, p); return `<tr${r.id === vjV ? ' style="font-weight:700"' : ''}><td>${r.lab}</td><td class="n">${fmtMioN(x)}</td><td class="n ${cls(dd.abs)}">${isNum(p) ? fmtMioN(dd.abs, true) : '–'}</td><td class="n ${cls(dd.rel)}">${isNum(p) ? fmtPct(dd.rel, 1, true) : '–'}</td></tr>`; }).join(''); })()}
+      </tbody></table></div><p class="tbl-note">Fett: gewähltes Vergleichsjahr · Δ jeweils zum Vorjahr; ${esc(cName)} gegenüber IST ${DATA.meta.vorjahr}</p></div>
     <div class="card mt" id="sec-vj-month"><div class="card-head"><div><h3>Monatsvergleich IST ${vjYear} vs. ${esc(cName)}</h3><div class="sub">${L} · Ist-/Forecast-Monate markiert</div></div></div><div id="vjChart"></div></div>
     <div class="grid g2w mt">
       <div class="card"><div class="card-head"><div><h3>Monate</h3><div class="sub">Abweichung Vorjahr je Monat</div></div></div>
@@ -2838,14 +2877,17 @@ function renderVj() {
         ${fmts.map(f => { const o = { fmt: f.id }; return row(esc(f.name), agg(rowsFor(cmpV, o)), agg(rowsFor(vjV, o))); }).join('')}</tbody>
         <tfoot>${row('Gesamt', a, v)}</tfoot></table></div></div>
     <div class="card method" id="sec-vj-method"><h4 style="margin-top:0">So entstehen die Vorjahreswerte <span class="assume">fiktiv</span></h4>
-      <p>Die Projektunterlagen enthalten keine verwendbaren Ist-Werte ${vjYear}. Für den Prototyp wurden sie aus dem Budget ${DATA.meta.jahr} zurückgerechnet: um das unterstellte Wachstum je Publisher und je Werbeform (Video wächst, Display stagniert, Out-Stream wird ausgebaut, Partner stabil), mit eigenem Saisonverlauf ${vjYear} (schwächerer Jahresstart, tieferes Sommerloch), Sondereffekten (Beta: starke TV-Show im Q4 ${vjYear}; Delta: kein Sport-Großereignis im Juni/Juli ${vjYear}) und kleinen Monatsschwankungen. Provision, Netto 4 und GuV-relevanter Betrag folgen derselben Logik wie im laufenden Jahr.</p>
-      <p>Im Planungstemplate steht das Vorjahr als Block „IST ${vjYear}“; jeder Planungsblock zeigt darunter „Abweichung Vorjahr: Δ AJ-VJ und Δ in %“. Diese Seite bildet genau diesen Vergleich ab. Die Version „IST 2025 (Vorjahr)“ im Versions-Filter zeigt alle Bereiche mit den Vorjahreswerten; Budget ${vjYear} und IST 2024 liegen nicht vor, daher entfallen dort die Vergleiche.</p></div>
+      ${[2024, 2023].map(y => `<p><b>IST ${y}:</b> aus IST ${y + 1} zurückgerechnet – um das Wachstum ${y} → ${y + 1} je Publisher und Werbeform, mit eigenem Saisonverlauf, Sondereffekten und Monatsschwankungen. ${esc(DATA.histYears[y].text)}.</p>`).join('')}
+      <p><b>IST 2025:</b></p>
+      <p>Die Projektunterlagen enthalten keine verwendbaren Ist-Werte 2025. Für den Prototyp wurden sie aus dem Budget ${DATA.meta.jahr} zurückgerechnet: um das unterstellte Wachstum je Publisher und je Werbeform (Video wächst, Display stagniert, Out-Stream wird ausgebaut, Partner stabil), mit eigenem Saisonverlauf 2025 (schwächerer Jahresstart, tieferes Sommerloch), Sondereffekten (Beta: starke TV-Show im Q4 2025; Delta: kein Sport-Großereignis im Juni/Juli 2025) und kleinen Monatsschwankungen. Provision, Netto 4 und GuV-relevanter Betrag folgen derselben Logik wie im laufenden Jahr.</p>
+      <p>Im Planungstemplate steht das Vorjahr als Block „IST 2025“; jeder Planungsblock zeigt darunter „Abweichung Vorjahr: Δ AJ-VJ und Δ in %“. Diese Seite bildet genau diesen Vergleich ab. Die Version „IST 2025 (Vorjahr)“ im Versions-Filter zeigt alle Bereiche mit den Vorjahreswerten; Budget 2025 und IST 2024 liegen nicht vor, daher entfallen dort die Vergleiche.</p></div>
     </div>`;
   barChart($('#vjChart'), { labels: ms.map(m => MONTHS[m]), sublabels: ms.map(m => cV.kind === 'budget' ? 'Plan' : m < nIst ? 'Ist' : 'FC'),
     series: [{ name: `IST ${vjYear}`, color: C.blue2, values: ms.map(m => lv(vm[m] || agg([]))) }, { name: cName, color: C.blue, values: ms.map(m => lv(cm[m] || agg([]))) }],
     tipExtra: i => { const m = ms[i], dd = dev(lv(cm[m] || agg([])), lv(vm[m] || agg([]))); return `<br>Δ AJ-VJ: ${fmtEur(dd.abs, true)} (${fmtPct(dd.rel, 1, true)})`; } });
   $$('#page-vj [data-pub]').forEach(b => b.onclick = () => openPublisher(b.dataset.pub));
-  $('#vjAsVersion').onclick = () => { S.version = isVjVersion() ? 'FC4' : 'VJ'; rebuildFilters(); renderAll(); toast(`Version gewechselt: ${VER[S.version].label}`); };
+  $$('#page-vj [data-yr]').forEach(b => b.onclick = () => { S.vjYear = +b.dataset.yr; renderVj(); });
+  $('#vjAsVersion').onclick = () => { S.version = isVjVersion() ? 'FC4' : vjIdOf(vjYear); rebuildFilters(); renderAll(); toast(`Version gewechselt: ${VER[S.version].label}`); };
   bindOnPage(el);
 }
 
@@ -2861,11 +2903,11 @@ function renderOverview() {
   const fyLabel = S.months.size === 12 ? `Gesamtjahr ${yr}` : `Auswahl ${monthRangeLabel()}`;
   // Zeiträume als übergeordneter Hinweis (Controller-Feedback, Variante A)
   const fyItems = [fcName, ...(isBud || noCmp ? [] : ['Budget', 'Vorjahr'])], fyList = fyItems.length > 1 ? fyItems.slice(0, -1).join(', ') + ' und ' + fyItems[fyItems.length - 1] : fyItems[0];
-  const periodNote = noCmp ? `<b>Zeiträume:</b> IST ${yr} Jan–Dez (abgeschlossenes Vorjahr). Für ${yr} liegen kein Budget und kein Vorjahr in der Datenbasis – Vergleiche zu ${DATA.meta.jahr} im Bereich „Vorjahreswerte“.`
+  const periodNote = noCmp ? `<b>Zeiträume:</b> IST ${yr} Jan–Dez (abgeschlossenes Jahr, fiktiv). Für ${yr} liegt kein Budget vor; Budget- und Vorjahresvergleiche entfallen in dieser Ansicht – den Vergleich der Jahre 2023–2026 zeigt der Bereich „Vorjahreswerte“.`
     : `<b>Zeiträume:</b> ${fyList} ${fyItems.length > 1 ? 'beziehen' : 'bezieht'} sich auf das ${esc(fyLabel)}. Abweichend davon: <b>Ist = Year-to-Date (YTD) ${hasIst ? esc(istLabel) + ' ' + yr : '– keine abgeschlossenen Monate'}</b>${hasIst ? ', verglichen mit Budget und Vorjahr desselben Zeitraums' : ''}.`;
   const line = (k2, html) => `<div class="kpi-line"><span class="k">${k2}</span>${html}</div>`;
   // Punkt 7 (Controller): beim Forecast Gesamtjahr stehen beide Vergleiche – zu Budget (mit Ampel) und zu Vorjahr; kein separater Abweichungskasten
-  const fcCmp = isBud ? '<span class="muted">Budget = Referenz</span>' : noCmp ? '<span class="muted">kein Budget 2025 / IST 2024 in der Datenbasis</span>'
+  const fcCmp = isBud ? '<span class="muted">Budget = Referenz</span>' : noCmp ? '<span class="muted">kein Budget für dieses Jahr – Jahresvergleich im Bereich „Vorjahreswerte“</span>'
     : `<div class="kpi-lines">${line('zu Budget', chipDev(k.dBud.rel, k.dBud.abs) + `<span style="margin-left:6px">${ampelBtn(k.dBud.rel, k.dBud.abs, 'gesamt')}</span>`)}${line('zu Vorjahr', chipDev(k.dVj.rel, k.dVj.abs))}</div>`;
   const istCmp = !hasIst ? 'keine Ist-Monate in Auswahl/Version' : noCmp ? `<span class="muted">${esc(istLabel)} · kein Budgetvergleich</span>`
     : `<div class="kpi-lines">${line('zu Budget', chipDev(dIst.rel, dIst.abs) + `<span style="margin-left:6px">${ampelBtn(dIst.rel, dIst.abs, 'ist')}</span>`)}${line('zu Vorjahr', chipDev(dIstVj.rel, dIstVj.abs))}<span class="muted" style="font-size:11px">Budget und Vorjahr desselben Zeitraums (${esc(istLabel)})</span></div>`;
@@ -2876,7 +2918,7 @@ function renderOverview() {
     <div class="grid kpis k4">
       ${kpiTile({ label: `Ist-Erlöse (${L})`, value: hasIst ? mio(lv(istFc)) : '—', unit: hasIst ? 'Mio. €' : '', cmp: istCmp, src: 'Quelle: Power BI, tägliche Aktualisierung (simuliert)' })}
       ${kpiTile({ label: `${fcName} Gesamtjahr (${L})`, value: mio(lv(k.fc)), unit: 'Mio. €', cmp: fcCmp, src: 'Quelle: ' + esc(versionSourceLabel()) + (V.kind === 'fc' && V.istMonths ? ` · Ist + Prognose ${MONTHS[V.istMonths] || ''}–Dez` : '') + ' · Abweichung = (Forecast − Vergleichswert) / Vergleichswert' })}
-      ${kpiTile({ label: `Budget (${L})`, value: noCmp ? '—' : mio(lv(k.bud)), unit: noCmp ? '' : 'Mio. €', cmp: noCmp ? '<span class="muted">kein Budget 2025 in der Datenbasis</span>' : S.showVj ? `Vorjahr: ${fmtEur(lv(k.vj))}` : '', src: isImportVersion() ? 'Quelle: Budget aus Importdatei' : 'Quelle: Budgetplanung 2026' })}
+      ${kpiTile({ label: `Budget (${L})`, value: noCmp ? '—' : mio(lv(k.bud)), unit: noCmp ? '' : 'Mio. €', cmp: noCmp ? '<span class="muted">kein Budget für dieses Jahr in der Datenbasis</span>' : S.showVj ? `Vorjahr: ${fmtEur(lv(k.vj))}` : '', src: isImportVersion() ? 'Quelle: Budget aus Importdatei' : 'Quelle: Budgetplanung 2026' })}
       ${kpiTile({ label: `${term('GuV-relevant', 'GuV-relevanter Betrag')}`, value: mio(all.guv), unit: 'Mio. €', cls: openList.length ? 'warn' : '', cmp: `intern ${fmtEur(all.guvInt)} · extern ${fmtEur(all.guvExt)}${!isBud && !noCmp ? ` · ggü. Budget ${fmtPct(dGuv.rel, 1, true)}` : ''}`, src: openList.length ? `⚠ unvollständig: offene Konfiguration bei ${esc(openList.join(', '))}` : 'intern Netto 4 + Provision · extern Provision − weitere Kosten' })}
     </div>
     ${openList.length ? `<div class="draft mt" style="flex-wrap:wrap">⚠ <b>Offene Konfigurationspunkte:</b> Für ${esc(openList.join(', '))} fehlen Provisionssatz bzw. weitere Kosten. Diese Werte stehen nicht in den Unterlagen und werden nicht geschätzt – Provision und GuV-Betrag sind dort bis zur Pflege 0 bzw. unvollständig. <button class="btn" data-go="config">Konfiguration öffnen</button></div>` : ''}
@@ -3737,7 +3779,7 @@ function noDriverData(q) {
 /* Version „IST 2025“: kein Budget und kein Vorjahr als Vergleichsbasis → Vergleich mit dem aktuellen Forecast */
 function ansVjInfo(q) {
   const sc = chatScope(q), v = agg(rowsFor('VJ', sc.opt)), f = agg(rowsFor('FC4', sc.opt)), d = dev(lv(f), lv(v)), L = levelLabel();
-  return { html: `<p>Gewählt ist die Version <b>IST 2025 (Vorjahr)</b>. Für 2025 gibt es in der Datenbasis kein Budget und kein IST 2024 – Budget- und Vorjahresabweichungen lassen sich daher nicht berechnen.</p>${kvHtml([[`IST 2025 (${L})`, fmtEur(lv(v))], [`FC IV 2026 (${L})`, fmtEur(lv(f))], ['Δ AJ-VJ', `<span class="${cls(d.abs)}">${fmtEur(d.abs, true)} (${fmtPct(d.rel, 1, true)})</span>`]])}<p class="muted" style="font-size:11.5px">Details je Monat, Publisher und Werbeform im Bereich „Vorjahreswerte“. Für Budgetanalysen bitte eine Forecast-Version wählen.</p>` + filterNote(sc) + srcHtml(['Quelle: IST 2025 (Power BI, simuliert – fiktive Vorjahreswerte)', 'Quelle: ' + versionSourceLabel('FC4')]),
+  return { html: `<p>Gewählt ist die Version <b>IST 2025 (Vorjahr)</b>. Für 2025 gibt es kein Budget, daher entfallen hier Budgetabweichungen. Den Vergleich mit IST 2024 und IST 2023 (fiktiv) zeigt der Bereich „Vorjahreswerte“.</p>${kvHtml([[`IST 2025 (${L})`, fmtEur(lv(v))], [`FC IV 2026 (${L})`, fmtEur(lv(f))], ['Δ AJ-VJ', `<span class="${cls(d.abs)}">${fmtEur(d.abs, true)} (${fmtPct(d.rel, 1, true)})</span>`]])}<p class="muted" style="font-size:11.5px">Details je Monat, Publisher und Werbeform im Bereich „Vorjahreswerte“. Für Budgetanalysen bitte eine Forecast-Version wählen.</p>` + filterNote(sc) + srcHtml(['Quelle: IST 2025 (Power BI, simuliert – fiktive Vorjahreswerte)', 'Quelle: ' + versionSourceLabel('FC4')]),
     actions: [{ label: 'Bereich „Vorjahreswerte“ öffnen', run: () => { S.page = 'vj'; renderAll(); return null; } }] };
 }
 /* ---------- Intent-Erkennung ---------- */
@@ -3927,7 +3969,7 @@ function kiWithCfg(a, fn) {
 }
 const kiCtx = (o = {}) => ({ version: VER[S.version].label, erloesgroesse: levelLabel(), monate: monthRangeLabel(o.months || S.months), publisher: pubLabel(o.pubs || S.pubs), werbeform: o.fmt ? FMT[o.fmt].name : 'alle', gesellschaften: gesLabel(o.ges || S.ges) });
 const kiFilterProps = {
-  version: { type: 'string', description: 'Version, z. B. "FC IV 2026", "FC III 2026", "Budget 2026", "IST 2025 (Vorjahr)". Ohne Angabe: gewählte Version.' },
+  version: { type: 'string', description: 'Version, z. B. "FC IV 2026", "FC III 2026", "Budget 2026", "IST 2025 (Vorjahr)", "IST 2024", "IST 2023". Ohne Angabe: gewählte Version.' },
   erloesgroesse: { type: 'string', enum: ['Netto 2', 'Netto 4', 'GuV'], description: 'Erlösgröße. Ohne Angabe: gewählte Wertebene.' },
   publisher: { type: 'array', items: { type: 'string' }, description: 'Publisher-Namen (Alpha, Beta, Gamma, Delta, Epsilon). Ohne Angabe: Filter des Dashboards.' },
   monate: { type: 'array', items: { type: 'integer', minimum: 1, maximum: 12 }, description: 'Monate 1–12 (Q1 = 1,2,3 …). Ohne Angabe: Monatsfilter des Dashboards.' },
@@ -4078,14 +4120,17 @@ function kiApproval() {
     hinweis: 'Freigaben, Übergabe und CSV-Übergabedatei: Bereich „Import, GuV & Übergabe“ → Reiter „Freigabe & Übergabe an FiBu“ – nur durch Menschen. SAP-Zuordnung (Konto, Kostenart, Kostenstelle): Bereich „Konfiguration“.' };
 }
 function kiVj(a) {
-  const o = kiOpt(a), cmpV = isVjVersion() ? 'FC4' : S.version, vjV = isImportVersion(cmpV) ? 'IMP_VJ' : 'VJ', dim = a.dimension || 'gesamt';
-  const row = (n, oo) => { const f = agg(rowsFor(cmpV, oo)), v = agg(rowsFor(vjV, oo)), d = dev(lv(f), lv(v)); return { name: n, ist2025: kiR(lv(v)), aktuell: kiR(lv(f)), deltaEur: kiR(d.abs), deltaPct: kiP(d.rel), eTkpDeltaPct: kiP(dev(f.etkp, v.etkp).rel), videoViewsDeltaPct: kiP(dev(f.vv, v.vv).rel), pageImpressionsDeltaPct: kiP(dev(f.pi, v.pi).rel), auslastungDeltaPp: isNum(f.util) && isNum(v.util) ? Math.round((f.util - v.util) * 1000) / 10 : null }; };
+  const yr = [2023, 2024, 2025].includes(+a.jahr) ? +a.jahr : 2025, o = kiOpt(a), cmpV = isVjVersion() ? 'FC4' : S.version, vjV = isImportVersion(cmpV) ? 'IMP_VJ' : vjIdOf(yr), dim = a.dimension || 'gesamt';
+  const row = (n, oo) => { const f = agg(rowsFor(cmpV, oo)), v = agg(rowsFor(vjV, oo)), d = dev(lv(f), lv(v)); return { name: n, istVergleichsjahr: kiR(lv(v)), aktuell: kiR(lv(f)), deltaEur: kiR(d.abs), deltaPct: kiP(d.rel), eTkpDeltaPct: kiP(dev(f.etkp, v.etkp).rel), videoViewsDeltaPct: kiP(dev(f.vv, v.vv).rel), pageImpressionsDeltaPct: kiP(dev(f.pi, v.pi).rel), auslastungDeltaPp: isNum(f.util) && isNum(v.util) ? Math.round((f.util - v.util) * 1000) / 10 : null }; };
   const list = dim === 'monat' ? [...(o.months || S.months)].sort((x, y) => x - y).map(m => row(MONTHS_LONG[m], { ...o, months: new Set([m]) }))
     : dim === 'publisher' ? visiblePubs(o.pubs || S.pubs, cmpV).map(p => row(p.name, { ...o, pubs: new Set([p.id]) }))
     : dim === 'werbeform' ? fmtsInVersion(cmpV).map(f => row(f.name, { ...o, fmt: f.id }))
     : dim === 'publisher_werbeform' ? visiblePubs(o.pubs || S.pubs, cmpV).flatMap(p => fmtsInVersion(cmpV).map(f => row(`${p.name} – ${f.name}`, { ...o, pubs: new Set([p.id]), fmt: f.id }))) : [row('Gesamt', o)];
-  const se = Object.entries(DATA.vjEvents).flatMap(([p, ms]) => Object.entries(ms).map(([m, fct]) => { const vv = lv(agg(rowsFor(vjV, { pubs: new Set([p]), months: new Set([+m]) }))); return { effekt: `${PUB[p].name} ${MONTHS_LONG[+m]} 2025: Faktor ${String(fct).replace('.', ',')} (${fct > 1 ? 'starke' : 'schwächere'} Vorjahresbasis${p === 'BET' ? ', TV-Show' : p === 'DEL' ? ', ohne Sport-Großereignis' : ''})`, wirkungAufVorjahrEur: kiR(isNum(vv) ? vv * (1 - 1 / fct) : null) }; }));
-  return kiWithDq(o, { vergleich: `${VER[cmpV].label} gegen IST 2025 (fiktiv)`, zeilen: list, sondereffekteVorjahr: se, herleitungVorjahr: 'IST 2025 fiktiv: aus Budget 2026 zurückgerechnet (Wachstum je Publisher/Werbeform, Saison 2025, Sondereffekte, Monatsschwankungen)', hinweis: 'Budget 2025 und IST 2024 liegen nicht vor' });
+  const ev = yr === 2025 ? DATA.vjEvents : DATA.histYears[yr].events;
+  const se = Object.entries(ev).flatMap(([p, ms]) => Object.entries(ms).map(([m, fct]) => ({ effekt: `${PUB[p].name} ${MONTHS_LONG[+m]} ${yr}: Faktor ${String(fct).replace('.', ',')} (${fct > 1 ? 'starke' : 'schwächere'} Basis im Vergleichsjahr)`, istEur: kiR(lv(agg(rowsFor(vjV, { pubs: new Set([p]), months: new Set([+m]) })))) })));
+  const jahre = DATA.versions.filter(v => v.kind === 'vj').sort((x, y) => x.year - y.year).map(v => ({ jahr: v.year, istEur: kiR(lv(agg(rowsFor(v.id, o)))) }));
+  return kiWithDq(o, { vergleich: `${VER[cmpV].label} gegen IST ${yr} (fiktiv)`, zeilen: list, sondereffekteVergleichsjahr: se, jahresreiheIst: jahre,
+    herleitung: yr === 2025 ? 'IST 2025 fiktiv: aus Budget 2026 zurückgerechnet (Wachstum je Publisher/Werbeform, Saison 2025, Sondereffekte, Monatsschwankungen)' : `IST ${yr} fiktiv: aus IST ${yr + 1} zurückgerechnet. ${DATA.histYears[yr].text}`, hinweis: 'Alle Ist-Jahre sind fiktiv. Budget 2025 und Planjahre 2027 ff. liegen nicht vor.' });
 }
 // Nur lesende Werkzeuge – keines verändert Filter, Konfiguration, Varianten, Freigaben oder Übergabe
 /* ---------- E10: Analysewerkzeuge – Auffälligkeiten und Verlauf über die Hochrechnungen (nur lesend) ---------- */
@@ -4205,7 +4250,7 @@ const KI_TOOLS = [
       publisher: DATA.publishers.map(p => ({ name: p.name, segment: p.segment, gesellschaft: p.ges && GES[p.ges] ? GES[p.ges].name : 'nicht zugeordnet', typ: typLabel(pubCfg(p.id).typ), ownedOperated: !!pubCfg(p.id).oo, provisionssatzPct: kiP(pubCfg(p.id).prov) })),
       werbeformen: DATA.formats.map(f => f.name), ampel: ampelRegelText() + ' (Grenzen sind Annahmen, mit dem Controlling noch abzustimmen)', fruehwarnKriterien: { wesentlichkeitsgrenzeEur: eurGrenzeAktiv() ? AMPELCFG.eurGrenze : 'nicht festgelegt', hinweisAbRueckgaengenInFolge: AMPELCFG.trendFolgen, hinweisAbIstMonatenInFolgeUnterBudget: AMPELCFG.monateFolge },
       woMenschenHandeln: { filter: 'Kopfzeile: Version, Wertebene, Monat, Publisher, Gesellschaft', konfiguration: 'Bereich „Konfiguration“: Typ, O&O, Provisionssätze, weitere Kosten, SAP-Zuordnung (Konto, Kostenart, Kostenstelle)', szenario: 'Bereich „Szenarien“: Regler; Button „Als Forecast-Variante speichern“', freigabeUndUebergabe: 'Bereich „Import, GuV & Übergabe“ → Reiter „Freigabe & Übergabe an FiBu“ (inkl. CSV-Übergabedatei)', import: 'Bereich „Import, GuV & Übergabe“ → Reiter „Excel-Import“ (inkl. Beispieldatei)', templates: 'Korrekturen in den Templates durch das Brandmanagement' },
-      hinweise: ['Alle Daten fiktiv und anonymisiert', 'Vorjahr = IST 2025 (fiktiv)', 'Budget 2025, IST 2024 und Planjahre 2027 ff. liegen nicht vor', 'Beträge in Euro; im Text in Mio. € mit 2 Nachkommastellen, kaufmännisch gerundet'] }) },
+      hinweise: ['Alle Daten fiktiv und anonymisiert', 'Vorjahr = IST 2025 (fiktiv); weitere Jahre IST 2024 und IST 2023 (fiktiv) über vorjahr_vergleich mit „jahr“', 'Budget 2025 und Planjahre 2027 ff. liegen nicht vor', 'Beträge in Euro; im Text in Mio. € mit 2 Nachkommastellen, kaufmännisch gerundet'] }) },
   { name: 'kennzahlen', description: 'Forecast, Budget, Vorjahr, Abweichungen (€ und %), Ampel mit Schwellen in €, Ist Year-to-Date vs. Budget gleicher Zeitraum und Erreichungsgrad des Jahresbudgets, Netto 2/Provision/Netto 4/GuV, Datenqualitätshinweise. Beträge in Euro.', inputSchema: { type: 'object', properties: kiFilterProps }, execute: a => kiWith(a, () => kiWithDq(kiOpt(a), { betrachtung: kiCtx(kiOpt(a)), ...kiKpi(a) })) },
   { name: 'aufschluesselung', description: 'Werte und Abweichung je Publisher, Werbeform, Monat, Quartal, Gesellschaft (mit bereinigter Sicht für „Nicht zugeordnet“), Typ oder Publisher × Werbeform – verglichen mit Budget, Vorjahr oder einer anderen Version (z. B. vergleich „FC III 2026“).', inputSchema: { type: 'object', properties: { dimension: { type: 'string', enum: ['publisher', 'werbeform', 'monat', 'quartal', 'gesellschaft', 'typ', 'publisher_werbeform'] }, vergleich: { type: 'string', description: '"budget" (Standard), "vorjahr" oder ein Versionsname wie "FC III 2026"' }, ...kiFilterProps }, required: ['dimension'] },
     execute: a => kiWith(a, () => ({ betrachtung: kiCtx(kiOpt(a)), ...kiBreakdown(a) })) },
@@ -4219,7 +4264,7 @@ const KI_TOOLS = [
   { name: 'massnahmen_aus_daten', description: 'Aus den Daten abgeleitete Ursachen (bereinigte Zerlegung, größte Lücken, Haupttreiber inkl. Datenqualität) und Maßnahmenvorschläge mit simulierter Wirkung auf Netto 2, Netto 4 und GuV (offene Monate). Grundlage für Empfehlungen.', inputSchema: { type: 'object', properties: { publisher: kiFilterProps.publisher, version: kiFilterProps.version, erloesgroesse: kiFilterProps.erloesgroesse } }, execute: a => kiWith(a, () => kiMeasures(a)) },
   { name: 'trend_vorschlag', description: 'KI-Trendvorschlag für die offenen Forecast-Monate (gesamt, je Monat, je Publisher) im Vergleich zu den Template-Planwerten, Jahreslandung mit Vorschlag bzw. Templates. Grundlage für Plausibilisierung und Schätzungen.', inputSchema: { type: 'object', properties: kiFilterProps }, execute: a => kiWith(a, () => kiTrend(a)) },
   { name: 'freigabe_status', description: 'Freigabestand, Regeln (inkl. Freigabe mit Vorbehalt), Übergabedatensätze mit Gründen, Felder der Übergabedatei, wo Menschen freigeben. Nur lesend.', inputSchema: { type: 'object', properties: {} }, execute: () => kiApproval() },
-  { name: 'vorjahr_vergleich', description: 'Vergleich aktuelle Version gegen IST 2025 (Δ AJ-VJ, Δ in %, Δ eTKP, Δ Auslastung) gesamt oder je Monat, Publisher, Werbeform, Publisher × Werbeform, inkl. Sondereffekte und Herleitung der fiktiven Vorjahreswerte.', inputSchema: { type: 'object', properties: { dimension: { type: 'string', enum: ['gesamt', 'monat', 'publisher', 'werbeform', 'publisher_werbeform'] }, ...kiFilterProps } }, execute: a => kiWith(a, () => kiVj(a)) },
+  { name: 'vorjahr_vergleich', description: 'Vergleich aktuelle Version gegen IST 2025 oder – mit „jahr“ – gegen IST 2024 bzw. IST 2023 (alle fiktiv) (Δ AJ-VJ, Δ in %, Δ eTKP, Δ Auslastung) gesamt oder je Monat, Publisher, Werbeform, Publisher × Werbeform, inkl. Sondereffekte und Herleitung der fiktiven Vorjahreswerte.', inputSchema: { type: 'object', properties: { jahr: { type: 'integer', enum: [2023, 2024, 2025], description: 'Vergleichsjahr (Standard 2025)' }, dimension: { type: 'string', enum: ['gesamt', 'monat', 'publisher', 'werbeform', 'publisher_werbeform'] }, ...kiFilterProps } }, execute: a => kiWith(a, () => kiVj(a)) },
   { name: 'auffaelligkeiten_suchen', description: 'Durchsucht alle Kombinationen Publisher × Werbeform nach Auffälligkeiten (Budget-Ampel gelb/rot, deutliche Übererfüllung, Vorjahresabweichung, Frühwarnung über Hochrechnungen und Ist-Monate, Datenqualität) – sortiert nach Euro-Abweichung, mit bereinigter Treiberzerlegung, Art der Abweichung (preis-/mengengetrieben, Datenfehler) und Anteil an der Gesamtabweichung. Erster Schritt für „Was fällt auf?“, „Wo sollten wir genauer hinsehen?“.', inputSchema: { type: 'object', properties: { anzahl: { type: 'integer', minimum: 3, maximum: 25, description: 'Anzahl Auffälligkeiten (Standard 10)' }, ...kiFilterProps } },
     execute: a => kiWith(a, () => ({ betrachtung: kiCtx(kiOpt(a)), ...kiAnomalies(a) })) },
   { name: 'versionsverlauf', description: 'Entwicklung des Forecasts über die Hochrechnungen FC I bis zur gewählten Version: Werte, Veränderung je Version (€ und %), Ampel je Version, Rückgänge und Ist-Monate in Folge unter Budget, nötige Aufholung in den offenen Monaten, Beiträge je Publisher zur letzten Veränderung.', inputSchema: { type: 'object', properties: kiFilterProps },
@@ -4280,7 +4325,7 @@ KEINE AKTIONEN
 - Hypothetische Rechnungen (z. B. anderer Provisionssatz, anderer Typ) führst du mit „szenario_rechnen“ durch, ohne etwas zu ändern. Entscheidungen (z. B. Freigabe) triffst du nicht; du lieferst die Grundlage.
 
 GRENZEN UND BEGRIFFE
-- Vorjahr = IST 2025 (fiktiv, aus Budget 2026 zurückgerechnet). Budget 2025, IST 2024 und Planjahre 2027 ff. liegen nicht vor.
+- Vorjahr = IST 2025 (fiktiv, aus Budget 2026 zurückgerechnet). Zusätzlich gibt es fiktive Ist-Werte 2024 und 2023 (jeweils aus dem Folgejahr zurückgerechnet, mit eigenen Sondereffekten) – nutze dafür „vorjahr_vergleich“ mit „jahr“ bzw. die Versionen „IST 2024“/„IST 2023“. Budget 2025 und Planjahre 2027 ff. liegen nicht vor.
 - Provisionssätze sind Empfehlungen (nicht aus den Unterlagen); weitere Kosten extern vorläufig 5 % von Netto 2 (Kostenarten, Basis, Quelle offen). O&O ist nur eine Kennzeichnung ohne Einfluss auf die Rechnung; die Zuordnung ist fiktiv und fachlich nicht begründet (Definition mit dem Controlling zu klären).
 - Reichweite: In-Stream rechnet mit Video Views, In-Page und Out-Stream mit Page Impressions (wie in der Planungsvorlage) – Out-Stream heißt „Stream“, zählt aber auf Page Impressions.
 - GuV-Logik: Netto 4 = Netto 2 − Provision (Ausschüttungsgröße); GuV intern = Netto 4 + Provision; GuV extern = Provision − weitere Kosten.
