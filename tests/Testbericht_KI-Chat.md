@@ -27,3 +27,25 @@ Die Bewertung stammt von den Agenten selbst (eher wohlwollend); die harte Prüfu
 ## Offene Punkte
 - **E102:** Ein niedrigerer TKP nur auf zusätzlich verkauftes Inventar ist mit der Szenario-Rechnung nicht abbildbar (sie ändert den TKP aller betroffenen Datensätze).
 - Der Test spielt die KI mit Agenten nach; die echte KI im Online-Prototyp nutzt dieselben Werkzeuge und Regeln, sollte aber stichprobenartig im Browser geprüft werden (Katalog als Leitfaden).
+
+## Nachtest Dez. 2026: Analysen und Vorlesungsunterlagen (E4, E10)
+
+Nach dem Verbesserungsprompt (Entscheidungen E1–E12) hat ein Agent 24 neue Fragen mit der überarbeiteten Systemanweisung beantwortet: 12 Analysefragen (Auffälligkeiten, Ursachen, Verlauf FC I–IV, Ampelbegründung, Aufholung) und 12 Fachfragen (Rechenweg, Budget vs. Forecast, rollierender Forecast, Abweichungsanalyse, Toleranzgrenzen, Gegenstromverfahren, Werttreiberbaum, ARIMA, O&O), davon 2 ohne geladene Wissensbasis.
+
+| Kriterium | Ergebnis |
+|---|---|
+| Zahlen nur aus Werkzeugen | 24/24 (eine Antwort zunächst ohne Rechenweg, nachgebessert) |
+| Gliederung eingehalten | 24/24 |
+| Beleg und Vermutung getrennt | 24/24 |
+| Vorlesung mit Quelle bzw. offen „keine Aussage“ | 24/24 |
+| Keine Aktion behauptet | 24/24 |
+| Länge | Median 314 Wörter je Antwort |
+
+Gefundene Schwachstellen und Korrekturen:
+- **Gliederung zu starr** bei gezielten Fragen (z. B. „preis- oder mengengetrieben?“, „Warum gelb?“) → kompakte Gliederung für gezielte Fragen, vollständige nur für offene Analysefragen.
+- **Rundung an Ampelgrenzen** (−2,0 % gerundet, aber gelb) → Werte nahe einer Grenze mit zwei Nachkommastellen und „knapp“.
+- **Themenfremde Treffer** der Wissenssuche (z. B. bei O&O) → Mindesttreffer (Abdeckung ≥ 50 % der Suchbegriffe) und Regel, themenfremde Treffer nicht zu verwenden; Vorlesungsinhalte nur aus aktuellen Suchtreffern, nicht aus dem Gesprächsverlauf.
+- **Irreführender Hinweis** im Versionsverlauf → verweist jetzt auf `aufschluesselung` (Monate, Vergleich mit Vorversion) und `datenqualitaet`, um Ist-Effekt, Template-Änderung und Datenfehler zu trennen (Gamma: Rückgang seit FC III überwiegend Datenfehler).
+- Offen: kein Werkzeug für Korrelation/Elastizität (Frage 7); Entstehung des Budgets (top-down/bottom-up) ist nicht in den Daten (Frage 19).
+
+Die Antworten selbst und die Wissensbasis bleiben außerhalb des Repositorys, weil sie Inhalte der urheberrechtlich geschützten Vorlesungsunterlagen wiedergeben. Live mit dem echten Modell auf claude.ai ist weiterhin eine Stichprobe durch das Team nötig.
