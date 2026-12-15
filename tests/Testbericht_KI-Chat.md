@@ -85,3 +85,16 @@ Geprüft wurde, ob der Chat im KI-Modus als Sprachmodell-Agent arbeitet und nich
 - **Oberfläche:** automatisiert geprüft – Startfenster, Kennzeichen, Antwortstil ohne Rollen-Kopfzeilen, eingeklappte Vorschläge, großer Chat ohne Überdeckung des Dashboards, Handy ohne Seitenüberlauf; Regression aller 11 Seiten in 3 Breiten ohne Auffälligkeiten; simulierter KI-Ablauf (Antwort, abgeschnittene Antwort, Fehler mit Ersatz) ohne Fehler.
 
 Grenze: In der Testumgebung antwortet `sample` nicht; die KI-Antworten wurden mit einem Claude-Agenten simuliert, der dieselben Werkzeuge und dieselbe Systemanweisung nutzt. Eine Live-Stichprobe im Online-Prototyp mit „KI AKTIV“ bleibt sinnvoll.
+
+## Oberflächentest und Live-Prüfliste Dez. 2026 (G1–K1)
+
+Automatisch geprüft (1440 × 900, 390 × 844): Startfenster mit „Verstanden“-Knöpfen, Bestätigung im Sitzungsspeicher (nach Neuladen kein Fenster, im neuen Tab wieder); Chat 480 × 780 px; Symbolknopf ohne Text; große Ansicht 49–50 % der Breite, Menü eingeklappt, auf 5 Seiten keine abgeschnittenen Kennzahlen oder Titel, kein Seitenüberlauf; nach „Warum liegen wir unter Budget?“ steht die Frage 8 px unter dem oberen Rand (Antwort 1.570 px, sichtbar 566 px); Regression aller 11 Seiten in 3 Breiten ohne Auffälligkeiten; simulierter KI-Ablauf mit 16 Werkzeugen ohne Fehler. Gerenderte Schriftgrößen: 30, 26, 19, 18 (Szenario-Regler), 14, 13, 12, 11 px.
+
+**Live-Prüfliste** (Online-Prototyp, „Verstanden – KI aktivieren“; in der Diagnosezeile müssen „KI-Modus“ und mindestens ein Werkzeug stehen):
+
+1. Gib mir eine Prognose für das nächste Jahr und erkläre, wie sie entsteht.
+2. Wie schätzt du unsere Lage gegenüber dem Budget ein, und was würdest du priorisieren?
+3. Welcher Publisher macht dir am meisten Sorgen, und warum?
+4. Was passiert, wenn die Auslastung bei In-Stream um 5 % sinkt?
+5. Gibt es Auffälligkeiten, auf die ich hingewiesen werden sollte?
+6. Ist der Forecast plausibel genug für die Freigabe?

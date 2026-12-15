@@ -123,6 +123,19 @@ Abgestimmte Änderungen; Berechnungslogik und Kennzahlen bleiben unverändert.
 | KI für Gäste | Läuft über das eigene Claude-Konto der betrachtenden Person (eigene Zustimmung und eigenes Kontingent); die Organisation eines Gastes kann es sperren. Die Diagnose zeigt den Grund |
 | Tests | `tests/chat_testkatalog_sparring.py` (48 Fragen S001–S048) und Systemanweisungen je Abteilung in `tests/agentenlauf/` |
 
+### Chat-Oberfläche und Schriftbild (Dez. 2026, Entscheidungen G1–G2, S1–S2, H1–H2, V1–V2, K1)
+
+| Punkt | Umsetzung |
+|---|---|
+| G1 Vergrößern | Nur ein Symbol im Chatkopf (vier Ecken, Hinweis „Chat vergrößern / verkleinern“). Große Ansicht = halbe Seite neben dem Dashboard; das Menü klappt dabei automatisch ein, Kennzahlkacheln stehen zweispaltig und werden nicht mehr abgeschnitten. Unter 1100 px Vollbild |
+| G2 Normalgröße | 480 × bis 780 px (vorher 420 × 680) |
+| S1 Schriftskala | Kennzahl 30 · Seitentitel 26 · App- und Dialogtitel 19 · Abschnitt/Karte 14 fett · Fließtext 13 (Zeilenabstand 1,5) · Tabelle/Bedienung 12 · Kleintext 11 px; Stärken 400/600/700/800. Gilt für Dashboard und Chat (normal und groß gleich) |
+| S2 Formeln | Rechenwege bleiben in Festbreitenschrift |
+| H1/H2 KI-Hinweis | Startfenster mit „Verstanden – KI aktivieren“ / „Verstanden – ohne KI“; ein Klick bestätigt die Kenntnisnahme. Einmal je Sitzung (Tab), auch nach Neuladen nicht erneut |
+| V1 Lange Antworten | Nach einer Antwort steht die Frage oben, darunter der Anfang der Antwort (statt Sprung ans Ende) |
+| V2 Vorschläge | In der Normalgröße eingeklappt, in der großen Ansicht bis zur ersten Frage offen |
+| K1 KI-Nachweis | Live-Prüfliste im [Testbericht](tests/Testbericht_KI-Chat.md); Diagnosezeile unter jeder Antwort zeigt KI-Modus und Werkzeugaufrufe |
+
 ### KI-Chat Bedienung und Funktionsprüfung (Dez. 2026, Entscheidungen U1–U4, T1–T3)
 
 | Punkt | Umsetzung |
@@ -140,7 +153,7 @@ Abgestimmte Änderungen; Berechnungslogik und Kennzahlen bleiben unverändert.
 
 Im Online-Prototyp auf claude.ai beantwortet ein KI-Assistent (Claude) Fragen frei, mit Gesprächsverlauf und Rückfragen.
 
-- **Sicherheitsabfrage:** Vor der ersten Nutzung bestätigt die Person, dass Fragen und die dafür abgefragten (fiktiven) Dashboard-Werte an Claude übermittelt werden. Ohne Zustimmung, lokal geöffnet oder bei Nutzungslimit arbeitet der regelbasierte Assistent. Die Entscheidung fällt im Startfenster beim ersten Öffnen; Umschalten über das Kennzeichen „KI AKTIV / KI BEREIT / OHNE KI“ im Chatkopf.
+- **Sicherheitsabfrage:** Vor der ersten Nutzung bestätigt die Person, dass Fragen und die dafür abgefragten (fiktiven) Dashboard-Werte an Claude übermittelt werden. Ohne Zustimmung, lokal geöffnet oder bei Nutzungslimit arbeitet der regelbasierte Assistent. Die Entscheidung fällt im Startfenster (einmal je Sitzung, mit Bestätigung „Verstanden“); Umschalten über das Kennzeichen „KI AKTIV / KI BEREIT / OHNE KI“ im Chatkopf.
 - **Nur lesende Werkzeuge (16):** Kennzahlen, Aufschlüsselung, Treiber, Szenario-Rechnung, Zielwertsuche, Datenqualität, GuV-Überleitung, Maßnahmen aus Daten, Trendvorschlag, Freigabestand, Vorjahr, **Auffälligkeiten** (alle Publisher × Werbeformen mit Treibern und Art der Abweichung), **Verlauf FC I–IV**, **Prognose 2027–2030**, **Kontext mit Rechenweg des Prototyps** und **Suche in der Wissensbasis**. Sie nutzen dieselben Rechenfunktionen wie das Dashboard und verändern nachweislich nichts.
 - **Regeln:** Zahlen nur aus den Werkzeugen; Empfehlungen als „Vorschlag“ mit bezifferter Wirkung; Schätzungen nur, wenn aus den Daten ableitbar, als „Schätzung auf Basis der Dashboard-Daten“ mit Methode und Annahmen; **keine Aktionen** (Filter, Konfiguration, Varianten, Freigaben, Übergabe bleiben beim Menschen).
 - **Analysen:** feste Gliederung – Kernaussage, Befund (belegt), Treiber und Zusammenhänge, mögliche Ursachen getrennt nach „durch Daten gestützt“ und „Vermutung – zu prüfen bei …“, Handlungsoptionen (Vorschlag) mit Wirkung, Datenbasis und Grenzen.
