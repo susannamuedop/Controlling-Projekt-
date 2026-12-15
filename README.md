@@ -123,12 +123,25 @@ Abgestimmte Änderungen; Berechnungslogik und Kennzahlen bleiben unverändert.
 | KI für Gäste | Läuft über das eigene Claude-Konto der betrachtenden Person (eigene Zustimmung und eigenes Kontingent); die Organisation eines Gastes kann es sperren. Die Diagnose zeigt den Grund |
 | Tests | `tests/chat_testkatalog_sparring.py` (48 Fragen S001–S048) und Systemanweisungen je Abteilung in `tests/agentenlauf/` |
 
+### KI-Chat Bedienung und Funktionsprüfung (Dez. 2026, Entscheidungen U1–U4, T1–T3)
+
+| Punkt | Umsetzung |
+|---|---|
+| U1 Hinweis zur KI | Beim ersten Öffnen des Prototyps ein Startfenster mit KI-Hinweis und Datenschutzhinweis; Auswahl „KI aktivieren“ oder „Ohne KI fortfahren“ (jederzeit über das Kennzeichen im Chatkopf änderbar) |
+| T3 Kennzeichen | „KI AKTIV“, „KI BEREIT – aktivieren“ (KI verfügbar, aber nicht eingeschaltet) oder „OHNE KI“ (lokal geöffnet, gesperrt oder abgelehnt) |
+| U2 Vorschläge | Leiste „Vorschläge (n)“ unter dem Verlauf, einklappbar; nach der ersten Frage automatisch eingeklappt, damit sie keine Antworten verdecken |
+| U3 Antwortstil | Auswahl „Antwortstil“ (Brand / Controlling / Geschäftsführung) im Chatkopf. Antworten gelten nur für die gewählte Abteilung, ohne Abschnitte für andere Rollen; ein Wechsel erscheint nur als Trennlinie im Verlauf |
+| U4 Chat vergrößern | Knopf „⤢ Größer / ⤡ Kleiner“: breites Seitenpanel, das Dashboard bleibt daneben bedienbar; unter 1100 px Breite Vollbild |
+| T1 Werkzeuge | 16 lesende Werkzeuge (Plattformgrenze); der Rechenweg des Prototyps steckt jetzt in `kontext_lesen` (Feld `rechenweg`) |
+| T2 Fehlerbehebung | `trend_vorschlag` beachtet den Werbeform-Filter; Out-Stream-Reichweite (PI) in den Treibern; Szenario „TKP In-Stream +3 %“ wirkt nur auf In-Stream |
+| Funktionsprüfung | 12 freie Fragen, die nicht im Testkatalog stehen: KI-Modus 12 von 12 mit Dashboard-Daten beantwortet (Prognose, Bewertung, Empfehlung, Hinweise), regelbasierter Ersatz 4 von 12 – siehe [Testbericht](tests/Testbericht_KI-Chat.md) |
+
 ### KI-Assistent (Claude) im Chat
 
 Im Online-Prototyp auf claude.ai beantwortet ein KI-Assistent (Claude) Fragen frei, mit Gesprächsverlauf und Rückfragen.
 
-- **Sicherheitsabfrage:** Vor der ersten Nutzung bestätigt die Person, dass Fragen und die dafür abgefragten (fiktiven) Dashboard-Werte an Claude übermittelt werden. Ohne Zustimmung, lokal geöffnet oder bei Nutzungslimit arbeitet der regelbasierte Assistent. Umschalten über das Kennzeichen „KI AKTIV / REGELBASIERT“ im Chatkopf.
-- **Nur lesende Werkzeuge (16):** Kennzahlen, Aufschlüsselung, Treiber, Szenario-Rechnung, Zielwertsuche, Datenqualität, GuV-Überleitung, Maßnahmen aus Daten, Trendvorschlag, Freigabestand, Vorjahr, **Auffälligkeiten** (alle Publisher × Werbeformen mit Treibern und Art der Abweichung), **Verlauf FC I–IV**, **Rechenweg des Prototyps** und **Suche in der Wissensbasis**. Sie nutzen dieselben Rechenfunktionen wie das Dashboard und verändern nachweislich nichts.
+- **Sicherheitsabfrage:** Vor der ersten Nutzung bestätigt die Person, dass Fragen und die dafür abgefragten (fiktiven) Dashboard-Werte an Claude übermittelt werden. Ohne Zustimmung, lokal geöffnet oder bei Nutzungslimit arbeitet der regelbasierte Assistent. Die Entscheidung fällt im Startfenster beim ersten Öffnen; Umschalten über das Kennzeichen „KI AKTIV / KI BEREIT / OHNE KI“ im Chatkopf.
+- **Nur lesende Werkzeuge (16):** Kennzahlen, Aufschlüsselung, Treiber, Szenario-Rechnung, Zielwertsuche, Datenqualität, GuV-Überleitung, Maßnahmen aus Daten, Trendvorschlag, Freigabestand, Vorjahr, **Auffälligkeiten** (alle Publisher × Werbeformen mit Treibern und Art der Abweichung), **Verlauf FC I–IV**, **Prognose 2027–2030**, **Kontext mit Rechenweg des Prototyps** und **Suche in der Wissensbasis**. Sie nutzen dieselben Rechenfunktionen wie das Dashboard und verändern nachweislich nichts.
 - **Regeln:** Zahlen nur aus den Werkzeugen; Empfehlungen als „Vorschlag“ mit bezifferter Wirkung; Schätzungen nur, wenn aus den Daten ableitbar, als „Schätzung auf Basis der Dashboard-Daten“ mit Methode und Annahmen; **keine Aktionen** (Filter, Konfiguration, Varianten, Freigaben, Übergabe bleiben beim Menschen).
 - **Analysen:** feste Gliederung – Kernaussage, Befund (belegt), Treiber und Zusammenhänge, mögliche Ursachen getrennt nach „durch Daten gestützt“ und „Vermutung – zu prüfen bei …“, Handlungsoptionen (Vorschlag) mit Wirkung, Datenbasis und Grenzen.
 - **Fachfragen und Vorlesungsunterlagen:** Antwort in drei Teilen – Rechenweg im Prototyp, „Laut Vorlesungsunterlagen (Teil, Folie)“, eigene Schlussfolgerung. Die Wissensbasis wird im Bereich „Methodik & Annahmen“ als JSON-Datei **nur im eigenen Browser** geladen. Vorlesungsunterlagen sind urheberrechtlich geschützt und gehören nicht ins Repository (`.gitignore`) oder in geteilte Fassungen. Ohne Wissensbasis sagt der Chat das offen.

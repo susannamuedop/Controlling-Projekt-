@@ -65,6 +65,23 @@ Ein Agent hat die 48 Fragen aus `chat_testkatalog_sparring.csv` (S001–S048) mi
 
 Die drei Abteilungen unterscheiden sich deutlich: Geschäftsführung mit Kernaussage zuerst und Entscheidungsbedarf, Controlling mit Rechenweg, Treiberzerlegung und Freigabefähigkeit, Brandmanagement mit erklärten Begriffen, konkreten nächsten Schritten und Rückfrage nach dem eigenen Publisher.
 
-Danach behoben: Oberflächenbegriffe (Diagnose, Modi, Fehlercodes, Lagebild) und „Bitte fortsetzen“ in der Systemanweisung; Kürze der Geschäftsführung vs. Pflichtangaben geklärt; Brand ohne eigenen Publisher bekommt ein Angebot zur Eingrenzung; `prognose_jahre` liefert jüngstes Jahreswachstum, Budgetlogik je Publisher mit Rechenweg und die bereinigten Datensätze; `rechenweg_prototyp` beschreibt die Jahresprognose; „KI aktivieren“ in `kontext_lesen`.
+Danach behoben: Oberflächenbegriffe (Diagnose, Modi, Fehlercodes, Lagebild) und „Bitte fortsetzen“ in der Systemanweisung; Kürze der Geschäftsführung vs. Pflichtangaben geklärt; Brand ohne eigenen Publisher bekommt ein Angebot zur Eingrenzung; `prognose_jahre` liefert jüngstes Jahreswachstum, Budgetlogik je Publisher mit Rechenweg und die bereinigten Datensätze; der Rechenweg (heute in `kontext_lesen`) beschreibt die Jahresprognose; „KI aktivieren“ in `kontext_lesen`.
 
 Offen: kein Werkzeug für Vormonatsvergleiche einzelner Kennzahlen (das Lagebild deckt die Monatsabweichung ab); Szenario-Wirkungen nur für 2026; Spanne der Prognose nur je Jahr. Der Test simuliert die KI – eine Live-Stichprobe mit „KI AKTIV“ (Diagnosezeile beachten) bleibt nötig.
+
+## Funktionsprüfung Dez. 2026: echter KI-Agent? (U1–U4, T1–T3)
+
+Geprüft wurde, ob der Chat im KI-Modus als Sprachmodell-Agent arbeitet und nicht aus den 600 Testfragen auswählt. Die 600 Fragen werden im Prototyp nicht geladen; sie sind nur Testkatalog.
+
+- **Technik:** Im Online-Prototyp ruft der Chat Claude über die Artefakt-Funktion `sample` auf, mit Systemanweisung, Verlauf und lesenden Werkzeugen. Die Plattform erlaubt höchstens 16 Werkzeuge; vorher waren es 17, sodass ein Werkzeug wegfiel. Jetzt 16 (Rechenweg in `kontext_lesen`).
+- **12 freie Fragen** (u. a. „Prognose nächstes Jahr“, Bewertung der Lage, Empfehlungen, Risiken je Werbeform), nicht aus dem Katalog:
+
+| Modus | passend beantwortet | Bemerkung |
+|---|---|---|
+| KI (Agent mit echten Werkzeugen und Systemanweisung) | 12 von 12 | alle mit Dashboard-Daten, Einordnung und Empfehlung; Median rund 330 Wörter; Prognose 2027 = 82,17 Mio. € (Spanne 79,23–85,07) als Schätzung gekennzeichnet |
+| Regelbasierter Ersatz (lokal / ohne Zustimmung) | 4 von 12 | 4 abgelehnt, 4 unpassend – erwartbar, da nur Musterregeln |
+
+- **Dabei gefundene und behobene Werkzeugfehler (T2):** `trend_vorschlag` ignorierte den Werbeform-Filter (In-Stream jetzt 5,85 statt 17,05 Mio. €); `treiber` zeigte für Out-Stream 0 PI (jetzt 7,67 Mrd.); regelbasiertes Szenario „TKP In-Stream +3 %“ wirkte auf alle Werbeformen (jetzt nur In-Stream, +0,68 statt +2,12 Mio. €).
+- **Oberfläche:** automatisiert geprüft – Startfenster, Kennzeichen, Antwortstil ohne Rollen-Kopfzeilen, eingeklappte Vorschläge, großer Chat ohne Überdeckung des Dashboards, Handy ohne Seitenüberlauf; Regression aller 11 Seiten in 3 Breiten ohne Auffälligkeiten; simulierter KI-Ablauf (Antwort, abgeschnittene Antwort, Fehler mit Ersatz) ohne Fehler.
+
+Grenze: In der Testumgebung antwortet `sample` nicht; die KI-Antworten wurden mit einem Claude-Agenten simuliert, der dieselben Werkzeuge und dieselbe Systemanweisung nutzt. Eine Live-Stichprobe im Online-Prototyp mit „KI AKTIV“ bleibt sinnvoll.
