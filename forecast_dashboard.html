@@ -535,6 +535,14 @@ select.sel,.ms-btn,.btn,.seg{height:34px;border-radius:var(--radius)}
 .msg .kv-tbl table{border-collapse:collapse;font-size:11.5px;width:100%}
 .msg .kv-tbl td{border-bottom:1px solid var(--line);padding:3px 6px;white-space:nowrap}
 .msg .kv-tbl tr:first-child td{font-weight:600;background:var(--surface-2)}
+.lb{border:1px solid var(--line);border-radius:var(--radius);padding:8px 10px;background:var(--surface)}
+.lb-head{display:flex;flex-direction:column;gap:1px;margin-bottom:4px}.lb-head .muted{font-size:11px}
+.lb-k{font-size:12px;margin:2px 0 6px}
+.lb-item{display:flex;gap:7px;align-items:flex-start;padding:5px 0;border-top:1px solid var(--line);font-size:12px}.lb-item .dot{margin-top:4px;flex:none}
+.lb-item small{display:block;color:var(--text-2);margin-top:1px}
+.lb-act{display:flex;gap:10px;flex-wrap:wrap;margin-top:2px}.lb-act .link{font-size:11.5px}
+.lb-out{font-size:12px;margin:6px 0 4px;border-top:1px solid var(--line);padding-top:6px}
+.lb-foot{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px}.lb-foot .muted{font-size:11px}
 .ki-diag{margin-top:6px;font-size:10.5px;color:var(--text-3);border-top:1px dashed var(--line);padding-top:4px}
 .msg .srcs.warn{color:var(--orange)}
 </style>
@@ -3860,6 +3868,7 @@ function answer(text) {
   if (isVjVersion() && has(/budget|abweich|warum|ursache|gründe|kommentar|summary|zusammenfassung|verbesser|maßnahm|risik|vorjahr|forecast|umsatz|umsätz|stehen|entwickel|handlungsbedarf/)) return ansVjInfo(q);
   if (has(/ebit|gewinn|marge|personalkost|mitarbeiter|cash|liquidit|aktienkurs|marktanteil|wettbewerb|kundenzufrieden|ebitda/)) return ansUnknown(q, 'Diese Kennzahl ist nicht in der Datenbasis des Dashboards enthalten und lässt sich auch nicht daraus berechnen.');
   if (has(/^\s*(hallo|hi|guten|moin|servus)|hilfe|was kannst du|wie funktionierst/)) return ansHelp();
+  if (has(/lagebericht|lagebild|was fällt (dir )?auf|überblick|wo stehen wir|bewerte die lage|wichtigsten (auffälligkeiten|entwicklungen)/)) return ansLagebild();
   if (!isVjVersion() && (has(/20(2[7-9]|30)|nächste[ns]? jahr|kommende[ns]? jahr|folgejahr|ausblick|langfrist|mehrjahr|in (zwei|drei|vier|2|3|4) jahren/) || (has(/prognos|vorhersage|hochrechnung für/) && !q.months.length && !has(/dezember|november|offene[ns]? monat|jahresende|ende des jahres|landung|2026/)))) return ansPrognose(q, text);
   if (has(/vorschlag|vorschlagen|ki-forecast/)) return ansSuggestion(q);
   if (has(/freigabe|freigegeben|freigeben|human in the loop/)) return ansApproval(q);
@@ -3960,9 +3969,90 @@ function renderSuggestions() {
   $$('#chatSugg button').forEach(b => b.onclick = () => askChat(b.dataset.v));
 }
 function updateChatCtx() { $('#chatCtx').textContent = 'Datenbasis: ' + contextLabel(); }
+/* ---------- K7/K8: Proaktives Lagebild beim Öffnen des Chats ----------
+   Im Dashboard berechnet (sofort, ohne KI-Verbrauch), sortiert nach Euro-Wirkung (K8 A),
+   Anzahl und Schwerpunkt je Abteilung; Vertiefung per Knopf mit der KI. Nur lesend. */
+const LB_COUNT = { gf: 3, brand: 4, controlling: 5 };
+function lagebild() {
+  const V = VER[S.version], out = [];
+  if (!V || V.kind !== 'fc') return { items: [], hinweis: 'Das Lagebild gibt es für Forecast-Versionen (FC I–IV). Gewählt ist ' + (V ? V.label : '–') + '.' };
+  const T = DATA.thresholds, ist = V.istMonths || 0, k = kpis({ months: new Set([...Array(12).keys()]) });
+  // 1) Publisher mit gelber/roter Budget-Ampel oder deutlicher Übererfüllung
+  publisherTable().forEach(x => {
+    const a = ampelOf(x.dBud.rel, x.dBud.abs); if (!isNum(x.dBud.abs)) return;
+    const over = isNum(x.dBud.rel) && x.dBud.rel >= T.ampelBudgetR;
+    if (a === 'g' && !over) return;
+    const vd = varianceDecomp({ pubs: new Set([x.p.id]) }), parts = ['reach', 'util', 'tkp', 'flat', 'dq'].map(kk => ({ kk, v: vd[kk] })).filter(z => isNum(z.v)).sort((p, q) => Math.abs(q.v) - Math.abs(p.v));
+    const top = parts[0] && Math.abs(parts[0].v) >= 5000 ? `Haupttreiber ${DRV_LABEL[parts[0].kk]} (${fmtEur(parts[0].v, true)})` : 'kein einzelner Haupttreiber';
+    out.push({ kind: 'pub', eur: Math.abs(x.dBud.abs), sev: over ? 'g' : a, title: `${x.p.name}: ${fmtEur(x.dBud.abs, true)} zum Budget (${fmtPct(x.dBud.rel, 1, true)})`,
+      why: over ? `Deutlich über Plan – Planung oder Daten prüfen. ${top}.` : `Ampel ${ampelText[a]}. ${top}.`, act: { why: 'pub:' + x.p.id }, ask: `Analysiere die Budgetabweichung von ${x.p.name}: Ursachen, Risiken und Empfehlungen.` });
+  });
+  // 2) Datenfehler, die den Forecast verzerren
+  const vdAll = varianceDecomp({}), crit = runQualityChecks().issues.filter(i => i.sev === 'r' && i.type !== 'template');
+  if (isNum(vdAll.dq) && Math.abs(vdAll.dq) >= 5000) out.push({ kind: 'dq', eur: Math.abs(vdAll.dq), sev: 'r', title: `Datenfehler verzerren die Abweichung um ${fmtEur(vdAll.dq, true)}`,
+    why: `${crit.length} kritische Datenwerte, u. a. ${crit.slice(0, 2).map(i => i.title).join(' · ')}. Vor der Freigabe klären.`, act: { page: 'quality' }, ask: 'Welche Datenfehler verzerren den Forecast und was sollten wir vor der Freigabe klären?' });
+  // 3) Frühwarnung über die Hochrechnungen und nötige Aufholung
+  const ew = earlyWarn();
+  if (ew.trendHinweis && ew.verlauf.length > 1) { const l = ew.verlauf[ew.verlauf.length - 1], p = ew.verlauf[ew.verlauf.length - 2];
+    out.push({ kind: 'trend', eur: Math.abs(l.wert - p.wert), sev: 'y', title: `Forecast ${ew.rueckgaenge}× in Folge gesunken (${fmtEur(l.wert - p.wert, true)} seit ${p.label.replace(' ' + DATA.meta.jahr, '')})`,
+      why: `Verlauf ${ew.verlauf.map(z => z.label.replace(' ' + DATA.meta.jahr, '') + ' ' + fmtMioN(z.wert)).join(' → ')} Mio. € – eher Trend als Ausreißer.`, act: { why: 'gesamt' }, ask: 'Wie hat sich der Forecast seit FC I entwickelt und was bedeutet das?' }); }
+  if (ew.aufholung && ew.aufholung.rel > 0) out.push({ kind: 'aufholung', eur: ew.aufholung.noetigEur - ew.aufholung.prognoseEur, sev: ampelOf(k.dBud.rel, k.dBud.abs), title: `Budget nur mit ${fmtPct(ew.aufholung.rel, 1, true)} über Prognose in den offenen Monaten erreichbar`,
+    why: `Nötig wären ${fmtEur(ew.aufholung.noetigEur)} statt ${fmtEur(ew.aufholung.prognoseEur)} in ${MONTHS[ist] || ''}–Dez.`, act: { why: 'gesamt' }, ask: 'Was bräuchte es, um das Budget noch zu erreichen, und ist das realistisch?' });
+  // 4) Veränderung zum Vormonat: Monatsabweichung zum Budget im letzten Ist-Monat ggü. dem Vormonat
+  if (ist >= 2) { let best = null;
+    publisherTable().forEach(x => { const o = { pubs: new Set([x.p.id]) }, f = monthly(rowsFor(S.version, o)), b = monthly(rowsFor(BUDV(), o)), m1 = ist - 1, m0 = ist - 2;
+      if (!f[m1] || !f[m0] || !b[m1] || !b[m0] || !lv(b[m1]) || !lv(b[m0])) return;
+      const r1 = lv(f[m1]) / lv(b[m1]) - 1, r0 = lv(f[m0]) / lv(b[m0]) - 1, d = r1 - r0, eur = (lv(f[m1]) - lv(b[m1])) - (lv(f[m0]) - lv(b[m0]));
+      if (Math.abs(d) >= T.ampelBudgetY && (!best || Math.abs(eur) > Math.abs(best.eur))) best = { p: x.p, d, eur, r1, r0 }; });
+    if (best) out.push({ kind: 'vormonat', eur: Math.abs(best.eur), sev: best.d < 0 ? 'y' : 'g', title: `${best.p.name}: Monatsabweichung ${MONTHS_LONG[ist - 1]} ${best.d < 0 ? 'verschlechtert' : 'verbessert'} (${fmtPct(best.r0, 1, true)} → ${fmtPct(best.r1, 1, true)})`,
+      why: `Veränderung ggü. ${MONTHS_LONG[ist - 2]}: ${fmtEur(best.eur, true)} – Hinweis ab ±${fmtPct(T.ampelBudgetY, 0)} Punkten (Annahme).`, ask: `Was hat sich bei ${best.p.name} im ${MONTHS_LONG[ist - 1]} gegenüber dem Vormonat verändert?` }); }
+  // 5) Größte Vorjahresabweichung (Publisher × Werbeform, über ±10 %)
+  let vjBest = null;
+  publisherTable().forEach(x => DATA.formats.forEach(fm => { const o = { pubs: new Set([x.p.id]), fmt: fm.id }, d = dev(lv(agg(rowsFor(S.version, o))), lv(agg(rowsFor(VJV(), o))));
+    if (isNum(d.rel) && Math.abs(d.rel) > T.yoy && (!vjBest || Math.abs(d.abs) > Math.abs(vjBest.d.abs))) vjBest = { p: x.p, fm, d }; }));
+  if (vjBest) out.push({ kind: 'vj', eur: Math.abs(vjBest.d.abs), sev: vjBest.d.abs < 0 ? 'y' : 'g', title: `${vjBest.p.name} ${vjBest.fm.name}: ${fmtEur(vjBest.d.abs, true)} zum Vorjahr (${fmtPct(vjBest.d.rel, 1, true)})`,
+    why: `Größte Veränderung zum Vorjahr über ±${fmtPct(T.yoy, 0)} – Ausreißer oder Trend prüfen.`, ask: `Warum weicht ${vjBest.p.name} ${vjBest.fm.name} so stark vom Vorjahr ab?` });
+  // 6) Ausstehende Templates (Wirkung: Netto 2 der offenen Monate aus der Vorversion)
+  const q = runQualityChecks();
+  if (q.pending) { const pend = q.tpl.filter(t => t.status === 'ausstehend'), ms = new Set([...Array(12).keys()].filter(m => m >= ist)), eur = pend.reduce((s2, t) => s2 + (lv(agg(rowsFor(S.version, { pubs: new Set([t.p.id]), fmt: t.f.id, months: ms }))) || 0), 0);
+    out.push({ kind: 'tpl', eur, sev: 'r', title: `${pend.length} Template(s) ausstehend – ${fmtEur(eur)} offene Monate aus der Vorversion`, why: pend.map(t => `${t.p.name} ${t.f.name}`).join(', ') + ' – Werte können veraltet sein.', act: { page: 'quality' }, ask: 'Welche Templates fehlen und welches Risiko entsteht dadurch für den Forecast?' }); }
+  out.sort((a, b) => b.eur - a.eur);
+  // Abteilungen: GF nur steuerungsrelevante Hinweise; Controlling immer mit Datenfehlern und Templates; Brand mit operativen Hinweisen
+  const n = LB_COUNT[S.role] || 5;
+  let pick = S.role === 'gf' ? out.filter(it => ['aufholung', 'pub', 'trend', 'dq'].includes(it.kind)) : S.role === 'brand' ? out.filter(it => it.kind !== 'trend') : out;
+  pick = pick.slice(0, n);
+  if (S.role === 'controlling') { const must = out.filter(x => x.kind === 'dq' || x.kind === 'tpl'); pick = [...must, ...out.filter(x => !must.includes(x)).slice(0, Math.max(0, n - must.length))]; }
+  pick.sort((a, b) => b.eur - a.eur);
+  let ausblick = null; try { const P = prognose({}, 2027); if (P.combos) { const j = P.jahre[0]; ausblick = { basis: j.basis, lo: j.vorsichtig, hi: j.optimistisch, cagr: P.cagrGesamt }; } } catch (e) { ausblick = null; }
+  return { items: pick, alle: out.length, k, ausblick };
+}
+function lagebildHtml() {
+  const L = lagebild(), V = VER[S.version];
+  if (!L.items.length && L.hinweis) return `<div class="lb"><div class="lb-head"><b>Lagebild</b></div><p class="muted" style="font-size:12px;margin:4px 0">${esc(L.hinweis)}</p></div>`;
+  const items = L.items.map((it, i) => `<div class="lb-item"><span class="dot ${it.sev}"></span><div><b>${i + 1}. ${esc(it.title)}</b><small>${esc(it.why)}</small>
+    <span class="lb-act">${it.act && it.act.why ? `<button type="button" class="link" data-why="${it.act.why}">Warum?</button>` : ''}${it.act && it.act.page ? `<button type="button" class="link" data-lbpage="${it.act.page}">Öffnen</button>` : ''}<button type="button" class="link" data-lbask="${esc(it.ask)}">Im Chat analysieren</button></span></div></div>`).join('');
+  const a = L.ausblick ? `<p class="lb-out">Ausblick 2027 (Schätzung): <b>${fmtEur(L.ausblick.basis)}</b> (Spanne ${fmtMioN(L.ausblick.lo)}–${fmtMioN(L.ausblick.hi)} Mio. €, Trend ${fmtPct(L.ausblick.cagr, 1, true)} p. a.)</p>` : '';
+  return `<div class="lb" id="lagebild"><div class="lb-head"><b>Lagebild für ${esc(ROLE[S.role])}</b><span class="muted">${esc(V.label)} · ${esc(levelLabel())} · ${esc(pubLabel())} · nach Euro-Wirkung</span></div>
+    <p class="lb-k"><i>${{ gf: 'Fokus: Budgeterreichung, größte Risiken, Ausblick', controlling: 'Fokus: Abweichungen, Datenqualität, Freigabefähigkeit', brand: 'Fokus: operative Hebel je Publisher und Werbeform' }[S.role]}</i><br>Forecast ${fmtEur(lv(L.k.fc))} · ${fmtEur(L.k.dBud.abs, true)} zum Budget (${fmtPct(L.k.dBud.rel, 1, true)}, ${ampelText[ampelOf(L.k.dBud.rel, L.k.dBud.abs)]}) · ${fmtPct(L.k.dVj.rel, 1, true)} zum Vorjahr</p>
+    ${items || '<p class="muted" style="font-size:12px">Keine wesentlichen Auffälligkeiten erkannt.</p>'}${a}
+    <div class="lb-foot"><button type="button" class="btn primary" data-lbask="${esc(lbDeepPrompt())}">${kiActive() ? 'Lagebericht mit KI vertiefen' : 'Ausführlicher Lagebericht'}</button>${L.alle > L.items.length ? `<span class="muted">${L.alle - L.items.length} weitere Hinweise im Lagebericht</span>` : ''}</div></div>`;
+}
+const lbDeepPrompt = () => `Erstelle einen Lagebericht für ${ROLE[S.role]}: Ordne die wichtigsten Auffälligkeiten nach Euro-Wirkung ein, bewerte Risiken und Chancen, gib priorisierte Empfehlungen mit Begründung und einen Ausblick auf 2027.`;
+function bindLagebild(root) {
+  $$('[data-lbask]', root).forEach(b => b.onclick = () => askChat(b.dataset.lbask));
+  $$('[data-lbpage]', root).forEach(b => b.onclick = () => { S.page = b.dataset.lbpage; renderAll(); $('#main').scrollTop = 0; });
+}
+function refreshLagebild() { const el = $('#lagebild'); if (!el) return; const tmp = document.createElement('div'); tmp.innerHTML = lagebildHtml(); el.replaceWith(tmp.firstElementChild); bindLagebild($('#lagebild')); }
+function ansLagebild() {
+  const L = lagebild(), all = L.items;
+  if (!all.length) return { html: `<p>${esc(L.hinweis || 'Keine wesentlichen Auffälligkeiten erkannt.')}</p>` };
+  const full = (() => { const keep = LB_COUNT[S.role]; LB_COUNT[S.role] = 8; try { return lagebild(); } finally { LB_COUNT[S.role] = keep; } })();
+  return { html: `<p><b>Lagebericht (${esc(ROLE[S.role])})</b> – Forecast ${fmtEur(lv(L.k.fc))}, ${fmtEur(L.k.dBud.abs, true)} zum Budget (${fmtPct(L.k.dBud.rel, 1, true)}), Ampel ${ampelText[ampelOf(L.k.dBud.rel, L.k.dBud.abs)]}. Die Hinweise sind nach Euro-Wirkung sortiert:</p><ol>${full.items.map(it => `<li><b>${esc(it.title)}</b> – ${esc(it.why)}</li>`).join('')}</ol>${L.ausblick ? `<p>Ausblick 2027 (Schätzung auf Basis der Dashboard-Daten): ${fmtEur(L.ausblick.basis)}, Spanne ${fmtMioN(L.ausblick.lo)}–${fmtMioN(L.ausblick.hi)} Mio. €.</p>` : ''}<p class="muted" style="font-size:11.5px">Regelbasierte Zusammenstellung. Bewertung und Empfehlungen ausführlich im KI-Modus.</p>` + srcHtml(['Quelle: ' + versionSourceLabel(), 'Quelle: Datenqualitätsprüfung', 'Quelle: IST 2023–2025 (fiktiv)']) };
+}
 function welcome() {
   $('#chatLog').innerHTML = ''; CHAT.lastScenario = null;
   addMsg('bot', `<div class="role-tag">Controlling AI Assistant</div><p>Hallo! Ich beantworte Fragen zum Umsatz-Forecast. Grundlage sind <b>die Daten und Filter des Dashboards</b>. Zu jeder Zahl nenne ich die Quelle.</p><p>Rolle: <b>${ROLE[S.role]}</b>. Antworttiefe und Fachsprache passe ich daran an.</p><p>Ich kann Abweichungen analysieren, Ursachen und Maßnahmen ableiten, Szenarien rechnen und Kommentare schreiben. Längere Antworten gliedere ich in <b>Ergebnis · Ursachen · Handlungsempfehlung · Finanzielle Auswirkungen</b>.</p><p class="muted" style="font-size:11px">Im Online-Prototyp auf claude.ai beantwortet der KI-Assistent (Claude) Fragen frei – nach deiner Zustimmung. Ohne KI arbeite ich regelbasiert im Browser. Antworten vor Verwendung prüfen.</p>`);
+  const lb = addMsg('bot', lagebildHtml()); bindLagebild(lb);
   kiConsentCard();
   renderSuggestions();
 }
@@ -3975,7 +4065,7 @@ function initChat() {
   $$('#roleSeg button').forEach(b => b.onclick = () => {
     S.role = b.dataset.role; $$('#roleSeg button').forEach(x => x.classList.toggle('on', x === b));
     addMsg('bot', `<div class="role-tag">Rollenwechsel</div><p>Ab jetzt antworte ich für <b>${ROLE[S.role]}</b>${{ brand: ' – verständlich und praxisnah.', controlling: ' – mit Berechnungswegen, Quellen und Auswirkungen.', gf: ' – kurz und entscheidungsorientiert.' }[S.role]}</p>`);
-    renderSuggestions();
+    renderSuggestions(); refreshLagebild();
   });
   initKI(); welcome();
 }
@@ -4644,7 +4734,7 @@ function renderAll() {
   try { renderTplNav(); } catch (e) { console.error(e); }
   syncNav();
   try { PAGES[S.page](); } catch (e) { console.error(e); $('#page-' + S.page).innerHTML = `<div class="card empty">Fehler bei der Darstellung: ${esc(e.message)}</div>`; }
-  updateChatCtx(); renderSuggestions(); bindVjToggle();
+  updateChatCtx(); renderSuggestions(); bindVjToggle(); try { refreshLagebild(); } catch (e) { console.error(e); }
 }
 function initNav() {
   $('#tplCollapse').onclick = () => { if (matchMedia('(max-width:760px)').matches) return; const n = $('#nav'); n.classList.toggle('tpl-closed'); $('#tplCollapse').setAttribute('aria-expanded', !n.classList.contains('tpl-closed')); };
