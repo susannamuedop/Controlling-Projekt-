@@ -251,6 +251,8 @@ body.chat-open .chat{display:flex;animation:chatIn .18s ease-out}
 @keyframes chatIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .chat-head{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:9px}
 .chat-head .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chat-head .chat-hbtns{display:flex;flex-wrap:nowrap;flex:none;gap:2px}
+.chat-head .chat-hbtns .btn{padding-left:7px;padding-right:7px;white-space:nowrap}
 .chat-head h2{font-size:15px;margin:0;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
 .ai-badge{font-size:10px;font-weight:700;background:var(--blue-soft);color:var(--blue);border-radius:4px;padding:1px 5px;letter-spacing:.04em}
 .role-seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line-2);border-radius:var(--radius);overflow:hidden}
@@ -543,6 +545,27 @@ select.sel,.ms-btn,.btn,.seg{height:34px;border-radius:var(--radius)}
 .lb-act{display:flex;gap:10px;flex-wrap:wrap;margin-top:2px}.lb-act .link{font-size:11.5px}
 .lb-out{font-size:12px;margin:6px 0 4px;border-top:1px solid var(--line);padding-top:6px}
 .lb-foot{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px}.lb-foot .muted{font-size:11px}
+.start-bg{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+.start-dlg{background:var(--surface);border-radius:14px;max-width:520px;width:100%;padding:22px 22px 18px;box-shadow:0 20px 60px rgba(0,0,0,.25);max-height:calc(100vh - 32px);overflow:auto}
+.start-dlg h2{margin:0 0 4px;font-size:20px;letter-spacing:-.02em}
+.start-note{background:var(--orange-soft);border:1px solid #ffd2b3;color:#5a2500;border-radius:10px;padding:10px 12px;font-size:13px;margin:12px 0}
+.start-small{font-size:12px;color:var(--text-2);margin:0 0 14px}
+.start-btns{display:flex;gap:8px;flex-wrap:wrap}
+.ki-badge.ready{background:var(--blue-soft);color:var(--blue);border-color:var(--blue)}
+.role-sel{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text-2)}
+.role-sel select{height:28px;border:1px solid var(--line-2);border-radius:var(--radius);padding:0 6px;font:inherit;color:var(--text);background:#fff}
+.sugg-bar{border-top:1px solid var(--line);padding:4px 12px 0;background:var(--surface)}
+.sugg-toggle{border:0;background:none;color:var(--blue);font-size:11.5px;font-weight:600;cursor:pointer;padding:2px 0}
+.chat-sugg.closed{display:none}
+.msg.sys{align-self:stretch;max-width:none;background:none;border:0;box-shadow:none;padding:0;text-align:center;font-size:11px;color:var(--text-3);display:flex;align-items:center;gap:8px}
+.msg.sys::before,.msg.sys::after{content:"";flex:1;border-top:1px solid var(--line)}
+@media (min-width:1101px){
+  body.chat-wide .chat{top:12px;bottom:12px;right:12px;width:min(48vw,820px);height:auto}
+  body.chat-open.chat-wide .app{margin-right:calc(min(48vw,820px) + 24px)}
+  body.chat-open.chat-wide .chat-fab{display:none}
+  body.chat-wide .chat-log{font-size:14px}
+}
+@media (max-width:1100px){body.chat-wide .chat{inset:0;width:auto;height:auto;border-radius:0}body.chat-open.chat-wide .chat-fab{display:none}}
 .ki-diag{margin-top:6px;font-size:10.5px;color:var(--text-3);border-top:1px dashed var(--line);padding-top:4px}
 .msg .srcs.warn{color:var(--orange)}
 </style>
@@ -632,16 +655,14 @@ select.sel,.ms-btn,.btn,.seg{height:34px;border-radius:var(--radius)}
     <div class="chat-head">
       <div class="row">
         <h2>Controlling AI Assistant <button type="button" class="ai-badge ki-badge" id="kiBadge">PRÜFE KI …</button></h2>
-        <span><button class="btn ghost" id="chatReset" title="Chat zurücksetzen">↺ Neu</button><button class="btn ghost chat-close" id="chatClose" aria-label="Chat schließen">✕</button></span>
+        <span class="chat-hbtns"><button class="btn ghost" id="chatWide" title="Chat vergrößern" aria-pressed="false">⤢ Größer</button><button class="btn ghost" id="chatReset" title="Chat zurücksetzen">↺ Neu</button><button class="btn ghost chat-close" id="chatClose" aria-label="Chat schließen">✕</button></span>
       </div>
-      <div class="role-seg" id="roleSeg">
-        <button data-role="brand" class="on">Brand / Fachabt.</button>
-        <button data-role="controlling">Controlling</button>
-        <button data-role="gf">Geschäftsführung</button>
-      </div>
+      <label class="role-sel">Antwortstil <select id="roleSel" aria-label="Antwortstil (Abteilung)">
+        <option value="brand">Brand / Fachabteilung</option><option value="controlling">Controlling</option><option value="gf">Geschäftsführung</option></select></label>
       <div class="chat-ctx" id="chatCtx"></div>
     </div>
     <div class="chat-log" id="chatLog" aria-live="polite"></div>
+    <div class="sugg-bar"><button type="button" class="sugg-toggle" id="suggToggle" aria-expanded="true" aria-controls="chatSugg">Vorschläge ▾</button></div>
     <div class="chat-sugg" id="chatSugg"></div>
     <form class="chat-input" id="chatForm" autocomplete="off">
       <input id="chatInput" placeholder="Frage zum Forecast stellen …" aria-label="Frage eingeben">
@@ -1013,7 +1034,7 @@ const BUDV = (v = S.version) => isVjVersion(v) ? 'NONE' : isImportVersion(v) ? '
 const VJV = (v = S.version) => isVjVersion(v) ? 'NONE' : isImportVersion(v) ? 'IMP_VJ' : 'VJ';
 
 /* ---------- Aggregation ---------- */
-function emptyAgg() { return { n2: 0, n4: 0, guv: 0, kosten: 0, provExt: 0, kostenExt: 0, guvInt: 0, guvExt: 0, n2Int: 0, n2Ext: 0, n2Na: 0, openPubs: new Set(), provOpenPubs: new Set(), ded: Object.fromEntries(DATA.deductions.map(d => [d.id, 0])), poss: 0, sold: 0, n2ai: 0, vv: 0, pi: 0, possIS: 0, soldIS: 0, n2IS: 0, rows: 0, missing: 0, istRows: 0 }; }
+function emptyAgg() { return { n2: 0, n4: 0, guv: 0, kosten: 0, provExt: 0, kostenExt: 0, guvInt: 0, guvExt: 0, n2Int: 0, n2Ext: 0, n2Na: 0, openPubs: new Set(), provOpenPubs: new Set(), ded: Object.fromEntries(DATA.deductions.map(d => [d.id, 0])), poss: 0, sold: 0, n2ai: 0, vv: 0, pi: 0, piOS: 0, possIS: 0, soldIS: 0, n2IS: 0, rows: 0, missing: 0, istRows: 0 }; }
 function agg(rows) {
   const a = emptyAgg();
   rows.forEach(r => {
@@ -1028,8 +1049,10 @@ function agg(rows) {
       a.poss += c.poss; a.sold += c.sold; a.n2ai += c.n2;
       if (r.fmt === 'IS') { a.possIS += c.poss; a.soldIS += c.sold; a.n2IS += c.n2; if (isNum(r.reach)) a.vv += r.reach; }
       if (r.fmt === 'IP' && isNum(r.reach)) a.pi += r.reach; // PIs nur einmal zählen (Out-Stream nutzt dieselben PIs)
+      if (r.fmt === 'OS' && isNum(r.reach)) a.piOS += r.reach;
     }
   });
+  if (!a.pi && a.piOS) a.pi = a.piOS; // nur Out-Stream ausgewählt: dessen Page Impressions zeigen
   a.util = a.poss ? a.sold / a.poss : null;
   a.utilIS = a.possIS ? a.soldIS / a.possIS : null;
   a.etkp = a.sold ? a.n2ai / a.sold * 1000 : null;
@@ -1072,6 +1095,7 @@ function segmentDeviations(opt = {}) { // Publisher × Werbeform
 /* ---------- Szenarien ---------- */
 function scenarioDrivers(r, sc) {
   const o = { ...r };
+  if (sc.fmt && r.fmt !== sc.fmt) return o; // Szenario nur für eine Werbeform
   const open = sc.scope === 'all' || !r.isIst;
   if (open && r.imp) {
     // Import ohne Treiber: relative Änderungen wirken proportional auf den Umsatz (Erlös ∝ Reichweite × Auslastung × TKP)
@@ -1122,6 +1146,7 @@ function kiSuggestionRows(versionId = S.version, opt = {}) {
   const cut = V.istMonths, months = opt.months || S.months, pubs = opt.pubs || S.pubs, ges = opt.ges || S.ges, out = [];
   DATA.publishers.filter(p => pubs.has(p.id)).forEach(p => DATA.formats.forEach(f => {
     if (S.tplFilter.size && !S.tplFilter.has(p.id + '-' + f.id)) return;
+    if (opt.fmt && f.id !== opt.fmt) return;
     const tr = ytdTrend(versionId, p.id, f.id, cut);
     for (let m = cut; m < 12; m++) {
       if (!months.has(m)) continue;
@@ -3421,6 +3446,8 @@ function ansScenario(q, preset) {
   const sc = chatScope(q), p = preset || q.sc;
   const s = { util: 0, utilMode: 'rel', tkp: 0, reach: 0, scope: 'all' };
   const notes = [];
+  const fm = /in-?stream/.test(q.t) ? 'IS' : /in-?page/.test(q.t) ? 'IP' : /out-?stream/.test(q.t) ? 'OS' : null;
+  if (fm) { s.fmt = fm; notes.push(`Nur für ${FMT[fm].name}; die übrigen Werbeformen bleiben unverändert.`); }
   ['util', 'tkp', 'reach'].forEach(k => { if (!p[k]) return; let v = p[k].v; if (v === null) { v = q.neg ? -5 : q.pos ? 5 : -5; notes.push(`Kein Wert genannt – ${fmtNum(v, 0)} % angenommen.`); } s[k] = v; if (k === 'util' && p[k].pp) s.utilMode = 'pp'; });
   const R = runScenario(s, sc.opt), L = levelLabel();
   const desc = [s.util ? `Auslastung ${s.util > 0 ? '+' : '−'}${fmtNum(Math.abs(s.util), 1)} ${s.utilMode === 'pp' ? 'Prozentpunkte (absolut)' : '% (relativ)'}` : '', s.tkp ? `TKP ${s.tkp > 0 ? '+' : '−'}${fmtNum(Math.abs(s.tkp), 1)} %` : '', s.reach ? `Reichweite ${s.reach > 0 ? '+' : '−'}${fmtNum(Math.abs(s.reach), 1)} %` : ''].filter(Boolean).join(', ');
@@ -3913,7 +3940,7 @@ function addMsg(role, html) {
 /* Antwort in eine Nachricht schreiben – inkl. Kopier-Button und interaktiver Aktionen */
 function renderAnswer(node, res) {
   CHAT.lastScenario = res.scenario || CHAT.lastScenario;
-  node.innerHTML = `<div class="role-tag">Antwort für ${ROLE[S.role]}</div>` + res.html;
+  node.innerHTML = res.html;
   if (res.copy) { const b = document.createElement('button'); b.className = 'btn'; b.style.marginTop = '6px'; b.textContent = '⧉ Kommentar kopieren'; b.onclick = () => { (navigator.clipboard ? navigator.clipboard.writeText(res.copy) : Promise.reject()).then(() => toast('Kommentar kopiert'), () => toast('Kopieren nicht möglich – bitte Text markieren')); }; node.appendChild(b); }
   if (res.actions && res.actions.length) {
     const box = document.createElement('div'); box.className = 'msg-actions';
@@ -3939,10 +3966,16 @@ function setChatOpen(open) {
   fab.querySelector('.fab-ic').textContent = open ? '✕' : '💬'; fab.querySelector('.fab-l').textContent = open ? 'Schließen' : 'AI Assistant';
   if (open && matchMedia('(hover: hover)').matches) setTimeout(() => $('#chatInput').focus(), 60);
 }
+// U2: Vorschläge einklappbar – nach der ersten Frage eingeklappt, jederzeit wieder aufklappbar
+function setSuggOpen(open) { CHAT.suggOpen = open; const b = $('#suggToggle'), g = $('#chatSugg'); if (!b || !g) return; g.classList.toggle('closed', !open); b.setAttribute('aria-expanded', String(open)); b.textContent = open ? 'Vorschläge ▴ ausblenden' : `Vorschläge ▾ (${suggestions().length})`; }
+// U4: Chat vergrößern – breites Seitenfeld, Dashboard bleibt links bedienbar; schmale Bildschirme: Vollbild
+function syncChatWide() { const on = document.body.classList.contains('chat-wide'), b = $('#chatWide'); if (b) { b.textContent = on ? '⤡ Kleiner' : '⤢ Größer'; b.title = on ? 'Chat verkleinern' : 'Chat vergrößern'; b.setAttribute('aria-pressed', String(on)); } }
+function setChatWide(on) { document.body.classList.toggle('chat-wide', on); try { localStorage.setItem('fc-chat-wide', on ? '1' : '0'); } catch (e) { /* ohne Speicher */ } syncChatWide(); setTimeout(() => { try { renderAll(); } catch (e) { /* Diagramme neu zeichnen */ } }, 60); }
 function askChat(text, shown) {
   text = String(text || '').trim(); if (!text) return;
   setChatOpen(true);
   if (text === '@open-scenario') { openScenarioFromChat(); return; }
+  if (CHAT.suggOpen !== false) setSuggOpen(false);
   if (kiActive()) { CHAT.pending = null; askKI(text, shown); return; }
   // Antwort auf eine Rückfrage des Assistenten (mehrstufiger Dialog)
   if (CHAT.pending) { const low = text.toLowerCase(), hit = CHAT.pending.find(p => p.re.test(low)); CHAT.pending = null; if (hit) { runChatAction(text, hit.run); return; } }
@@ -3969,6 +4002,7 @@ function suggestions() {
 function renderSuggestions() {
   $('#chatSugg').innerHTML = suggestions().map(s => `<button type="button" data-v="${esc(s.v)}">${esc(s.l)}</button>`).join('');
   $$('#chatSugg button').forEach(b => b.onclick = () => askChat(b.dataset.v));
+  setSuggOpen(CHAT.suggOpen !== false);
 }
 function updateChatCtx() { $('#chatCtx').textContent = 'Datenbasis: ' + contextLabel(); }
 /* ---------- K7/K8: Proaktives Lagebild beim Öffnen des Chats ----------
@@ -4053,22 +4087,28 @@ function ansLagebild() {
 }
 function welcome() {
   $('#chatLog').innerHTML = ''; CHAT.lastScenario = null;
-  addMsg('bot', `<div class="role-tag">Controlling AI Assistant</div><p>Hallo! Ich beantworte Fragen zum Umsatz-Forecast. Grundlage sind <b>die Daten und Filter des Dashboards</b>. Zu jeder Zahl nenne ich die Quelle.</p><p>Rolle: <b>${ROLE[S.role]}</b>. Antworttiefe und Fachsprache passe ich daran an.</p><p>Ich kann Abweichungen analysieren, Ursachen und Maßnahmen ableiten, Szenarien rechnen und Kommentare schreiben. Längere Antworten gliedere ich in <b>Ergebnis · Ursachen · Handlungsempfehlung · Finanzielle Auswirkungen</b>.</p><p class="muted" style="font-size:11px">Im Online-Prototyp auf claude.ai beantwortet der KI-Assistent (Claude) Fragen frei – nach deiner Zustimmung. Ohne KI arbeite ich regelbasiert im Browser. Antworten vor Verwendung prüfen.</p>`);
+  addMsg('bot', `<div class="role-tag">Controlling AI Assistant</div><p>Hallo! Ich beantworte Fragen zum Umsatz-Forecast. Grundlage sind <b>die Daten und Filter des Dashboards</b>. Zu jeder Zahl nenne ich die Quelle.</p><p>Antwortstil: <b>${ROLE[S.role]}</b> – oben im Chatkopf änderbar.</p><p>Ich kann Abweichungen analysieren, Ursachen und Maßnahmen ableiten, Szenarien rechnen und Kommentare schreiben. Längere Antworten gliedere ich in <b>Ergebnis · Ursachen · Handlungsempfehlung · Finanzielle Auswirkungen</b>.</p><p class="muted" style="font-size:11px">Im Online-Prototyp auf claude.ai beantwortet der KI-Assistent (Claude) Fragen frei – nach deiner Zustimmung. Ohne KI arbeite ich regelbasiert im Browser. Antworten vor Verwendung prüfen.</p>`);
   const lb = addMsg('bot', lagebildHtml()); bindLagebild(lb);
   kiConsentCard();
   renderSuggestions();
 }
 function initChat() {
   $('#chatForm').onsubmit = e => { e.preventDefault(); const i = $('#chatInput'); askChat(i.value); i.value = ''; };
-  $('#chatReset').onclick = () => { CHAT.pending = null; if (KI.ctrl) KI.ctrl.abort(); KI.hist = []; welcome(); toast('Chat zurückgesetzt'); };
+  $('#chatReset').onclick = () => { CHAT.suggOpen = true; CHAT.pending = null; if (KI.ctrl) KI.ctrl.abort(); KI.hist = []; welcome(); toast('Chat zurückgesetzt'); };
   $('#chatClose').onclick = () => setChatOpen(false);
   $('#chatFab').onclick = () => setChatOpen(!document.body.classList.contains('chat-open'));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('chat-open') && !$('#modalBg').classList.contains('on')) setChatOpen(false); });
-  $$('#roleSeg button').forEach(b => b.onclick = () => {
-    S.role = b.dataset.role; $$('#roleSeg button').forEach(x => x.classList.toggle('on', x === b));
-    addMsg('bot', `<div class="role-tag">Rollenwechsel</div><p>Ab jetzt antworte ich für <b>${ROLE[S.role]}</b>${{ brand: ' – verständlich und praxisnah.', controlling: ' – mit Berechnungswegen, Quellen und Auswirkungen.', gf: ' – kurz und entscheidungsorientiert.' }[S.role]}</p>`);
+  $('#roleSel').value = S.role;
+  $('#roleSel').onchange = e => {
+    S.role = e.target.value;
+    // U3: kein Rollenwechsel-Text im Gespräch – nur eine dünne Trennlinie; folgende Antworten nutzen den gewählten Antwortstil
+    if ($('#chatLog').querySelector('.msg.user')) addMsg('sys', `<span>ab hier: Antwortstil ${esc(ROLE[S.role])}</span>`);
     renderSuggestions(); refreshLagebild();
-  });
+  };
+  $('#suggToggle').onclick = () => setSuggOpen(!CHAT.suggOpen);
+  $('#chatWide').onclick = () => setChatWide(!document.body.classList.contains('chat-wide'));
+  try { if (localStorage.getItem('fc-chat-wide') === '1') document.body.classList.add('chat-wide'); } catch (e) { /* ohne Speicher */ }
+  syncChatWide();
   initKI(); welcome();
 }
 
@@ -4205,6 +4245,8 @@ function kiScArgs(a) {
 }
 function kiScenario(a) {
   const o = kiOpt(a), sc = kiScArgs(a);
+  // Werbeform: Hebel wirkt nur auf diese Werbeform, Ergebnis aber für den gesamten Umsatz der Auswahl
+  if (o.fmt) { sc.fmt = o.fmt; delete o.fmt; }
   return kiWithCfg(a, () => {
     const R = runScenario(sc, o), excl = rowsFor(S.version, o).filter(r => FMT[r.fmt].type === 'ai' && isNum(r.util) && r.util > 1 && (sc.scope === 'all' || !r.isIst)).length;
     return { annahmen: { auslastung: sc.util + (sc.utilMode === 'pp' ? ' Prozentpunkte' : ' % relativ'), tkpPct: sc.tkp, reichweitePct: sc.reach, pauschalPct: sc.flat, provisionssaetze: a.provisionssaetze || 'laut Konfiguration', weitereKostenPct: a.weitereKostenPct || 'laut Konfiguration', typ: a.typ || 'laut Konfiguration',
@@ -4409,8 +4451,8 @@ function bindKbCard() {
   const d = $('#kbDel'); if (d) d.onclick = () => { KB = null; try { localStorage.removeItem(KB_KEY); } catch (e) { /* ohne Speicher */ } renderAll(); toast('Wissensbasis entfernt'); };
 }
 const KI_TOOLS = [
-  { name: 'kontext_lesen', description: 'Aktuelle Auswahl im Dashboard (Version, Erlösgröße, Filter, Rolle, ggf. eigener Publisher), Versionen, Publisher mit Typ/O&O/Sätzen, Werbeformen, Ampelschwellen, wo Menschen etwas selbst tun können, Datenhinweise.', inputSchema: { type: 'object', properties: {} },
-    execute: () => ({ auswahl: kiCtx(), rolle: ROLE[S.role], eigenerPublisher: S.pubs.size === 1 ? PUB[[...S.pubs][0]].name : 'nicht eindeutig (mehrere Publisher gefiltert) – bei „mein Publisher“ nachfragen',
+  { name: 'kontext_lesen', description: 'Rechenweg des Prototyps (Feld „rechenweg“: wie Forecast, Prognose und alle Kennzahlen berechnet werden, Datenquellen, Formeln, Ampel- und Prüfregeln) sowie aktuelle Auswahl im Dashboard (Version, Erlösgröße, Filter, Rolle, ggf. eigener Publisher), Versionen, Publisher mit Typ/O&O/Sätzen, Werbeformen, Ampelschwellen, wo Menschen etwas selbst tun können, Datenhinweise.', inputSchema: { type: 'object', properties: {} },
+    execute: () => ({ auswahl: kiCtx(), rolle: ROLE[S.role], rechenweg: kiMethod(), eigenerPublisher: S.pubs.size === 1 ? PUB[[...S.pubs][0]].name : 'nicht eindeutig (mehrere Publisher gefiltert) – bei „mein Publisher“ nachfragen',
       versionen: DATA.versions.filter(v => v.kind !== 'importref').map(v => ({ label: v.label, istMonate: v.istMonths ? `Jan–${MONTHS[v.istMonths - 1]}` : 'keine', stand: v.stand })),
       publisher: DATA.publishers.map(p => ({ name: p.name, segment: p.segment, gesellschaft: p.ges && GES[p.ges] ? GES[p.ges].name : 'nicht zugeordnet', typ: typLabel(pubCfg(p.id).typ), ownedOperated: !!pubCfg(p.id).oo, provisionssatzPct: kiP(pubCfg(p.id).prov) })),
       werbeformen: DATA.formats.map(f => f.name), ampel: ampelRegelText() + ' (Grenzen sind Annahmen, mit dem Controlling noch abzustimmen)', fruehwarnKriterien: { wesentlichkeitsgrenzeEur: eurGrenzeAktiv() ? AMPELCFG.eurGrenze : 'nicht festgelegt', hinweisAbRueckgaengenInFolge: AMPELCFG.trendFolgen, hinweisAbIstMonatenInFolgeUnterBudget: AMPELCFG.monateFolge },
@@ -4436,7 +4478,6 @@ const KI_TOOLS = [
     execute: a => kiWith(a, () => ({ betrachtung: kiCtx(kiOpt(a)), ...kiAnomalies(a) })) },
   { name: 'versionsverlauf', description: 'Entwicklung des Forecasts über die Hochrechnungen FC I bis zur gewählten Version: Werte, Veränderung je Version (€ und %), Ampel je Version, Rückgänge und Ist-Monate in Folge unter Budget, nötige Aufholung in den offenen Monaten, Beiträge je Publisher zur letzten Veränderung.', inputSchema: { type: 'object', properties: kiFilterProps },
     execute: a => kiWith(a, () => kiVersionTrend(a)) },
-  { name: 'rechenweg_prototyp', description: 'Wie der Prototyp den Forecast und alle Kennzahlen berechnet: Formeln, Datenquellen, Reichweite je Werbeform, Fallback, KI-Trendvorschlag, Treiberzerlegung, Ampel- und Prüfregeln, Grenzen. Für Fragen „Wie wird die Prognose berechnet?“, „Welche Daten fließen ein?“.', inputSchema: { type: 'object', properties: {} }, execute: () => kiMethod() },
   { name: 'wissen_suchen', description: 'Sucht in der geladenen Wissensbasis aus den Vorlesungsunterlagen (Controlling) nach fachlichen Inhalten, z. B. Forecast vs. Budget, Abweichungsanalyse, Kontrolle, Planung, Kennzahlen. Liefert Zusammenfassungen mit Quelle (Teil, Folie/Seite) oder den Hinweis, dass keine Wissensbasis geladen ist.', inputSchema: { type: 'object', properties: { suchbegriffe: { type: 'string', description: 'Fachbegriffe der Frage, z. B. "Forecast rollierend Budget"' }, anzahl: { type: 'integer', minimum: 1, maximum: 8 } }, required: ['suchbegriffe'] },
     execute: a => kiKnowledge(a) }
 ];
@@ -4458,7 +4499,7 @@ function kiSystemPrompt() {
 - Schwerpunkt: Budgeterreichung, GuV-relevanter Betrag, größte Risiken und Chancen in €, Ausblick (Prognose), Entscheidungsbedarf.
 - Empfehlungen: priorisierte Handlungsoptionen mit €-Wirkung und klarer Empfehlung, was zu entscheiden ist; Details nur auf Nachfrage.
 - Pflichtangaben (z. B. Spanne und Methode einer Prognose, Kennzeichnung als Schätzung) zählen nicht zu den Kernzahlen; Fach- und Analysefragen auch hier in Kurzform (je Teil 1–2 Sätze).`
-  }[S.role];
+  }[S.role] + `\n- Antworte ausschließlich für diese Abteilung. Füge keine Abschnitte für andere Abteilungen oder Rollen an (kein „Für Controlling …“, „Für die Geschäftsführung …“), auch wenn frühere Antworten im Verlauf einen anderen Antwortstil hatten.`;
   const own = S.pubs.size === 1 ? PUB[[...S.pubs][0]].name : null, V = VER[S.version];
   const heute = new Date().toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
   return `Du bist ein erfahrener Controller und Sparringspartner im Controlling eines Medienvermarkters für digitale Werbeerlöse – eingebaut in das „Umsatz-Forecast-Cockpit“ (Prototyp). Du beantwortest nicht nur Fragen, sondern bewertest Zahlen, erkennst Auffälligkeiten, ordnest Risiken und Chancen ein und gibst begründete Empfehlungen. Alle Daten sind fiktiv und anonymisiert (Publisher Alpha–Epsilon, Gesellschaften A–C).
@@ -4501,7 +4542,7 @@ ANALYSEN (Ursachen, Entwicklungen, „Was fällt auf?“, „Wo stehen wir?“)
 - Behaupte keine Ursache, die die Daten nicht stützen. Externe Gründe (Markt, Kampagnen, Saison außerhalb der Daten) sind höchstens „Vermutung – zu prüfen bei …“.
 
 FACHWISSEN UND VORLESUNGSUNTERLAGEN
-- Bei Fach- und Methodenfragen (z. B. „Wie wird die Prognose berechnet?“, „Was ist der Unterschied zwischen Budget und Forecast?“, „Wie läuft eine Abweichungsanalyse?“) antworte verständlich und ausführlich in drei getrennten Teilen: 1. **Im Prototyp** – Rechenweg aus „rechenweg_prototyp“ (mit Beispielzahl aus den Werkzeugen, wenn hilfreich). 2. **Laut Vorlesungsunterlagen** – rufe „wissen_suchen“ auf und gib Treffer mit Quelle an: „Laut Vorlesungsunterlagen (Teil …, Folie …): …“. 3. **Eigene Schlussfolgerung** – deine Übertragung auf den Fall, ausdrücklich so gekennzeichnet.
+- Bei Fach- und Methodenfragen (z. B. „Wie wird die Prognose berechnet?“, „Was ist der Unterschied zwischen Budget und Forecast?“, „Wie läuft eine Abweichungsanalyse?“) antworte verständlich und ausführlich in drei getrennten Teilen: 1. **Im Prototyp** – Rechenweg aus „kontext_lesen“ (Feld „rechenweg“) (mit Beispielzahl aus den Werkzeugen, wenn hilfreich). 2. **Laut Vorlesungsunterlagen** – rufe „wissen_suchen“ auf und gib Treffer mit Quelle an: „Laut Vorlesungsunterlagen (Teil …, Folie …): …“. 3. **Eigene Schlussfolgerung** – deine Übertragung auf den Fall, ausdrücklich so gekennzeichnet.
 - Prüfe, ob ein Treffer die Frage wirklich betrifft; themenfremde Treffer verwendest du nicht. Vorlesungsinhalte nennst du nur aus Treffern von „wissen_suchen“ in der aktuellen Antwort – nicht aus dem Gesprächsverlauf oder aus Vorwissen.
 - Ist keine Wissensbasis geladen oder findet „wissen_suchen“ nichts Passendes, sag das offen („Dazu enthalten die geladenen Vorlesungsunterlagen keine Aussage“ bzw. „Es ist keine Wissensbasis geladen“) und erfinde keine Vorlesungsinhalte. Allgemeines Fachwissen nur mit dem Hinweis „allgemeines Fachwissen, nicht aus den Vorlesungsunterlagen“.
 
@@ -4555,12 +4596,12 @@ function kiMd(t) {
   flush();
   return out.join('');
 }
-const KI_TOOL_LABEL = { zielwert_suchen: 'Zielwertsuche', kontext_lesen: 'Auswahl', kennzahlen: 'Kennzahlen', aufschluesselung: 'Aufschlüsselung', treiber: 'Treiber', szenario_rechnen: 'Szenario-Rechnung', datenqualitaet: 'Datenqualität', guv_ueberleitung: 'GuV-Überleitung', massnahmen_aus_daten: 'Maßnahmen aus Daten', trend_vorschlag: 'Trendvorschlag', freigabe_status: 'Freigabestand', vorjahr_vergleich: 'Vorjahreswerte', auffaelligkeiten_suchen: 'Auffälligkeiten', versionsverlauf: 'Verlauf FC I–IV', rechenweg_prototyp: 'Rechenweg', wissen_suchen: 'Vorlesungsunterlagen', prognose_jahre: 'Prognose 2027–2030' };
+const KI_TOOL_LABEL = { zielwert_suchen: 'Zielwertsuche', kontext_lesen: 'Auswahl', kennzahlen: 'Kennzahlen', aufschluesselung: 'Aufschlüsselung', treiber: 'Treiber', szenario_rechnen: 'Szenario-Rechnung', datenqualitaet: 'Datenqualität', guv_ueberleitung: 'GuV-Überleitung', massnahmen_aus_daten: 'Maßnahmen aus Daten', trend_vorschlag: 'Trendvorschlag', freigabe_status: 'Freigabestand', vorjahr_vergleich: 'Vorjahreswerte', auffaelligkeiten_suchen: 'Auffälligkeiten', versionsverlauf: 'Verlauf FC I–IV', wissen_suchen: 'Vorlesungsunterlagen', prognose_jahre: 'Prognose 2027–2030' };
 
 /* ---------- K1: Diagnose und K6: Modellstufe ---------- */
 const KI_DIAG = true; // Testphase: Diagnosezeile unter jeder Antwort
 const KI_DEEP_RE = /warum|analys|bewert|einschätz|empfehl|prognos|ausblick|vorhersag|lage|was fällt|auffällig|risik|chanc|ursach|maßnahm|vertief|strateg|entwickl|trend|zusammenh|20(2[7-9]|30)|nächste[ns]? jahr/i;
-const KI_TOOL_PRIO = ['kontext_lesen', 'kennzahlen', 'auffaelligkeiten_suchen', 'prognose_jahre', 'treiber', 'aufschluesselung', 'versionsverlauf', 'datenqualitaet', 'szenario_rechnen', 'trend_vorschlag', 'zielwert_suchen', 'massnahmen_aus_daten', 'vorjahr_vergleich', 'guv_ueberleitung', 'freigabe_status', 'rechenweg_prototyp', 'wissen_suchen'];
+const KI_TOOL_PRIO = ['kontext_lesen', 'kennzahlen', 'auffaelligkeiten_suchen', 'prognose_jahre', 'treiber', 'aufschluesselung', 'versionsverlauf', 'datenqualitaet', 'szenario_rechnen', 'trend_vorschlag', 'zielwert_suchen', 'massnahmen_aus_daten', 'vorjahr_vergleich', 'guv_ueberleitung', 'freigabe_status', 'wissen_suchen'];
 const KI_ERR = {
   not_granted: 'Die KI wurde in dieser Ansicht nicht freigegeben (Zustimmung abgelehnt oder von der Organisation gesperrt).',
   sampling_disabled: 'Claude ist für dieses Konto oder diese Organisation nicht verfügbar (z. B. bei Gästen, deren Organisation die KI nicht freigibt).',
@@ -4579,7 +4620,7 @@ const kiRuleReason = () => KI.state === 'pending' ? 'KI wird noch geprüft' : KI
 async function askKI(text, shown) {
   if (KI.busy) { toast('Die KI antwortet noch – bitte kurz warten'); return; }
   addMsg('user', esc(shown || text));
-  const head = `<div class="role-tag">KI-Assistent · Antwort für ${ROLE[S.role]}</div>`;
+  const head = '';
   const node = addMsg('bot', head + '<span class="typing"><i></i><i></i><i></i></span>');
   KI.busy = true; KI.ctrl = new AbortController();
   const used = [];
@@ -4614,10 +4655,13 @@ async function askKI(text, shown) {
 /* ---------- Zustimmung (Sicherheitsabfrage) und Statusanzeige ---------- */
 function updateKiBadge() {
   const b = $('#kiBadge'); if (!b) return;
-  const on = kiActive();
-  b.textContent = on ? 'KI AKTIV' : KI.state === 'pending' ? 'PRÜFE KI …' : 'REGELBASIERT';
-  b.classList.toggle('on', on);
-  b.setAttribute('data-tip', (on ? '<b>KI-Assistent aktiv</b><br>Antworten von Claude mit Daten aus dem Dashboard. Klick: Einstellung ändern' : KI.state === 'off' ? '<b>Regelbasierter Assistent</b><br>KI in dieser Ansicht nicht verfügbar (nur im Online-Prototyp auf claude.ai).' : '<b>Regelbasierter Assistent</b><br>Klick: KI-Assistent aktivieren'));
+  const on = kiActive(), ready = KI.state === 'ready';
+  // T3: KI AKTIV · KI BEREIT – aktivieren · OHNE KI
+  b.textContent = on ? 'KI AKTIV' : KI.state === 'pending' ? 'PRÜFE KI …' : ready && KI.consent !== 'no' ? 'KI BEREIT – aktivieren' : 'OHNE KI';
+  b.classList.toggle('on', on); b.classList.toggle('ready', !on && ready);
+  b.setAttribute('data-tip', on ? '<b>KI-Assistent aktiv</b><br>Claude beantwortet Fragen mit Daten aus dem Dashboard. Klick: ohne KI weiterarbeiten'
+    : ready ? '<b>KI verfügbar, aber nicht aktiv</b><br>Es antwortet der regelbasierte Assistent. Klick: KI aktivieren'
+    : KI.state === 'off' ? '<b>Ohne KI</b><br>Die KI ist in dieser Ansicht nicht verfügbar (z. B. lokal geöffnet). Es antwortet der regelbasierte Assistent.' : '<b>KI wird geprüft …</b>');
 }
 function kiConsentCard() {
   if (KI.state !== 'ready' || KI.consent || $('#kiConsent')) return;
@@ -4631,10 +4675,29 @@ function kiConsentCard() {
   $('#kiNo').onclick = () => { kiSetConsent('no'); d.querySelector('.msg-actions').outerHTML = '<p class="muted">Regelbasierter Assistent aktiv. Die KI kannst du oben über „REGELBASIERT“ später aktivieren.</p>'; };
 }
 function kiToggle() {
-  if (KI.state !== 'ready') { toast('KI ist nur im Online-Prototyp auf claude.ai verfügbar'); return; }
-  if (kiActive()) { kiSetConsent('no'); toast('Regelbasierter Assistent aktiv'); }
-  else { KI.consent = null; try { localStorage.removeItem('fc-ki-consent'); } catch (e) { /* ohne Speicher */ } setChatOpen(true); kiConsentCard(); }
+  if (KI.state !== 'ready') { toast('Die KI ist in dieser Ansicht nicht verfügbar – nur im Online-Prototyp auf claude.ai.'); return; }
+  if (kiActive()) { kiSetConsent('no'); toast('Ohne KI: Es antwortet der regelbasierte Assistent.'); }
+  else { kiSetConsent('yes'); kiDropConsentCard(); toast('KI aktiviert'); }
   updateKiBadge();
+}
+const kiDropConsentCard = () => { const c = $('#kiConsent'); if (c && c.closest('.msg')) c.closest('.msg').remove(); };
+/* ---------- U1: Startfenster beim ersten Öffnen – Hinweis zur KI und Entscheidung ---------- */
+const START_KEY = 'fc-start-ack-v1';
+function showStartDlg() {
+  let seen = null; try { seen = localStorage.getItem(START_KEY); } catch (e) { seen = null; }
+  if (seen) return;
+  const d = document.createElement('div'); d.id = 'startDlg'; d.className = 'start-bg';
+  d.innerHTML = `<div class="start-dlg" role="dialog" aria-modal="true" aria-labelledby="startTitle">
+    <h2 id="startTitle">Willkommen im Umsatz-Forecast-Cockpit</h2>
+    <p class="muted">Klickbarer Prototyp mit fiktiven, anonymisierten Daten.</p>
+    <div class="start-note"><b>Hinweis zur KI:</b> Antworten des KI-Assistenten können Fehler enthalten oder unvollständig sein. Prüfen Sie wichtige Zahlen und Empfehlungen selbst, bevor Sie sie verwenden. Die KI analysiert und schlägt vor – Entscheidungen, Freigaben und Aktionen bleiben bei Ihnen.</div>
+    <p class="start-small">Wenn Sie die KI aktivieren, werden Ihre Fragen und die dafür nötigen Dashboard-Werte zur Beantwortung an Claude übermittelt – über Ihr eigenes Claude-Konto. Ohne KI antwortet ein einfacher regelbasierter Assistent. Sie können das jederzeit im Chat über das Kennzeichen oben ändern.</p>
+    <div class="start-btns"><button type="button" class="btn primary" id="startKi">KI aktivieren</button><button type="button" class="btn" id="startNoKi">Ohne KI fortfahren</button></div></div>`;
+  document.body.appendChild(d);
+  const done = yes => { try { localStorage.setItem(START_KEY, new Date().toISOString()); } catch (e) { /* ohne Speicher */ } kiSetConsent(yes ? 'yes' : 'no'); kiDropConsentCard(); d.remove(); updateKiBadge();
+    toast(yes ? (KI.state === 'off' ? 'KI in dieser Ansicht nicht verfügbar – es antwortet der regelbasierte Assistent.' : 'KI aktiviert') : 'Ohne KI: Es antwortet der regelbasierte Assistent.'); };
+  $('#startKi').onclick = () => done(true); $('#startNoKi').onclick = () => done(false);
+  setTimeout(() => { const b = $('#startKi'); if (b) b.focus(); }, 30);
 }
 function initKI() {
   const b = $('#kiBadge'); if (b) b.onclick = kiToggle;
@@ -4759,7 +4822,7 @@ function initNav() {
   $$('#nav button[data-page]').forEach(b => b.onclick = () => { S.page = b.dataset.page; renderAll(); $('#main').scrollTop = 0; });
 }
 let _rz; window.addEventListener('resize', () => { clearTimeout(_rz); _rz = setTimeout(() => { if (S.page === 'scenario') renderScenarioResults(); else PAGES[S.page](); }, 180); });
-initHeader(); initNav(); initChat(); renderAll(); initCollapsible();
+initHeader(); initNav(); initChat(); renderAll(); initCollapsible(); showStartDlg();
 </script>
 
 </body></html>
