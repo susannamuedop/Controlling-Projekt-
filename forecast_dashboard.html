@@ -3828,21 +3828,23 @@ function prognose(opt = {}, bis = 2030) {
   const b27 = T.jahre.find(j => j.jahr === 2027);
   const budgetlogik2027 = combos.reduce((s, c) => s + c.v[3] * (1 + c.gB), 0);
   return { fcV: B.fcV, dqN: B.dqN, combos: combos.length, ist: T.ist, jahre: T.jahre, jePublisher: group('p', DATA.publishers), jeWerbeform: group('f', DATA.formats), treiber: drv,
-    monate2027: b27 && s26 ? m26.map(x => x / s26 * b27.basis) : null, budgetlogik2027, cagrGesamt: Math.pow(T.ist[3] / T.ist[0], 1 / 3) - 1 };
+    monate2027: b27 && s26 ? m26.map(x => x / s26 * b27.basis) : null, budgetlogik2027, budgetlogikJe: Object.fromEntries(DATA.publishers.map(p => [p.name, combos.filter(c => c.p.id === p.id).reduce((s2, c) => s2 + c.v[3] * (1 + c.gB), 0)])), cagrGesamt: Math.pow(T.ist[3] / T.ist[0], 1 / 3) - 1 };
 }
 function kiPrognose(a) {
   const o = kiOpt(a); delete o.months;
   const bis = PROG_YEARS.includes(+a.bis) ? +a.bis : 2030, P = prognose(o, bis), pct = x => kiP(x);
   if (!P.combos) return { hinweis: 'Für die Auswahl liegen keine vollständigen Jahreswerte 2023–2026 vor – keine Prognose möglich.' };
+  const B = prognoseBase(o), fixed = rowsFor(B.fcV, B.o).filter(isDqRow).map(r => `${PUB[r.pub].name} ${FMT[r.fmt].name} ${MONTHS_LONG[r.m]} (${r.c.missing ? 'fehlender Wert' : 'Auslastung über 100 %'})`);
   return { betrachtung: { ...kiCtx(o), monate: 'Gesamtjahr (Prognose immer für ganze Jahre)' },
+    wachstumLetztesJahrPct: pct(P.ist[3] / P.ist[2] - 1), bereinigteDatensaetze2026: fixed, bereinigung: 'Datensätze mit Datenfehlern werden für die Prognose vollständig durch ihren Budgetwert ersetzt (anders als die Überhöhungsberechnung in „kennzahlen“)',
     kennzeichnung: 'Schätzung auf Basis der (fiktiven) Dashboard-Daten – keine Planung, kein statistisches Zeitreihenmodell',
     methode: 'Basis: durchschnittliches Jahreswachstum (CAGR) 2023 → 2026 je Publisher × Werbeform, fortgeschrieben ab 2026. Spanne: vorsichtig = schwächstes, optimistisch = stärkstes beobachtetes Jahreswachstum (2024, 2025, 2026) je Kombination. Summen über alle Kombinationen.',
     datenbasisEur: { ist2023: kiR(P.ist[0]), ist2024: kiR(P.ist[1]), ist2025: kiR(P.ist[2]), basis2026: kiR(P.ist[3]) },
     basis2026: `${VER[P.fcV].label}${P.dqN ? `, ${P.dqN} Datensatz/Datensätze mit Datenfehlern durch Budgetwerte ersetzt` : ''}`,
     wachstumCagr2023bis2026Pct: pct(P.cagrGesamt),
     prognose: P.jahre.map(j => ({ jahr: j.jahr, basisEur: kiR(j.basis), vorsichtigEur: kiR(j.vorsichtig), optimistischEur: kiR(j.optimistisch) })),
-    vergleichBudgetlogik2027Eur: kiR(P.budgetlogik2027),
-    jePublisher: P.jePublisher.map(x => ({ publisher: x.name, basis2026Eur: kiR(x.ist2026), cagrPct: pct(x.cagr), ...Object.fromEntries(x.jahre.map(j => [`basis${j.jahr}Eur`, kiR(j.basis)])) })),
+    vergleichBudgetlogik2027Eur: kiR(P.budgetlogik2027), budgetlogikRechenweg: '2026 (bereinigt) × (1 + Wachstum Budget 2026 ggü. IST 2025) je Publisher × Werbeform, summiert',
+    jePublisher: P.jePublisher.map(x => ({ publisher: x.name, basis2026Eur: kiR(x.ist2026), cagrPct: pct(x.cagr), budgetlogik2027Eur: kiR(P.budgetlogikJe[x.name]), ...Object.fromEntries(x.jahre.map(j => [`basis${j.jahr}Eur`, kiR(j.basis)])) })),
     jeWerbeform: P.jeWerbeform.map(x => ({ werbeform: x.name, basis2026Eur: kiR(x.ist2026), cagrPct: pct(x.cagr), ...Object.fromEntries(x.jahre.map(j => [`basis${j.jahr}Eur`, kiR(j.basis)])) })),
     treibertrend2023bis2026: P.treiber.map(t => ({ werbeform: t.werbeform, reichweite: t.reichweite, reichweiteCagrPct: pct(t.reichweiteCagr), auslastung2023Pct: pct(t.auslastung2023), auslastung2026Pct: pct(t.auslastung2026), eTkpCagrPct: pct(t.eTkpCagr) })),
     monate2027BasisEur: a.mitMonaten && P.monate2027 ? P.monate2027.map((x, m) => ({ monat: MONTHS_LONG[m], eur: kiR(x) })) : undefined,
@@ -4358,6 +4360,7 @@ function kiMethod() {
     kiTrendvorschlag: 'Vergleichsvorschlag für offene Monate: Vorjahresmonat × Ist-Trend (Auslastung, TKP) × Reichweitenannahme aus dem Template – nur Entwurf, ersetzt die Planung nicht.',
     treiberzerlegung: 'Budgetabweichung der AI-Werbeformen wird logarithmisch in Reichweite, Auslastung und TKP zerlegt; Datensätze mit fehlenden/unplausiblen Werten werden als Datenqualitätseffekt separat ausgewiesen.',
     ampel: ampelRegelText() + ' (Annahme)', datenqualitaet: `Prüfregeln: Pflichtwerte vorhanden, Auslastung 0–100 %, Vorjahresabweichung ±${fmtPct(DATA.thresholds.yoy, 0)}, TKP ±${fmtPct(DATA.thresholds.tkpVsVj, 0)} ggü. Vorjahresmonat, Auslastung < ${fmtPct(DATA.thresholds.utilLow, 0)} / > ${fmtPct(DATA.thresholds.utilHigh, 0)}, Gesellschaft zugeordnet`,
+    jahresprognose2027bis2030: 'Werkzeug prognose_jahre: durchschnittliches Jahreswachstum (CAGR) IST 2023 → 2026 je Publisher × Werbeform fortgeschrieben; Spanne aus schwächstem/stärkstem Jahreswachstum; 2026 = Forecast mit Datenfehlern durch Budgetwerte ersetzt; Budgetlogik als Vergleich; Schätzung, keine Planung',
     grenzen: 'Demo-Daten fiktiv; Ist-Übernahme aus Power BI simuliert; kein statistisches Prognoseverfahren (z. B. Zeitreihenmodell) – der Forecast ist Ist + Planwerte der Brandmanager.' };
 }
 
@@ -4411,7 +4414,7 @@ const KI_TOOLS = [
       versionen: DATA.versions.filter(v => v.kind !== 'importref').map(v => ({ label: v.label, istMonate: v.istMonths ? `Jan–${MONTHS[v.istMonths - 1]}` : 'keine', stand: v.stand })),
       publisher: DATA.publishers.map(p => ({ name: p.name, segment: p.segment, gesellschaft: p.ges && GES[p.ges] ? GES[p.ges].name : 'nicht zugeordnet', typ: typLabel(pubCfg(p.id).typ), ownedOperated: !!pubCfg(p.id).oo, provisionssatzPct: kiP(pubCfg(p.id).prov) })),
       werbeformen: DATA.formats.map(f => f.name), ampel: ampelRegelText() + ' (Grenzen sind Annahmen, mit dem Controlling noch abzustimmen)', fruehwarnKriterien: { wesentlichkeitsgrenzeEur: eurGrenzeAktiv() ? AMPELCFG.eurGrenze : 'nicht festgelegt', hinweisAbRueckgaengenInFolge: AMPELCFG.trendFolgen, hinweisAbIstMonatenInFolgeUnterBudget: AMPELCFG.monateFolge },
-      woMenschenHandeln: { filter: 'Kopfzeile: Version, Wertebene, Monat, Publisher, Gesellschaft', konfiguration: 'Bereich „Konfiguration“: Typ, O&O, Provisionssätze, weitere Kosten, SAP-Zuordnung (Konto, Kostenart, Kostenstelle)', szenario: 'Bereich „Szenarien“: Regler; Button „Als Forecast-Variante speichern“', freigabeUndUebergabe: 'Bereich „Import, GuV & Übergabe“ → Reiter „Freigabe & Übergabe an FiBu“ (inkl. CSV-Übergabedatei)', import: 'Bereich „Import, GuV & Übergabe“ → Reiter „Excel-Import“ (inkl. Beispieldatei)', templates: 'Korrekturen in den Templates durch das Brandmanagement' },
+      woMenschenHandeln: { filter: 'Kopfzeile: Version, Wertebene, Monat, Publisher, Gesellschaft', konfiguration: 'Bereich „Konfiguration“: Typ, O&O, Provisionssätze, weitere Kosten, SAP-Zuordnung (Konto, Kostenart, Kostenstelle)', szenario: 'Bereich „Szenarien“: Regler; Button „Als Forecast-Variante speichern“', freigabeUndUebergabe: 'Bereich „Import, GuV & Übergabe“ → Reiter „Freigabe & Übergabe an FiBu“ (inkl. CSV-Übergabedatei)', import: 'Bereich „Import, GuV & Übergabe“ → Reiter „Excel-Import“ (inkl. Beispieldatei)', templates: 'Korrekturen in den Templates durch das Brandmanagement', kiAktivieren: 'Kennzeichen „KI AKTIV / REGELBASIERT“ im Chatkopf (Zustimmung erforderlich, nur im Online-Prototyp)' },
       hinweise: ['Alle Daten fiktiv und anonymisiert', 'Vorjahr = IST 2025 (fiktiv); weitere Jahre IST 2024 und IST 2023 (fiktiv) über vorjahr_vergleich mit „jahr“', 'Budget 2025 und Planjahre 2027 ff. liegen nicht vor', 'Beträge in Euro; im Text in Mio. € mit 2 Nachkommastellen, kaufmännisch gerundet'] }) },
   { name: 'kennzahlen', description: 'Forecast, Budget, Vorjahr, Abweichungen (€ und %), Ampel mit Schwellen in €, Ist Year-to-Date vs. Budget gleicher Zeitraum und Erreichungsgrad des Jahresbudgets, Netto 2/Provision/Netto 4/GuV, Datenqualitätshinweise. Beträge in Euro.', inputSchema: { type: 'object', properties: kiFilterProps }, execute: a => kiWith(a, () => kiWithDq(kiOpt(a), { betrachtung: kiCtx(kiOpt(a)), ...kiKpi(a) })) },
   { name: 'aufschluesselung', description: 'Werte und Abweichung je Publisher, Werbeform, Monat, Quartal, Gesellschaft (mit bereinigter Sicht für „Nicht zugeordnet“), Typ oder Publisher × Werbeform – verglichen mit Budget, Vorjahr oder einer anderen Version (z. B. vergleich „FC III 2026“).', inputSchema: { type: 'object', properties: { dimension: { type: 'string', enum: ['publisher', 'werbeform', 'monat', 'quartal', 'gesellschaft', 'typ', 'publisher_werbeform'] }, vergleich: { type: 'string', description: '"budget" (Standard), "vorjahr" oder ein Versionsname wie "FC III 2026"' }, ...kiFilterProps }, required: ['dimension'] },
@@ -4444,7 +4447,8 @@ function kiSystemPrompt() {
     brand: `ABTEILUNG: Brand / Fachabteilung (Brandmanagement eines Publishers)
 - Sprache: verständlich, praxisnah, wenig Fachjargon; Fachbegriffe kurz erklären.
 - Schwerpunkt: der eigene Publisher bzw. die eigene Werbeform; operative Hebel (Reichweite, Auslastung, TKP), Qualität und Vollständigkeit der eigenen Templates, was bis zur nächsten Hochrechnung zu tun ist.
-- Empfehlungen: konkrete nächste Schritte für das Brandmanagement mit bezifferter Wirkung in €; was mit dem Controlling abzustimmen ist.`,
+- Empfehlungen: konkrete nächste Schritte für das Brandmanagement mit bezifferter Wirkung in €; was mit dem Controlling abzustimmen ist.
+- Ist nicht genau ein Publisher gefiltert, antworte für die Auswahl und biete am Ende an, die Antwort auf den eigenen Publisher zuzuschneiden (Namen nennen).`,
     controlling: `ABTEILUNG: Controlling
 - Sprache: präzise, mit Rechenweg, Quellen und Formeln.
 - Schwerpunkt: Abweichungsanalyse Ist / Forecast / Budget / Vorjahr, bereinigte Treiberzerlegung, Datenqualität und Freigabefähigkeit, Plausibilität der Templates und der Prognose, Risiken in der Jahreslandung.
@@ -4452,7 +4456,8 @@ function kiSystemPrompt() {
     gf: `ABTEILUNG: Geschäftsführung
 - Sprache: kurz, entscheidungsorientiert; Kernaussage zuerst, höchstens 3–5 Kernzahlen.
 - Schwerpunkt: Budgeterreichung, GuV-relevanter Betrag, größte Risiken und Chancen in €, Ausblick (Prognose), Entscheidungsbedarf.
-- Empfehlungen: priorisierte Handlungsoptionen mit €-Wirkung und klarer Empfehlung, was zu entscheiden ist; Details nur auf Nachfrage.`
+- Empfehlungen: priorisierte Handlungsoptionen mit €-Wirkung und klarer Empfehlung, was zu entscheiden ist; Details nur auf Nachfrage.
+- Pflichtangaben (z. B. Spanne und Methode einer Prognose, Kennzeichnung als Schätzung) zählen nicht zu den Kernzahlen; Fach- und Analysefragen auch hier in Kurzform (je Teil 1–2 Sätze).`
   }[S.role];
   const own = S.pubs.size === 1 ? PUB[[...S.pubs][0]].name : null, V = VER[S.version];
   const heute = new Date().toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
@@ -4500,11 +4505,17 @@ FACHWISSEN UND VORLESUNGSUNTERLAGEN
 - Prüfe, ob ein Treffer die Frage wirklich betrifft; themenfremde Treffer verwendest du nicht. Vorlesungsinhalte nennst du nur aus Treffern von „wissen_suchen“ in der aktuellen Antwort – nicht aus dem Gesprächsverlauf oder aus Vorwissen.
 - Ist keine Wissensbasis geladen oder findet „wissen_suchen“ nichts Passendes, sag das offen („Dazu enthalten die geladenen Vorlesungsunterlagen keine Aussage“ bzw. „Es ist keine Wissensbasis geladen“) und erfinde keine Vorlesungsinhalte. Allgemeines Fachwissen nur mit dem Hinweis „allgemeines Fachwissen, nicht aus den Vorlesungsunterlagen“.
 
+OBERFLÄCHE (für Fragen zur Bedienung)
+- Der Chat hat zwei Modi: „KI AKTIV“ (du) und „REGELBASIERT“ (feste Antwortbausteine ohne KI, z. B. lokal geöffnet, ohne Zustimmung oder nach einem KI-Fehler). Umschalten bzw. Zustimmung über das Kennzeichen im Chatkopf.
+- Unter jeder Antwort steht in der Testphase eine Zeile „Diagnose“: Modus, Modellstufe, Werkzeugaufrufe, ob die Antwort abgeschnitten wurde, bei Fehlern der Fehlercode. „sampling_disabled“ = Claude ist für dieses Konto oder diese Organisation nicht verfügbar (z. B. bei Gästen), „not_granted“ = nicht freigegeben, „rate_limited“ = Nutzungslimit.
+- Beim Öffnen zeigt der Chat ein „Lagebild“: die wichtigsten Hinweise nach Euro-Wirkung, je Abteilung ausgewählt, mit Ausblick 2027. Ein „Lagebericht“ ist die ausführliche Fassung davon.
+- „Bitte fortsetzen“ oder „weiter“: setze deine vorherige Antwort genau dort fort, wo sie aufgehört hat, ohne Wiederholung.
+
 SCHÄTZUNGEN
 - Schätzungen sind erlaubt, wenn sie sich aus den Dashboard-Daten ableiten lassen (z. B. Trendfortschreibung, Jahreslandung, Wachstum). Beginne sie mit „Schätzung auf Basis der Dashboard-Daten:“ und nenne Methode, Annahmen und Unsicherheit bzw. eine Spanne. Stelle sie nie als Fakt dar.
 - Budget 2025 lässt sich nur grob schätzen (z. B. IST 2025 × Verhältnis Budget/Forecast 2026); biete das auf Wunsch als deutlich gekennzeichnete Schätzung an.
 - Nicht ableitbar sind z. B. EBIT, Kosten außerhalb der GuV-Logik, Marktanteile, Kundenzahlen, Aktienkurse, echte Firmen- oder Markennamen: sag offen, dass die Datenbasis das nicht enthält, und schätze nicht.
-- PROGNOSEN: Für künftige Jahre (2027–2030, „nächstes Jahr“, „Ausblick“, „in zwei Jahren“) rufe immer „prognose_jahre“ auf. Nenne Basiswert und Spanne, beginne mit „Schätzung auf Basis der Dashboard-Daten:“, erkläre Methode, Datenbasis (2023–2026) und Annahmen und ordne ein: Wachstum im Vergleich zu den Vorjahren, Vergleich mit der Budgetlogik, welche Publisher und Werbeformen das Wachstum tragen oder bremsen (Treibertrend), Risiken für die Prognose (z. B. Datenfehler 2026, Sondereffekte der Vorjahre, wachsende Unsicherheit). Für das laufende Jahr ${DATA.meta.jahr} (Jahreslandung, offene Monate) nutze „kennzahlen“ und „trend_vorschlag“. Über 2030 hinaus keine Prognose.
+- PROGNOSEN: Für künftige Jahre (2027–2030, „nächstes Jahr“, „Ausblick“, „in zwei Jahren“) rufe immer „prognose_jahre“ auf. Nenne Basiswert und Spanne, beginne mit „Schätzung auf Basis der Dashboard-Daten:“, erkläre Methode, Datenbasis (2023–2026) und Annahmen und ordne ein: Wachstum im Vergleich zu den Vorjahren, Vergleich mit der Budgetlogik, welche Publisher und Werbeformen das Wachstum tragen oder bremsen (Treibertrend), Risiken für die Prognose (z. B. Datenfehler 2026, Sondereffekte der Vorjahre, wachsende Unsicherheit). Vergleiche das Trendwachstum mit dem jüngsten Jahreswachstum („wachstumLetztesJahrPct“) und weise auf nachlassende Dynamik hin. Wirkungen von Maßnahmen beziffern Szenarien nur für ${DATA.meta.jahr}; für künftige Jahre nenne die Spanne aus „prognose_jahre“ oder beschreibe die Wirkung qualitativ. Für das laufende Jahr ${DATA.meta.jahr} (Jahreslandung, offene Monate) nutze „kennzahlen“ und „trend_vorschlag“. Über 2030 hinaus keine Prognose.
 
 KEINE AKTIONEN
 - Du kannst im Dashboard nichts verändern oder auslösen: keine Filter, keine Konfiguration, kein Szenario übernehmen, keine Forecast-Variante, keine Freigabe, keine Übergabe an die FiBu, keinen Versand, keinen Export, keine Datenkorrektur.
