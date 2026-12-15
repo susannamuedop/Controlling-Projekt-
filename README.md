@@ -110,6 +110,19 @@ Abgestimmte Änderungen; Berechnungslogik und Kennzahlen bleiben unverändert.
 - Reiter „Vorjahreswerte“: Vergleichsjahr 2023 / 2024 / 2025 wählbar, Tabelle „Entwicklung 2023–2026“; die Jahre sind auch als Versionen „IST 2024“ und „IST 2023“ im Versions-Filter wählbar. Der KI-Chat vergleicht über `vorjahr_vergleich` mit `jahr`.
 - Excel mit allen Werten: [`daten/Vorjahreswerte_fiktiv_2023-2026.xlsx`](daten/Vorjahreswerte_fiktiv_2023-2026.xlsx) – Blatt „Übersicht“ (Jahre × Publisher/Werbeform, Veränderungen, Monate; per Formel), „Daten“ (1.200 Zeilen: Reichweite, AI-Faktor, Auslastung, TKP, Netto 2 per Formel) und „Annahmen“. Struktur angelehnt an die Planungsvorlage, keine Werte daraus übernommen.
 
+### KI-Chat als Controlling-Sparringspartner (Dez. 2026, Entscheidungen K1–K8)
+
+| Punkt | Umsetzung |
+|---|---|
+| Ursache „keine Prognosen, kurze Antworten“ | Die beschriebenen Antworten stammten vom regelbasierten Ersatz-Assistenten (lokal geöffnet, ohne Zustimmung oder nach KI-Fehler). Die 600 Testfragen sind nur Testkatalog, keine Antwortquelle |
+| K1 Diagnose | Unter jeder Antwort (Testphase): Modus, Modellstufe, Werkzeugaufrufe, abgeschnitten ja/nein, Werkzeug-Limit bzw. Grund für den regelbasierten Modus und KI-Fehlercode (z. B. `sampling_disabled` bei Gästen, deren Organisation Claude nicht freigibt) |
+| K2/K3 Prognose 2027–2030 | Werkzeug `prognose_jahre` und regelbasierte Antwort: Trend (CAGR 2023–2026) je Publisher × Werbeform, Spanne aus schwächstem/stärkstem Jahreswachstum, Budgetlogik als Vergleich, Treibertrend, Monate 2027. 2026 = aktueller Forecast, Datenfehler durch Budgetwerte ersetzt. Immer als Schätzung gekennzeichnet; nur im Chat (K4) |
+| K5 Systemanweisung | Rolle „erfahrener Controller und Sparringspartner“, heutiges Datum und Datenstand, Steuerungskontext, Bewertungspflicht (Einordnung, Risiken/Chancen, Empfehlung mit Begründung), Schwerpunkte je Abteilung (Brand, Controlling, Geschäftsführung), Prognoseregeln |
+| K6 Modellstufe | „complex“ für Analyse-, Bewertungs- und Prognosefragen, sonst „default“; bei Werkzeug-Höchstzahl werden priorisierte Werkzeuge angeboten; abgeschnittene Antworten werden markiert |
+| K7/K8 Lagebild | Beim Öffnen des Chats: Hinweise nach Euro-Wirkung (Budgetabweichungen, Datenfehler, Frühwarnung, nötige Aufholung, Vormonat, Vorjahr, Templates) und Ausblick 2027; je Abteilung unterschiedlich (GF 3 steuerungsrelevante, Brand 4 operative, Controlling 5 inkl. Datenqualität); Knopf „Lagebericht mit KI vertiefen“ |
+| KI für Gäste | Läuft über das eigene Claude-Konto der betrachtenden Person (eigene Zustimmung und eigenes Kontingent); die Organisation eines Gastes kann es sperren. Die Diagnose zeigt den Grund |
+| Tests | `tests/chat_testkatalog_sparring.py` (48 Fragen S001–S048) und Systemanweisungen je Abteilung in `tests/agentenlauf/` |
+
 ### KI-Assistent (Claude) im Chat
 
 Im Online-Prototyp auf claude.ai beantwortet ein KI-Assistent (Claude) Fragen frei, mit Gesprächsverlauf und Rückfragen.
