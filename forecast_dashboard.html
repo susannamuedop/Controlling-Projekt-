@@ -3783,12 +3783,83 @@ function ansVjInfo(q) {
     actions: [{ label: 'Bereich „Vorjahreswerte“ öffnen', run: () => { S.page = 'vj'; renderAll(); return null; } }] };
 }
 /* ---------- Intent-Erkennung ---------- */
+/* ---------- K2/K3: Jahresprognose 2027–2030 (Methode D: Trend + Spanne + Budgetlogik als Vergleich) ----------
+   Schätzung auf Basis der (fiktiven) Dashboard-Daten, je Publisher × Werbeform:
+   - Basis: durchschnittliches Jahreswachstum (CAGR) IST 2023 → 2026 (2026 = aktueller Forecast, Datenfehler durch Budgetwerte ersetzt)
+   - Spanne: vorsichtig = schwächstes, optimistisch = stärkstes beobachtetes Jahreswachstum 2023–2026
+   - Vergleich: Wachstum, das im Budget 2026 ggü. IST 2025 unterstellt ist (Budgetlogik)
+   Nur lesend; verändert keine Daten. */
+const PROG_YEARS = [2027, 2028, 2029, 2030];
+function prognoseBase(opt = {}) {
+  const fcV = VER[S.version] && VER[S.version].kind === 'fc' ? S.version : 'FC4', all = new Set([...Array(12).keys()]), o = { ...opt, months: all };
+  const bud = new Map(rowsFor('BUD', o).map(r => [dqKey(r), r]));
+  const fc = rowsFor(fcV, o).map(r => (isDqRow(r) && bud.get(dqKey(r))) || r), dqN = rowsFor(fcV, o).filter(isDqRow).length;
+  return { fcV, o, years: { 2023: rowsFor('VJ23', o), 2024: rowsFor('VJ24', o), 2025: rowsFor('VJ', o), 2026: fc }, bud: rowsFor('BUD', o), dqN };
+}
+function prognose(opt = {}, bis = 2030) {
+  const B = prognoseBase(opt), yrs = [2023, 2024, 2025, 2026], target = PROG_YEARS.filter(y => y <= bis);
+  const val = (rows, p, f) => lv(agg(rows.filter(r => r.pub === p && r.fmt === f))) || 0;
+  const combos = [];
+  DATA.publishers.forEach(p => DATA.formats.forEach(f => {
+    const v = yrs.map(y => val(B.years[y], p.id, f.id)); if (v.some(x => !(x > 0))) return;
+    const g = [v[1] / v[0] - 1, v[2] / v[1] - 1, v[3] / v[2] - 1], cagr = Math.pow(v[3] / v[0], 1 / 3) - 1;
+    const gB = val(B.bud, p.id, f.id) / v[2] - 1;
+    combos.push({ p, f, v, g, cagr, gB, lo: Math.min(...g), hi: Math.max(...g) });
+  }));
+  const proj = (c, y, rate) => c.v[3] * Math.pow(1 + rate, y - 2026);
+  const sum = (list, y, k) => list.reduce((s, c) => s + proj(c, y, c[k]), 0);
+  const tot = list => ({ ist: yrs.map((y, i) => list.reduce((s, c) => s + c.v[i], 0)), jahre: target.map(y => ({ jahr: y, basis: sum(list, y, 'cagr'), vorsichtig: sum(list, y, 'lo'), optimistisch: sum(list, y, 'hi') })) });
+  const T = tot(combos);
+  const group = (key, items) => items.map(it => { const l = combos.filter(c => c[key].id === it.id); if (!l.length) return null; const t = tot(l); return { name: it.name, ist2026: t.ist[3], cagr: Math.pow(t.ist[3] / t.ist[0], 1 / 3) - 1, jahre: t.jahre }; }).filter(Boolean);
+  // Treibertrend je AI-Werbeform (Reichweite, Auslastung, eTKP) 2023 → 2026
+  const drv = DATA.formats.filter(f => f.type === 'ai').map(f => { const r23 = B.years[2023].filter(r => r.fmt === f.id), r26 = B.years[2026].filter(r => r.fmt === f.id), a = agg(r23), b = agg(r26), ra = r23.reduce((x, r) => x + (r.reach || 0), 0), rb = r26.reduce((x, r) => x + (r.reach || 0), 0);
+    return { werbeform: f.name, reichweite: f.reachLabel, reichweiteCagr: ra > 0 ? Math.pow(rb / ra, 1 / 3) - 1 : null, auslastung2023: a.util, auslastung2026: b.util, eTkpCagr: a.etkp > 0 ? Math.pow(b.etkp / a.etkp, 1 / 3) - 1 : null }; });
+  // Monatsverteilung 2027 nach dem Saisonmuster 2026 (bereinigt)
+  const m26 = [...Array(12).keys()].map(m => lv(agg(B.years[2026].filter(r => r.m === m))) || 0), s26 = m26.reduce((a, b) => a + b, 0);
+  const b27 = T.jahre.find(j => j.jahr === 2027);
+  const budgetlogik2027 = combos.reduce((s, c) => s + c.v[3] * (1 + c.gB), 0);
+  return { fcV: B.fcV, dqN: B.dqN, combos: combos.length, ist: T.ist, jahre: T.jahre, jePublisher: group('p', DATA.publishers), jeWerbeform: group('f', DATA.formats), treiber: drv,
+    monate2027: b27 && s26 ? m26.map(x => x / s26 * b27.basis) : null, budgetlogik2027, cagrGesamt: Math.pow(T.ist[3] / T.ist[0], 1 / 3) - 1 };
+}
+function kiPrognose(a) {
+  const o = kiOpt(a); delete o.months;
+  const bis = PROG_YEARS.includes(+a.bis) ? +a.bis : 2030, P = prognose(o, bis), pct = x => kiP(x);
+  if (!P.combos) return { hinweis: 'Für die Auswahl liegen keine vollständigen Jahreswerte 2023–2026 vor – keine Prognose möglich.' };
+  return { betrachtung: { ...kiCtx(o), monate: 'Gesamtjahr (Prognose immer für ganze Jahre)' },
+    kennzeichnung: 'Schätzung auf Basis der (fiktiven) Dashboard-Daten – keine Planung, kein statistisches Zeitreihenmodell',
+    methode: 'Basis: durchschnittliches Jahreswachstum (CAGR) 2023 → 2026 je Publisher × Werbeform, fortgeschrieben ab 2026. Spanne: vorsichtig = schwächstes, optimistisch = stärkstes beobachtetes Jahreswachstum (2024, 2025, 2026) je Kombination. Summen über alle Kombinationen.',
+    datenbasisEur: { ist2023: kiR(P.ist[0]), ist2024: kiR(P.ist[1]), ist2025: kiR(P.ist[2]), basis2026: kiR(P.ist[3]) },
+    basis2026: `${VER[P.fcV].label}${P.dqN ? `, ${P.dqN} Datensatz/Datensätze mit Datenfehlern durch Budgetwerte ersetzt` : ''}`,
+    wachstumCagr2023bis2026Pct: pct(P.cagrGesamt),
+    prognose: P.jahre.map(j => ({ jahr: j.jahr, basisEur: kiR(j.basis), vorsichtigEur: kiR(j.vorsichtig), optimistischEur: kiR(j.optimistisch) })),
+    vergleichBudgetlogik2027Eur: kiR(P.budgetlogik2027),
+    jePublisher: P.jePublisher.map(x => ({ publisher: x.name, basis2026Eur: kiR(x.ist2026), cagrPct: pct(x.cagr), ...Object.fromEntries(x.jahre.map(j => [`basis${j.jahr}Eur`, kiR(j.basis)])) })),
+    jeWerbeform: P.jeWerbeform.map(x => ({ werbeform: x.name, basis2026Eur: kiR(x.ist2026), cagrPct: pct(x.cagr), ...Object.fromEntries(x.jahre.map(j => [`basis${j.jahr}Eur`, kiR(j.basis)])) })),
+    treibertrend2023bis2026: P.treiber.map(t => ({ werbeform: t.werbeform, reichweite: t.reichweite, reichweiteCagrPct: pct(t.reichweiteCagr), auslastung2023Pct: pct(t.auslastung2023), auslastung2026Pct: pct(t.auslastung2026), eTkpCagrPct: pct(t.eTkpCagr) })),
+    monate2027BasisEur: a.mitMonaten && P.monate2027 ? P.monate2027.map((x, m) => ({ monat: MONTHS_LONG[m], eur: kiR(x) })) : undefined,
+    annahmen: ['Die Entwicklung 2023–2026 setzt sich fort (keine Strukturbrüche, keine neuen Publisher oder Werbeformen)', 'Saison wie 2026', 'Provisionssätze und Publisher-Typen wie in der aktuellen Konfiguration', 'Ist-Jahre 2023–2025 sind fiktiv'],
+    grenzen: 'Nur vier Jahreswerte; je weiter in der Zukunft, desto unsicherer (Spanne wächst). Sondereffekte (z. B. Sport-Großereignis 2024, Relaunch 2023) stecken in den Wachstumsraten. Für Entscheidungen nicht als Plan verwenden.' };
+}
+function ansPrognose(q, text) {
+  const sc = chatScope(q), o = { ...sc.opt }; delete o.months;
+  const m = String(text || '').match(/20(2[7-9]|30)/), bis = m ? +m[0] : 2030, P = prognose(o, Math.max(2027, bis)), L = levelLabel();
+  if (!P.combos) return { html: '<p>Für diese Auswahl liegen keine vollständigen Jahreswerte 2023–2026 vor – eine Prognose ist nicht möglich.</p>' };
+  const rows = P.jahre.map(j => `<tr><td>${j.jahr}</td><td class="n">${fmtMioN(j.basis)}</td><td class="n">${fmtMioN(j.vorsichtig)}–${fmtMioN(j.optimistisch)}</td></tr>`).join('');
+  const top = (P.jePublisher.length > 1 ? P.jePublisher : P.jeWerbeform).slice().sort((x, y) => y.cagr - x.cagr);
+  return { html: `<p><b>Schätzung auf Basis der Dashboard-Daten</b> (${esc(L)}, ${esc(pubLabel(sc.pubs))}): Fortschreibung des durchschnittlichen Jahreswachstums 2023–2026 von <b>${fmtPct(P.cagrGesamt, 1, true)}</b> je Jahr.</p>
+    <div class="tbl-wrap" style="max-height:none"><table class="tbl"><thead><tr><th>Jahr</th><th class="n">Basis (Mio. €)</th><th class="n">Spanne (Mio. €)</th></tr></thead><tbody>
+    <tr><td>2026 (${esc(VER[P.fcV].label)}, bereinigt)</td><td class="n">${fmtMioN(P.ist[3])}</td><td class="n">–</td></tr>${rows}</tbody></table></div>
+    <p><b>Einordnung:</b> Am stärksten wächst ${esc(top[0].name)} (${fmtPct(top[0].cagr, 1, true)} p. a.), am schwächsten ${esc(top[top.length - 1].name)} (${fmtPct(top[top.length - 1].cagr, 1, true)} p. a.). Zum Vergleich: Mit der Wachstumslogik des Budgets 2026 ergäben sich für 2027 ${fmtEur(P.budgetlogik2027)}.</p>
+    <p class="muted" style="font-size:11.5px">Spanne: schwächstes bzw. stärkstes beobachtetes Jahreswachstum je Publisher × Werbeform. Annahmen: Entwicklung setzt sich fort, Saison wie 2026; Ist-Jahre fiktiv. Keine Planung – für Ausführlicheres den KI-Modus nutzen.</p>`
+    + srcHtml(['Quelle: IST 2023–2025 (fiktiv), ' + VER[P.fcV].label + ' (Datenfehler durch Budget ersetzt)', 'Quelle: Budgetplanung 2026']) };
+}
 function answer(text) {
   const q = parseQuestion(text);
   const has = re => q.has(re);
   if (isVjVersion() && has(/budget|abweich|warum|ursache|gründe|kommentar|summary|zusammenfassung|verbesser|maßnahm|risik|vorjahr|forecast|umsatz|umsätz|stehen|entwickel|handlungsbedarf/)) return ansVjInfo(q);
   if (has(/ebit|gewinn|marge|personalkost|mitarbeiter|cash|liquidit|aktienkurs|marktanteil|wettbewerb|kundenzufrieden|ebitda/)) return ansUnknown(q, 'Diese Kennzahl ist nicht in der Datenbasis des Dashboards enthalten und lässt sich auch nicht daraus berechnen.');
   if (has(/^\s*(hallo|hi|guten|moin|servus)|hilfe|was kannst du|wie funktionierst/)) return ansHelp();
+  if (!isVjVersion() && (has(/20(2[7-9]|30)|nächste[ns]? jahr|kommende[ns]? jahr|folgejahr|ausblick|langfrist|mehrjahr|in (zwei|drei|vier|2|3|4) jahren/) || (has(/prognos|vorhersage|hochrechnung für/) && !q.months.length && !has(/dezember|november|offene[ns]? monat|jahresende|ende des jahres|landung|2026/)))) return ansPrognose(q, text);
   if (has(/vorschlag|vorschlagen|ki-forecast/)) return ansSuggestion(q);
   if (has(/freigabe|freigegeben|freigeben|human in the loop/)) return ansApproval(q);
   if (has(/maßnahmen für (die )?geschäftsführung/)) return ansGfMeasures();
@@ -4265,6 +4336,8 @@ const KI_TOOLS = [
   { name: 'trend_vorschlag', description: 'KI-Trendvorschlag für die offenen Forecast-Monate (gesamt, je Monat, je Publisher) im Vergleich zu den Template-Planwerten, Jahreslandung mit Vorschlag bzw. Templates. Grundlage für Plausibilisierung und Schätzungen.', inputSchema: { type: 'object', properties: kiFilterProps }, execute: a => kiWith(a, () => kiTrend(a)) },
   { name: 'freigabe_status', description: 'Freigabestand, Regeln (inkl. Freigabe mit Vorbehalt), Übergabedatensätze mit Gründen, Felder der Übergabedatei, wo Menschen freigeben. Nur lesend.', inputSchema: { type: 'object', properties: {} }, execute: () => kiApproval() },
   { name: 'vorjahr_vergleich', description: 'Vergleich aktuelle Version gegen IST 2025 oder – mit „jahr“ – gegen IST 2024 bzw. IST 2023 (alle fiktiv) (Δ AJ-VJ, Δ in %, Δ eTKP, Δ Auslastung) gesamt oder je Monat, Publisher, Werbeform, Publisher × Werbeform, inkl. Sondereffekte und Herleitung der fiktiven Vorjahreswerte.', inputSchema: { type: 'object', properties: { jahr: { type: 'integer', enum: [2023, 2024, 2025], description: 'Vergleichsjahr (Standard 2025)' }, dimension: { type: 'string', enum: ['gesamt', 'monat', 'publisher', 'werbeform', 'publisher_werbeform'] }, ...kiFilterProps } }, execute: a => kiWith(a, () => kiVj(a)) },
+  { name: 'prognose_jahre', description: 'PROGNOSE für künftige Jahre 2027–2030 („nächstes Jahr“, „Ausblick“, „Prognose 2028“): Schätzung je Jahr mit Basis und Spanne (vorsichtig/optimistisch), je Publisher und Werbeform, Treibertrend (Reichweite, Auslastung, eTKP), optional Monatsverteilung 2027, Vergleich mit der Budgetlogik. Methode: durchschnittliches Jahreswachstum 2023–2026 fortgeschrieben. Für das laufende Jahr 2026 stattdessen kennzahlen bzw. trend_vorschlag nutzen.', inputSchema: { type: 'object', properties: { bis: { type: 'integer', enum: [2027, 2028, 2029, 2030], description: 'Letztes Prognosejahr (Standard 2030)' }, mitMonaten: { type: 'boolean', description: 'Monatsverteilung 2027 mitliefern' }, publisher: kiFilterProps.publisher, werbeform: kiFilterProps.werbeform, erloesgroesse: kiFilterProps.erloesgroesse } },
+    execute: a => kiWith(a, () => kiPrognose(a)) },
   { name: 'auffaelligkeiten_suchen', description: 'Durchsucht alle Kombinationen Publisher × Werbeform nach Auffälligkeiten (Budget-Ampel gelb/rot, deutliche Übererfüllung, Vorjahresabweichung, Frühwarnung über Hochrechnungen und Ist-Monate, Datenqualität) – sortiert nach Euro-Abweichung, mit bereinigter Treiberzerlegung, Art der Abweichung (preis-/mengengetrieben, Datenfehler) und Anteil an der Gesamtabweichung. Erster Schritt für „Was fällt auf?“, „Wo sollten wir genauer hinsehen?“.', inputSchema: { type: 'object', properties: { anzahl: { type: 'integer', minimum: 3, maximum: 25, description: 'Anzahl Auffälligkeiten (Standard 10)' }, ...kiFilterProps } },
     execute: a => kiWith(a, () => ({ betrachtung: kiCtx(kiOpt(a)), ...kiAnomalies(a) })) },
   { name: 'versionsverlauf', description: 'Entwicklung des Forecasts über die Hochrechnungen FC I bis zur gewählten Version: Werte, Veränderung je Version (€ und %), Ampel je Version, Rückgänge und Ist-Monate in Folge unter Budget, nötige Aufholung in den offenen Monaten, Beiträge je Publisher zur letzten Veränderung.', inputSchema: { type: 'object', properties: kiFilterProps },
@@ -4357,7 +4430,7 @@ function kiMd(t) {
   flush();
   return out.join('');
 }
-const KI_TOOL_LABEL = { zielwert_suchen: 'Zielwertsuche', kontext_lesen: 'Auswahl', kennzahlen: 'Kennzahlen', aufschluesselung: 'Aufschlüsselung', treiber: 'Treiber', szenario_rechnen: 'Szenario-Rechnung', datenqualitaet: 'Datenqualität', guv_ueberleitung: 'GuV-Überleitung', massnahmen_aus_daten: 'Maßnahmen aus Daten', trend_vorschlag: 'Trendvorschlag', freigabe_status: 'Freigabestand', vorjahr_vergleich: 'Vorjahreswerte', auffaelligkeiten_suchen: 'Auffälligkeiten', versionsverlauf: 'Verlauf FC I–IV', rechenweg_prototyp: 'Rechenweg', wissen_suchen: 'Vorlesungsunterlagen' };
+const KI_TOOL_LABEL = { zielwert_suchen: 'Zielwertsuche', kontext_lesen: 'Auswahl', kennzahlen: 'Kennzahlen', aufschluesselung: 'Aufschlüsselung', treiber: 'Treiber', szenario_rechnen: 'Szenario-Rechnung', datenqualitaet: 'Datenqualität', guv_ueberleitung: 'GuV-Überleitung', massnahmen_aus_daten: 'Maßnahmen aus Daten', trend_vorschlag: 'Trendvorschlag', freigabe_status: 'Freigabestand', vorjahr_vergleich: 'Vorjahreswerte', auffaelligkeiten_suchen: 'Auffälligkeiten', versionsverlauf: 'Verlauf FC I–IV', rechenweg_prototyp: 'Rechenweg', wissen_suchen: 'Vorlesungsunterlagen', prognose_jahre: 'Prognose 2027–2030' };
 
 /* ---------- Frage an die KI ---------- */
 async function askKI(text, shown) {
