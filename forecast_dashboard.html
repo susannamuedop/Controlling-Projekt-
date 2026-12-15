@@ -535,6 +535,7 @@ select.sel,.ms-btn,.btn,.seg{height:34px;border-radius:var(--radius)}
 .msg .kv-tbl table{border-collapse:collapse;font-size:11.5px;width:100%}
 .msg .kv-tbl td{border-bottom:1px solid var(--line);padding:3px 6px;white-space:nowrap}
 .msg .kv-tbl tr:first-child td{font-weight:600;background:var(--surface-2)}
+.ki-diag{margin-top:6px;font-size:10.5px;color:var(--text-3);border-top:1px dashed var(--line);padding-top:4px}
 .msg .srcs.warn{color:var(--orange)}
 </style>
 <div class="app">
@@ -3938,7 +3939,7 @@ function askChat(text, shown) {
   const typing = addMsg('bot', '<span class="typing"><i></i><i></i><i></i></span>');
   setTimeout(() => {
     let res; try { res = answer(text); } catch (e) { console.error(e); res = { html: '<p>Bei der Berechnung ist ein Fehler aufgetreten. Bitte Filter prüfen oder die Frage umformulieren.</p>' }; }
-    renderAnswer(typing, res);
+    renderAnswer(typing, { ...res, html: res.html + kiDiagHtml(`regelbasierter Modus – ${kiRuleReason()}`) });
   }, 380);
 }
 function openScenarioFromChat() {
@@ -4455,6 +4456,24 @@ function kiMd(t) {
 }
 const KI_TOOL_LABEL = { zielwert_suchen: 'Zielwertsuche', kontext_lesen: 'Auswahl', kennzahlen: 'Kennzahlen', aufschluesselung: 'Aufschlüsselung', treiber: 'Treiber', szenario_rechnen: 'Szenario-Rechnung', datenqualitaet: 'Datenqualität', guv_ueberleitung: 'GuV-Überleitung', massnahmen_aus_daten: 'Maßnahmen aus Daten', trend_vorschlag: 'Trendvorschlag', freigabe_status: 'Freigabestand', vorjahr_vergleich: 'Vorjahreswerte', auffaelligkeiten_suchen: 'Auffälligkeiten', versionsverlauf: 'Verlauf FC I–IV', rechenweg_prototyp: 'Rechenweg', wissen_suchen: 'Vorlesungsunterlagen', prognose_jahre: 'Prognose 2027–2030' };
 
+/* ---------- K1: Diagnose und K6: Modellstufe ---------- */
+const KI_DIAG = true; // Testphase: Diagnosezeile unter jeder Antwort
+const KI_DEEP_RE = /warum|analys|bewert|einschätz|empfehl|prognos|ausblick|vorhersag|lage|was fällt|auffällig|risik|chanc|ursach|maßnahm|vertief|strateg|entwickl|trend|zusammenh|20(2[7-9]|30)|nächste[ns]? jahr/i;
+const KI_TOOL_PRIO = ['kontext_lesen', 'kennzahlen', 'auffaelligkeiten_suchen', 'prognose_jahre', 'treiber', 'aufschluesselung', 'versionsverlauf', 'datenqualitaet', 'szenario_rechnen', 'trend_vorschlag', 'zielwert_suchen', 'massnahmen_aus_daten', 'vorjahr_vergleich', 'guv_ueberleitung', 'freigabe_status', 'rechenweg_prototyp', 'wissen_suchen'];
+const KI_ERR = {
+  not_granted: 'Die KI wurde in dieser Ansicht nicht freigegeben (Zustimmung abgelehnt oder von der Organisation gesperrt).',
+  sampling_disabled: 'Claude ist für dieses Konto oder diese Organisation nicht verfügbar (z. B. bei Gästen, deren Organisation die KI nicht freigibt).',
+  rate_limited: 'Das Nutzungslimit der KI ist erreicht – bitte später erneut versuchen.',
+  session_expired: 'Die Anmeldung ist abgelaufen – bitte bei claude.ai neu anmelden.',
+  tools_unavailable: 'In dieser Ansicht kann die KI keine Dashboard-Werkzeuge nutzen.',
+  prompt_too_large: 'Die Anfrage war zu groß (zu viele oder zu große Werkzeugergebnisse).',
+  invalid_request: 'Die Anfrage wurde abgelehnt (ungültige Anfrage oder Einschränkung des Kontos).',
+  refused: 'Claude hat die Anfrage abgelehnt.',
+  cancelled: 'Antwort abgebrochen.'
+};
+const kiDiagHtml = t => KI_DIAG ? `<div class="ki-diag">Diagnose: ${t}</div>` : '';
+const kiRuleReason = () => KI.state === 'pending' ? 'KI wird noch geprüft' : KI.state === 'off' ? 'KI in dieser Ansicht nicht verfügbar (z. B. lokal geöffnet oder nicht freigegeben)' : KI.consent === 'no' ? 'KI-Nutzung abgelehnt' : KI.consent !== 'yes' ? 'Zustimmung zur KI noch offen' : 'KI aktiv';
+
 /* ---------- Frage an die KI ---------- */
 async function askKI(text, shown) {
   if (KI.busy) { toast('Die KI antwortet noch – bitte kurz warten'); return; }
@@ -4463,25 +4482,31 @@ async function askKI(text, shown) {
   const node = addMsg('bot', head + '<span class="typing"><i></i><i></i><i></i></span>');
   KI.busy = true; KI.ctrl = new AbortController();
   const used = [];
-  const tools = KI_TOOLS.map(t => ({ name: t.name, description: t.description, inputSchema: t.inputSchema,
+  const lim = KI.limits, maxT = lim && lim.tools ? lim.tools.maxCount : null;
+  const toolDefs = maxT && maxT < KI_TOOLS.length ? KI_TOOL_PRIO.map(n => KI_TOOLS.find(t => t.name === n)).filter(Boolean).slice(0, maxT) : KI_TOOLS;
+  const tools = toolDefs.map(t => ({ name: t.name, description: t.description, inputSchema: t.inputSchema,
     execute: async inp => { used.push(t.name); try { return t.execute(inp || {}); } catch (e) { return { fehler: String((e && e.message) || e) }; } } }));
+  // K6: gründlichere Modellstufe für Analyse-, Bewertungs- und Prognosefragen
+  const deep = KI_DEEP_RE.test(text), tiers = lim && lim.modelTiers, tier = deep && (!tiers || tiers.includes('complex')) ? 'complex' : 'default', t0 = Date.now();
   const hist = KI.hist.slice(-12);
-  const msgs = [{ role: 'user', content: kiSystemPrompt() }, { role: 'assistant', content: 'Verstanden. Ich arbeite nur mit den Werkzeugen, kennzeichne Vorschläge und Schätzungen und führe keine Aktionen aus.' }, ...hist, { role: 'user', content: text }];
+  const msgs = [{ role: 'user', content: kiSystemPrompt() }, { role: 'assistant', content: 'Verstanden. Ich arbeite als Controller nur mit den Werkzeugen, bewerte und ordne jede Zahl ein, gebe begründete Empfehlungen, kennzeichne Vorschläge, Schätzungen und Vermutungen und führe keine Aktionen aus.' }, ...hist, { role: 'user', content: text }];
   const log = $('#chatLog');
   try {
-    const res = await KI.sample(msgs, { tools, cache: false, signal: KI.ctrl.signal,
+    const res = await KI.sample(msgs, { tools, cache: false, signal: KI.ctrl.signal, modelTier: tier,
       onText: ({ text: t }) => { node.innerHTML = head + kiMd(t || 'Denke nach …'); log.scrollTop = log.scrollHeight; } });
     const ans = (res && res.text) || '';
     KI.hist.push({ role: 'user', content: text }, { role: 'assistant', content: ans });
     const srcs = [...new Set(used)].map(n => KI_TOOL_LABEL[n] || n);
     node.innerHTML = head + kiMd(ans) + (srcs.length ? `<div class="srcs">🔎 Genutzte Dashboard-Daten: ${esc(srcs.join(', '))} · ${esc(contextLabel())}</div>` : '<div class="srcs warn">⚠ Ohne Datenabfrage beantwortet – bitte Zahlen prüfen.</div>')
-      + '<div class="draft">✎ KI-Entwurf – Vorschläge und Schätzungen prüfen; Entscheidungen und Aktionen bleiben beim Menschen.</div>';
+      + (res && res.truncated ? '<div class="srcs warn">⚠ Antwort an der Längen- oder Zeitgrenze abgeschnitten – frag nach „Bitte fortsetzen“ oder nach einem Teilaspekt.</div>' : '')
+      + '<div class="draft">✎ KI-Entwurf – Vorschläge und Schätzungen prüfen; Entscheidungen und Aktionen bleiben beim Menschen.</div>'
+      + kiDiagHtml(`KI-Modus · Modellstufe ${esc((res && res.modelTierApplied) || tier)}${(res && res.modelTierApplied && res.modelTierApplied !== tier) ? ` (angefragt: ${tier})` : ''} · ${used.length} Werkzeugaufruf(e)${used.length ? ': ' + esc([...new Set(used)].join(', ')) : ''} · ${res && res.truncated ? 'abgeschnitten' : 'vollständig'} · ${tools.length} Werkzeuge angeboten${maxT ? ` (max. ${maxT})` : ''} · ${Math.round((Date.now() - t0) / 1000)} s`);
   } catch (e) {
     const code = e && e.code;
-    if (code === 'not_granted') { kiSetConsent('no'); KI.state = 'off'; }
-    const why = code === 'not_granted' ? 'Die KI wurde in dieser Ansicht nicht freigegeben.' : code === 'rate_limited' ? 'Das Nutzungslimit der KI ist erreicht – bitte später erneut versuchen.' : e && e.name === 'AbortError' ? 'Antwort abgebrochen.' : 'Die KI ist gerade nicht erreichbar.';
+    if (code === 'not_granted' || code === 'sampling_disabled') { if (code === 'not_granted') kiSetConsent('no'); KI.state = 'off'; }
+    const why = KI_ERR[code] || (e && e.name === 'AbortError' ? KI_ERR.cancelled : 'Die KI ist gerade nicht erreichbar.');
     let res; try { res = answer(text); } catch (e2) { res = { html: '<p>Die Frage konnte nicht beantwortet werden.</p>' }; }
-    renderAnswer(node, { ...res, html: `<p class="muted" style="font-size:11.5px">${why} Antwort des regelbasierten Assistenten:</p>` + res.html });
+    renderAnswer(node, { ...res, html: `<p class="muted" style="font-size:11.5px">${why} Antwort des regelbasierten Assistenten:</p>` + res.html + kiDiagHtml(`KI-Fehler ${esc(code || (e && e.name) || 'unbekannt')}${e && e.message ? ' – ' + esc(String(e.message).slice(0, 160)) : ''} · Ersatz: regelbasierter Modus · Modellstufe angefragt ${tier} · ${tools.length} Werkzeuge angeboten${maxT ? ` (max. ${maxT})` : ''}`) });
   } finally { KI.busy = false; KI.ctrl = null; updateKiBadge(); log.scrollTop = log.scrollHeight; }
 }
 
@@ -4515,7 +4540,9 @@ function initKI() {
   updateKiBadge();
   (async () => {
     try { KI.sample = window.claude && typeof window.claude.use === 'function' ? await window.claude.use('sample') : null; } catch (e) { KI.sample = null; }
-    KI.state = KI.sample ? 'ready' : 'off'; updateKiBadge(); kiConsentCard();
+    KI.state = KI.sample ? 'ready' : 'off';
+    if (KI.sample && typeof KI.sample.limits === 'function') { try { KI.limits = await KI.sample.limits(); } catch (e) { KI.limits = null; } }
+    updateKiBadge(); kiConsentCard();
   })();
 }
 
