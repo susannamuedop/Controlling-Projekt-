@@ -49,3 +49,22 @@ Gefundene Schwachstellen und Korrekturen:
 - Offen: kein Werkzeug für Korrelation/Elastizität (Frage 7); Entstehung des Budgets (top-down/bottom-up) ist nicht in den Daten (Frage 19).
 
 Die Antworten selbst und die Wissensbasis bleiben außerhalb des Repositorys, weil sie Inhalte der urheberrechtlich geschützten Vorlesungsunterlagen wiedergeben. Live mit dem echten Modell auf claude.ai ist weiterhin eine Stichprobe durch das Team nötig.
+
+## Sparringspartner-Test Dez. 2026 (K1–K8)
+
+Ein Agent hat die 48 Fragen aus `chat_testkatalog_sparring.csv` (S001–S048) mit den Systemanweisungen je Abteilung (`agentenlauf/systemanweisung_brand|controlling|gf.txt`) und den echten Werkzeugen beantwortet; Ergebnisse in `agentenlauf/sparring-ergebnis-A.jsonl` und `-B.jsonl`.
+
+| Bereich | Fragen | erfüllt | teilweise |
+|---|---|---|---|
+| Prognose künftige Jahre | 12 | 11 | 1 (S010 Budgetlogik ohne Rechenweg) |
+| Bewerten statt berichten | 12 | 12 | – |
+| Lagebild und proaktive Hinweise | 8 | 8 | – |
+| Abteilungen | 8 | 7 | 1 (S039) |
+| Grenzen, Gäste und Diagnose | 8 | 6 | 2 (S045, S048) |
+| **Gesamt** | **48** | **44** | **4** |
+
+Die drei Abteilungen unterscheiden sich deutlich: Geschäftsführung mit Kernaussage zuerst und Entscheidungsbedarf, Controlling mit Rechenweg, Treiberzerlegung und Freigabefähigkeit, Brandmanagement mit erklärten Begriffen, konkreten nächsten Schritten und Rückfrage nach dem eigenen Publisher.
+
+Danach behoben: Oberflächenbegriffe (Diagnose, Modi, Fehlercodes, Lagebild) und „Bitte fortsetzen“ in der Systemanweisung; Kürze der Geschäftsführung vs. Pflichtangaben geklärt; Brand ohne eigenen Publisher bekommt ein Angebot zur Eingrenzung; `prognose_jahre` liefert jüngstes Jahreswachstum, Budgetlogik je Publisher mit Rechenweg und die bereinigten Datensätze; `rechenweg_prototyp` beschreibt die Jahresprognose; „KI aktivieren“ in `kontext_lesen`.
+
+Offen: kein Werkzeug für Vormonatsvergleiche einzelner Kennzahlen (das Lagebild deckt die Monatsabweichung ab); Szenario-Wirkungen nur für 2026; Spanne der Prognose nur je Jahr. Der Test simuliert die KI – eine Live-Stichprobe mit „KI AKTIV“ (Diagnosezeile beachten) bleibt nötig.
