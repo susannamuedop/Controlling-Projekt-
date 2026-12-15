@@ -1013,7 +1013,7 @@ const BUDV = (v = S.version) => isVjVersion(v) ? 'NONE' : isImportVersion(v) ? '
 const VJV = (v = S.version) => isVjVersion(v) ? 'NONE' : isImportVersion(v) ? 'IMP_VJ' : 'VJ';
 
 /* ---------- Aggregation ---------- */
-function emptyAgg() { return { n2: 0, n4: 0, guv: 0, kosten: 0, provExt: 0, kostenExt: 0, guvInt: 0, guvExt: 0, n2Int: 0, n2Ext: 0, n2Na: 0, openPubs: new Set(), provOpenPubs: new Set(), ded: Object.fromEntries(DATA.deductions.map(d => [d.id, 0])), poss: 0, sold: 0, n2ai: 0, vv: 0, pi: 0, possIS: 0, soldIS: 0, n2IS: 0, rows: 0, missing: 0, istRows: 0 }; }
+function emptyAgg() { return { n2: 0, n4: 0, guv: 0, kosten: 0, provExt: 0, kostenExt: 0, guvInt: 0, guvExt: 0, n2Int: 0, n2Ext: 0, n2Na: 0, openPubs: new Set(), provOpenPubs: new Set(), ded: Object.fromEntries(DATA.deductions.map(d => [d.id, 0])), poss: 0, sold: 0, n2ai: 0, vv: 0, pi: 0, piOS: 0, possIS: 0, soldIS: 0, n2IS: 0, rows: 0, missing: 0, istRows: 0 }; }
 function agg(rows) {
   const a = emptyAgg();
   rows.forEach(r => {
@@ -1028,8 +1028,10 @@ function agg(rows) {
       a.poss += c.poss; a.sold += c.sold; a.n2ai += c.n2;
       if (r.fmt === 'IS') { a.possIS += c.poss; a.soldIS += c.sold; a.n2IS += c.n2; if (isNum(r.reach)) a.vv += r.reach; }
       if (r.fmt === 'IP' && isNum(r.reach)) a.pi += r.reach; // PIs nur einmal zählen (Out-Stream nutzt dieselben PIs)
+      if (r.fmt === 'OS' && isNum(r.reach)) a.piOS += r.reach;
     }
   });
+  if (!a.pi && a.piOS) a.pi = a.piOS; // nur Out-Stream ausgewählt: dessen Page Impressions zeigen
   a.util = a.poss ? a.sold / a.poss : null;
   a.utilIS = a.possIS ? a.soldIS / a.possIS : null;
   a.etkp = a.sold ? a.n2ai / a.sold * 1000 : null;
@@ -1072,6 +1074,7 @@ function segmentDeviations(opt = {}) { // Publisher × Werbeform
 /* ---------- Szenarien ---------- */
 function scenarioDrivers(r, sc) {
   const o = { ...r };
+  if (sc.fmt && r.fmt !== sc.fmt) return o; // Szenario nur für eine Werbeform
   const open = sc.scope === 'all' || !r.isIst;
   if (open && r.imp) {
     // Import ohne Treiber: relative Änderungen wirken proportional auf den Umsatz (Erlös ∝ Reichweite × Auslastung × TKP)
@@ -1122,6 +1125,7 @@ function kiSuggestionRows(versionId = S.version, opt = {}) {
   const cut = V.istMonths, months = opt.months || S.months, pubs = opt.pubs || S.pubs, ges = opt.ges || S.ges, out = [];
   DATA.publishers.filter(p => pubs.has(p.id)).forEach(p => DATA.formats.forEach(f => {
     if (S.tplFilter.size && !S.tplFilter.has(p.id + '-' + f.id)) return;
+    if (opt.fmt && f.id !== opt.fmt) return;
     const tr = ytdTrend(versionId, p.id, f.id, cut);
     for (let m = cut; m < 12; m++) {
       if (!months.has(m)) continue;
@@ -3421,6 +3425,8 @@ function ansScenario(q, preset) {
   const sc = chatScope(q), p = preset || q.sc;
   const s = { util: 0, utilMode: 'rel', tkp: 0, reach: 0, scope: 'all' };
   const notes = [];
+  const fm = /in-?stream/.test(q.t) ? 'IS' : /in-?page/.test(q.t) ? 'IP' : /out-?stream/.test(q.t) ? 'OS' : null;
+  if (fm) { s.fmt = fm; notes.push(`Nur für ${FMT[fm].name}; die übrigen Werbeformen bleiben unverändert.`); }
   ['util', 'tkp', 'reach'].forEach(k => { if (!p[k]) return; let v = p[k].v; if (v === null) { v = q.neg ? -5 : q.pos ? 5 : -5; notes.push(`Kein Wert genannt – ${fmtNum(v, 0)} % angenommen.`); } s[k] = v; if (k === 'util' && p[k].pp) s.utilMode = 'pp'; });
   const R = runScenario(s, sc.opt), L = levelLabel();
   const desc = [s.util ? `Auslastung ${s.util > 0 ? '+' : '−'}${fmtNum(Math.abs(s.util), 1)} ${s.utilMode === 'pp' ? 'Prozentpunkte (absolut)' : '% (relativ)'}` : '', s.tkp ? `TKP ${s.tkp > 0 ? '+' : '−'}${fmtNum(Math.abs(s.tkp), 1)} %` : '', s.reach ? `Reichweite ${s.reach > 0 ? '+' : '−'}${fmtNum(Math.abs(s.reach), 1)} %` : ''].filter(Boolean).join(', ');
@@ -4205,6 +4211,8 @@ function kiScArgs(a) {
 }
 function kiScenario(a) {
   const o = kiOpt(a), sc = kiScArgs(a);
+  // Werbeform: Hebel wirkt nur auf diese Werbeform, Ergebnis aber für den gesamten Umsatz der Auswahl
+  if (o.fmt) { sc.fmt = o.fmt; delete o.fmt; }
   return kiWithCfg(a, () => {
     const R = runScenario(sc, o), excl = rowsFor(S.version, o).filter(r => FMT[r.fmt].type === 'ai' && isNum(r.util) && r.util > 1 && (sc.scope === 'all' || !r.isIst)).length;
     return { annahmen: { auslastung: sc.util + (sc.utilMode === 'pp' ? ' Prozentpunkte' : ' % relativ'), tkpPct: sc.tkp, reichweitePct: sc.reach, pauschalPct: sc.flat, provisionssaetze: a.provisionssaetze || 'laut Konfiguration', weitereKostenPct: a.weitereKostenPct || 'laut Konfiguration', typ: a.typ || 'laut Konfiguration',
@@ -4409,8 +4417,8 @@ function bindKbCard() {
   const d = $('#kbDel'); if (d) d.onclick = () => { KB = null; try { localStorage.removeItem(KB_KEY); } catch (e) { /* ohne Speicher */ } renderAll(); toast('Wissensbasis entfernt'); };
 }
 const KI_TOOLS = [
-  { name: 'kontext_lesen', description: 'Aktuelle Auswahl im Dashboard (Version, Erlösgröße, Filter, Rolle, ggf. eigener Publisher), Versionen, Publisher mit Typ/O&O/Sätzen, Werbeformen, Ampelschwellen, wo Menschen etwas selbst tun können, Datenhinweise.', inputSchema: { type: 'object', properties: {} },
-    execute: () => ({ auswahl: kiCtx(), rolle: ROLE[S.role], eigenerPublisher: S.pubs.size === 1 ? PUB[[...S.pubs][0]].name : 'nicht eindeutig (mehrere Publisher gefiltert) – bei „mein Publisher“ nachfragen',
+  { name: 'kontext_lesen', description: 'Rechenweg des Prototyps (Feld „rechenweg“: wie Forecast, Prognose und alle Kennzahlen berechnet werden, Datenquellen, Formeln, Ampel- und Prüfregeln) sowie aktuelle Auswahl im Dashboard (Version, Erlösgröße, Filter, Rolle, ggf. eigener Publisher), Versionen, Publisher mit Typ/O&O/Sätzen, Werbeformen, Ampelschwellen, wo Menschen etwas selbst tun können, Datenhinweise.', inputSchema: { type: 'object', properties: {} },
+    execute: () => ({ auswahl: kiCtx(), rolle: ROLE[S.role], rechenweg: kiMethod(), eigenerPublisher: S.pubs.size === 1 ? PUB[[...S.pubs][0]].name : 'nicht eindeutig (mehrere Publisher gefiltert) – bei „mein Publisher“ nachfragen',
       versionen: DATA.versions.filter(v => v.kind !== 'importref').map(v => ({ label: v.label, istMonate: v.istMonths ? `Jan–${MONTHS[v.istMonths - 1]}` : 'keine', stand: v.stand })),
       publisher: DATA.publishers.map(p => ({ name: p.name, segment: p.segment, gesellschaft: p.ges && GES[p.ges] ? GES[p.ges].name : 'nicht zugeordnet', typ: typLabel(pubCfg(p.id).typ), ownedOperated: !!pubCfg(p.id).oo, provisionssatzPct: kiP(pubCfg(p.id).prov) })),
       werbeformen: DATA.formats.map(f => f.name), ampel: ampelRegelText() + ' (Grenzen sind Annahmen, mit dem Controlling noch abzustimmen)', fruehwarnKriterien: { wesentlichkeitsgrenzeEur: eurGrenzeAktiv() ? AMPELCFG.eurGrenze : 'nicht festgelegt', hinweisAbRueckgaengenInFolge: AMPELCFG.trendFolgen, hinweisAbIstMonatenInFolgeUnterBudget: AMPELCFG.monateFolge },
@@ -4436,7 +4444,6 @@ const KI_TOOLS = [
     execute: a => kiWith(a, () => ({ betrachtung: kiCtx(kiOpt(a)), ...kiAnomalies(a) })) },
   { name: 'versionsverlauf', description: 'Entwicklung des Forecasts über die Hochrechnungen FC I bis zur gewählten Version: Werte, Veränderung je Version (€ und %), Ampel je Version, Rückgänge und Ist-Monate in Folge unter Budget, nötige Aufholung in den offenen Monaten, Beiträge je Publisher zur letzten Veränderung.', inputSchema: { type: 'object', properties: kiFilterProps },
     execute: a => kiWith(a, () => kiVersionTrend(a)) },
-  { name: 'rechenweg_prototyp', description: 'Wie der Prototyp den Forecast und alle Kennzahlen berechnet: Formeln, Datenquellen, Reichweite je Werbeform, Fallback, KI-Trendvorschlag, Treiberzerlegung, Ampel- und Prüfregeln, Grenzen. Für Fragen „Wie wird die Prognose berechnet?“, „Welche Daten fließen ein?“.', inputSchema: { type: 'object', properties: {} }, execute: () => kiMethod() },
   { name: 'wissen_suchen', description: 'Sucht in der geladenen Wissensbasis aus den Vorlesungsunterlagen (Controlling) nach fachlichen Inhalten, z. B. Forecast vs. Budget, Abweichungsanalyse, Kontrolle, Planung, Kennzahlen. Liefert Zusammenfassungen mit Quelle (Teil, Folie/Seite) oder den Hinweis, dass keine Wissensbasis geladen ist.', inputSchema: { type: 'object', properties: { suchbegriffe: { type: 'string', description: 'Fachbegriffe der Frage, z. B. "Forecast rollierend Budget"' }, anzahl: { type: 'integer', minimum: 1, maximum: 8 } }, required: ['suchbegriffe'] },
     execute: a => kiKnowledge(a) }
 ];
@@ -4501,7 +4508,7 @@ ANALYSEN (Ursachen, Entwicklungen, „Was fällt auf?“, „Wo stehen wir?“)
 - Behaupte keine Ursache, die die Daten nicht stützen. Externe Gründe (Markt, Kampagnen, Saison außerhalb der Daten) sind höchstens „Vermutung – zu prüfen bei …“.
 
 FACHWISSEN UND VORLESUNGSUNTERLAGEN
-- Bei Fach- und Methodenfragen (z. B. „Wie wird die Prognose berechnet?“, „Was ist der Unterschied zwischen Budget und Forecast?“, „Wie läuft eine Abweichungsanalyse?“) antworte verständlich und ausführlich in drei getrennten Teilen: 1. **Im Prototyp** – Rechenweg aus „rechenweg_prototyp“ (mit Beispielzahl aus den Werkzeugen, wenn hilfreich). 2. **Laut Vorlesungsunterlagen** – rufe „wissen_suchen“ auf und gib Treffer mit Quelle an: „Laut Vorlesungsunterlagen (Teil …, Folie …): …“. 3. **Eigene Schlussfolgerung** – deine Übertragung auf den Fall, ausdrücklich so gekennzeichnet.
+- Bei Fach- und Methodenfragen (z. B. „Wie wird die Prognose berechnet?“, „Was ist der Unterschied zwischen Budget und Forecast?“, „Wie läuft eine Abweichungsanalyse?“) antworte verständlich und ausführlich in drei getrennten Teilen: 1. **Im Prototyp** – Rechenweg aus „kontext_lesen“ (Feld „rechenweg“) (mit Beispielzahl aus den Werkzeugen, wenn hilfreich). 2. **Laut Vorlesungsunterlagen** – rufe „wissen_suchen“ auf und gib Treffer mit Quelle an: „Laut Vorlesungsunterlagen (Teil …, Folie …): …“. 3. **Eigene Schlussfolgerung** – deine Übertragung auf den Fall, ausdrücklich so gekennzeichnet.
 - Prüfe, ob ein Treffer die Frage wirklich betrifft; themenfremde Treffer verwendest du nicht. Vorlesungsinhalte nennst du nur aus Treffern von „wissen_suchen“ in der aktuellen Antwort – nicht aus dem Gesprächsverlauf oder aus Vorwissen.
 - Ist keine Wissensbasis geladen oder findet „wissen_suchen“ nichts Passendes, sag das offen („Dazu enthalten die geladenen Vorlesungsunterlagen keine Aussage“ bzw. „Es ist keine Wissensbasis geladen“) und erfinde keine Vorlesungsinhalte. Allgemeines Fachwissen nur mit dem Hinweis „allgemeines Fachwissen, nicht aus den Vorlesungsunterlagen“.
 
@@ -4555,12 +4562,12 @@ function kiMd(t) {
   flush();
   return out.join('');
 }
-const KI_TOOL_LABEL = { zielwert_suchen: 'Zielwertsuche', kontext_lesen: 'Auswahl', kennzahlen: 'Kennzahlen', aufschluesselung: 'Aufschlüsselung', treiber: 'Treiber', szenario_rechnen: 'Szenario-Rechnung', datenqualitaet: 'Datenqualität', guv_ueberleitung: 'GuV-Überleitung', massnahmen_aus_daten: 'Maßnahmen aus Daten', trend_vorschlag: 'Trendvorschlag', freigabe_status: 'Freigabestand', vorjahr_vergleich: 'Vorjahreswerte', auffaelligkeiten_suchen: 'Auffälligkeiten', versionsverlauf: 'Verlauf FC I–IV', rechenweg_prototyp: 'Rechenweg', wissen_suchen: 'Vorlesungsunterlagen', prognose_jahre: 'Prognose 2027–2030' };
+const KI_TOOL_LABEL = { zielwert_suchen: 'Zielwertsuche', kontext_lesen: 'Auswahl', kennzahlen: 'Kennzahlen', aufschluesselung: 'Aufschlüsselung', treiber: 'Treiber', szenario_rechnen: 'Szenario-Rechnung', datenqualitaet: 'Datenqualität', guv_ueberleitung: 'GuV-Überleitung', massnahmen_aus_daten: 'Maßnahmen aus Daten', trend_vorschlag: 'Trendvorschlag', freigabe_status: 'Freigabestand', vorjahr_vergleich: 'Vorjahreswerte', auffaelligkeiten_suchen: 'Auffälligkeiten', versionsverlauf: 'Verlauf FC I–IV', wissen_suchen: 'Vorlesungsunterlagen', prognose_jahre: 'Prognose 2027–2030' };
 
 /* ---------- K1: Diagnose und K6: Modellstufe ---------- */
 const KI_DIAG = true; // Testphase: Diagnosezeile unter jeder Antwort
 const KI_DEEP_RE = /warum|analys|bewert|einschätz|empfehl|prognos|ausblick|vorhersag|lage|was fällt|auffällig|risik|chanc|ursach|maßnahm|vertief|strateg|entwickl|trend|zusammenh|20(2[7-9]|30)|nächste[ns]? jahr/i;
-const KI_TOOL_PRIO = ['kontext_lesen', 'kennzahlen', 'auffaelligkeiten_suchen', 'prognose_jahre', 'treiber', 'aufschluesselung', 'versionsverlauf', 'datenqualitaet', 'szenario_rechnen', 'trend_vorschlag', 'zielwert_suchen', 'massnahmen_aus_daten', 'vorjahr_vergleich', 'guv_ueberleitung', 'freigabe_status', 'rechenweg_prototyp', 'wissen_suchen'];
+const KI_TOOL_PRIO = ['kontext_lesen', 'kennzahlen', 'auffaelligkeiten_suchen', 'prognose_jahre', 'treiber', 'aufschluesselung', 'versionsverlauf', 'datenqualitaet', 'szenario_rechnen', 'trend_vorschlag', 'zielwert_suchen', 'massnahmen_aus_daten', 'vorjahr_vergleich', 'guv_ueberleitung', 'freigabe_status', 'wissen_suchen'];
 const KI_ERR = {
   not_granted: 'Die KI wurde in dieser Ansicht nicht freigegeben (Zustimmung abgelehnt oder von der Organisation gesperrt).',
   sampling_disabled: 'Claude ist für dieses Konto oder diese Organisation nicht verfügbar (z. B. bei Gästen, deren Organisation die KI nicht freigibt).',
