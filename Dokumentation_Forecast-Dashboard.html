@@ -55,9 +55,9 @@ ul{padding-left:20px;margin:0 0 10px}
   <header>
     <div class="eyebrow">Projekt Controlling · Prototyp-Dokumentation</div>
     <h1>KI-gestütztes Umsatz-Forecast-Dashboard</h1>
-    <p class="muted">Begleitdokument zum klickbaren Prototyp <code>forecast_dashboard.html</code>. Alle Daten sind fiktiv und anonymisiert. Die Publisher heißen Alpha bis Epsilon, die Gesellschaften A bis C.</p>
+    <p class="muted">Begleitdokument zum klickbaren Prototyp <code>forecast_dashboard.html</code>. Alle Daten sind fiktiv und anonymisiert. Die Publisher heißen Alpha bis Epsilon, die Gesellschaften A bis C. Stand: 16.12.2026 (bis Pull Request #16).</p>
     <nav class="toc" aria-label="Kapitel">
-      <a href="#update">Überarbeitung Dez. 2026</a><a href="#feedback">Controller-Feedback</a><a href="#analyse">Analyse</a><a href="#optimierung">Optimierung</a><a href="#aufbau">Aufbau</a><a href="#bedienung">Bedienung &amp; Endgeräte</a><a href="#import">Excel-Import &amp; GuV</a><a href="#chat2">Controlling-Chat</a><a href="#vorschlag">KI-Vorschlag &amp; Freigabe</a><a href="#logik">Berechnungslogik</a><a href="#annahmen">Annahmen</a><a href="#chat">KI-Chat</a><a href="#grenzen">Einschränkungen</a><a href="#code">Code-Struktur</a><a href="#aenderungen">Änderungen</a>
+      <a href="#update">Überarbeitung Dez. 2026</a><a href="#feedback">Controller-Feedback</a><a href="#weiter">Weiterentwicklung &amp; KI-Chat</a><a href="#analyse">Analyse</a><a href="#optimierung">Optimierung</a><a href="#aufbau">Aufbau</a><a href="#bedienung">Bedienung &amp; Endgeräte</a><a href="#import">Excel-Import &amp; GuV</a><a href="#chat2">Controlling-Chat</a><a href="#vorschlag">KI-Vorschlag &amp; Freigabe</a><a href="#logik">Berechnungslogik</a><a href="#annahmen">Annahmen</a><a href="#chat">KI-Chat</a><a href="#grenzen">Einschränkungen</a><a href="#code">Code-Struktur</a><a href="#aenderungen">Änderungen</a>
     </nav>
   </header>
 
@@ -120,6 +120,31 @@ GuV-rel. extern  = Provision − weitere Kosten</pre>
       <li><b>Vorjahr IST 2025 (fiktiv)</b>: als Version „IST 2025 (Vorjahr)“ im Versions-Filter (ohne Budget-/Vorjahresvergleich, da Budget 2025 und IST 2024 nicht vorliegen) und als Bereich „Vorjahr 2025“ mit Δ AJ-VJ und Δ in % je Monat, Publisher und Werbeform – wie im Planungstemplate.</li>
       <li><b>Abgleich mit dem Planungstemplate</b>: Perioden IST 2025, FC IV 2026, BUD 2027, Trend 2028–2030 und sechs Werbeformen. Der Prototyp bleibt abgestimmt bei vier Werbeformen und ohne Planjahre 2027 ff.; alle Werte fiktiv und anonymisiert.</li>
     </ul>
+  </section>
+
+  <section id="weiter">
+    <h2>Weiterentwicklung und KI-Chat <span class="tag">Dez. 2026</span></h2>
+    <p>Seit dem Controller-Feedback wurden die folgenden Punkte jeweils analysiert, einzeln abgestimmt und umgesetzt. Alle Werte bleiben fiktiv und anonymisiert.</p>
+    <h3>Dashboard</h3>
+    <div class="tbl"><table>
+      <tr><th>Thema</th><th>Umsetzung</th></tr>
+      <tr><td>Ampel und Frühwarnung</td><td>Ein Wortschema: grün = unauffällig, gelb = beobachten, rot = handeln (Budget-Ampel, Datenqualität, Prüfung vor Übergabe). Jede Ampel ist anklickbar („Warum?“: Wert, Regel, Abstand zur nächsten Farbe, Treiber). Frühwarnung bei mehrfach gesunkenem Forecast (FC I → FC IV) und Ist-Monaten in Folge unter Budget, nötige Aufholung der offenen Monate. Grenzen sind Annahmen und in der Konfiguration anpassbar. Gelb ist #f2b600.</td></tr>
+      <tr><td>Vorjahreswerte 2023–2025</td><td>Neben IST 2025 auch IST 2024 und IST 2023 (fiktiv, aus dem Folgejahr zurückgerechnet, mit eigenen Sondereffekten). Netto 2: 69,79 · 73,74 · 77,13 · FC IV 2026 77,69 Mio. €. Als Versionen wählbar und im Bereich „Vorjahreswerte“; alle Werte in <code>daten/Vorjahreswerte_fiktiv_2023-2026.xlsx</code>.</td></tr>
+      <tr><td>Darstellung</td><td>Layoutfehler behoben, Kontextleiste auf allen Seiten, jede Box einklappbar, intern Lila / extern Pink, Erklärungen zu O&amp;O und Stream/Page, Weg „Power-BI-Export → Import“ (automatische Anbindung nicht umgesetzt).</td></tr>
+      <tr><td>Schriftbild</td><td>Einheitliche Skala: Kennzahl 30 · Seitentitel 26 · App- und Dialogtitel 19 · Abschnitt 14 fett · Fließtext 13 · Tabelle und Bedienung 12 · Kleintext 11 px; Formeln in Festbreitenschrift.</td></tr>
+    </table></div>
+    <h3>KI-Chat</h3>
+    <div class="tbl"><table>
+      <tr><th>Thema</th><th>Umsetzung</th></tr>
+      <tr><td>Echter KI-Agent</td><td>Im Online-Prototyp auf claude.ai antwortet Claude frei, mit Gesprächsverlauf, über das eigene Claude-Konto der betrachtenden Person. Lokal geöffnet, ohne Zustimmung oder bei Fehlern antwortet der regelbasierte Assistent.</td></tr>
+      <tr><td>Hinweis beim Einstieg</td><td>Startfenster einmal je Sitzung: Hinweis, dass KI-Antworten fehlerhaft oder unvollständig sein können, Bestätigung über „Verstanden – KI aktivieren“ oder „Verstanden – ohne KI“. Kennzeichen im Chatkopf: KI AKTIV · KI BEREIT – aktivieren · OHNE KI.</td></tr>
+      <tr><td>Sparringspartner</td><td>Rolle „erfahrener Controller“: Zahlen werden eingeordnet, Risiken und Chancen benannt, Empfehlungen als „Vorschlag“ mit bezifferter Wirkung. Lagebild beim Öffnen mit den wichtigsten Hinweisen nach Euro-Wirkung.</td></tr>
+      <tr><td>Prognose 2027–2030</td><td>Schätzung auf Basis der Dashboard-Daten: durchschnittliches Jahreswachstum 2023–2026 je Publisher × Werbeform, Spanne aus schwächstem/stärkstem Jahreswachstum, Vergleich mit der Budgetlogik. 2027: 82,17 Mio. € (79,23–85,07). Nur im Chat, immer als Schätzung gekennzeichnet.</td></tr>
+      <tr><td>Antwortstil</td><td>Auswahl im Chatkopf: Brand / Fachabteilung, Controlling, Geschäftsführung. Antworten gelten nur für die gewählte Abteilung.</td></tr>
+      <tr><td>Bedienung</td><td>Symbol zum Vergrößern (halbe Seite, Dashboard bleibt daneben bedienbar), einklappbare Vorschläge, lange Antworten beginnen oben, Statuszeile „Liest … · n s“ mit Stopp, „Gründlicher analysieren“.</td></tr>
+      <tr><td>Geschwindigkeit</td><td>Frisch berechneter Datenstand in der Anweisung, unabhängige Werkzeuge in einer Runde, gründlichste Modellstufe nur für Prognose, Bewertung, Empfehlung, Strategie und Lagebericht. Die Datenabfragen selbst brauchen unter 30 ms; die Wartezeit entsteht beim Modell.</td></tr>
+      <tr><td>Tests</td><td>600 Testfragen plus 48 Sparring-Fragen, Agentenläufe mit den echten Werkzeugen, Blindvergleich alt/neu; Details in <code>tests/Testbericht_KI-Chat.md</code>.</td></tr>
+    </table></div>
   </section>
 
   <section id="analyse">
@@ -336,12 +361,13 @@ Abweichung relativ  = (Forecast − Budget) / Budget × 100</pre>
   <section id="chat">
     <h2>Funktionen des KI-Chats</h2>
     <ul>
-      <li><b>Simuliert und regelbasiert</b>, ohne externe KI-API. Der Chat erkennt Absicht, Publisher, Monate und Quartale, Prozentwerte, die Richtung (sinkt/steigt) sowie relative Änderung vs. Prozentpunkte.</li>
-      <li><b>Rollen:</b> Brand/Fachabteilung (verständlich, ohne Fachjargon), Controlling (Rechenwege, Treiberzerlegung, Quellen), Geschäftsführung (kurz, mit Ampel und Entscheidung).</li>
-      <li><b>Themen:</b> Umsatz und Budgetstatus, Abweichungen, Vorjahresabweichung über 10 %, Netto-Überleitung und Abzüge, Reichweite, Auslastung, TKP, beste und schwächste Monate, Templates, Datenqualität, Risiken und Handlungsbedarf, Szenarien (auch kombiniert), Stresstest, KI-Forecast-Vorschlag, Freigabestand, Management-Kommentar, Begriffserklärungen je Rolle.</li>
-      <li><b>Quellen</b> stehen unter jeder Antwort. Bei abgeleiteten Kennzahlen steht zusätzlich die Formel dabei.</li>
-      <li><b>Szenario-Antworten</b> zeigen Netto 2, Netto 4 und den GuV-relevanten Betrag vorher und nachher, die Veränderung in € und % sowie die Budgetabweichung. Sie tragen den Hinweis „Entwurf – noch nicht durch Controlling und Geschäftsführung freigegeben.“</li>
-      <li><b>Transparenz:</b> Fragen zu Kennzahlen außerhalb der Datenbasis (z. B. EBIT) beantwortet der Chat nicht, sondern sagt das offen. Er erfindet keine Zahlen.</li>
+      <li><b>Zwei Modi:</b> Im Online-Prototyp beantwortet Claude die Fragen als KI-Agent (Kennzeichen „KI AKTIV“). Lokal geöffnet, ohne Zustimmung oder nach einem KI-Fehler antwortet ein regelbasierter Assistent, der Schlüsselwörter und feste Muster erkennt.</li>
+      <li><b>16 nur lesende Werkzeuge:</b> Kennzahlen, Aufschlüsselung, Treiber, Szenario-Rechnung, Zielwertsuche, Datenqualität, GuV-Überleitung, Maßnahmen aus Daten, Trendvorschlag, Freigabestand, Vorjahresvergleich (2023–2025), Auffälligkeiten, Verlauf FC I–IV, Prognose 2027–2030, Kontext mit Rechenweg und Suche in der Wissensbasis. Sie nutzen dieselben Rechenfunktionen wie das Dashboard und verändern nichts.</li>
+      <li><b>Regeln:</b> Zahlen nur aus Datenstand und Werkzeugen; jede Zahl wird eingeordnet; Empfehlungen als „Vorschlag“; Schätzungen als „Schätzung auf Basis der Dashboard-Daten“ mit Methode und Annahmen; Trennung von belegt, möglicher Erklärung und Vermutung; Zeile „Quellen“ am Ende.</li>
+      <li><b>Keine Aktionen:</b> Der Chat analysiert und schlägt vor. Filter, Konfiguration, Varianten, Freigaben und Übergabe bleiben beim Menschen.</li>
+      <li><b>Vorlesungsunterlagen:</b> Eine Wissensbasis kann im Bereich „Methodik &amp; Annahmen“ nur im eigenen Browser geladen werden; sie gehört wegen des Urheberrechts nicht ins Repository oder in geteilte Fassungen.</li>
+      <li><b>Diagnosezeile</b> (Testphase) unter jeder Antwort: Modus, Modellstufe, Werkzeugaufrufe, Runden, erster Text nach … s, Gesamtzeit, bei Fehlern der Fehlercode.</li>
+      <li><b>Transparenz:</b> Fragen außerhalb der Datenbasis (z. B. EBIT) beantwortet der Chat nicht, sondern sagt das offen.</li>
     </ul>
   </section>
 
@@ -354,7 +380,9 @@ Abweichung relativ  = (Forecast − Budget) / Budget × 100</pre>
       <li>Keine SAP-Buchungen und keine SAP-Anbindung. Die Übergabedatei an die Finanzbuchhaltung ist eine Information. In der Online-Ansicht blockiert der Browser Downloads – die CSV wird dann zum Kopieren angezeigt.</li>
       <li>Keine Power-BI-Anbindung: Übernahme und tägliche Aktualisierung der Ist-Daten sind simuliert.</li>
       <li>Die Konfiguration (Typ, Sätze, SAP-Zuordnung) wird nur im Browser gespeichert.</li>
-      <li>Der Chat ist eine simulierte KI: regelbasierte Analyse auf den Dashboard-Daten, keine externe KI-API. Er versteht Schlüsselwörter und feste Muster, keine freie Sprache.</li>
+      <li>Der KI-Chat läuft nur im Online-Prototyp auf claude.ai, über das Claude-Konto der betrachtenden Person (eigene Zustimmung, eigenes Nutzungslimit). Organisationen von Gästen können die KI sperren. Lokal geöffnet antwortet der regelbasierte Assistent.</li>
+      <li>KI-Antworten können länger dauern, weil jede Werkzeug-Runde eine eigene Anfrage an das Modell ist (laut Plattform bei drei Runden meist 30–90 s; die Diagnosezeile zeigt die tatsächliche Zeit). KI-Antworten sind Entwürfe und müssen geprüft werden.</li>
+      <li>Die Prognose 2027–2030 ist eine Trendfortschreibung, kein statistisches Zeitreihenmodell und keine Planung.</li>
     </ul>
   </section>
 
@@ -370,6 +398,9 @@ Abweichung relativ  = (Forecast − Budget) / Budget × 100</pre>
       <tr><td><code>answer()</code>, <code>ans…()</code></td><td>KI-Chat: Erkennung der Frage und Antwortbausteine</td></tr>
       <tr><td><code>renderTplNav()</code>, <code>setTplFilter()</code>, <code>S.tplFilter</code></td><td>Template-Auswahl in der Navigation; die Auswahl wirkt über <code>rowsFor()</code> auf alle Bereiche</td></tr>
       <tr><td><code>setChatOpen()</code>, <code>setTplSheet()</code></td><td>Chat-Fenster und Template-Panel (Handy) öffnen/schließen</td></tr>
+      <tr><td><code>KI_TOOLS</code>, <code>kiSystemPrompt()</code>, <code>kiSnapshot()</code></td><td>KI-Chat: nur lesende Werkzeuge, Systemanweisung je Abteilung, frisch berechneter Datenstand</td></tr>
+      <tr><td><code>askKI()</code>, <code>kiPrognose()</code>, <code>lagebild()</code></td><td>KI-Anfrage mit Statuszeile und Stopp, Jahresprognose 2027–2030, Lagebild beim Öffnen</td></tr>
+      <tr><td><code>showStartDlg()</code>, <code>setChatWide()</code></td><td>Startfenster mit KI-Hinweis, großer Chat</td></tr>
       <tr><td>Tooltip-Modul</td><td>Erklärungen per Mouseover bzw. Antippen auf Touch-Geräten (<code>data-tip</code>)</td></tr>
     </table></div>
   </section>
@@ -384,6 +415,15 @@ Abweichung relativ  = (Forecast − Budget) / Budget × 100</pre>
       <tr><td>#4</td><td>Template-Auswahl auf dem Handy (Auswahl-Panel)</td></tr>
       <tr><td>#6</td><td>Überarbeitung nach Controlling-Austausch: Publisher intern/extern und O&amp;O, Provisionssatz je Publisher, GuV-relevanter Betrag, neue Bereiche, Übergabe an die FiBu</td></tr>
       <tr><td>#7</td><td>Plausibles Vorjahr (IST 2025) je Werbeform mit Saison und Sondereffekten; „Vorjahr einblenden“ in allen Übersichten</td></tr>
+      <tr><td>#8</td><td>Darstellung nach Controller-Feedback, neues Design, Vorjahr IST 2025 als Version</td></tr>
+      <tr><td>#9</td><td>KI-Assistent (Claude) im Chat mit nur lesenden Werkzeugen, Zustimmung und Testkatalog</td></tr>
+      <tr><td>#10</td><td>Verbesserungen E1–E12: Frühwarnung, Ampel-Begründung, ein Wortschema, Vorlesungsunterlagen, Layout, Farben, Einklappen, Power-BI-Weg</td></tr>
+      <tr><td>#11</td><td>Fiktive Vorjahreswerte 2023 und 2024 mit Excel</td></tr>
+      <tr><td>#12</td><td>KI-Chat als Controlling-Sparringspartner: Prognose 2027–2030, Bewertung, Abteilungen, Lagebild, Diagnose</td></tr>
+      <tr><td>#13</td><td>Gelbe Ampel #f2b600</td></tr>
+      <tr><td>#14</td><td>Startfenster mit KI-Hinweis, Antwortstil, einklappbare Vorschläge, großer Chat, 16 Werkzeuge</td></tr>
+      <tr><td>#15</td><td>Symbol zum Vergrößern, halbe Seite, einheitliche Schriftskala, Hinweis mit Bestätigung je Sitzung</td></tr>
+      <tr><td>#16</td><td>Schnellere KI-Antworten: Datenstand, gebündelte Werkzeuge, gezielte Modellstufe, Fortschritt und Stopp</td></tr>
       <tr><td>Dez. 2026</td><td>Überarbeitung nach Controlling-Austausch (siehe Kapitel „Überarbeitung Dez. 2026“)</td></tr>
       <tr><td>Dez. 2026</td><td>Darstellung nach Controller-Feedback (siehe Kapitel „Darstellung nach Controller-Feedback“)</td></tr>
     </table></div>

@@ -98,8 +98,8 @@ Abgestimmte Änderungen; Berechnungslogik und Kennzahlen bleiben unverändert.
 | E6 Layout | Leere Boxen auf „Weitere Kennzahlen“ (doppelte IDs), Ampel-Etikett außerhalb des Kastens, abgeschnittene Spalten (Vorjahr, Konfiguration), Handy-Überlauf (Szenarien, Template-Matrix) behoben; einheitliche Kontextleiste auf allen Seiten |
 | E7 Farben | Intern Lila, extern Pink (auch Delta und Importpalette); Orange bleibt der Ampel „beobachten“ vorbehalten |
 | E8 Stream/Page | Glossar und Hinweis: In-Stream → Video Views, In-Page und Out-Stream → Page Impressions (wie in der Planungsvorlage) |
-| E9 Vorjahreswerte | Reiter umbenannt, Jahresauswahl; nur Jahre mit Daten (derzeit 2025, fiktiv) sind wählbar, 2023/2024 gesperrt („keine Daten“) |
-| E10 Chat-Analysen | Feste Antwortgliederung, neue Werkzeuge `auffaelligkeiten_suchen`, `versionsverlauf`, `rechenweg_prototyp` |
+| E9 Vorjahreswerte | Reiter umbenannt, Jahresauswahl (seit PR #11 mit fiktiven Werten 2023 und 2024, siehe unten) |
+| E10 Chat-Analysen | Feste Antwortgliederung, neue Werkzeuge `auffaelligkeiten_suchen`, `versionsverlauf`, `rechenweg_prototyp` (seit PR #14 in `kontext_lesen`) |
 | E11 Einklappen | Jede Box ein- und ausklappbar (Kennzahlen-Kästen bleiben sichtbar), Kurzwert in der Kopfzeile, „Alle ein/aus“ je Seite, Zustand im Browser gemerkt |
 | E12 Power BI | Datenquellen: Weg „Power-BI-Export → Import“ mit erkannten Spalten; automatische Anbindung ausdrücklich als nicht umgesetzt und nicht geprüft markiert |
 
@@ -197,6 +197,14 @@ Pinker Button **AI Assistant** unten rechts öffnet den Chat als schwebendes Fen
 | [#6](https://github.com/susannamuedop/Controlling-Projekt-/pull/6) | Überarbeitung nach Controlling-Austausch: Publisher intern/extern und O&O, Provisionssatz je Publisher, GuV-relevanter Betrag, Statusübersicht, Publisher-Vergleich, Datenquellen, Konfiguration, Übergabe an die FiBu statt SAP-Upload |
 | [#7](https://github.com/susannamuedop/Controlling-Projekt-/pull/7) | Plausibles Vorjahr (IST 2025) je Werbeform mit Saison und Sondereffekten; „Vorjahr einblenden“ in allen Übersichten |
 | [#8](https://github.com/susannamuedop/Controlling-Projekt-/pull/8) | Darstellung nach Controller-Feedback: 4 Kästen mit beiden Vergleichen beim Forecast, eindeutige Abweichungen, Ist vs. Budget YTD, Zeitraum-Hinweis, weitere Kosten in der GuV-Überleitung, Vorjahr links, einheitlich Mio. €; neues Design (abgerundet, minimalistisch); Vorjahr IST 2025 als Version und Menüpunkt |
+| [#9](https://github.com/susannamuedop/Controlling-Projekt-/pull/9) | KI-Assistent (Claude) im Chat mit nur lesenden Werkzeugen, Zustimmung und Testkatalog |
+| [#10](https://github.com/susannamuedop/Controlling-Projekt-/pull/10) | Verbesserungen E1–E12: Frühwarnung, Ampel-Begründung, ein Wortschema, Vorlesungsunterlagen, Layout, Farben, Einklappen, Power-BI-Weg |
+| [#11](https://github.com/susannamuedop/Controlling-Projekt-/pull/11) | Fiktive Vorjahreswerte 2023 und 2024 mit Excel |
+| [#12](https://github.com/susannamuedop/Controlling-Projekt-/pull/12) | KI-Chat als Controlling-Sparringspartner: Prognose 2027–2030, Bewertung, Abteilungen, Lagebild, Diagnose |
+| [#13](https://github.com/susannamuedop/Controlling-Projekt-/pull/13) | Gelbe Ampel #f2b600 |
+| [#14](https://github.com/susannamuedop/Controlling-Projekt-/pull/14) | Startfenster mit KI-Hinweis, Antwortstil, einklappbare Vorschläge, großer Chat, 16 Werkzeuge |
+| [#15](https://github.com/susannamuedop/Controlling-Projekt-/pull/15) | Symbol zum Vergrößern, halbe Seite, einheitliche Schriftskala, Hinweis mit Bestätigung je Sitzung |
+| [#16](https://github.com/susannamuedop/Controlling-Projekt-/pull/16) | Schnellere KI-Antworten: Datenstand, gebündelte Werkzeuge, gezielte Modellstufe, Fortschritt und Stopp |
 
 Online-Ansicht des Prototyps: Claude-Artefakt „Umsatz-Forecast-Cockpit“ (wird mit jedem Merge aktualisiert).
 
