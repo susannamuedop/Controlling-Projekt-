@@ -98,3 +98,23 @@ Automatisch geprüft (1440 × 900, 390 × 844): Startfenster mit „Verstanden�
 4. Was passiert, wenn die Auslastung bei In-Stream um 5 % sinkt?
 5. Gibt es Auffälligkeiten, auf die ich hingewiesen werden sollte?
 6. Ist der Forecast plausibel genug für die Freigabe?
+
+## Antwortgeschwindigkeit Dez. 2026 (P1–P4, F1, M1)
+
+**Messung im Browser:** Alle 16 Werkzeuge zusammen brauchen unter 30 ms, „prognose_jahre“ 1 ms. Die Wartezeit entsteht beim Modell: Jede Werkzeug-Runde ist eine eigene Anfrage. Die Plattform nennt für 3 Runden auf der Standardstufe 30–90 s.
+
+**Vergleich alt/neu (simuliert):** Zwei Claude-Agenten beantworteten 12 freie Fragen, einer mit der alten und einer mit der neuen Systemanweisung, beide mit den echten Werkzeugen. Jeder CLI-Aufruf zählt als eine Runde. Ein dritter Agent bewertete die Antworten blind (Korrektheit, Tiefe, Empfehlung, Regeln, je 1–5).
+
+| | alt | neu |
+|---|---|---|
+| Modellrunden gesamt (12 Fragen) | 29 | 26 |
+| Werkzeugaufrufe gesamt | 53 | 52 |
+| Fragen auf Stufe „complex“ | 7 | 4 |
+| Fragen ohne Werkzeug (1 Runde) | 0 | 1 („Wie hoch ist der Forecast?“) |
+| Blindbewertung | 9 gleichwertig, bei Q04/Q08/Q10 zunächst alt besser | nach Nachschärfen der Anweisung bei Q04/Q08/Q10 neu besser (59 zu 52 Punkte), Antworten dort etwa 30 % länger |
+
+**Nachgeschärft:** Die neue Anweisung lieferte zuerst bei drei gezielten Fragen knappere Antworten (fehlende Ampelwirkung, Bereinigungen, Ist/Vorjahr). Deshalb kam die Regel „Der DATENSTAND ist Ausgangspunkt, keine Grenze … nicht knapper, aber auch nicht länger“ hinzu. Danach war die neue Fassung dort gleich schnell (2 Runden) und inhaltlich besser.
+
+**Grenzen:** Die Simulation misst Runden und Inhalt, keine Sekunden. Sie kann den Qualitätsunterschied zwischen den Modellstufen nicht abbilden, weil derselbe simulierende Agent antwortet. Im Test bündelte schon der „alte“ Agent Werkzeuge, obwohl die alte Anweisung ein schrittweises Vorgehen vorsah. Ein echtes Modell, das der alten Anweisung wörtlich folgte, brauchte vermutlich mehr Runden. Echte Zeiten zeigt die Diagnosezeile im Online-Prototyp (Runden, erster Text, Gesamtzeit).
+
+**Oberfläche (nachgebildete KI):** Statuszeile mit Schritt und Sekunden, Stopp mit Teilantwort, 2 parallele Werkzeuge = 1 Runde, „Gründlicher analysieren“ wechselt auf „complex“, Trennlinie und Hinweis bei geänderter Auswahl, Teilantwort bei Verbindungsabbruch, eigene Limit-Meldung, Frage bleibt nach der Antwort oben (8 px). Regression 11 Seiten × 3 Breiten ohne Auffälligkeiten.

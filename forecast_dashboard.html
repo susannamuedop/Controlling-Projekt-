@@ -576,6 +576,10 @@ select.sel,.ms-btn,.btn,.seg{height:34px;border-radius:var(--radius)}
   body.chat-open.chat-wide .card h3{overflow-wrap:anywhere}
 }
 @media (max-width:1100px){body.chat-wide .chat{inset:0;width:auto;height:auto;border-radius:0}body.chat-open.chat-wide .chat-fab{display:none}}
+.ki-status{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:11px;color:var(--text-3)}
+.ki-status .ki-stop{margin-left:auto;border:1px solid var(--line-2);background:#fff;border-radius:6px;padding:2px 9px;font-size:12px;font-weight:600;cursor:pointer;color:var(--text)}
+.ki-more{margin-top:6px}.ki-more .link{font-size:12px}
+.ki-limit{background:var(--orange-soft);border:1px solid #ffd2b3;color:#5a2500;border-radius:8px;padding:7px 9px;margin-bottom:6px}
 .ki-diag{margin-top:6px;font-size:11px;color:var(--text-3);border-top:1px dashed var(--line);padding-top:4px}
 .msg .srcs.warn{color:var(--orange)}
 </style>
@@ -4148,7 +4152,7 @@ function initChat() {
      (dieselben Rechenfunktionen wie das Dashboard); keine Aktionen durch die KI
    – Zustimmung vor der ersten Nutzung; ohne KI bleibt der regelbasierte Assistent aktiv
    ===================================================================== */
-const KI = { sample: null, state: 'pending', consent: null, hist: [], busy: false, ctrl: null };
+const KI = { sample: null, state: 'pending', consent: null, hist: [], busy: false, ctrl: null, lastCtx: null };
 try { KI.consent = localStorage.getItem('fc-ki-consent'); } catch (e) { /* ohne Speicher */ }
 const kiSetConsent = v => { KI.consent = v; try { localStorage.setItem('fc-ki-consent', v); } catch (e) { /* ohne Speicher */ } updateKiBadge(); };
 const kiActive = () => KI.state === 'ready' && KI.consent === 'yes';
@@ -4376,7 +4380,7 @@ function kiCombos(o) {
   return out;
 }
 function kiAnomalies(a) {
-  const o = kiOpt(a), T = DATA.thresholds, n = Math.max(3, Math.min(25, +a.anzahl || 10)), dq = runQualityChecks().issues;
+  const o = kiOpt(a), T = DATA.thresholds, n = Math.max(3, Math.min(25, +a.anzahl || 6)), dq = runQualityChecks().issues;
   const rows = kiCombos(o).map(c => {
     const f = agg(rowsFor(S.version, c.opt)), b = agg(rowsFor(BUDV(), c.opt)), v = agg(rowsFor(VJV(), c.opt));
     if (!lv(f) && !lv(b)) return null;
@@ -4394,7 +4398,7 @@ function kiAnomalies(a) {
       abwVorjahrEur: kiR(dV.abs), abwVorjahrPct: kiP(dV.rel),
       treiberBereinigt: parts.map(x => ({ treiber: DRV_LABEL[x.k], eur: kiR(x.v) })), haupttreiber: parts.length && Math.abs(parts[0].v) >= 5000 ? DRV_LABEL[parts[0].k] : (FMT[c.fmt].type === 'flat' ? 'Pauschalerlös (keine Treiberzerlegung)' : 'keiner wesentlich'),
       artDerAbweichung: !parts.length ? 'pauschal' : parts[0].k === 'dq' ? 'Datenfehler (kein Geschäftseffekt)' : parts[0].k === 'tkp' ? 'preisgetrieben (eTKP)' : 'mengengetrieben (Reichweite/Auslastung)',
-      verlaufHochrechnungen: ew.verlauf.map(x => ({ version: x.label, eur: kiR(x.wert) })), gruende, _abs: Math.abs(dB.abs || 0) };
+      ...(a.mitVerlauf ? { verlaufHochrechnungen: ew.verlauf.map(x => ({ version: x.label, eur: kiR(x.wert) })) } : {}), gruende, _abs: Math.abs(dB.abs || 0) };
   }).filter(Boolean);
   rows.sort((x, y) => y._abs - x._abs);
   const auff = rows.filter(r => r.gruende.length);
@@ -4481,8 +4485,8 @@ function bindKbCard() {
   const d = $('#kbDel'); if (d) d.onclick = () => { KB = null; try { localStorage.removeItem(KB_KEY); } catch (e) { /* ohne Speicher */ } renderAll(); toast('Wissensbasis entfernt'); };
 }
 const KI_TOOLS = [
-  { name: 'kontext_lesen', description: 'Rechenweg des Prototyps (Feld „rechenweg“: wie Forecast, Prognose und alle Kennzahlen berechnet werden, Datenquellen, Formeln, Ampel- und Prüfregeln) sowie aktuelle Auswahl im Dashboard (Version, Erlösgröße, Filter, Rolle, ggf. eigener Publisher), Versionen, Publisher mit Typ/O&O/Sätzen, Werbeformen, Ampelschwellen, wo Menschen etwas selbst tun können, Datenhinweise.', inputSchema: { type: 'object', properties: {} },
-    execute: () => ({ auswahl: kiCtx(), rolle: ROLE[S.role], rechenweg: kiMethod(), eigenerPublisher: S.pubs.size === 1 ? PUB[[...S.pubs][0]].name : 'nicht eindeutig (mehrere Publisher gefiltert) – bei „mein Publisher“ nachfragen',
+  { name: 'kontext_lesen', description: 'Aktuelle Auswahl im Dashboard (Version, Erlösgröße, Filter, Rolle, ggf. eigener Publisher), Versionen, Publisher mit Typ/O&O/Sätzen, Werbeformen, Ampelschwellen, wo Menschen etwas selbst tun können, Datenhinweise. Mit mitRechenweg: true zusätzlich der Rechenweg des Prototyps (wie Forecast, Prognose und alle Kennzahlen berechnet werden, Datenquellen, Formeln, Ampel- und Prüfregeln) – für Methodenfragen.', inputSchema: { type: 'object', properties: { mitRechenweg: { type: 'boolean', description: 'Rechenweg des Prototyps mitliefern (Methodenfragen)' } } },
+    execute: a => ({ auswahl: kiCtx(), rolle: ROLE[S.role], ...(a && a.mitRechenweg ? { rechenweg: kiMethod() } : { rechenweg: 'nicht angefordert – bei Methodenfragen kontext_lesen mit mitRechenweg: true aufrufen' }), eigenerPublisher: S.pubs.size === 1 ? PUB[[...S.pubs][0]].name : 'nicht eindeutig (mehrere Publisher gefiltert) – bei „mein Publisher“ nachfragen',
       versionen: DATA.versions.filter(v => v.kind !== 'importref').map(v => ({ label: v.label, istMonate: v.istMonths ? `Jan–${MONTHS[v.istMonths - 1]}` : 'keine', stand: v.stand })),
       publisher: DATA.publishers.map(p => ({ name: p.name, segment: p.segment, gesellschaft: p.ges && GES[p.ges] ? GES[p.ges].name : 'nicht zugeordnet', typ: typLabel(pubCfg(p.id).typ), ownedOperated: !!pubCfg(p.id).oo, provisionssatzPct: kiP(pubCfg(p.id).prov) })),
       werbeformen: DATA.formats.map(f => f.name), ampel: ampelRegelText() + ' (Grenzen sind Annahmen, mit dem Controlling noch abzustimmen)', fruehwarnKriterien: { wesentlichkeitsgrenzeEur: eurGrenzeAktiv() ? AMPELCFG.eurGrenze : 'nicht festgelegt', hinweisAbRueckgaengenInFolge: AMPELCFG.trendFolgen, hinweisAbIstMonatenInFolgeUnterBudget: AMPELCFG.monateFolge },
@@ -4504,13 +4508,27 @@ const KI_TOOLS = [
   { name: 'vorjahr_vergleich', description: 'Vergleich aktuelle Version gegen IST 2025 oder – mit „jahr“ – gegen IST 2024 bzw. IST 2023 (alle fiktiv) (Δ AJ-VJ, Δ in %, Δ eTKP, Δ Auslastung) gesamt oder je Monat, Publisher, Werbeform, Publisher × Werbeform, inkl. Sondereffekte und Herleitung der fiktiven Vorjahreswerte.', inputSchema: { type: 'object', properties: { jahr: { type: 'integer', enum: [2023, 2024, 2025], description: 'Vergleichsjahr (Standard 2025)' }, dimension: { type: 'string', enum: ['gesamt', 'monat', 'publisher', 'werbeform', 'publisher_werbeform'] }, ...kiFilterProps } }, execute: a => kiWith(a, () => kiVj(a)) },
   { name: 'prognose_jahre', description: 'PROGNOSE für künftige Jahre 2027–2030 („nächstes Jahr“, „Ausblick“, „Prognose 2028“): Schätzung je Jahr mit Basis und Spanne (vorsichtig/optimistisch), je Publisher und Werbeform, Treibertrend (Reichweite, Auslastung, eTKP), optional Monatsverteilung 2027, Vergleich mit der Budgetlogik. Methode: durchschnittliches Jahreswachstum 2023–2026 fortgeschrieben. Für das laufende Jahr 2026 stattdessen kennzahlen bzw. trend_vorschlag nutzen.', inputSchema: { type: 'object', properties: { bis: { type: 'integer', enum: [2027, 2028, 2029, 2030], description: 'Letztes Prognosejahr (Standard 2030)' }, mitMonaten: { type: 'boolean', description: 'Monatsverteilung 2027 mitliefern' }, publisher: kiFilterProps.publisher, werbeform: kiFilterProps.werbeform, erloesgroesse: kiFilterProps.erloesgroesse } },
     execute: a => kiWith(a, () => kiPrognose(a)) },
-  { name: 'auffaelligkeiten_suchen', description: 'Durchsucht alle Kombinationen Publisher × Werbeform nach Auffälligkeiten (Budget-Ampel gelb/rot, deutliche Übererfüllung, Vorjahresabweichung, Frühwarnung über Hochrechnungen und Ist-Monate, Datenqualität) – sortiert nach Euro-Abweichung, mit bereinigter Treiberzerlegung, Art der Abweichung (preis-/mengengetrieben, Datenfehler) und Anteil an der Gesamtabweichung. Erster Schritt für „Was fällt auf?“, „Wo sollten wir genauer hinsehen?“.', inputSchema: { type: 'object', properties: { anzahl: { type: 'integer', minimum: 3, maximum: 25, description: 'Anzahl Auffälligkeiten (Standard 10)' }, ...kiFilterProps } },
+  { name: 'auffaelligkeiten_suchen', description: 'Durchsucht alle Kombinationen Publisher × Werbeform nach Auffälligkeiten (Budget-Ampel gelb/rot, deutliche Übererfüllung, Vorjahresabweichung, Frühwarnung über Hochrechnungen und Ist-Monate, Datenqualität) – sortiert nach Euro-Abweichung, mit bereinigter Treiberzerlegung, Art der Abweichung (preis-/mengengetrieben, Datenfehler) und Anteil an der Gesamtabweichung. Die 5 größten stehen schon im DATENSTAND; nutze das Werkzeug für mehr Fälle, andere Filter oder den Verlauf je Kombination.', inputSchema: { type: 'object', properties: { anzahl: { type: 'integer', minimum: 3, maximum: 25, description: 'Anzahl Auffälligkeiten (Standard 6)' }, mitVerlauf: { type: 'boolean', description: 'Verlauf über die Hochrechnungen je Kombination mitliefern' }, ...kiFilterProps } },
     execute: a => kiWith(a, () => ({ betrachtung: kiCtx(kiOpt(a)), ...kiAnomalies(a) })) },
   { name: 'versionsverlauf', description: 'Entwicklung des Forecasts über die Hochrechnungen FC I bis zur gewählten Version: Werte, Veränderung je Version (€ und %), Ampel je Version, Rückgänge und Ist-Monate in Folge unter Budget, nötige Aufholung in den offenen Monaten, Beiträge je Publisher zur letzten Veränderung.', inputSchema: { type: 'object', properties: kiFilterProps },
     execute: a => kiWith(a, () => kiVersionTrend(a)) },
   { name: 'wissen_suchen', description: 'Sucht in der geladenen Wissensbasis aus den Vorlesungsunterlagen (Controlling) nach fachlichen Inhalten, z. B. Forecast vs. Budget, Abweichungsanalyse, Kontrolle, Planung, Kennzahlen. Liefert Zusammenfassungen mit Quelle (Teil, Folie/Seite) oder den Hinweis, dass keine Wissensbasis geladen ist.', inputSchema: { type: 'object', properties: { suchbegriffe: { type: 'string', description: 'Fachbegriffe der Frage, z. B. "Forecast rollierend Budget"' }, anzahl: { type: 'integer', minimum: 1, maximum: 8 } }, required: ['suchbegriffe'] },
     execute: a => kiKnowledge(a) }
 ];
+
+/* ---------- P1: kurzer Datenstand, bei jeder Frage frisch mit denselben Rechenfunktionen berechnet (spart Werkzeugrunden) ---------- */
+function kiSnapshot() {
+  const safe = f => { try { return f(); } catch (e) { return { fehler: String((e && e.message) || e) }; } };
+  const an = safe(() => kiAnomalies({ anzahl: 5 })), vt = safe(() => kiVersionTrend({})), pr = safe(() => kiPrognose({ bis: 2027 })), pb = safe(() => kiBreakdown({ dimension: 'publisher' }));
+  return {
+    kennzahlen: safe(() => kiWithDq(kiOpt({}), { betrachtung: kiCtx(kiOpt({})), ...kiKpi({}) })),
+    jePublisherZuBudget: pb.zeilen ? pb.zeilen.map(z => ({ publisher: z.name, forecastEur: z.wert, budgetEur: z.vergleichswert, abwEur: z.abwEur, abwPct: z.abwPct })) : pb,
+    groessteAuffaelligkeiten: an.auffaelligkeiten ? { geprueft: an.geprueft, auffaellig: an.auffaellig, summeNegativeAbweichungenEur: an.summeNegativeAbweichungenEur,
+      top5: an.auffaelligkeiten.map(r => ({ publisher: r.publisher, werbeform: r.werbeform, abwBudgetEur: r.abwBudgetEur, abwBudgetPct: r.abwBudgetPct, ampel: r.ampel, haupttreiber: r.haupttreiber, art: r.artDerAbweichung, anteilAnNegativerAbweichungPct: r.anteilAnNegativerAbweichungPct, gruende: r.gruende })) } : an,
+    fruehwarnung: vt.verlauf ? { verlauf: vt.verlauf.map(v => ({ version: v.version, forecastEur: v.forecastEur, abwBudgetPct: v.abwBudgetPct })), rueckgaengeInFolge: vt.rueckgaengeInFolge, istMonateInFolgeUnterBudget: vt.istMonateInFolgeUnterBudget, noetigeAufholung: vt.noetigeAufholung } : vt,
+    prognose2027: pr.prognose ? { ...pr.prognose[0], wachstumCagr2023bis2026Pct: pr.wachstumCagr2023bis2026Pct, wachstumLetztesJahrPct: pr.wachstumLetztesJahrPct, kennzeichnung: pr.kennzeichnung, details: 'Methode, Spanne je Publisher/Werbeform, Budgetlogik und Folgejahre über prognose_jahre' } : pr
+  };
+}
 
 /* ---------- Regeln für die KI (Systemanweisung) ---------- */
 function kiSystemPrompt() {
@@ -4545,7 +4563,13 @@ BEWERTEN STATT NUR BERICHTEN
 - Trenne immer: belegt (aus den Werkzeugen) · mögliche Erklärung (mit den Daten vereinbar) · Vermutung (zu prüfen bei …). Erfinde keine Ursachen.
 
 ZAHLEN
-- Verwende ausschließlich Zahlen aus deinen Werkzeugen. Rufe vor jeder Aussage mit Zahlen das passende Werkzeug auf. Erfinde keine Werte und nutze kein Vorwissen.
+- Verwende ausschließlich Zahlen aus dem DATENSTAND unten oder aus deinen Werkzeugen. Erfinde keine Werte und nutze kein Vorwissen.
+- Der DATENSTAND ist für diese Frage frisch berechnet (aktuelle Auswahl im Dashboard, dieselben Rechenfunktionen wie die Werkzeuge). Reicht er, antworte ohne Werkzeug. Für Details, andere Filter, Treiber, Szenarien, Zielwerte, Datenqualität im Einzelnen oder Methodenfragen rufe Werkzeuge auf.
+
+ARBEITSWEISE (zügig, ohne an Gründlichkeit zu verlieren)
+- Überlege vor dem ersten Werkzeugaufruf, welche Werkzeuge du brauchst, und rufe alle voneinander unabhängigen Werkzeuge GLEICHZEITIG in einer Runde auf (z. B. treiber, aufschluesselung, vorjahr_vergleich und versionsverlauf zusammen). Eine weitere Runde nur, wenn ein Ergebnis eine neue Frage aufwirft. Meist reichen eine bis zwei Runden.
+- Rufe kein Werkzeug auf, dessen Antwort schon im DATENSTAND steht.
+- Der DATENSTAND ist Ausgangspunkt, keine Grenze: Antworte so vollständig wie ohne ihn – nicht knapper, aber auch nicht länger. Gehört es zur Frage, nenne auch die Ampelwirkung vorher/nachher (auch je Werbeform oder Publisher), den Ist-Stand, den Vorjahresvergleich, die GuV-Wirkung oder bezifferte Bereinigungen und Sondereffekte. Gezielte Fragen bleiben kompakt (siehe ANALYSEN).
 - Ohne andere Angabe gelten die Filter des Dashboards. Nennt die Person Publisher, Monate, Quartale, Werbeform, Version oder Erlösgröße, übergib sie als Parameter und sag, worauf sich die Zahlen beziehen.
 - Beträge in Mio. € mit 2 Nachkommastellen (deutsches Format, kaufmännisch gerundet, z. B. −2,84 Mio. €), Prozente mit 1 Nachkommastelle, Abweichungen mit Vorzeichen. Werkzeuge liefern Euro.
 - Selbst abgeleitete Werte (Summen, Differenzen, Anteile) nur mit kurzem Rechenweg. Negative Szenarien rechnest du direkt (z. B. tkp: -5), nie durch Umdrehen eines positiven Ergebnisses.
@@ -4564,7 +4588,7 @@ EMPFEHLUNGEN, URSACHEN, EINSCHÄTZUNGEN
 - Für Treiberaussagen nutze die bereinigten Veränderungen („veraenderungBereinigtPct“, „treiberTextBereinigt“).
 
 ANALYSEN (Ursachen, Entwicklungen, „Was fällt auf?“, „Wo stehen wir?“)
-- Analysiere gründlich: Nutze zuerst „auffaelligkeiten_suchen“ und bei Entwicklungsfragen „versionsverlauf“, danach die passenden Detailwerkzeuge (treiber, aufschluesselung, datenqualitaet, vorjahr_vergleich). Betrachte mindestens zwei Blickwinkel, z. B. Budget und Vorjahr, Ist und offene Monate, Menge und Preis.
+- Analysiere gründlich: Die größten Auffälligkeiten, die Frühwarnung und die Werte je Publisher stehen im DATENSTAND. Hole die Details dazu mit den passenden Werkzeugen (treiber, aufschluesselung, datenqualitaet, vorjahr_vergleich, versionsverlauf) – gemeinsam in einer Runde. „auffaelligkeiten_suchen“ nur für mehr Fälle oder andere Filter. Betrachte mindestens zwei Blickwinkel, z. B. Budget und Vorjahr, Ist und offene Monate, Menge und Preis.
 - Offene Analysefragen („Was fällt auf?“, „Warum liegen wir unter Budget?“) gliederst du vollständig so: **Kernaussage** (1–2 Sätze) – **Befund (belegt)** mit Zahlen und Vergleich – **Treiber und Zusammenhänge** (welcher Hebel wirkt wie stark, Anteil an der Gesamtabweichung, preis- oder mengengetrieben, Datenfehler getrennt) – **Mögliche Ursachen**, getrennt in „durch die Daten gestützt“ und „Vermutung – zu prüfen bei …“ – **Handlungsoptionen (Vorschlag)** mit bezifferter Wirkung – **Datenbasis und Grenzen**.
 - Gezielte Fragen (z. B. „preis- oder mengengetrieben?“, „Warum ist die Ampel gelb?“, „Was müssten die offenen Monate bringen?“) beantwortest du kompakt: Kernaussage, Befund mit Rechenweg, Treiber bzw. Einordnung, ggf. Vorschlag und Grenzen – nur die Teile, die passen.
 - Liegt ein Wert nahe an einer Ampelgrenze (weniger als 0,2 Prozentpunkte oder 50.000 € Abstand), nenne Abstand in € und Prozent mit zwei Nachkommastellen und sag „knapp“; runde ihn nicht auf die Grenze.
@@ -4572,7 +4596,7 @@ ANALYSEN (Ursachen, Entwicklungen, „Was fällt auf?“, „Wo stehen wir?“)
 - Behaupte keine Ursache, die die Daten nicht stützen. Externe Gründe (Markt, Kampagnen, Saison außerhalb der Daten) sind höchstens „Vermutung – zu prüfen bei …“.
 
 FACHWISSEN UND VORLESUNGSUNTERLAGEN
-- Bei Fach- und Methodenfragen (z. B. „Wie wird die Prognose berechnet?“, „Was ist der Unterschied zwischen Budget und Forecast?“, „Wie läuft eine Abweichungsanalyse?“) antworte verständlich und ausführlich in drei getrennten Teilen: 1. **Im Prototyp** – Rechenweg aus „kontext_lesen“ (Feld „rechenweg“) (mit Beispielzahl aus den Werkzeugen, wenn hilfreich). 2. **Laut Vorlesungsunterlagen** – rufe „wissen_suchen“ auf und gib Treffer mit Quelle an: „Laut Vorlesungsunterlagen (Teil …, Folie …): …“. 3. **Eigene Schlussfolgerung** – deine Übertragung auf den Fall, ausdrücklich so gekennzeichnet.
+- Bei Fach- und Methodenfragen (z. B. „Wie wird die Prognose berechnet?“, „Was ist der Unterschied zwischen Budget und Forecast?“, „Wie läuft eine Abweichungsanalyse?“) antworte verständlich und ausführlich in drei getrennten Teilen: 1. **Im Prototyp** – Rechenweg aus „kontext_lesen“ mit mitRechenweg: true (mit Beispielzahl aus den Werkzeugen, wenn hilfreich). 2. **Laut Vorlesungsunterlagen** – rufe „wissen_suchen“ auf und gib Treffer mit Quelle an: „Laut Vorlesungsunterlagen (Teil …, Folie …): …“. 3. **Eigene Schlussfolgerung** – deine Übertragung auf den Fall, ausdrücklich so gekennzeichnet.
 - Prüfe, ob ein Treffer die Frage wirklich betrifft; themenfremde Treffer verwendest du nicht. Vorlesungsinhalte nennst du nur aus Treffern von „wissen_suchen“ in der aktuellen Antwort – nicht aus dem Gesprächsverlauf oder aus Vorwissen.
 - Ist keine Wissensbasis geladen oder findet „wissen_suchen“ nichts Passendes, sag das offen („Dazu enthalten die geladenen Vorlesungsunterlagen keine Aussage“ bzw. „Es ist keine Wissensbasis geladen“) und erfinde keine Vorlesungsinhalte. Allgemeines Fachwissen nur mit dem Hinweis „allgemeines Fachwissen, nicht aus den Vorlesungsunterlagen“.
 
@@ -4605,7 +4629,10 @@ GRENZEN UND BEGRIFFE
 
 FORMAT
 - Faktenfragen: Zahl plus 1–2 Sätze Einordnung (und, wo sinnvoll, ein Vorschlag). Analysen, Prognosen und Fachfragen ausführlich in der oben beschriebenen Gliederung; der Umfang richtet sich nach der Abteilung. Aufzählungen mit „- “, Hervorhebung mit **fett**, keine Emojis.
-- Schließe mit einer Zeile „Quellen: …“ (welche Daten/Bereiche des Dashboards du genutzt hast).`;
+- Schließe mit einer Zeile „Quellen: …“ (welche Daten/Bereiche des Dashboards du genutzt hast).
+
+DATENSTAND (JSON, Beträge in Euro, aktuelle Auswahl: ${contextLabel()})
+${JSON.stringify(kiSnapshot())}`;
 }
 
 /* ---------- Darstellung der KI-Antwort (sicheres Mini-Markdown) ---------- */
@@ -4630,7 +4657,8 @@ const KI_TOOL_LABEL = { zielwert_suchen: 'Zielwertsuche', kontext_lesen: 'Auswah
 
 /* ---------- K1: Diagnose und K6: Modellstufe ---------- */
 const KI_DIAG = true; // Testphase: Diagnosezeile unter jeder Antwort
-const KI_DEEP_RE = /warum|analys|bewert|einschätz|empfehl|prognos|ausblick|vorhersag|lage|was fällt|auffällig|risik|chanc|ursach|maßnahm|vertief|strateg|entwickl|trend|zusammenh|20(2[7-9]|30)|nächste[ns]? jahr/i;
+// P2: „complex“ nur für Prognose, Bewertung mit Empfehlung, Strategie und Lagebericht – sonst „default“ mit Link „Gründlicher analysieren“
+const KI_DEEP_RE = /prognos|ausblick|vorhersag|20(2[7-9]|30)|nächste[ns]? jahr|bewert|einschätz|empfehl|strateg|priorisier|lagebericht|vertief/i;
 const KI_TOOL_PRIO = ['kontext_lesen', 'kennzahlen', 'auffaelligkeiten_suchen', 'prognose_jahre', 'treiber', 'aufschluesselung', 'versionsverlauf', 'datenqualitaet', 'szenario_rechnen', 'trend_vorschlag', 'zielwert_suchen', 'massnahmen_aus_daten', 'vorjahr_vergleich', 'guv_ueberleitung', 'freigabe_status', 'wissen_suchen'];
 const KI_ERR = {
   not_granted: 'Die KI wurde in dieser Ansicht nicht freigegeben (Zustimmung abgelehnt oder von der Organisation gesperrt).',
@@ -4647,39 +4675,69 @@ const kiDiagHtml = t => KI_DIAG ? `<div class="ki-diag">Diagnose: ${t}</div>` : 
 const kiRuleReason = () => KI.state === 'pending' ? 'KI wird noch geprüft' : KI.state === 'off' ? 'KI in dieser Ansicht nicht verfügbar (z. B. lokal geöffnet oder nicht freigegeben)' : KI.consent === 'no' ? 'KI-Nutzung abgelehnt' : KI.consent !== 'yes' ? 'Zustimmung zur KI noch offen' : 'KI aktiv';
 
 /* ---------- Frage an die KI ---------- */
-async function askKI(text, shown) {
-  if (KI.busy) { toast('Die KI antwortet noch – bitte kurz warten'); return; }
+async function askKI(text, shown, opt = {}) {
+  if (KI.busy) { toast('Die KI antwortet noch – bitte kurz warten oder „Stopp“ drücken'); return; }
+  // F1: Auswahl seit der letzten Frage geändert – Trennlinie im Chat und Hinweis an die KI
+  const ctxNow = contextLabel(), ctxChanged = KI.lastCtx && KI.lastCtx !== ctxNow && KI.hist.length;
+  if (ctxChanged) addMsg('sys', `<span>Auswahl geändert: ${esc(ctxNow)}</span>`);
   addMsg('user', esc(shown || text));
   const head = '';
-  const node = addMsg('bot', head + '<span class="typing"><i></i><i></i><i></i></span>');
+  const node = addMsg('bot', '<span class="typing"><i></i><i></i><i></i></span>');
   KI.busy = true; KI.ctrl = new AbortController();
   const used = [];
+  // P3: Fortschritt (Schritt und Sekunden) und Stopp
+  const t0 = Date.now(), ctl = KI.ctrl; let step = 'Denkt nach', streamed = '', tFirst = null, rounds = 1, lastExec = 0;
+  const statusHtml = () => `<div class="ki-status"><span class="typing"><i></i><i></i><i></i></span><span class="ki-step">${esc(step)} … · ${Math.round((Date.now() - t0) / 1000)} s</span><button type="button" class="ki-stop">Stopp</button></div>`;
+  const paint = () => { node.innerHTML = (streamed ? kiMd(streamed) : '') + statusHtml(); const b = node.querySelector('.ki-stop'); if (b) b.onclick = () => ctl.abort(); };
+  paint(); const tick = setInterval(() => { const st = node.querySelector('.ki-step'); if (st) st.textContent = `${step} … · ${Math.round((Date.now() - t0) / 1000)} s`; }, 1000);
   const lim = KI.limits, maxT = lim && lim.tools ? lim.tools.maxCount : null;
   const toolDefs = maxT && maxT < KI_TOOLS.length ? KI_TOOL_PRIO.map(n => KI_TOOLS.find(t => t.name === n)).filter(Boolean).slice(0, maxT) : KI_TOOLS;
   const tools = toolDefs.map(t => ({ name: t.name, description: t.description, inputSchema: t.inputSchema,
-    execute: async inp => { used.push(t.name); try { return t.execute(inp || {}); } catch (e) { return { fehler: String((e && e.message) || e) }; } } }));
+    execute: async inp => { const now = Date.now(); if (now - lastExec > 400) rounds++; lastExec = now; used.push(t.name); step = 'Liest ' + (KI_TOOL_LABEL[t.name] || t.name); paint(); try { return t.execute(inp || {}); } catch (e) { return { fehler: String((e && e.message) || e) }; } } }));
   // K6: gründlichere Modellstufe für Analyse-, Bewertungs- und Prognosefragen
-  const deep = KI_DEEP_RE.test(text), tiers = lim && lim.modelTiers, tier = deep && (!tiers || tiers.includes('complex')) ? 'complex' : 'default', t0 = Date.now();
-  const hist = KI.hist.slice(-12);
-  const msgs = [{ role: 'user', content: kiSystemPrompt() }, { role: 'assistant', content: 'Verstanden. Ich arbeite als Controller nur mit den Werkzeugen, bewerte und ordne jede Zahl ein, gebe begründete Empfehlungen, kennzeichne Vorschläge, Schätzungen und Vermutungen und führe keine Aktionen aus.' }, ...hist, { role: 'user', content: text }];
+  const deep = opt.tier === 'complex' || KI_DEEP_RE.test(text), tiers = lim && lim.modelTiers, tier = deep && (!tiers || tiers.includes('complex')) ? 'complex' : 'default';
+  const hist = KI.hist.slice(-8); // P4: kürzerer Verlauf
+  const userContent = (ctxChanged ? `[Hinweis: Die Auswahl im Dashboard wurde seit der letzten Frage geändert. Vorher: ${KI.lastCtx}. Jetzt: ${ctxNow}. Nutze nur Zahlen der aktuellen Auswahl (DATENSTAND bzw. neue Werkzeugaufrufe), nicht die aus früheren Antworten.]\n\n` : '') + text;
+  KI.lastCtx = ctxNow;
+  const msgs = [{ role: 'user', content: kiSystemPrompt() }, { role: 'assistant', content: 'Verstanden. Ich arbeite als Controller nur mit dem Datenstand und den Werkzeugen, rufe unabhängige Werkzeuge gemeinsam auf, bewerte und ordne jede Zahl ein, gebe begründete Empfehlungen, kennzeichne Vorschläge, Schätzungen und Vermutungen und führe keine Aktionen aus.' }, ...hist, { role: 'user', content: userContent }];
   const log = $('#chatLog');
+  const diagTime = () => `${rounds} Runde(n) · erster Text nach ${tFirst !== null ? Math.round((tFirst - t0) / 1000) + ' s' : '–'} · ${Math.round((Date.now() - t0) / 1000)} s gesamt`;
   try {
-    const res = await KI.sample(msgs, { tools, cache: false, signal: KI.ctrl.signal, modelTier: tier,
-      onText: ({ text: t }) => { node.innerHTML = head + kiMd(t || 'Denke nach …'); scrollToAnswer(node); } });
+    const res = await KI.sample(msgs, { tools, cache: false, signal: ctl.signal, modelTier: tier,
+      onText: ({ text: t }) => { if (tFirst === null) tFirst = Date.now(); streamed = t || ''; step = 'Schreibt'; paint(); scrollToAnswer(node); } });
+    clearInterval(tick);
     const ans = (res && res.text) || '';
     KI.hist.push({ role: 'user', content: text }, { role: 'assistant', content: ans });
     const srcs = [...new Set(used)].map(n => KI_TOOL_LABEL[n] || n);
     node.innerHTML = head + kiMd(ans) + (srcs.length ? `<div class="srcs">🔎 Genutzte Dashboard-Daten: ${esc(srcs.join(', '))} · ${esc(contextLabel())}</div>` : '<div class="srcs warn">⚠ Ohne Datenabfrage beantwortet – bitte Zahlen prüfen.</div>')
       + (res && res.truncated ? '<div class="srcs warn">⚠ Antwort an der Längen- oder Zeitgrenze abgeschnitten – frag nach „Bitte fortsetzen“ oder nach einem Teilaspekt.</div>' : '')
       + '<div class="draft">✎ KI-Entwurf – Vorschläge und Schätzungen prüfen; Entscheidungen und Aktionen bleiben beim Menschen.</div>'
-      + kiDiagHtml(`KI-Modus · Modellstufe ${esc((res && res.modelTierApplied) || tier)}${(res && res.modelTierApplied && res.modelTierApplied !== tier) ? ` (angefragt: ${tier})` : ''} · ${used.length} Werkzeugaufruf(e)${used.length ? ': ' + esc([...new Set(used)].join(', ')) : ''} · ${res && res.truncated ? 'abgeschnitten' : 'vollständig'} · ${tools.length} Werkzeuge angeboten${maxT ? ` (max. ${maxT})` : ''} · ${Math.round((Date.now() - t0) / 1000)} s`);
+      + (tier !== 'complex' ? '<div class="ki-more"><button type="button" class="link ki-deeper">Gründlicher analysieren (langsamer)</button></div>' : '')
+      + kiDiagHtml(`KI-Modus · Modellstufe ${esc((res && res.modelTierApplied) || tier)}${(res && res.modelTierApplied && res.modelTierApplied !== tier) ? ` (angefragt: ${tier})` : ''} · ${used.length} Werkzeugaufruf(e)${used.length ? ': ' + esc([...new Set(used)].join(', ')) : ''} · ${res && res.truncated ? 'abgeschnitten' : 'vollständig'} · ${tools.length} Werkzeuge angeboten${maxT ? ` (max. ${maxT})` : ''} · ${diagTime()}`);
+    const dp = node.querySelector('.ki-deeper'); if (dp) dp.onclick = () => askKI(text, 'Gründlicher analysieren: ' + (shown || text), { tier: 'complex' });
   } catch (e) {
+    clearInterval(tick);
     const code = e && e.code;
+    const retry = `<div class="msg-actions"><button type="button" class="ki-retry">Erneut fragen</button></div>`;
+    const bindRetry = () => { const b = node.querySelector('.ki-retry'); if (b) b.onclick = () => askKI(text, shown, opt); };
+    // P3/F1: Stopp – Teilantwort stehen lassen, keine Ersatzantwort
+    if (code === 'cancelled') {
+      node.innerHTML = (e.text || streamed ? kiMd(e.text || streamed) : '') + `<div class="srcs warn">■ Antwort gestoppt${(e.text || streamed) ? ' – Teilantwort' : ''}.</div>` + retry + kiDiagHtml(`KI-Modus · gestoppt · Modellstufe ${tier} · ${used.length} Werkzeugaufruf(e) · ${diagTime()}`);
+      bindRetry(); return;
+    }
+    // F1: Verbindung brach ab, nachdem schon Text kam – Teilantwort behalten
+    if ((e.text || streamed) && code !== 'refused' && code !== 'not_granted' && code !== 'sampling_disabled') {
+      node.innerHTML = kiMd(e.text || streamed) + `<div class="srcs warn">⚠ Antwort unterbrochen (${esc(code || 'Verbindung')}) – das ist eine Teilantwort. ${code === 'rate_limited' ? esc(KI_ERR.rate_limited) : 'Bitte erneut fragen.'}</div>` + retry + kiDiagHtml(`KI-Fehler ${esc(code || 'unbekannt')} nach Teilantwort · Modellstufe ${tier} · ${diagTime()}`);
+      bindRetry(); return;
+    }
     if (code === 'not_granted' || code === 'sampling_disabled') { if (code === 'not_granted') kiSetConsent('no'); KI.state = 'off'; }
     const why = KI_ERR[code] || (e && e.name === 'AbortError' ? KI_ERR.cancelled : 'Die KI ist gerade nicht erreichbar.');
     let res; try { res = answer(text); } catch (e2) { res = { html: '<p>Die Frage konnte nicht beantwortet werden.</p>' }; }
-    renderAnswer(node, { ...res, html: `<p class="muted" style="font-size:11px">${why} Antwort des regelbasierten Assistenten:</p>` + res.html + kiDiagHtml(`KI-Fehler ${esc(code || (e && e.name) || 'unbekannt')}${e && e.message ? ' – ' + esc(String(e.message).slice(0, 160)) : ''} · Ersatz: regelbasierter Modus · Modellstufe angefragt ${tier} · ${tools.length} Werkzeuge angeboten${maxT ? ` (max. ${maxT})` : ''}`) });
-  } finally { KI.busy = false; KI.ctrl = null; updateKiBadge(); log.scrollTop = log.scrollHeight; }
+    // F1: Nutzungslimit mit eigener, klarer Meldung
+    const lead = code === 'rate_limited' ? `<div class="ki-limit"><b>Nutzungslimit für Claude erreicht.</b> Bitte später erneut fragen – das Limit hängt an deinem Claude-Konto. Bis dahin antwortet der regelbasierte Assistent:</div>` : `<p class="muted" style="font-size:11px">${why} Antwort des regelbasierten Assistenten:</p>`;
+    renderAnswer(node, { ...res, html: lead + res.html + (code === 'rate_limited' || code === 'upstream_error' || !code ? retry : '') + kiDiagHtml(`KI-Fehler ${esc(code || (e && e.name) || 'unbekannt')}${e && e.message ? ' – ' + esc(String(e.message).slice(0, 160)) : ''} · Ersatz: regelbasierter Modus · Modellstufe angefragt ${tier} · ${tools.length} Werkzeuge angeboten${maxT ? ` (max. ${maxT})` : ''}`) });
+    bindRetry();
+  } finally { clearInterval(tick); KI.busy = false; KI.ctrl = null; updateKiBadge(); /* F1: kein Sprung ans Ende – Antwortanfang bleibt sichtbar */ }
 }
 
 /* ---------- Zustimmung (Sicherheitsabfrage) und Statusanzeige ---------- */

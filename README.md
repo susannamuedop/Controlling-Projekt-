@@ -123,6 +123,19 @@ Abgestimmte Änderungen; Berechnungslogik und Kennzahlen bleiben unverändert.
 | KI für Gäste | Läuft über das eigene Claude-Konto der betrachtenden Person (eigene Zustimmung und eigenes Kontingent); die Organisation eines Gastes kann es sperren. Die Diagnose zeigt den Grund |
 | Tests | `tests/chat_testkatalog_sparring.py` (48 Fragen S001–S048) und Systemanweisungen je Abteilung in `tests/agentenlauf/` |
 
+### KI-Chat Antwortgeschwindigkeit (Dez. 2026, Entscheidungen P1–P4, F1, M1)
+
+Ursache der Wartezeit: nicht die Datenabfragen (alle 16 Werkzeuge zusammen unter 30 ms), sondern die Zahl der Modellrunden (jeder Werkzeugaufruf ist eine eigene Anfrage an Claude) und die Modellstufe.
+
+| Punkt | Umsetzung |
+|---|---|
+| P1 Weniger Runden | Die Anweisung enthält bei jeder Frage einen frisch berechneten DATENSTAND (Kennzahlen, Werte je Publisher, 5 größte Auffälligkeiten, Frühwarnung, Prognose 2027; dieselben Rechenfunktionen wie die Werkzeuge). Unabhängige Werkzeuge ruft die KI gemeinsam in einer Runde auf |
+| P2 Modellstufe | „complex“ nur für Prognose, Bewertung, Empfehlung, Strategie, Priorisierung und Lagebericht; sonst „default“ mit Link „Gründlicher analysieren (langsamer)“ |
+| P3 Fortschritt | Statuszeile „Liest Kennzahlen … · 12 s“ mit Knopf „Stopp“; gestoppte Antworten bleiben als Teilantwort stehen |
+| P4 Ergebnisgröße | Rechenweg in `kontext_lesen` nur mit `mitRechenweg: true`; `auffaelligkeiten_suchen` standardmäßig 6 Fälle, Verlauf nur auf Wunsch; Gesprächsverlauf 8 statt 12 Nachrichten |
+| F1 Schwachstellen | kein Sprung ans Ende nach KI-Antworten; Teilantwort bei Verbindungsabbruch mit „Erneut fragen“; Trennlinie und Hinweis an die KI bei geänderter Auswahl; eigene Meldung beim Nutzungslimit; Diagnose mit Runden, „erster Text nach … s“ und Gesamtzeit |
+| M1 Vergleich | Qualitätsvergleich alt/neu mit 12 Testfragen im [Testbericht](tests/Testbericht_KI-Chat.md); Live-Zeiten über die Diagnosezeile |
+
 ### Chat-Oberfläche und Schriftbild (Dez. 2026, Entscheidungen G1–G2, S1–S2, H1–H2, V1–V2, K1)
 
 | Punkt | Umsetzung |
